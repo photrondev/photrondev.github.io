@@ -253,8 +253,8 @@
                         <div class="col-md-6">
                             <div class="card feature-card p-3">
                                 <div class="feature-icon mb-2"><i class="bi bi-download"></i></div>
-                                <h6>Export Output&hellip;</h6>
-                                <p class="small text-muted mb-0">Save the selected stream as <code>.mp4</code>/<code>.avi</code> for images, or <code>.csv</code> for matrix data.</p>
+                                <h6>Output &gt; Export&hellip;</h6>
+                                <p class="small text-muted mb-0">Tick the outputs to export (one row per node output, with its file name and codec), set the Start and End Frame, then pick a folder: images are saved as video (<code>.mp4</code>/<code>.avi</code>), matrix data as <code>.csv</code>. Files that already exist are listed before they are overwritten.</p>
                             </div>
                         </div>
                     </div>
@@ -309,7 +309,7 @@
 
                 <section id="multiview" class="mb-5">
                     <h3 class="section-title mb-3"><i class="bi bi-window-split me-2"></i>Multi-View (Spawn)</h3>
-                    <p class="text-muted">Launch and tile extra copies of this application ("followers") alongside the original ("master") from Windows &gt; Multi-View, using the "2x1"/"2x2" quick layouts or "Terminate Spawns" to close them all.</p>
+                    <p class="text-muted">Launch and tile extra copies of this application ("followers", up to three) alongside the original ("master") from the Multi-View menu: "Start...", the "2x1 Layout..."/"2x2 Layout..." quick layouts, "Settings" (which settings panel the windows show: None, Both, Telemetry or Controls), "Refresh" to re-tile, and "Terminate..." to close them all.</p>
                     <div class="row g-3">
                         <div class="col-md-6">
                             <div class="card feature-card p-3">
@@ -403,6 +403,30 @@
                                 <div class="feature-icon mb-2"><i class="bi bi-toggles"></i></div>
                                 <h6>Seek First / Prior / Next / Last / Set Frame Number</h6>
                                 <p class="small text-muted mb-0">Show or hide each of these timeline buttons independently, at any time - no rebuild needed. The starting state comes from how this app was built, but you can change it here and it's remembered on the next launch.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h6 class="text-uppercase text-muted small mt-3">Settings files <span class="text-lowercase">(file and edit menus, if enabled)</span></h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card feature-card p-3">
+                                <div class="feature-icon mb-2"><i class="bi bi-save"></i></div>
+                                <h6>Load / Save Settings&hellip;</h6>
+                                <p class="small text-muted mb-0">File &gt; Save Settings&hellip; writes every parameter to a file; Load Settings&hellip; brings it back. The last used settings open again on the next launch.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card feature-card p-3">
+                                <div class="feature-icon mb-2"><i class="bi bi-arrow-counterclockwise"></i></div>
+                                <h6>Reset</h6>
+                                <p class="small text-muted mb-0">File &gt; Reset to Factory&hellip; returns to the settings this application shipped with; Edit &gt; Reset All Settings&hellip; resets every parameter. Both ask first. Edit &gt; Undo / Redo (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>) step through parameter changes.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card feature-card p-3">
+                                <div class="feature-icon mb-2"><i class="bi bi-list-ul"></i></div>
+                                <h6>Key / value lists</h6>
+                                <p class="small text-muted mb-0">A parameter holding key / value pairs has an icon button that opens a small editor: each pair with a delete button, and Key / Value fields with Add for a new one.</p>
                             </div>
                         </div>
                     </div>

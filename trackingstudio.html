@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object Tracking Studio - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0e11; --panel: #10181f; --line: #1d2a36; --txt: #e6e9ef; --muted: #8b95a5; --acc: #2dd4bf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: #5eead4; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 20px; margin: 36px 0 8px; color: #5eead4; } h3 { font-size: 16px; margin: 20px 0 6px; }
+    .lede { color: var(--muted); max-width: 78ch; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #5eead4; text-decoration: none; border: 1px solid #14776c; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #141c24; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    kbd { background: #18222c; border: 1px solid #2a3846; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    li { margin: 4px 0; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0a1d1c; border: 1px solid #14776c; border-radius: 10px; padding: 10px 14px; color: #ccfbf1; margin: 12px 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    .rail { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+    .rail span { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #2a3846; border-radius: 8px; padding: 2px 10px; font-size: 13px; color: #cbd5e1; }
+    .rail b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--acc); color: #04201d; font-size: 11px; }
+</style>
+</head>
+<body><div class="wrap">
+<h1><i class="bi bi-people"></i> Object Tracking Studio</h1>
+<p class="lede">Persistent IDs for detector boxes, measured the way the tracking benchmarks measure them. Pick a clip, choose the detections,
+run any of five tracker presets on the IW runtime engine, count across lines and zones, and score every preset on the <b>same detections</b>
+with HOTA, IDF1 and MOTA &plusmn; &sigma;. <b>Deploy</b> puts the graph into the workflow so the same IDs repeat on every live frame.</p>
+<p>Video: the studio's <strong>Video</strong> button plays its tutorial and opens its demos.</p>
+<p>Open it from <b>AI &gt; Object Tracking Studio</b>. The studio pauses playback, hides the toolbox and closes the editor; closing it restores them.</p>
+<div class="rail"><span><b>1</b>Source</span><span><b>2</b>Detector</span><span><b>3</b>Tracker</span><span><b>4</b>Zones &amp; lines</span><span><b>5</b>Evaluate</span><span><b>6</b>Deploy</span></div>
+<nav><a href="#source">Source</a><a href="#detector">Detector</a><a href="#tracker">Tracker</a><a href="#zones">Zones &amp; lines</a><a href="#evaluate">Evaluate</a><a href="#deploy">Deploy</a><a href="#node">The node</a><a href="#privacy">Privacy</a><a href="#proof">Proof</a><a href="#keys">Keys</a></nav>
+
+<h2 id="source">1 &middot; Source</h2>
+<p>The list shows the tracking clips in <code>assets/verticals</code>, grouped:</p>
+<ul><li><b>Benchmarks with identity truth</b>: clips with a <code>&lt;name&gt;.gt.txt</code> (MOTChallenge format) next to them, such as MOT17-04 (dense night street, about 45 people per frame) and MOT17-09 (shop entrance, frequent occlusion). MOT17 is non-commercial: internal use and demos only.</li>
+<li><b>Site clips</b>: footage without truth (queues, crossings, forklift yards). Counts work; HOTA and the unique-count bias need truth.</li>
+<li><b>Synthetic (exact truth)</b>: <b>Make</b> writes a crowd of 20, 50 or 150 boxes with exact identities. Boxes only, no picture.</li></ul>
+<p>The clip card shows the frames, the truth (IDs and boxes per frame), the detections and the licence.</p>
+
+<h2 id="detector">2 &middot; Detector</h2>
+<table class="t"><tr><th>Choice</th><th>Use</th></tr>
+<tr><td>Detections file</td><td>The clip's <code>&lt;name&gt;.det.txt</code> (for MOT17 the public Faster R-CNN detections). Every preset sees the same boxes, so a comparison measures the tracker alone and lines up with published &ldquo;same detections&rdquo; results.</td></tr>
+<tr><td>YOLOX (IW runtime engine)</td><td>Apache-2.0 detector for clips without a detections file; people only, CUDA with the global FP16 switch. <b>Detect this frame</b> checks the score threshold before a run.</td></tr></table>
+<div class="note">YOLOv5/8/10 are AGPL and YOLOv7/9 GPL: fine for evaluation, not for a shipped app.</div>
+
+<h2 id="tracker">3 &middot; Tracker</h2>
+<table class="t"><tr><th>Preset</th><th>What it adds</th></tr>
+<tr><td>SORT</td><td>Kalman filter + IoU, one stage, 3 hits to confirm: the classic baseline.</td></tr>
+<tr><td>ByteTrack (default)</td><td>Two stages: high-confidence boxes first, then the low-confidence ones re-attach occluded people.</td></tr>
+<tr><td>OC-SORT</td><td>Observation-centric re-update after a gap (the velocity is re-learned along the gap), momentum and recovery.</td></tr>
+<tr><td>BoT-SORT</td><td>Box-size Kalman (x, y, w, h) and camera-motion compensation for pans and shake.</td></tr>
+<tr><td>BoT-SORT + re-ID</td><td>Appearance re-identification and re-linking after seconds-long gaps. Needs a re-ID model (.onnx).</td></tr></table>
+<p>The numbers under the presets (high confidence, IoU threshold, max age, probation, re-link window, appearance threshold) override the preset.
+<b>Run the tracker</b> processes the clip frame by frame on the IW runtime engine and shows progress; <b>Stop</b> ends it early.
+The head chip shows the tracker core time per frame (drawing excluded) and the whole graph's frames per second.</p>
+<p>The <b>roster</b> lists every ID with its first and last seen time, hits and re-links; click a row to jump to the frame where that ID started. Hover a box on the frame for its roster line. &#8634; marks an ID that was re-linked after a gap.</p>
+
+<h2 id="zones">4 &middot; Zones &amp; lines</h2>
+<ul><li><b>Count line</b>: drag across the walkway; crossings in each direction are counted from each box's bottom centre (the feet).</li>
+<li><b>Zone</b>: click the corners, double-click to close; the studio shows the people inside now and the average dwell.</li>
+<li><b>Floor (metres)</b>: paste the image-to-floor homography from Camera Studio (plane step) and the anchor &sigma; in pixels. Each track then gets its floor X, Y and speed with &plusmn;, and the closest pair gives the near-miss distance.</li></ul>
+<p><b>Run with these zones</b> re-runs the tracker with the line, zone and floor set.</p>
+
+<h2 id="evaluate">5 &middot; Evaluate</h2>
+<p>Needs identity truth. <b>Compare</b> runs every ticked preset (the four without re-ID) on the same detections and scores it with IW's HOTA, CLEAR (MOTA, MOTP, IDSW) and Identity (IDF1) metrics.
+The &sigma; is a 2-second block bootstrap over frames. The comparison runs the presets on IW's reference implementation of the tracker (the same algorithm as the node, checked ID for ID by a sealed test); <b>Score this run</b> scores the IW runtime engine run of step 3 directly.</p>
+<ul><li><b>Unique bias</b>: tracker IDs against true IDs; positive means fragmented tracks (over-counting visitors).</li>
+<li><b>Offline gap interpolation</b> fills short gaps inside each track afterwards (evaluation and exports only, never live).</li>
+<li><b>Tune</b> searches IoU threshold, high confidence and max age on the first half of the clip and reports the held-out second half next to the default, so a tuned number is never scored on the frames it was tuned on. <b>Use these numbers</b> copies them to step 3.</li></ul>
+
+<h2 id="deploy">6 &middot; Deploy</h2>
+<p><b>Add to the workflow</b> places Movie Reader &rarr; YOLOX (or the detections file) &rarr; Multi-Object Tracker (re-ID) with the chosen preset, numbers, line, zone and floor.
+<b>Export this run</b> writes the tracks (MOTChallenge text) or the roster (CSV) under <code>assets/tracking_studio/exports</code>.</p>
+
+<h2 id="node">The node: Multi-Object Tracker (re-ID)</h2>
+<div class="scroll"><table class="t"><tr><th>Output</th><th>Columns</th></tr>
+<tr><td>tracks</td><td>id, class, x, y, w, h, confidence, age (frames), dwell (s), first seen (s), last seen (s), re-links. The first 9 match the older Object Tracker.</td></tr>
+<tr><td>roster</td><td>id, class, first frame, last frame, first (s), last (s), hits, terminated, re-links.</td></tr>
+<tr><td>floor</td><td>id, X, Y, &sigma;X, &sigma;Y (m), speed, &sigma; speed (m/s); needs the homography.</td></tr>
+<tr><td>timings</td><td>predict, associate, re-link, core total, camera motion, re-ID (ms).</td></tr>
+<tr><td>numbers</td><td>active, unique, crossed in, crossed out, zone occupancy, zone average dwell, near miss (m).</td></tr></table></div>
+
+<h2 id="privacy">Privacy</h2>
+<p>Re-ID uses appearance vectors of the boxes only. They live in memory for the session: never written to disk, never exported, never kept between runs. Tracks and exports hold boxes and times only.</p>
+
+<h2 id="proof">Proof</h2>
+<ul><li>HOTA, CLEAR and Identity equal TrackEval on frozen outputs; truth against itself scores 1.0 on MOT17-04 and 09.</li>
+<li>Synthetic scenes with exact IDs: crossing behind 20 frames of full occlusion (OC-SORT 0 ID switches), velocity after a 15-frame gap with a speed change within 2 %, camera pan, re-ID swap, roster times, line counts, zone dwell, floor speed within its &sigma;, interpolation, tuning.</li>
+<li>MOT17-04 / 09 with the public detections: every preset scored with &plusmn; &sigma; on the same detections.</li>
+<li>Speed gates in the IW runtime engine: 150 objects and 50 objects per frame, tracker core only.</li>
+<li>Not proven yet: camera-motion gain on moving-camera footage, the unique-count bias on labelled site clips, and metres on a surveyed walk.</li></ul>
+
+<h2 id="keys">Keys</h2>
+<p><kbd>Space</kbd> play / pause &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> previous / next frame &middot; <kbd>Esc</kbd> cancel the drawing, drop the tool, then close.</p>
+</div></body></html>

@@ -256,10 +256,12 @@
     <!-- TRANSLATION  -->
 
     <header><h1>AI Studios</h1><p>User guide for the AI Labeling, Video Segmentation, Video Splitting, and Fine Tuning Studios in INFINIWORKFLOW.</p></header><div class="wrap">
-        <nav><strong>Contents</strong><a href="#AiLabeler">AI Labeling Studio</a><a href="#VideoStudio">Video Segmentation Studio</a><a href="#SplittingStudio">Video Splitting Studio</a><a href="#FineTuning">Fine Tuning Studio</a></nav><section id="overview">
+        <nav><strong>Contents</strong><a href="#AiLabeler">AI Labeling Studio</a><a href="#VideoStudio">Video Segmentation Studio</a><a href="#RegionMask">Region Mask</a><a href="#SplittingStudio">Video Splitting Studio</a><a href="#FineTuning">Fine Tuning Studio</a></nav><section id="overview">
             <h2>1. AI Studios Overview</h2><p>
                 INFINIWORKFLOW provides four tightly integrated studios for dataset creation and machine learning preparation: the <strong>AI Labeling Studio</strong> and <strong>Video Segmentation Studio</strong> for building datasets, the <strong>Video Splitting Studio</strong> for breaking up long or high-speed sequences, and the <strong>Fine Tuning Studio</strong> for training models on the result.
             </p><div class="callout tip"><b>What are the AI Studios?</b><br />Use the studios as a connected workflow: label and prepare data, split long sequences when needed, and fine-tune models from the resulting dataset.</div>
+            <div class="callout"><b>Missing packages:</b> If the AI Studio packages are not installed, opening the studio installs them straight away and a slim bar shows the progress; the studio stays usable. An install that needs a restart (PyTorch / CUDA) or would change installed packages asks first. <strong>Restart now</strong> closes INFINIWORKFLOW, installs the packages and starts it again; <strong>Later</strong> finishes the install at the next start.</div>
+            <p class="small">MCP clients can run the same chain in one call (<code>run_ai_studio_pipeline</code>: split, extract, SAM2 tracking, variations, training) or train an already labeled folder (<code>run_ai_studio_finetune</code>). See <a href="mcp.html">MCP</a>.</p>
         </section><section class="tool-section" id="AiLabeler">
             <h2>2. AI Labeling Studio</h2>
 
@@ -398,9 +400,9 @@
             <p>After compiling labeled sequences, use the <strong>Fine Tuning</strong> controls to compile native models (e.g. YOLO, UNet) based on your custom annotations.</p>
             <ul class="viewer-help-list">
                 <li><strong>Model &amp; Training Specs:</strong> Define neural architecture backbone size, evaluation/training split ratios, learning rate, and epochs count.</li>
-                <li><strong>Multi-Video Compilation:</strong> Click the Fine-Tune button to invoke a project-wide <strong>Fine-Tune Videos selection dialog</strong>. This tool shows all videos inside your folder, with thumbnails, and memorizes your checked video directories using persistent cookies.</li>
+                <li><strong>Multi-Video Compilation:</strong> Click the Fine-Tune button to invoke a project-wide <strong>Fine-Tune Videos selection dialog</strong>. This tool shows all videos inside your folder, with thumbnails and their variations, and remembers your checked videos in cookies.</li>
                 <li><strong>Real-time Status Log:</strong> Stream console progress, epoch completion, active validation splits loss curves, and background training loops directly inside the interface.</li>
-                <li><strong>Inference Node Generation:</strong> Once a training run successfully completes, click "Create Inference Node" to drop a pre-configured native ML Inference block containing your compiled weights directly into your core workspace.</li>
+                <li><strong>Inference Node Generation:</strong> Training adds an inference tool named after the export name to the node catalog, pre-configured with your trained model, ready to drop into a workflow.</li>
             </ul>
         </section><section class="tool-section" id="VideoStudio">
             <h2>3. Video Segmentation Studio</h2>
@@ -480,7 +482,7 @@
                     <tr>
                         <td><i class="bi bi-pencil"></i></td>
                         <td><strong>Rename</strong></td>
-                        <td>Hover a movie tile and click the pencil next to its name. The movie file (and its <code>.cihx</code>/<code>.cih</code> header), its frames folder, all of its copies and variations, their label files, and the processed movie list are renamed together. Names already in use (ignoring case), invalid characters, and names containing " - " are refused.</td>
+                        <td>Hover a movie tile and click the pencil next to its name. The movie file (and its <code>.cihx</code>/<code>.cih</code> header), its frames folder, all of its copies and variations, their label files, and the processed movie list are renamed together. Names already in use (ignoring case), invalid characters, and names containing " - " are refused. Copies and variations are renamed with their movie, not on their own.</td>
                     </tr>
                     <tr>
                         <td><i class="bi bi-trash"></i></td>
@@ -622,6 +624,20 @@
                     </li>
                 </ul>
             </div>
+            <div class="settings-setup-dialog-box" id="RegionMask">
+                <h4><i class="bi bi-bounding-box-circles"></i> Region Mask</h4>
+                <p>
+                    Black out part of every frame that the model should ignore, for example the torch above a weld seam.
+                    Tutorial: <a href="https://youtu.be/Fbh7afS1YaM" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Region Mask</a>.
+                </p>
+                <ul>
+                    <li><strong>Draw:</strong> click <em>Process</em> (or <em>Reprocess</em>) on a movie, then <strong>Mask&hellip;</strong>. Draw on the first frame:
+                        a <strong>Straight line</strong> or freehand stroke with a <strong>Width</strong>, or a rectangle or ellipse. Add as many as you need.</li>
+                    <li><strong>Save</strong>, then <strong>Reprocess</strong>: every frame gets the mask.</li>
+                    <li><strong>Change:</strong> <strong>New mask&hellip;</strong> starts again from an empty frame; <strong>Clear</strong> removes the mask.</li>
+                    <li>A U-Net trained from the folder, and apps made from it with the Code Generator, use the same mask automatically.</li>
+                </ul>
+            </div>
         </section><section class="tool-section" id="SplittingStudio">
             <h2>4. Video Splitting Studio</h2>
 
@@ -657,7 +673,7 @@
             <h2>5. Fine Tuning</h2>
 
             <p>
-                <strong>Fine Tuning</strong> provides a web-native interface to train, validate, and optimize state-of-the-art machine learning models directly on your custom-labeled datasets. Rather than exporting your data and writing boilerplate training scripts, you can start training in one click, monitor metrics in real time, and deploy the resulting weights immediately within your workspace.
+                <strong>Fine Tuning</strong> provides a web-native interface to train, validate, and optimize models (such as YOLO) directly on your custom-labeled datasets. Rather than exporting your data and writing boilerplate training scripts, you can start training in one click, monitor metrics in real time, and deploy the resulting weights immediately within your workspace.
             </p>
             <h3><i class="bi bi-database-check"></i> 1. Dataset Preparation &amp; Rules</h3>
             <p>
@@ -680,6 +696,9 @@
             </p>
             <ul class="viewer-help-list">
                 <li>
+                    <i class="bi bi-cpu"></i> <strong>Base Model:</strong> <code>Nano</code>, <code>Small</code>, <code>Medium</code> (default), <code>Large</code> or <code>X-Large</code>.
+                </li>
+                <li>
                     <i class="bi bi-tag"></i> <strong>Export Name:</strong> The name the compiled weights and inference node are saved under.
                 </li>
                 <li>
@@ -695,6 +714,9 @@
                     <i class="bi bi-aspect-ratio"></i> <strong>Image Size:</strong> The input resolution frames are resized to for training (default <code>640</code>). This is independent of the 1024px resolution the labeling editor's SAM-based tracking uses - see the Performance tip below.
                 </li>
             </ul>
+            <p>
+                <strong>Train Now</strong> trains inside the app, <strong>CHECKPOINT</strong> <i class="bi bi-trash"></i> deletes the prior checkpoint so the next run starts from scratch, and <strong>Batch Train</strong> <i class="bi bi-terminal"></i> opens the batch setup (section 4). If a model with the same export name exists, you're asked before it is overwritten.
+            </p>
             <h3><i class="bi bi-collection-play"></i> 3. Initiating Training &amp; Multi-Video Selection</h3>
             <p>
                 For a model to generalize well, it should train on a variety of clips. The Fine Tuning Studio makes it easy to compile a multi-video dataset:
@@ -704,7 +726,7 @@
                     <i class="bi bi-ui-checks"></i> <strong>Project-Wide Multi-Video Dialog:</strong> Clicking the training initiation trigger opens a dedicated workspace-wide sequence selection dialog. You can select exactly which labeled clips are included in the compilation run.
                 </li>
                 <li>
-                    <i class="bi bi-images"></i> <strong>Visual Thumbnail Grid:</strong> The selection dialog displays visual thumbnail previews, name tags, frame counts, and active annotation counts for each video clip to easily track labeled sources.
+                    <i class="bi bi-images"></i> <strong>Visual Thumbnail Grid:</strong> The selection dialog lists each source video with a thumbnail and its number of variations. A toggle per row includes or leaves out that video's copies and variations; <strong>Select All</strong> / <strong>Deselect All</strong> set every row.
                 </li>
                 <li>
                     <i class="bi bi-cookie"></i> <strong>State Retention via Browser Cookies:</strong> Your dataset selection preferences, model configurations, and target selections are serialized in secure browser cookie states. Refreshing the dashboard or reopening the studio retains your exact working choices, eliminating repetitive setup.
@@ -712,7 +734,7 @@
             </ul>
             <h3><i class="bi bi-terminal"></i> 4. Batch Training &amp; Standalone Execution</h3>
             <p>
-                When you start a project-wide, multi-sequence training run in batch mode, the selection dialog turns into a standalone training setup panel:
+                Click <strong>Batch Train</strong> to start a project-wide, multi-sequence training run; the selection dialog turns into a standalone training setup panel:
             </p>
             <ul class="viewer-help-list">
                 <li>
@@ -732,6 +754,9 @@
                 </li>
                 <li>
                     <i class="bi bi-hdd-network"></i> <strong>Distribute This Job:</strong> Check <em>"Distribute this job"</em> to send the training run to a discovered remote peer instead of exiting - INFINIWORKFLOW keeps running, and the crimson button's wording changes away from "EXIT" as soon as the box is checked. The checkbox only lists real network peers (never this machine, since a local distribute wouldn't free any VRAM) and disables itself if none are found.
+                </li>
+                <li>
+                    <i class="bi bi-check-circle"></i> <strong>When a Distributed Job Ends:</strong> A <strong>Training finished</strong> window opens wherever you are in the app, with the job's plots, tables and model files. <strong>Copy</strong> brings the results from the peer into this project.
                 </li>
             </ul>
             <p class="small" style="font-style:italic;">Example: the Batch Training dialog - epoch staging, the standalone/distribute options, and the launch button</p>
@@ -802,7 +827,7 @@
                     <i class="bi bi-box-seam-fill"></i> <strong>Weight Compilation:</strong> The pipeline extracts the highest-scoring parameters (<code>best.pt</code>) along with evaluation metrics tables.
                 </li>
                 <li>
-                    <i class="bi bi-diagram-3-fill"></i> <strong>Native ML Inference Node:</strong> With one click, compile a custom ML Inference Canvas node containing your newly trained model. This node inserts directly into your active flowgraph workspace.
+                    <i class="bi bi-diagram-3-fill"></i> <strong>Inference Tool:</strong> An inference tool named after the export name is added to the node catalog automatically, pointing at your trained model. Drop it into any workflow.
                 </li>
                 <li>
                     <i class="bi bi-play-btn-fill"></i> <strong>Immediate Inference Loop:</strong> Connect raw video streams or high-speed frames into this custom Canvas node to run inference using your personalized model parameters immediately, completing the automated feedback loop.

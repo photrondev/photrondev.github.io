@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Photron USA Inc. - All rights reserved. -->
+<!-- Photron Camera Control guide (#306): connect, set up, record, download, open in IW. Linked from fastcam_studio.html. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photron Camera Control guide</title>
+    <link rel="stylesheet" href="/bootstrap/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/iw-tokens.css">
+    <script src="/iw_theme.js"></script>
+    <style>
+        body { margin: 0; background: var(--iw-bg); color: var(--iw-ink); font: 15px/1.55 var(--iw-f-ui); }
+        main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+        h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 32px 0 8px; border-bottom: 1px solid var(--iw-line-2); padding-bottom: 4px; }
+        h3 { font-size: 15.5px; margin: 18px 0 4px; }
+        p, li { color: var(--iw-ink-2); } b, strong { color: var(--iw-ink); }
+        code { font-family: var(--iw-f-num); font-size: 13.5px; background: var(--iw-sunken); padding: 1px 5px; }
+        table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--iw-line); vertical-align: top; }
+        th { color: var(--iw-ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+        nav a { color: var(--iw-accent); margin-right: 12px; } a { color: var(--iw-accent); }
+        .note { border-left: 3px solid var(--iw-accent); padding: 6px 12px; background: var(--iw-panel); }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Photron Camera Control</h1>
+    <p>Connect, set up, record and download Photron FASTCAM high-speed cameras, then open the recording in a workflow or in Motion Studio.
+        No camera? Start with the <a href="#demo">Demo camera</a>. Tutorial: <a href="https://youtu.be/HogwdOyuFro" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Photron Camera Control</a>.</p>
+    <p class="note">Photron Camera Control needs no licence. The free <b>Photron Camera Control Edition</b> opens on it (<code>INFINIWORKFLOW_FASTCAM_EDITION.bat</code>, or its tile in the
+        <code>INFINIWORKFLOW_EDITIONS.bat</code> picker) with the workflow editor and every node, but no AI, Performance, Studios or Analytics menus. In other editions it opens from the
+        editor's Windows or Studios menu as a layer over the editor. The header's <b>Open as workflow</b> opens the camera in the editor, <b>Home</b> goes back to the editor
+        (or the edition's home) without closing anything, and <b>Exit</b> closes INFINIWORKFLOW after a confirm.</p>
+    <nav><a href="#connect">Connect</a><a href="#setup">Set up</a><a href="#record">Record</a><a href="#memory">Memory &amp; takes</a><a href="#grid">Several cameras</a><a href="#advanced">Advanced</a><a href="#files">Files</a><a href="#demo">Demo camera</a><a href="#hardware">Real camera checks</a></nav>
+
+    <h2 id="connect">1. Connect</h2>
+    <p>A FASTCAM talks to the PC on its own wired network (GigE or 10GbE). The studio searches every network adapter's subnet and the factory network <code>192.168.0.x</code>; a camera can take 30 seconds to answer after power on.</p>
+    <ul>
+        <li><b>Setup</b> searches again or adds a camera by the IP printed on it. Each camera shows Ready, Open or <b>In use by another program</b>.</li>
+        <li>A camera opens in one program at a time: close PFV4 before opening the camera in IW.</li>
+        <li>The camera is a normal <code>photron.fastcam</code> node. <b>Open as workflow</b> writes a workflow with the camera and a viewer.</li>
+    </ul>
+
+    <h2 id="setup">2. Set up</h2>
+    <p>The panel on the right holds the camera's settings in groups. Every control shows what the camera <b>accepted</b>: green when it took the value, amber when it chose another (the status line says why). A control the model does not have is not shown.</p>
+    <table><tr><th>Group</th><th>What it sets</th></tr>
+        <tr><td>Frame rate &amp; resolution</td><td>record rate, size (the list depends on the rate), high speed mode, record time</td></tr>
+        <tr><td>Exposure</td><td>shutter, dual slope, low light, auto exposure</td></tr>
+        <tr><td>Image</td><td>bit depth, black level calibration, display LUT (screen only; raw data is never changed)</td></tr>
+        <tr><td>Trigger &amp; record</td><td>trigger mode (the camera's own list), frames after the trigger, partitions, auto next partition, after record, trigger input</td></tr>
+        <tr><td>Sync &amp; I/O</td><td>internal / master / slave, IRIG, the I/O ports and Advanced</td></tr>
+        <tr><td>Device</td><td>model, serial, firmware, IP, link, temperature, fan</td></tr>
+        <tr><td>Presets</td><td>IW presets (rate, size, shutter) and the camera's own preset slots</td></tr>
+    </table>
+
+    <h2 id="record">3. Record</h2>
+    <ol>
+        <li>Pick the <b>trigger mode</b>. Start keeps the frames after the trigger, End the frames before it, Centre half and half, Manual the number of frames after it you set; the Random modes record bursts.</li>
+        <li>Press <b>Rec ready</b>. For modes that keep frames before the trigger, press <b>Endless</b>: the memory loops until the trigger.</li>
+        <li><b>Trigger</b> (or the camera's TRIG input). The badge goes Recording, then Memory.</li>
+        <li><b>Stop</b> returns to live; the recording stays in the camera's memory (its partition shows as saved).</li>
+    </ol>
+    <p>The timeline shows the frames and seconds before and after the trigger; the memory bar shows the partitions and the recording's size. With <b>After record: Download to IW</b>, the take downloads by itself when the camera finishes.</p>
+
+    <h2 id="memory">4. Memory &amp; takes</h2>
+    <h3>Memory player</h3>
+    <p>Plays the camera's memory before you download: the slider scrubs (arrow keys step a frame, Space plays / pauses), <b>T</b> jumps to the trigger frame, <b>Set in</b> / <b>Set out</b> mark a range. Pick a partition on the left to play another recording.</p>
+    <h3>Download</h3>
+    <ul>
+        <li><b>Range</b>: all, in-out, or the trigger plus or minus N frames. <b>Every Nth frame</b> skips frames (the file says so).</li>
+        <li><b>Formats</b>: MRAW + CIHX (lossless, PFV4's own format), a TIFF sequence, an MP4 preview. Bits: as recorded, 8 or 16.</li>
+        <li><b>Parallel cameras</b>: how many cameras download at the same time. The queue shows progress and MB/s; Cancel removes the partial files.</li>
+        <li>With IRIG on, each frame's IRIG time is saved next to the take (<code>CAM1_irig.csv</code>).</li>
+    </ul>
+    <h3>Takes</h3>
+    <p>Takes are kept in <code>assets/recordings/fastcam/&lt;take&gt;/</code>. <b>Play</b> shows the MP4 previews, <b>Open in a workflow</b> writes a Photron movie reader per camera with a viewer, <b>Motion Studio</b> opens the first camera's clip with the trigger frame as t0 (shown only when the licence includes Motion Studio: not in the free Camera Control Edition), <b>Folder</b> opens the folder.</p>
+
+    <h2 id="grid">5. Several cameras</h2>
+    <p><b>Grid</b> opens every camera found (or a saved <b>group</b>) side by side, any number, paged 2×2, 3×3 or 4×4.</p>
+    <ul>
+        <li>The <b>ALL</b> bar sends Rec ready, Trigger and Stop to every camera, downloads all of them into one take, and copies the frame rate, shutter, trigger mode and partitions from CAM 1 (resolution stays per camera).</li>
+        <li><b>Sync</b> method: Internal (each camera), Chain (the master's sync out drives every other camera, the slaves), External sync signal or Camera Hub / J-BOX (every camera a slave). <b>Check sync</b> lists cameras without a sync signal; a slave without one refuses Rec ready. <b>Master only</b> sends the software trigger to the master, the others follow its trigger out.</li>
+        <li><b>Time</b> turns IRIG on for every camera and counts the locked ones; <b>Health</b> shows the link and temperature of each.</li>
+        <li><b>All cameras</b> in the single view sends the record bar's commands to every camera of the grid.</li>
+    </ul>
+
+    <h2 id="advanced">6. Advanced</h2>
+    <table><tr><th>Tab</th><th>Contents</th></tr>
+        <tr><td>Calibration</td><td>black level (shading) calibration: cover the lens, Calibrate, about 2 s; standard / fine; save the data. Needed after a rate, shutter or size change.</td></tr>
+        <tr><td>LUT &amp; colour</td><td>display brightness / contrast (screen only), the camera LUT, colour temperature on colour models</td></tr>
+        <tr><td>I/O</td><td>every input and output port with the functions the camera lists, delays and widths, trigger noise filter, acceleration, image and COM triggers, video out</td></tr>
+        <tr><td>IRIG &amp; time</td><td>IRIG on / off, offset, phase lock, sync</td></tr>
+        <tr><td>Storage</td><td>FAST Drive size / free space, save memory to the drive, direct record, format, download a recording from the drive; SD card on models that have one</td></tr>
+        <tr><td>Lens &amp; LED</td><td>lens iris and focus (EF / Micro Four Thirds mounts), camera and head LED, laser</td></tr>
+        <tr><td>Device</td><td>temperature, fan, camera preset slots, factory defaults</td></tr>
+        <tr><td>Import</td><td>a PFV4 settings file (<code>.pcsx</code>): each camera in it goes to the open camera with its IP, else to the next one</td></tr>
+    </table>
+    <p><b>Apply to all cameras</b> sends a change to every camera of the grid.</p>
+
+    <h2 id="files">7. Files</h2>
+    <table><tr><th>File</th><th>What it is</th></tr>
+        <tr><td><code>CAM1.mraw</code> + <code>CAM1.cihx</code></td><td>the frames (8 / 12 / 16 bit, PFV4 packing) and their header (rate, shutter, trigger, start frame, skip, device, comment). PFV4, PDCLIB and IW's Photron movie reader open them.</td></tr>
+        <tr><td><code>CAM1_tiff/</code></td><td>one TIFF per frame (16 bit with the camera's bits low, or 8 bit)</td></tr>
+        <tr><td><code>preview/CAM1.mp4</code></td><td>an 8-bit preview at 30 fps (slow motion)</td></tr>
+        <tr><td><code>CAM1_irig.csv</code></td><td>frame number and IRIG time per frame</td></tr>
+        <tr><td><code>take.json</code></td><td>the take: cameras, serials, frames, rate, trigger, partition, files</td></tr>
+    </table>
+
+    <h2 id="demo">8. Demo camera</h2>
+    <p class="note">With no camera attached, <b>Demo camera</b> opens a simulated FASTCAM whose picture the IW runtime engine draws: INFINICAM's demo fan, 4 blades turning at 50 rev/s.</p>
+    <ul>
+        <li><b>Live</b> runs in real time, so the fan spins at full speed (a blur at slow shutters).</li>
+        <li><b>Memory</b>: frame <i>n</i> is drawn at time <i>n</i> / frame rate through the recording's shutter, so a recording plays back in slow motion: at 20,000 fps one turn takes 400 frames. A shorter shutter freezes the blades.</li>
+        <li>Recording, every trigger mode, the memory player, downloads, takes, the grid and the advanced settings all work the same way as on a camera.</li>
+        <li>Several Demo cameras (for the grid): start IW with <code>IW_FASTCAM_SIM=N</code> for N simulated cameras.</li>
+    </ul>
+
+    <h2 id="hardware">9. Real camera checks</h2>
+    <p>The studio was built and tested on the Demo camera (Photron's own virtual camera is not supported by the SDK). Still to verify on a real FASTCAM: the 10GbE transfer rate and memory read speed, multi-camera sync and IRIG lock, FAST Drive and SD card, lens and I/O ports, and the <b>In use by another program</b> detection.</p>
+</main>
+</body>
+</html>

@@ -111,7 +111,7 @@
     <p><a href="https://youtu.be/y0pnjYwMw5Q" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Watch the full Motion Studio tour</a>
         (every application, Flow &amp; PIV, Camera Studio and multi-camera 3D; also in Help &gt; Videos).</p>
     <nav><a href="#start">Start</a><a href="#screen">The screen</a><a href="#source">1 Source</a><a href="#points">2 Points</a><a href="#scale">Time &amp; scale</a>
-        <a href="#track">3 Track</a><a href="#results">4 Results</a><a href="#multicam">Multi-camera (3D)</a><a href="#piv">Flow &amp; PIV</a><a href="#lpt">3D particle tracking</a><a href="#dic">Strain &amp; DIC</a><a href="#markerless">Markerless 3D</a><a href="#apps">Applications</a><a href="#export">Export</a>
+        <a href="#track">3 Track</a><a href="#results">4 Results</a><a href="#sensors">Sensors &amp; Events</a><a href="#multicam">Multi-camera (3D)</a><a href="#multicam-road">Road cracks</a><a href="#piv">Flow &amp; PIV</a><a href="#lpt">3D particle tracking</a><a href="#dic">Strain &amp; DIC</a><a href="#markerless">Markerless 3D</a><a href="#apps">Applications</a><a href="#welding">Welding</a><a href="#cavitation">Cavitation</a><a href="#fracture">Fracture</a><a href="#inkjet">Inkjet</a><a href="#ballimpact">Ball impact</a><a href="#combustion">Combustion</a><a href="#kymograph">Vocal folds</a><a href="#export">Export</a>
         <a href="#prompt">AI prompt</a><a href="#reset">Reset all</a><a href="#node">Tracker node</a><a href="#limits">Good results &amp; limits</a></nav>
 
     <!-- ================= START ================= -->
@@ -128,7 +128,7 @@
             <div class="m-grid">
                 <div class="tile" style="--a:#38bdf8"><i class="bi bi-grid-3x3"></i><b>Material Testing Studio</b><span>Strain, elongation, Poisson's ratio</span></div>
                 <div class="tile" style="--a:#f87171"><i class="bi bi-car-front-fill"></i><b>Crash Analysis Studio</b><span>Dummy and head kinematics, injury criteria</span></div>
-                <div class="tile" style="--a:#fb923c"><i class="bi bi-circle-half"></i><b>Airbag Studio</b><span>Shape, volume and inflation rate</span></div>
+                <div class="tile" style="--a:#fb923c"><i class="bi bi-balloon-fill"></i><b>Airbag Studio</b><span>Shape, volume and inflation rate</span></div>
                 <div class="tile" style="--a:#fbbf24"><i class="bi bi-arrow-down-circle"></i><b>Drop &amp; Impact Studio</b><span>Impact speed, bounce, contact time</span></div>
                 <div class="tile" style="--a:#4ade80"><i class="bi bi-person-arms-up"></i><b>Biomechanics Studio</b><span>Joint angles, speed, coordination</span></div>
                 <div class="tile" style="--a:#a78bfa"><i class="bi bi-soundwave"></i><b>Vibration Studio</b><span>Natural frequencies, damping, mode shapes</span></div>
@@ -139,11 +139,30 @@
                 <div class="tile" style="--a:#facc15"><i class="bi bi-mortarboard"></i><b>Physics Lab Studio</b><span>Projectiles, pendulums, collisions</span></div>
                 <div class="tile" style="--a:#34d399"><i class="bi bi-clipboard2-check"></i><b>Line QA Studio</b><span>Every cycle against a golden run</span></div>
                 <div class="tile" style="--a:#ef4444"><i class="bi bi-asterisk"></i><b>Blast Studio</b><span>Shock speed, overpressure, fragments</span></div>
+                <div class="tile" style="--a:#f97316"><i class="bi bi-fire"></i><b>Welding &amp; Laser Studio</b><span>Melt-pool tip and spatter tracked, seam, keyhole, SPC</span></div>
+                <div class="tile" style="--a:#60a5fa"><i class="bi bi-record-circle"></i><b>Cavitation &amp; Bubble Studio</b><span>Bubble wall tracked: R(t), collapse time, Rayleigh fit</span></div>
+                <div class="tile" style="--a:#fca5a5"><i class="bi bi-lightning"></i><b>Fracture &amp; Crack Studio</b><span>Crack tips tracked: tip speed, arrest, branching</span></div>
+                <div class="tile" style="--a:#38bdf8"><i class="bi bi-droplet"></i><b>Inkjet &amp; Drop Studio</b><span>Drops and satellites: speed, volume, break-off</span></div>
+                <div class="tile" style="--a:#84cc16"><i class="bi bi-dribbble"></i><b>Ball Impact Studio</b><span>Ball and club: speeds, launch angle, strike duration</span></div>
+                <div class="tile" style="--a:#ff7a45"><i class="bi bi-brightness-alt-high"></i><b>Combustion &amp; Flame Studio</b><span>Flame front: speed, acceleration, radius, knock</span></div>
+                <div class="tile" style="--a:#c084fc"><i class="bi bi-soundwave"></i><b>Vocal Folds &amp; Kymograph Studio</b><span>Kymogram, f0, open quotient, asymmetry</span></div>
+                <div class="tile" style="--a:#22d3ee"><i class="bi bi-wind"></i><b>Flow &amp; PIV Studio</b><span>Velocity fields, vorticity, mean and RMS</span></div>
+                <div class="tile" style="--a:#a3e635"><i class="bi bi-grid-3x3-gap"></i><b>Strain &amp; DIC Studio</b><span>Full-field strain from a speckle pattern</span></div>
+                <div class="tile" style="--a:#22d3ee"><i class="bi bi-badge-3d"></i><b>3D Particle Tracking Studio</b><span>Shake-the-Box tracks, 4 cameras</span></div>
+                <div class="tile" style="--a:#38bdf8"><i class="bi bi-camera-reels"></i><b>Camera Coverage Studio</b><span>Where each camera holds the target: seen frames, blind spans, px/mm, blur</span></div>
+                <div class="tile" style="--a:#facc15"><i class="bi bi-sign-stop"></i><b>Traffic &amp; Near-Miss Studio</b><span>People and vehicles tracked from above: paths, speeds, closest approach</span></div>
+                <div class="tile" style="--a:#fde047"><i class="bi bi-lightbulb"></i><b>Lighting &amp; Strobe Studio</b><span>A moving part's light level, SNR, uniformity, contrast and motion blur</span></div>
                 <div class="tile" style="--a:#3987e5"><i class="bi bi-bullseye"></i><b>Custom</b><span>Choose points, method and views yourself</span></div>
             </div>
         </div>
     </div>
-    <p class="cap">The launcher. Each tile sets up points, tracking method, group model, filters, analyses and charts for that application.</p>
+    <p class="cap">The launcher. Each tile sets up points, tracking method, group model, filters, analyses and charts for that application.
+        A tile with a <i class="bi bi-play-circle-fill"></i> plays the application's tutorial.</p>
+    <p><b>Editions.</b> In an edition with its own home page, the home's tiles are the application picker and the
+        <i class="bi bi-grid-3x3-gap"></i> button goes back to that home. An edition can offer only some applications
+        (Flow, Spray &amp; Combustion: PIV, particle tracking, sprays, combustion, cavitation, inkjet and DIC; Sports: Biomechanics); the crash templates show only where Crash is offered.
+        The <b>Motion Edition</b> home has every application as a tile, <b>My clips</b> (the clip library) and a
+        <i>What do you want to measure?</i> box: the AI assistant opens Motion Studio and sets it up (see <a href="#prompt">Set up with a prompt</a>).</p>
 
     <p>After you pick the application, the studio opens on its first step, <a href="#source">Source</a>. The studio's state (application, clip, points, keys,
         scale, settings) is saved in the workflow file, so a saved workflow reopens the studio exactly as you left it.</p>
@@ -152,7 +171,15 @@
     <h2 id="screen">2. The screen</h2>
     <p>Everything fits on one screen: the frame on the left with the timeline, the tracking buttons and one lane per point; the current step's pane on the right.
         The four steps, <b>Source</b>, <b>Points</b>, <b>Track</b> and <b>Results</b>, are in the middle of the top bar; you can move between them at any time.
-        On the right of the top bar: <i class="bi bi-arrow-counterclockwise"></i> <a href="#reset">Reset all</a>, <i class="bi bi-question-lg"></i> this guide, and &#10005; to close.</p>
+        On the right of the top bar: <i class="bi bi-activity"></i> <a href="#sensors">Sensors</a> and <i class="bi bi-flag"></i> <a href="#events">Events</a> (in every application),
+        <i class="bi bi-stars"></i> <a href="#prompt">AI setup</a>, <i class="bi bi-arrow-counterclockwise"></i> <a href="#reset">Reset all</a>,
+        <i class="bi bi-play-circle-fill"></i> <a href="#howto">Watch how</a> (when the application has a tutorial), <i class="bi bi-palette"></i> <b>Theme</b>
+        (one setting shared with the Analytics dashboards; the canvases redraw in its colours), <i class="bi bi-question-lg"></i> this guide, and &#10005; to close.
+        The top bar stays on one row down to 1366 px: on narrower screens the buttons show only their icons and the chips only their numbers (hover for the words),
+        and applications with many steps (Flow &amp; PIV, Strain &amp; DIC, 3D Particle Tracking) draw their step tabs tighter.</p>
+    <p>Each point is drawn as a ring (its tracking state: green tracking, amber uncertain, red lost) with a dark halo, and its name on a label chip edged in the
+        point's colour. The <i class="bi bi-circle-half"></i> button in the zoom bar switches the markers between <b>dark</b> chips (best on bright footage) and
+        <b>light</b> chips (best on dark footage); the choice is remembered.</p>
 
     <div class="mock" style="--a:#f87171">
         <div class="m-top">
@@ -237,8 +264,10 @@
         brings your one-camera session back as you left it.</p>
     <p>Pick the clip to measure. The list shows the workflow's <b>Movie Reader</b> and <b>Photron Movie Reader</b> nodes; click one to use its clip.
         <b>Open...</b> opens IW's file browser to pick any other MP4 or Photron MRAW (Assets, Downloads, Documents); it is listed under <b>Opened</b>.
+        <b>My clips</b> (<i class="bi bi-collection-play"></i>) opens the clip library shared with Knowledge Studio and Showcase: import, tag and play clips,
+        use one here, or say what to measure and let the AI assistant set the studio up.
         The clip is read where it is, never copied or uploaded. The card below shows its size, frame count and playback rate. <b>Next: points</b> goes on;
-        clicking on the frame also goes straight to placing points.</p>
+        clicking on the frame also goes straight to placing points. A demo clip that is listed but not on this PC yet is offered for download first.</p>
     <div class="mock" style="--a:#fbbf24">
         <div class="m-top">
             <div class="m-brand"><i class="bi bi-arrow-down-circle"></i>Drop &amp; Impact Studio</div>
@@ -277,7 +306,7 @@
     <!-- ================= POINTS ================= -->
     <h2 id="points">4. Step 2, Points</h2>
     <p>Most applications name their points, and the pane asks for them in order: e.g. <i>Gauge top</i> and <i>Gauge bottom</i> for material testing,
-        <i>Object</i> and <i>Second point</i> for a drop, <i>Hip, Knee, Ankle, Toe, Trunk</i> for biomechanics, <i>Centre</i> and <i>Rim mark</i> for rotating machinery,
+        <i>Object</i> and <i>Second point</i> for a drop, <i>Hip, Knee, Ankle, Toe, Shoulder</i> for biomechanics, <i>Centre</i> and <i>Rim mark</i> for rotating machinery,
         <i>Projectile</i> for ballistics. Click each on the frame, then drag to fine-tune with the loupe.</p>
     <ul>
         <li><b>Auto-pick best features</b> places the most trackable spots (strong corners, no repeating patterns, spread over the frame). <b>How many points</b> sets the count.</li>
@@ -340,8 +369,10 @@
     <div class="tip"><b>Fast objects: two keys.</b> On the first frame the tracker has no velocity yet, so a fast object (a projectile, a sprinter's foot) may be lost or swapped for a static look-alike.
         Place it on one frame, step one frame forward, drag it onto the object again (a second key), then Track. The motion model then knows where to look.</div>
 
-    <p><b>Watch how</b> (the play button in the header, and on every tile of the application picker): each application plays its own short tutorial, the same
-        video as its slide in the features deck, with related videos (tracking, compare, fit, sharing) to switch to. The picker's &#10005; (or Esc) closes Motion Studio.</p>
+    <p id="howto"><b>Watch how</b> (the play button in the header, and on the application picker's tiles): the application's short tutorial, the same
+        video as its slide in the features deck, plays online (YouTube); <b>Features deck</b> opens all the slides. Stereo PIV and multi-camera (3D) play their own video. Ball Impact, Camera Coverage, Traffic &amp; Near-Miss and Lighting &amp; Strobe have no video, so they show no play button.
+        Where the tutorial has a demo workflow, <b>Demo</b> (one button per demo) opens it with the clip, application, points and settings of the video,
+        ready to track; it replaces the open workflow, so save yours first. The picker's &#10005; (or Esc) closes Motion Studio.</p>
     <h3 id="trackers">The trackers: how they work, what they are good at</h3>
     <p>The <b>Tracker</b> card on the Track step picks the method. New sessions start on <b>Auto (recommended)</b>: when you press Track, the studio takes a quick look
         (well under a second) at the placed points over the next 10 frames and picks the method, then says why in one line, e.g. <i>Auto chose Template: textured targets, steady look</i>.
@@ -384,6 +415,9 @@
     <p><b>Group model</b>: points of one body move together. <i>Similarity</i> (move, turn, scale), <i>affine</i> (plus shear) or <i>perspective</i> fit all the body's points each frame;
         a point that disagrees is rejected, a hidden point is placed by the others (shown as <i>placed by the group</i>), and the fit's rotation and scale turn each patch so matching keeps working.
         <i>Each point alone</i> uses no fit (independent points, e.g. droplets).</p>
+    <p><b>Method per body</b> (applications with bodies, once two bodies have points): each body can track with its own method, e.g. <i>Quadrant target</i> on the
+        dummy's head marks and <i>Template</i> on the vehicle's bolts and sill holes, which are not quadrant marks. <i>Same as above</i> uses the card's method.
+        Each method's points are tracked as their own set, with the same result as tracking them alone (checked bit for bit); the AI box methods cannot be mixed.</p>
     <p><b>Advanced</b> values (changes apply to the next track run; <b>Defaults</b> restores the application's values):</p>
     <ul>
         <li><b>Template (px)</b>: patch size, odd. Bigger is steadier; smaller follows fine detail. For optical flow it is the flow window.</li>
@@ -429,6 +463,52 @@
         </div>
     </div>
     <p class="cap">Results in the Custom application: cards with &plusmn;, four synced charts, and the three exports.</p>
+
+    <!-- ================= SENSORS & EVENTS ================= -->
+    <h2 id="sensors">6a. Sensors and Events (every application)</h2>
+    <p><a href="https://youtu.be/tWkXkIqWnJ0" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Watch the Sensors &amp; Event finder tutorial</a> (2:47).</p>
+    <p><b><i class="bi bi-activity"></i> Sensors</b> puts DAQ channels next to the video. Drop or choose one or more files: <b>CSV</b> (a time column in s or ms, any
+        number of channels; a <i>video_frame</i> column is kept for the sync), <b>NI TDMS</b> (each channel's waveform time track and unit; needs the Motion Studio
+        package) or <b>ISO 13499 MME</b> channel files (<code>.001</code>, <code>.002</code> &hellip;: code, unit, sampling interval and first sample time from the header).
+        A file whose first column counts samples asks for its sample rate. Tick up to 6 channels for the lanes and give each its own <b>SAE J211 CFC</b> filter, applied
+        on the channel before it is resampled.</p>
+    <p><b>Sync to the video</b> maps the DAQ clock onto the video clock:</p>
+    <ul>
+        <li><b>Frame column</b> (best): a straight-line fit of the video frame against the DAQ time gives the offset and any clock drift (ppm).</li>
+        <li><b>Trigger edge</b>: the first rising or falling edge of a trigger channel (halfway between its low and high levels, interpolated between samples) is the start
+            of the video frame you give, e.g. the frame the camera was triggered on, or <i>First light</i> from Events.</li>
+        <li><b>Trigger edge + cross-correlation</b>: a light channel (photodiode, flash monitor) is averaged over each frame's exposure and matched to the video's brightness
+            from the Events scan, frame by frame and then in 1/100-frame steps, within &plusmn; the window you set around the trigger. This finds sub-frame offsets
+            (within 0.1 frame on a synthetic flash, the test gate); the result shows the correlation <i>r</i>.</li>
+        <li><b>Manual offset</b>: the video time of the DAQ's time 0, in ms.</li>
+    </ul>
+    <p>Synced channels are drawn in the lanes under the points (mean over each frame with its min&ndash;max band) and their values at the current frame are tagged
+        top-right on the video (<i>Values on the video</i> turns that off). Under <b>Check the video against a sensor</b>, pick 1&ndash;3 acceleration channels and a
+        reference to subtract (the sled), then <b>Use for the video check</b>: Results then compares the tracked acceleration with the sensor exactly as
+        <a href="#apps">Sensor...</a> does (same bandwidth, RMS, peaks, HIC for crash), aligned by this sync. On NHTSA 11500 (6 vehicle points, &minus;20..45 ms) the head
+        peaks at 43.9 g on video against 40.3 g on the sensor (+8.8 %, 1 ms apart). The demo <i>Crash Analysis - sensor overlay</i> opens with the sled and head channels
+        synced by the frame column.</p>
+    <p id="events"><b><i class="bi bi-flag"></i> Events</b> scans the whole recording once in the engine (every frame, on a small grey copy: brightness, the brightest
+        3&times;3 spot, motion energy with each frame's mean removed so a flash is not motion, the changed fraction and edge energy) and finds:</p>
+    <ul>
+        <li><b>First light</b>: brightness or the brightest spot jumps more than 6 &sigma; over the quiet start;</li>
+        <li><b>First motion</b>: motion energy over 4 &sigma; for two frames in a row (global flicker is ignored);</li>
+        <li><b>Breakage</b>: a lasting step up in edge energy per unit brightness (a crack, a tear, fragments);</li>
+        <li><b>Peak</b>: the most motion; <b>Settled</b>: motion back under its threshold for good.</li>
+    </ul>
+    <p>The strip shows brightness and motion over the whole recording with the events and the range; click it, a <b>Jump</b> button or the previous / next arrows to go
+        there. <b>Set range</b> makes the events &plusmn; the margin (ms) the analysis range, so tracking skips the idle frames. Events are saved with the studio and
+        drawn as flags on the lanes. The scan is cached per clip; it is limited by decoding: about 550 frames/s for a 1024&times;1024 H.264 clip on this PC
+        (smaller clips scan faster). The demo <i>Event Finder - lightning</i> (1000 fps, 1501 frames, 99.9 % idle) finds the return stroke at frame 500.</p>
+    <p id="keyframes"><b><i class="bi bi-images"></i> Key frames</b>: the interesting frames, from the application's results (Ball impact: strike starts,
+        peak deformation, bulge peak, leaves the club, strike ends) and from Events, show as thumbnails under the lanes, each cropped round the tracked points
+        at its frame; click one and the player jumps there. <b>Report (PDF)</b> adds a <i>Key frames</i> page (each frame's picture, its name and what
+        happens on it), and <b>Video</b> can put a banner on each event and pause on it (0.5 or 1 s).</p>
+    <p id="vs-sim"><b><i class="bi bi-intersect"></i> Against the simulation</b>: a take opened from Sim Studio carries its exact truth. Results then show a
+        <i>vs simulation</i> card (each measured result, the simulation's value and the difference, green within 5 % or 1.5 frames), an <i>actual vs
+        predicted</i> plot (measured &divide; simulated, with a &plusmn;5 % band) and a CSV; the PDF report gets the same table. Ball impact also draws the
+        simulation dashed on its charts. The multi-camera airbag has <i>Compare with simulation</i> (accuracy tiles, the error over time, the volume
+        against the simulation's, the error distribution, every point).</p>
 
     <!-- ================= MULTI-CAMERA ================= -->
     <h2 id="multicam">7. Multi-camera (3D)</h2>
@@ -560,6 +640,48 @@
     <div class="tip">The session (rig, offsets you nudged, relinked clips, points with their marks per view, keys, snap settings) is saved with the workflow and
         comes back when the studio reopens; re-run Track to get the tracks again. Single-camera sessions are not affected.</div>
 
+    <h3 id="multicam-dense">Dense surface (3D from every pixel)</h3>
+    <p>The tracked points give the same physical points over time, with &plusmn;. The <b>dense surface</b> adds the whole shape: on every frame, every
+        camera's pixels become one 3D surface mesh. It is the 3D view's default: when the 3D results come in, a Fast run over the tracked frames
+        (every second frame) starts by itself, and frames already computed with the same settings come back at once. The <b>Surface</b> switch at the
+        bottom of the 3D view picks <b>Dense</b> or <b>Marker model</b>, the earlier style: the surface through the tracked markers with its volume
+        chart, exactly as before. For other settings press <i class="bi bi-layers"></i> <b>Dense surface</b>, choose a mode and how often
+        (every 1, 2, 5, 10 or 20 frames), then <b>Run</b>. It runs in the background with a progress bar; frames show in the 3D view as they finish, under
+        the tracked points. On a take simulated in Sim Studio the surface is coloured by its distance to the true surface (green 0 mm to red 3 mm), and the
+        panel reads the frame's median and 95 % error. The <i class="bi bi-info-circle"></i> button explains exactly how it is made, with the values of the run.</p>
+    <ul>
+        <li><b>Fast</b>: matched at half size, about 0.4 s per frame for 4 cameras of 1280 x 1024 on a laptop GPU.</li>
+        <li><b>Normal</b>: half size first, then refined at full size, about 3.5 s per frame; the most accurate full surface.</li>
+        <li><b>Strict</b>: keeps only points three cameras agree on and fills no holes: the tightest, with more holes.</li>
+        <li><b>Road surface</b>: keeps narrow cracks and colours the mesh by its depth below the road (grey up to 1.3 mm, the asphalt's own texture,
+            then yellow to red at 6 mm); the panel reads the frame's deepest point.</li>
+    </ul>
+    <p>How it works: each image is undistorted with the rig's lens; PatchMatch stereo gives every pixel a depth and a surface direction, matched against
+        the other cameras; depths are kept only where the cameras agree; the kept points are fused into a signed distance volume (inside the tracked
+        points' extent with a margin, or round the cameras' meeting point) and surface nets turn it into a mesh, saved as PLY per frame. The rig is already
+        calibrated, so nothing about the cameras is re-estimated from the images. Small enclosed holes (plain or saturated fabric) are filled by
+        interpolating across them where the surrounding depths agree. On the rendered airbag at full inflation the surface is within 0.26 mm
+        (median) of the true surface in Normal mode, 95 % within 6.1 mm, covering 83 % of what two cameras see; Strict gives 95 % within 0.63 mm.</p>
+    <div class="note">Matching needs texture: speckle, dots or print. Plain or saturated areas are filled from their neighbours or stay open, and a surface
+        seen steeply by all but one camera cannot be measured. The dense surface does not know which point of the fabric is which from frame to frame:
+        for displacement, speed and strain use the tracked points.</div>
+
+    <h3 id="multicam-road">Road cracks (no tracking)</h3>
+    <p>A road surface filmed by a multi-camera rig needs no points. On the multi-camera Points step, <i class="bi bi-layers"></i> <b>3D road surface</b>
+        opens the 3D view with the dense surface in Road surface mode, and <i class="bi bi-signpost-split"></i> <b>Road cracks</b> opens the inspection panel
+        (docked beside the 3D view or over the whole studio). On every processed frame an AI segmentation model (ONNX, the U-Net node's contract, run in the
+        engine; set under <i>Settings</i>) marks candidates in the middle camera, and the dense surface from every camera measures how deep each is below the road:</p>
+    <ul>
+        <li><b>Defect</b> (has depth), <b>AI says defect, no depth: check</b>, <b>surface mark</b> (sealant, stain, paint: no depth, not reported as a crack),
+            <b>mark with depth</b>, and <b>found by 3D only</b> (missed by the AI).</li>
+        <li>The list (defects first) gives each region's frame, class, length, width and depth; with the <b>car speed</b> (km/h) set, its position along the road.
+            Narrow cracks hide their bottom from cameras that look in at an angle, so their depth is a lower bound.</li>
+        <li>Views: <b>2D AI only</b>, <b>AI + 3D</b> and <b>Depth below the road</b>; a summary sets the 2D AI alone against AI + 3D. Frames done before are
+            kept and open at once; <b>Process again</b> redoes every frame (slow). <i>CSV</i> writes every region.</li>
+        <li>A road take from Sim Studio opens straight into the panel and runs (every 10th frame first); <i>Compare with simulation</i> counts the true
+            defects found, missed and the false alarms.</li>
+    </ul>
+
     <!-- ================= APPLICATIONS ================= -->
     <h3 id="multicam-6dof">Rigid body (6DoF)</h3>
     <p>When three or more points are seen in 3D and move as one rigid body (targets on the same part), Results 3D adds a <b>Rigid body</b> card:
@@ -570,19 +692,26 @@
         noise per axis, the peak spin reads 1,112 &plusmn; 31 deg/s against a true 1,107.</p>
 
     <h2 id="piv">8. Flow &amp; PIV (velocity fields)</h2>
+    <p><a href="https://youtu.be/FhbpxOyWIZg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Watch the Flow &amp; PIV deep dive</a> (25:27).</p>
     <p>Particle image velocimetry measures a whole flow field from frames of a seeded fluid (tracer particles in a laser sheet, smoke, fog).
         Pick <b>Flow &amp; PIV Studio</b> on the start screen: instead of points, every frame pair gives a grid of vectors with an uncertainty each,
         and a run gives the mean and RMS fields with the uncertainty of the mean. The pixels run in the engine on the GPU (node <code>cv.piv</code>);
         Flow &amp; PIV has its own six steps and no tracking transport. <b>AI setup</b> (top bar) proposes the settings: the engine probes a pair
         (particle size, seeding, largest shift, a static model), rules pick the window from the one-quarter rule and particles per window, the pair
         spacing for a slow flow, background subtraction and the auto mask; the AI reads only those numbers and your question (for example a stated
-        reference length). The plan shows as changes with their reasons; nothing changes before Apply.</p>
+        reference length). The plan shows as changes with their reasons; nothing changes before Apply. Apply also sets the run's frame range
+        (the plan's <b>run</b> row) and switches to <b>Evaluate</b> for a live check. 3D tracks in a volume are a separate tile, <b>3D Particle Tracking Studio</b> (<a href="#lpt">below</a>).</p>
+    <p><b>A simulated take</b> (Sim Studio, <i>Fuel spray in a chamber</i>, <i>Open PIV</i>: the laser-sheet camera C, double-pulse pairs 2 &micro;s apart) opens
+        with double frames, the scale, the injection as the range and windows that hold the spray's shift. After a run, <i>Compare with simulation</i> scores
+        the vectors against the droplets' true in-sheet velocity (weighted as the camera sees them): the developed spray, 10 mm and more below the tip, and
+        the dense core near the nozzle apart.</p>
     <ol>
         <li><b>Source.</b> A clip from the workflow or <b>Open...</b> (MP4 or Photron MRAW). <b>Pairs</b>: <b>Time-resolved</b> (frame n with n+&Delta;, every frame; raise
             &Delta; for slow flows, aim for 5-10 px of shift) or <b>Double-frame</b> (A/B frames 0-1, 2-3, ...). Enter the <b>capture rate</b> (a Photron MRAW states it; the file's
             playback rate is not it) and the <b>scale</b>: the clip's calibration from Knowledge Studio fills it, or type a known mm/px. Vectors come in mm/s with both,
             mm/frame or px/s with one, px/frame with neither; the units show in the top bar. An optional <b>reference length D</b> (mm) and
-            <b>reference speed U&infin;</b> give profiles in x/D and u/U&infin;.</li>
+            <b>reference speed U&infin;</b> give profiles in x/D and u/U&infin;. Switching to another clip starts its settings fresh (pre-processing, AI setup, frame range, mask,
+            reference values and the pairs/s chip); the view layers and a stereo rig stay. In the clip list an unrenamed reader node shows its file name.</li>
         <li><b>Prepare.</b> Pre-processing in the engine, in this order, each 0 = off: <b>Background subtraction</b> (the minimum of N frames spread over the clip: removes the sheet's glow,
             reflections and the model), <b>Clip bright</b> (caps particles brighter than k &times; the median particle peak; off by default, it showed no gain on synthetic tests),
             <b>Intensity normalisation</b> (local min-max over a radius: evens out an uneven sheet), <b>High-pass</b> (for smoke or fog without a background).
@@ -591,7 +720,7 @@
             <b>Image quality</b> (this pair, after pre-processing): particle image diameter (2-3 px is ideal; below 2 px the sub-pixel fit locks to whole pixels),
             seeding density, particles per final window (at least 6-10) and saturated pixels.</li>
         <li><b>Evaluate.</b> A live preview of the pair under the playhead (about 20-40 ms on the GPU): <b>Vectors</b>, <b>Speed</b>, <b>Vorticity</b> or <b>Uncertainty</b>.
-            Click a vector to see its u, v, &sigma;u, &sigma;v, correlation peak and status (measured, replaced by the median test, or no vector), and its
+            Click a vector to see its u, v (<b>Velocity</b> when the units are per second, <b>Displacement</b> when per frame), &sigma;u, &sigma;v, correlation peak and status (measured, replaced by the median test, or no vector), and its
             <b>correlation plane</b> (first pass, before window deformation) with the <b>peak ratio</b>: primary over secondary peak, above about 1.5 the
             match is unambiguous.
             Presets with their measured bench accuracy: <b>Fast</b> (32 px, one pass), <b>Standard</b> (64 &rarr; 32 px, 3 deformation passes), <b>Accurate</b> (32 &rarr; 16 px), or <b>Custom</b>.
@@ -599,7 +728,7 @@
             and the smallest resolved structure (about two windows).</li>
         <li><b>Run.</b> Set the frame range and <b>Every</b> (every k-th pair), then <b>Run on the GPU</b>; Cancel stops it. Click the frame to place a <b>probe</b>: its running mean
             with a &plusmn;2&sigma; band shows convergence. The lane under the timeline colours each pair by its valid share (green &ge; 97 %, amber &ge; 90 %, red below).
-            Speed is measured: pairs per second (decoding included) and the time per stage inside the node. Time-resolved runs with &Delta; = 1 decode
+            Speed is measured: pairs per second (decoding included) and the time per stage inside the node. The <b>pairs/s</b> chip in the top bar is the last run on this clip; it clears when you switch clips. Time-resolved runs with &Delta; = 1 decode
             each frame once (one reader; the node pairs the previous frame with the current one).</li>
         <li><b>Results.</b> <b>Mean</b> (|mean| map with mean arrows) and <b>RMS</b> (&radic;(u'&sup2; + v'&sup2;)). The card gives the field-average speed, the median RMS, the median
             <b>uncertainty of the mean</b> and the valid share; the probe's <b>spectrum</b> gives the dominant frequency (shedding, pulsation) with its resolution.
@@ -645,7 +774,8 @@
             0.6 mm in front of and 0.5&deg; tilted from the rig's plane on purpose. Self-calibration finds 0.57 mm and 0.52&deg;. The u, v and w errors are 0.0016, 0.0014 and 0.0031 mm
             per pair (RMS) on displacements up to 0.9 mm. Without self-calibration they are 0.0036, 0.0016 and 0.0046 mm.</li>
         <li><b>Real footage:</b> <i>Real data: PIV Challenge vortex ring</i> is case E of the 4th International PIV Challenge (2014, La Foy &amp; Vlachos,
-            Virginia Tech): a laminar vortex ring in water filmed by Photron FASTCAM APX-RS cameras at 1000 fps, one camera normal to the sheet and one about 25&deg; off-axis.
+            Virginia Tech): a laminar vortex ring in water filmed by Photron FASTCAM APX-RS cameras at 1000 fps. The challenge states one camera normal to the sheet and one about 25&deg; off-axis;
+            from the plate calibration camera 1 is 1.3&deg; and camera 3 20.0&deg; off the sheet normal (34.5&deg; between their axes).
             Both cameras are calibrated from the plate images (7 depths, two levels), and the sheet starts at the plate. Self-calibration moves it 0.7 mm. 99.9 % of windows are valid in both cameras,
             and the two views agree to 0.05 px. The two cores have equal and opposite circulation (within 7 %), and &Gamma;/&nu; &asymp; 2500 against the stated Re &asymp; 2300.
             With one camera normal to the sheet and small shifts, w is noisy in a single pair at a pair spacing of 1; the stated &sigma;<sub>w</sub> covers that scatter. <b>Pair spacing</b> (Source) of 3 frames halves the w noise and makes w per pair a coherent field (consecutive pairs agree, r = 0.79); velocities stay in mm/s.
@@ -654,7 +784,7 @@
 
     <h3 id="lpt">3D particle tracking (Shake-the-Box): tracks in a volume from four cameras</h3>
     <p>PIV gives a velocity field in a sheet; <b>3D particle tracking</b> follows every seeded particle in a volume, seen by four cameras, and gives each one's position,
-        velocity and acceleration over time, each with its &plusmn;. Open the <b>3D particle tracking</b> application (Flow &amp; PIV Studio). Its steps:</p>
+        velocity and acceleration over time, each with its &plusmn;. Pick <b>3D Particle Tracking Studio</b> on the start screen. Its steps:</p>
     <p><a href="https://youtu.be/y-Uk5l2ArVQ" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Watch the 3D particle tracking tutorial</a> (3:33).</p>
     <ol>
         <li><b>Source.</b> A synthetic 4-camera volume with exact truth (IW's own renderer: choose the flow, the <b>recording</b>, the seeding in particles per pixel, the number of
@@ -823,7 +953,9 @@
     <p><a href="https://youtu.be/lP_5vGTnLHg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Watch the markerless biomechanics tutorial</a> (3:14).</p>
     <ol>
         <li><b>Source</b>: pick a take, a rig saved in Camera Studio with its clips, or the COMFI validation takes (4 synced webcams with marker truth and force plates).
-            Software-synced cameras (each frame with its own timestamp) are resampled to camera A's capture times before 3D.</li>
+            Software-synced cameras (each frame with its own timestamp) are resampled to camera A's capture times before 3D.
+            The list also has <b>single-camera sports clips</b> at 1000 fps (baseball pitch, golf swing, basketball free throw, long jump): keypoints, review
+            and a sports report, no 3D (see <a href="#markerless-review">below</a>). The pose model (about 53 MB) downloads on first use.</li>
         <li><b>Keypoints</b>: <i>Find keypoints</i> runs RTMPose-m (Halpe-26, SimCC) on all views in one batch per frame. The crop follows the last frame's
             keypoints, and a lost view is searched again with the same model (no person detector). Circles show 2&sigma; of each keypoint. The speed chip shows the
             node's own frames/s and its backend. <i>TensorRT</i> builds an optional engine for this many views per pass (about a minute, once).</li>
@@ -840,6 +972,20 @@
         <li><b>Export</b>: <b>C3D</b> (the 3D keypoints in mm and the plate's Fz), OpenSim <b>.trc</b> (keypoints as markers) and <b>.mot</b> (joint angles in degrees),
             an angles CSV with every &sigma;, and an <b>overlay MP4</b> of one view with the skeleton, the 2&sigma; circles and the events. The C3D, TRC and MOT writers are IW's own.</li>
     </ol>
+    <h3 id="markerless-review">Review and fix keypoints, sports report</h3>
+    <p>After <i>Find keypoints</i>, the <b>Review</b> card on the Keypoints step finds and fixes wrong frames before anything is measured:</p>
+    <ul>
+        <li><b>Find wrong frames</b> flags spikes (out and straight back), jumps (away for a few frames and back), bone lengths that change suddenly,
+            left / right swaps and confidence dropouts; flagged frames show red under the timeline.</li>
+        <li><b>Mark frame wrong</b> (<kbd>W</kbd>) marks this frame, <kbd>Alt</kbd>+click one joint (again to unmark); marks show amber.
+            <b>Auto-repair</b> re-tracks the flagged and marked keypoints from the good frames around them.</li>
+        <li><b>Drag a joint</b> to fix it: it is tracked forward and back until the AI agrees again. Each keypoint's source is shown: hand, tracked or interpolated.
+            <b>Reset to AI</b> drops the fixes; <b>Save fixes for fine-tuning</b> keeps the corrected frames as training crops.</li>
+    </ul>
+    <p>On a single-camera sports clip, <b>Make the report</b> sends the reviewed keypoints (never the AI's wrong frames) through the sport's analysis node
+        in the engine (pitching, golf swing, basketball shot or long jump): the key moments as thumbnails under the timeline (click to jump), a key-frames
+        sheet, and each metric with its value, its typical range and a tag (in range, below, above or not judged). <b>Report (PDF)</b> exports it.
+        A sports dashboard's <i>Review in Motion Studio</i> opens Biomechanics on that dashboard's clip at this step.</p>
     <h3 id="markerless-numbers">How good are the numbers</h3>
     <p>The numbers below are measured on COMFI participant 1012 (LAAS-CNRS, CC BY 4.0): 4 software-synced webcams at 1280&times;720 and 40 fps, Vicon-type
         markers and 3 force plates. The lifting take calibrates the video-to-mocap lag (58 ms) and the &plusmn; model term. The jumping take is held out.</p>
@@ -893,6 +1039,10 @@
             <p><b>Vehicle reference:</b> put 4-6 points on rigid structure on <b>both sides</b> of the dummy (pillars, sill, door striker; not the dash or the seat). Their mean motion
                 is subtracted: an on-board camera shakes and turns during the pulse (NHTSA 11500: up to 52 g of apparent acceleration; with 6 reference points the head's RMS difference
                 to the accelerometer fell from 15 to 7 g). See <i>docs/motion_studio_accel_validation.md</i>.</p>
+            <p><b>Rigid fit, 10 % rule:</b> a body's speed and acceleration use only frames whose rigid-fit residual (RMS) stays under 10 % of its points' spread; past that
+                (points hidden by the airbag, slipping or mis-snapped) the peak card says <i>not computed after X ms: fit not rigid</i>, in the studio and in the report.</p>
+            <p><b>Demos:</b> <i>Crash Analysis</i> carries the 6 vehicle points as its Sled reference (head peak about 47 g against the sensor's 41 g); <i>Crash 6DoF</i> carries
+                the 2 A-pillar points that Quadrant target can hold (bolts and sill holes are not quadrant marks), which removes the camera's shake only in part.</p>
             <p><b>Crash templates</b> (the Points step's template list, the launcher and AI setup): <b>Frontal</b> (Head, Chest, Pelvis, Vehicle reference), <b>Side impact</b>
                 (Head, Thorax, Pelvis, Door / B-pillar, Vehicle reference), <b>Pedestrian headform</b> (Headform, Fixed reference) and <b>Drop tower</b> (Impactor, Specimen, Fixed reference).
                 Each body gets its SAE J211 class (head, headform, impactor and pelvis CFC 1000; chest and thorax CFC 180; structure CFC 60; the filter shows <i>template</i>) and a one-line
@@ -972,6 +1122,11 @@
             </div></div>
             <p><b>Centre</b> and <b>Rim mark</b> (or 3+ marks, with the centre in their middle): RPM with a 95 % interval, a periodicity cross-check, angular acceleration, run-out once per
                 turn (TIR) and the centre orbit. An oblique view is handled as a tilted circle. Needs the capture rate.</p>
+            <p><b>A simulated rotary engine</b> (Sim Studio, <i>Rotary engine</i>, <i>Open in Motion Studio</i>) opens set up: the scale, the frame rate and the three
+                apex marks placed, with the centre in their middle (the rotor's centre, which orbits the eccentric shaft). After Track, a <b>vs simulation</b> card
+                scores the marks against their exact positions and what they measure: the orbit (the eccentricity), the shaft's and the rotor's speeds (3 : 1),
+                and the apexes rebuilt from the marks, giving the chambers' volumes over the turn, the displacement and the compression ratio; <i>CSV</i>
+                writes them beside the take.</p>
         </div>
 
         <div class="app" style="--a:#f472b6">
@@ -988,7 +1143,7 @@
             <div class="mock" style="--a:#4ade80;margin:8px 0 0"><div style="padding:8px">
                 <div class="m-kpis"><div class="kpi hero"><div class="k">Hip speed, mean</div><div class="v">3.09 <small>&plusmn; 0.09 m/s</small></div></div><div class="kpi"><div class="k">Foot off &rarr; touchdown</div><div class="v">170.0 <small>&plusmn; 1.6 ms</small></div></div><div class="kpi"><div class="k">Knee, most flexed</div><div class="v">29 <small>&plusmn; 8&deg;</small></div></div></div>
             </div></div>
-            <p><b>Hip, Knee, Ankle, Toe, Trunk</b>: knee, hip and ankle angles, angular velocity, hip speed, a stick figure, and segment lengths that flag frames where a marker slid.
+            <p><b>Hip, Knee, Ankle, Toe, Shoulder</b> (hip to shoulder is the trunk): knee, hip and ankle angles, angular velocity, hip speed, a stick figure, and segment lengths that flag frames where a marker slid.
                 Mark events by eye (foot off, touchdown). The &plusmn; includes a 2D bound per segment: one side camera gives angles to a few degrees.
                 With synced cameras on a calibrated rig, pick <a href="#markerless">Markerless 3D</a> on the Source step instead: no markers, 3D joint angles &plusmn; and automatic foot events.</p>
         </div>
@@ -1017,8 +1172,435 @@
                 <li><i>Outlines in the viewer</i> shows each sized drop outlined and coloured by its diameter, specks on the window crossed out and rejected blobs
                     ringed grey; <i>CSV</i> writes every particle of every frame.</li>
             </ul>
+            <p><b>A simulated take</b> (Sim Studio, <i>Fuel spray in a chamber</i>, <i>Open in Motion Studio</i>) opens set up: the scale, the frame rate, time zero
+                at the start of injection, the spray pointing down and the nozzle placed. After Track, a <b>vs simulation</b> card scores the measured penetration
+                against the exact optical penetration while the spray develops, with Hiroyasu-Arai dashed on the chart and a CSV beside the takes.</p>
             <p>Sizes are in pixels until the scale is set on the Points step. Tested: discs of known size within 2 % (0.3 px below 15 px) in shadowgraph and bright field,
                 an inkjet's drops repeat within 2.5 % over their flight, about 100 000 drops a second on a dense 1280 &times; 800 frame.</p>
+        </div>
+
+        <div class="app" id="welding" style="--a:#f97316">
+            <h3><i class="bi bi-fire"></i>Welding &amp; Laser Studio</h3>
+            <div class="mock" style="--a:#f97316;margin:8px 0 0"><div style="padding:8px;display:grid;gap:8px">
+                <div class="m-kpis"><div class="kpi hero"><div class="k">Scan speed (tracked)</div><div class="v">204.2 <small>&plusmn; 0.2 mm/s</small></div><div class="s">X-ray, 50 000 fps &middot; set: 200 mm/s</div></div><div class="kpi"><div class="k">Spatter tracked</div><div class="v">9 <small>of 65 found</small></div><div class="s">laser beam weld, 6 000 fps</div></div></div>
+                <div class="ch"><div class="h">Seam width &middot; SPC limits</div><svg viewBox="0 0 300 50" preserveAspectRatio="none"><g stroke="#f87171" stroke-dasharray="4 3"><path d="M0 8 H300 M0 42 H300"/></g><path d="M0 25 L30 22 L60 27 L90 24 L120 26 L150 21 L180 28 L210 24 L240 6 L270 25 L300 23" stroke="#f97316" stroke-width="2" fill="none"/><rect x="237" y="3" width="6" height="6" fill="#f87171"/></svg></div>
+            </div></div>
+            <p>Built on tracked points. On the <b>Points</b> step choose the <b>view</b> (top view or X-ray side view; an X-ray clip's name picks it) and press
+                <i>Find melt pool + spatter</i> (X-ray: <i>Find keyhole + pores</i>): the Weld Monitor node in the IW runtime engine runs over the range once and
+                places the points, then <b>Track</b> follows them with the studio's tracker:</p>
+            <ul>
+                <li><b>Melt-pool tip</b> (top view) or <b>keyhole front</b> (X-ray): one point on the <b>Front</b> method, which follows the leading edge of a growing
+                    bright region along the travel line (it re-measures the bright and background levels around the front every frame, and steps ahead when the pool
+                    outruns its window); born once the weld is under way.</li>
+                <li><b>Spatter</b> (top view) or <b>pores</b> (X-ray): one point per particle seen on 3 or more frames, on the Marker centroid method, born on the frame it
+                    first appears with its launch motion and retired after its flight; points wait, untracked, before their first frame. A particle's flight lasts
+                    while the tracker is sure of it, or while its position stays within 2 px of its own straight path (small glowing spatter matches its first look
+                    poorly); a jump off that path ends it rather than risk following another particle.</li>
+                <li><b>Results from the tracks</b>: the <b>travel speed</b> (scan speed in X-ray) &plusmn; its standard error, a robust line (median of pairwise slopes)
+                    through the tip's position while it travels, with the work piece's drift registered by the engine taken off; the tip's travel and jitter; spatter
+                    tracked, median and p95 speed, flight length, ejection angle from the travel direction and the share ejected backwards; charts of the tip along
+                    the seam, the particles in flight, each particle's speed by launch time and a rose of directions. The tracks are in the normal tracks table,
+                    charts, CSV and Sensors.</li>
+            </ul>
+            <p>Below the results, <i>Analyse the weld</i> runs the engine's own per-frame analysis as a <b>cross-check</b> (the tracked travel or scan speed against
+                the seam's growth or the keyhole front's, in %), with SPC limits and outlined frames:</p>
+            <ul>
+                <li><b>Top view</b> (seam, plume, spatter): each frame is registered to the first one (the work piece drifts a few pixels: phase correlation per tile,
+                    the quiet tiles outvote the ones where the weld happens), then the change is split into the <b>seam</b> (changed through the last <i>Seam hold</i> frames:
+                    the plasma flickers and spatter moves on), the <b>plume</b> (a large bright region) and <b>spatter</b> (small blobs that also moved since the last frame
+                    and glow: their change over the surface brightness is above <i>Spatter contrast</i>, so the plasma's flash lighting the machining marks is not counted).
+                    Results: seam length, width (mean, p10&ndash;p90) and its stability, the <b>travel speed</b> from the seam's growth, spatter rate, size, speed (spatter
+                    paired between frames, centred on the full-size frame) and ejection direction (share ejected backwards), the plume area per frame.</li>
+                <li><b>X-ray side view</b> (keyhole, pores): the background is learned first (the brightness-normalised mean of the frames: the keyhole passes each
+                    pixel only briefly), the substrate surface is found per column, and the keyhole is the deepest bright region opening at the surface (the
+                    re-solidified track, a thin layer along it, is left out). Results: keyhole <b>depth</b>, <b>opening</b> width and area per frame, the
+                    <b>scan speed</b> from the keyhole front (a check against the machine's set speed), <b>pores</b> (closed voids below the surface) and
+                    <b>collapses</b> (the depth falls by 40 % or more within 3 frames), each a chip that jumps to its frame.</li>
+                <li><b>SPC</b>: an individuals chart (limits = median &plusmn; 3&sigma; over the first third of the weld after its first 10 %; &sigma; is the larger of the
+                    moving range and the robust spread, since neighbouring high-speed frames are almost equal) on the seam width or the
+                    keyhole depth; the frames outside are marked and counted. A keyhole that deepens part-way through is flagged on purpose.</li>
+                <li>Set the camera's capture rate (Points step) for speeds and rates, and the scale (mm per pixel, in the weld card or on the Points step) for mm;
+                    <i>Outlines in the viewer</i> shows each analysed frame with the seam (red), plume (green), spatter (blue), keyhole (yellow) and pores (magenta);
+                    <i>CSV</i> writes every frame's numbers and every region. <a href="#sensors">Sensors</a> (weld current and voltage, a photodiode) and
+                    <a href="#events">Events</a> (arc start, the first spatter burst) work here as in every application.</li>
+            </ul>
+            <p>Tested: on a rendered weld (known seam, flickering plume, ballistic spatter, a drifting work piece) the seam length is within 0.5 %, its width within 1 %,
+                the travel speed within 1 % and the spatter speed within 0.2 % (median); on the 6 000 fps laser beam weld of the Zenodo LBW dataset the seam, plume and
+                spatter overlap the reviewed masks with IoU 0.68, 0.31 and spatter recall 0.58 / precision 0.47 (the plume's edge and the smallest spatter are where it
+                differs from the reviewers); on the Argonne 50 000 fps X-ray clip the keyhole depth is within 2 px (4 &micro;m) of the keyhole in the authors' own filtered
+                video for half the frames (90 % within 5 px) and the scan speed reads 204 mm/s against the set 200 mm/s.</p>
+            <p>Tracking, tested: on the rendered weld the tracked tip sits within 0.93 px RMS of the drawn leading edge and gives the travel speed within 0.01 %;
+                spatter keeps its IDs (1.4 % of tracked particles swap, 0.7 px RMS against their own particle) with the speed within 0.3 % (median); in X-ray the
+                tracked keyhole front gives 204.2 &plusmn; 0.2 mm/s against the set 200 (the per-frame analysis: 204.0); on the real laser beam weld the tip's speed is
+                within 4 % of the reviewed weld's growing end. Open: on that real clip the tracked spatter finds 17 % of the reviewed spatter (precision 57 %,
+                median error 3.5 px) - the engine's own spatter detection there sets the ceiling (47 % even if every detected particle were followed perfectly).</p>
+        </div>
+
+        <div class="app" id="cavitation" style="--a:#60a5fa">
+            <h3><i class="bi bi-record-circle"></i>Cavitation &amp; Bubble Studio</h3>
+            <div class="mock" style="--a:#60a5fa;margin:8px 0 0"><div style="padding:8px;display:grid;gap:8px">
+                <div class="m-kpis"><div class="kpi hero"><div class="k">Max radius</div><div class="v">1.595 <small>mm &plusmn; 0.006</small></div><div class="s">ESA log: 1.584 mm</div></div><div class="kpi"><div class="k">Collapse time</div><div class="v">164.5 <small>&micro;s</small></div><div class="s">log: 165.36 &micro;s</div></div></div>
+                <div class="ch"><div class="h">Radius R(t) &middot; measured, Rayleigh fit</div><svg viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M0 48 C10 10 40 4 75 4 C110 4 140 10 150 48 L160 44 L170 48 L180 46" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 3" fill="none"/><path d="M2 40 L10 22 L25 12 L45 6 L75 4 L105 6 L125 12 L140 22 L148 40 L150 47 L158 43 L166 47" stroke="#60a5fa" stroke-width="2" fill="none"/></svg></div>
+            </div></div>
+            <p>Built on tracked points. On the <b>Points</b> step press <i>Find the bubble wall</i>: the Bubble Dynamics node in the IW runtime engine runs over the
+                range once, finds the bubble's first good frame (well in view, its outline clear) and places <b>12 wall points</b> evenly round it (on a wall: only the
+                free surface). Each is tracked on the <b>Edge</b> method, moving along its own normal (radially), born moving at the outline's growth rate, up to the
+                last frame the bubble is seen. <b>Track</b>, then <b>Results from the tracks</b>: a robust circle through the points the tracker is sure of (4 or more;
+                a point that left the wall is dropped; on a wall the centre sits on it) gives R(t) and the centre each frame, and every fit below runs on it. The wall
+                points are in the normal tracks table, charts, CSV and Sensors. When the wall moves more than half the search window a frame (the 500 000 fps bubble
+                below: ~28 px a frame) the button declines and points to the outline analysis.</p>
+            <p>Below the results, <i>Analyse the bubble</i> runs the clip through the same node frame by frame as a <b>cross-check</b> (Rmax and the collapse time
+                against the tracks, shown in the note), with the outlined frames and the CSV:</p>
+            <ul>
+                <li><b>Outline</b>: the bubble is what changed against a <b>reference</b> (by default the first and last frame of the range, brightest value per pixel:
+                    a bubble is rarely the same in both; or type the frame numbers, e.g. <code>0</code> when the last frame is darker overall). Rays from the bubble's
+                    centre find its edge at half the local contrast, to a fraction of a pixel; the bright spot inside a backlit bubble is filled. The radius is the
+                    <b>area-equivalent radius</b> of the outline; when part of it is cut by the frame or sits on a wall, a <b>robust circle fit</b> (outliers left out)
+                    gives it instead. <i>Wall</i> (its row, or a line <code>x1,y1,x2,y2</code>) and <i>On the wall</i> fit a hemisphere with its centre on the wall.
+                    Frames where too little of the outline is in view are left out, not guessed.</li>
+                <li><b>Results</b>: R(t), the largest radius, the <b>collapse</b> and <b>rebounds</b> (each a chip that jumps to its frame, with the energy kept,
+                    (R / Rmax)&sup3;), the wall velocity dR/dt, the centroid's <b>migration</b> from the maximum to the collapse (towards a wall or an edge: the jet
+                    follows it), sphericity and the number of bubbles in view.</li>
+                <li><b>Rayleigh fit</b> over the first cycle: Rmax, the <b>collapse time</b> Tc (maximum &rarr; collapse) and when the bubble started and collapsed,
+                    to a fraction of a frame; the <b>driving pressure</b> p&infin; &minus; pv from Tc = 0.915 Rmax &radic;(&rho;/&Delta;p) and the bubble's energy.
+                    Type the liquid's ambient and vapour pressure to compare with the collapse time they predict.</li>
+                <li><b>Keller&ndash;Miksis</b> (Rayleigh-Plesset with gas, surface tension, viscosity and sound radiation) fitted to the collapse and the first
+                    rebound: the gas content and the rebound it predicts. When no collapse is in view (a growing bubble), a <b>power law</b> R = a (t &minus; t0)<sup>n</sup>
+                    gives the growth exponent and the wall speed.</li>
+                <li>Set the capture rate and the scale (mm per pixel, in the bubble card or on the Points step); the Points step's time zero (e.g. the laser
+                    frame) is t = 0. <i>CSV</i> writes every frame's radius, the fits and the outline points. <a href="#sensors">Sensors</a> (a hydrophone)
+                    and <a href="#events">Events</a> (the first light of the laser) work here as in every application.</li>
+            </ul>
+            <p>Tested: on a rendered backlit bubble (the exact Rayleigh R(t), a bright centre spot, vignetting, noise, a sideways drift and a rebound) R(t) is within
+                0.03 px RMS, Rmax within 0.01 %, the collapse time within 0.01 frame and the driving pressure within 0.04 %; on a hemisphere growing on a wall the
+                circle fit is within 0.02 px and the growth exponent exact. On the ESA parabolic-flight bubble (100 000 fps, Zenodo 5733740) the Rayleigh fit gives
+                Rmax 1.595 mm (log: 1.584 &plusmn; 0.007), a collapse time of 164.5 &micro;s (pressure sensor: 165.36, hydrophone half interval: 164.6), a driving
+                pressure of 78.6 kPa (77.32) and 1.34 mJ (1.30); the Keller&ndash;Miksis fit predicts the 0.305 mm rebound within 2 %. On the 500 000 fps bubble
+                over a sharp edge (Mendeley w8mpz3v3w2), sitting on the plate, R(t) is within 2.4 % of the authors' measurement from 6 to 22 &micro;s (median 0.8 %;
+                the plasma glow hides the top at 2&ndash;4 &micro;s: 7.5 % and 4.4 % small), the growth exponent reads 0.418 against their 0.401 and the wall
+                speed is within 5 % of theirs.</p>
+            <p>Tracking, tested: on the rendered bubble the tracked wall points give R(t) within 0.03 px RMS on every frame from R = 6 px to the collapse, Rmax within
+                0.04 %, the collapse time within 0.1 &micro;s and the migration within 0.02 px; on the ESA bubble the tracks give Rmax 1.596 mm (0.75 % from the log) and a
+                collapse time of 163.9 &micro;s (1.4 &micro;s from 165.36), 11 of 12 points sure a frame (median).</p>
+        </div>
+
+        <div class="app" id="fracture" style="--a:#fca5a5">
+            <h3><i class="bi bi-lightning"></i>Fracture &amp; Crack Studio</h3>
+            <div class="mock" style="--a:#fca5a5;margin:8px 0 0"><div style="padding:8px;display:grid;gap:8px">
+                <div class="m-kpis"><div class="kpi hero"><div class="k">Tip speed (tracked)</div><div class="v">299.7 <small>m/s</small></div><div class="s">rendered crack, truth 300 m/s</div></div><div class="kpi"><div class="k">Arrested tips</div><div class="v">2 <small>/ 4</small></div><div class="s">PMMA disc: at the rim, frame 67</div></div></div>
+                <div class="ch"><div class="h">Front &middot; farthest distance from the origin</div><svg viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M0 48 L60 48 L70 30 L80 24 L90 20 L100 8 L120 6 L200 4 L300 4" stroke="#fbbf24" stroke-width="2" fill="none"/></svg></div>
+            </div></div>
+            <p>Built on tracked points. On the <b>Points</b> step press <i>Find the crack tips</i>: the Crack Propagation node in the IW runtime engine runs over the
+                range once, joins the tips it sees frame to frame and places <b>one point per moving crack tip</b> on the frame it is first seen clearly (10 px from
+                its origin or fork, no other tip in its search window), born moving at its first steps. A branching ends the parent tip's point at the fork; each arm
+                gets its own point. <b>Track</b> follows them with the studio's tracker:</p>
+            <ul>
+                <li><b>Template</b> on a dark crack tip (glass in transmitted light): the tip looks the same from frame to frame, a line ending at the centre.</li>
+                <li><b>Front</b> on a fast bright tip (a crack that scatters: PMMA, ceramics, 5 px a frame or more): the leading end of the bright line, searched far
+                    ahead along its direction. The seed tries Front on the clip first; a tip whose Front run strays from the detected tips (a bright rim or another
+                    crack further along its line) goes back to Template.</li>
+                <li><b>Results from the tracks</b>: each tip's 5-frame speed with &plusmn; while it runs, its terminal speed and where it <b>arrests</b> (it holds within
+                    15 % of its run from then on); branching dated where the two tracked arms' straight runs cross, with the branch angle; the front (the farthest
+                    tracked tip from the origin), the edge reached and v / c<sub>R</sub>. The tips are in the normal tracks table, charts, CSV and Sensors.</li>
+            </ul>
+            <p>When a crack runs farther in one frame than the tracker's widest window (the 2 000 000 fps spinel bar below: ~85 px in its first frame interval)
+                the button declines and points to the per-frame analysis. Below the results, <i>Analyse the cracks</i> runs the clip in order through the same node as
+                a <b>cross-check</b> (tracked tips against the detected ones, the fastest tip in %, in the note) and adds the crack length and fragments:</p>
+            <ul>
+                <li><b>Crack map</b>: cracks are what changed against a <b>reference</b> (by default the mean of the first three frames of the range; or type frames,
+                    e.g. <code>0-9</code>, or the frame of first contact). <i>Cracks</i> picks <i>dark</i> (glass in transmitted light), <i>bright</i> (a transparent
+                    ceramic or polymer that scatters at the crack) or <i>either</i>. The frame's overall light shift (a flickering lamp) is removed and the change level
+                    is raised to four times the noise against the reference, so a clean specimen shows no crack. Set the <i>Region</i> on the specimen, inside its
+                    edges (an edge that moves under load is not a crack).</li>
+                <li><b>Crack lines and graph</b>: the map is thinned to one-pixel lines, short spurs are pruned, and each line end gives a <b>tip</b> to a fraction of
+                    a pixel (where the crack's contrast falls to half beyond the end). <b>Branch points</b> are where three or more lines meet; the <b>length</b> is
+                    measured along the lines. The <b>fragments</b> are the pieces of the region the cracks cut off; the <b>edge reached</b> is the first frame a
+                    tip touches the region's border.</li>
+                <li><b>Tip speeds</b>: tips are followed frame to frame; each tip's speed is a straight-line fit over 5 frames, with <b>&plusmn;</b> from the fit's
+                    scatter (tip localisation) and the scale's uncertainty (<i>Scale &plusmn;</i>, 1 % by default). A <b>branching</b> (a new branch point that stays)
+                    ends the parent's run and is back-dated to the instant the two arms' runs cross, with the <b>branch angle</b> between them. Forks already there in the crack's first frame are counted
+                    as <i>already at onset</i>, with no instant (it happened between two frames). The <b>onset</b> is the
+                    first frame with a crack that is still there in the next; the length of that first crack over one frame interval is a lower bound on its speed.</li>
+                <li><b>Rayleigh wave speed</b>: pick the material (or type c<sub>R</sub>): with a scale the card shows <b>v / c<sub>R</sub></b> with &plusmn;
+                    (a crack cannot outrun c<sub>R</sub>; branching usually starts near 0.4&ndash;0.6 c<sub>R</sub>); without a scale it shows the
+                    <b>largest scale</b> that keeps the fastest tip below c<sub>R</sub>, a physical check on the setup.</li>
+                <li>Charts: each tip's speed and the front's, total crack length and the number of cracks, the front (farthest distance reached from the <i>Origin</i>;
+                    type it where the crack starts, else the first crack's centre), and tips, branch points and fragments over time. Chips jump to the onset, each
+                    branching and the edge; the viewer shows the engine's marked frame (crack map, lines, tips in green, branch points in purple, origin).
+                    <i>CSV</i> writes every frame, the tip tracks with their speeds and every tip.</li>
+            </ul>
+            <p>Tested: on rendered thin cracks (flat ends, blur, noise, a lamp flickering by 15 %) growing at known speeds, one branching at a known instant, no crack
+                is reported before the onset; every tip 8 px or more from its start is found, 0.40 px RMS from the truth; 5-frame tip speeds are within 1.2 % for tips
+                moving 5&ndash;6 px a frame and 3.1 % at 3 px a frame, inside their reported &plusmn;; the branching is back-dated to 0.14 frame of the truth with
+                the angle within 1&deg;; the total length is within 1.3 %; a plate cut by cracks gives exactly six fragments and the edge frame to within a frame. On the
+                2 000 000 fps spinel bar hit by a Hopkinson bar (Mendeley khcs5zmgzr) the onset is frame 15 (14 is clean), the front is within 6 px of a manual
+                reading, the crack reaches the impact side at frame 18, a second crack opens lower down, and the first frame's run (at least 170 px/&micro;s) bounds
+                the pixel size at 0.030 mm (the 165 px bar at most 4.9 mm wide) for the crack to stay below spinel's c<sub>R</sub> of 5.1 km/s. On the PMMA disc
+                under a dropped ball the radial cracks appear one frame after contact. Crack tips closer than about 12 px to a narrow fork, and tips moving under
+                5 px a frame, are less precise (see the &plusmn;).</p>
+            <p>Tracking, tested: on the rendered branching crack the tracked tips sit 0.32 px RMS from the truth with no ID swap and every frame sure; 5-frame
+                speeds are within 2.2 % at 5&ndash;6 px a frame and 1.4 % at 3 px a frame, inside their &plusmn;; the branching from the tracked arms is dated within
+                0.15 frame with the angle within 0.1&deg;; tracked and per-frame tips agree to 0.45 px RMS, the fastest tip to 0.2 %. On the PMMA disc the two radial
+                cracks are tracked on Front: the left one runs 34.8 &plusmn; 2.5 px a frame (the detected tips: 35.3) and arrests at the rim at frame 67, the right at
+                frame 66, each held within 2 px of the detected tip (the per-frame analysis cannot join these tips: they move 20&ndash;40 px a frame). Open: the
+                tracked tip sits where the crack's brightness falls to half, up to 13 px behind the faint tapered tip the detection reaches on its first two frames
+                (5 px from the third frame); the slow cracks along the disc's rim are mostly marked uncertain by the tracker.</p>
+        </div>
+
+        <div class="app" id="inkjet" style="--a:#38bdf8">
+            <h3><i class="bi bi-droplet"></i>Inkjet &amp; Drop Studio</h3>
+            <div class="mock" style="--a:#38bdf8;margin:8px 0 0"><div style="padding:8px;display:grid;gap:8px">
+                <div class="m-kpis"><div class="kpi hero"><div class="k">Drop volume (tracked)</div><div class="v">78.3 <small>pL &plusmn; 0.4</small></div><div class="s">d 53.1 &micro;m &middot; published 52</div></div><div class="kpi"><div class="k">Oscillation</div><div class="v">17.3 <small>kHz</small></div><div class="s">published 18 kHz &middot; &sigma; 30.7 mN/m (29)</div></div></div>
+                <div class="ch"><div class="h">Position along the jet &middot; drop, tail (dashed)</div><svg viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M10 46 L60 30 L110 22" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/><path d="M60 26 L300 6" stroke="#60a5fa" stroke-width="2" fill="none"/></svg></div>
+            </div></div>
+            <p>Built on tracked points. On the <b>Points</b> step press <i>Find the drops</i>: the Particle Sizer node in the IW runtime engine outlines every frame
+                of the range once (dark drops on a back light; faint out-of-focus mist and dirt that does not move are left out), and the outlines are joined frame to
+                frame only to decide where the points go. Each drop gets <b>one point</b>, born on the first frame its outline is round and nothing trails out of its
+                window (the ligament has merged in), up to its last frame or the frame it merges into another drop. A drop that leaves the nozzle with its ligament
+                in the outline also gets its <b>nose</b> and the ligament's <b>tail</b> from the first frame it is free of the nozzle. <b>Track</b> follows them with
+                the studio's tracker, each point with its own method and window size:</p>
+            <ul>
+                <li><b>Centroid</b> on each drop (a window sized to the drop): the drop's centre, whatever its shape while it oscillates.</li>
+                <li><b>Front</b> on the ligament's tail (a 7 px window): the end of the bright gap that grows from the nozzle as the tail runs into the drop.</li>
+                <li><b>Edge</b> on the drop's nose: the leading edge, for the length tip to tail.</li>
+                <li><b>Results from the tracks</b>: each drop's <b>speed</b> and <b>jetting angle</b> (against the frame axis nearest the flight) with &plusmn;, from a
+                    straight-line fit over its free flight (before any merge); the <b>volume</b> from the engine's outline matched to the tracked point on every frame (a
+                    spheroid about the flight axis, sized by the outline's sub-pixel area, with a small drop's lighter blurred core corrected against the darkest
+                    drops); the <b>ligament</b> at break-off and when the <b>tail merges</b> (where its retraction meets the drop's motion); the drop's mode-2
+                    <b>oscillation</b> after the tail merged, and from its frequency and size the ink's <b>surface tension</b> (Rayleigh; set the density in the outline
+                    card) and an apparent viscosity from the damping; <b>satellites</b> (smaller drops, under 60 % of the volume of a drop still in flight ahead of them);
+                    drops that catch the drop ahead and <b>merge</b> (contact: the tracked centres a radii-sum apart, from the closing gap; the frame the outlines
+                    joined is kept too); the <b>ejection</b> frequency from the drops born at the nozzle, per nozzle (lane). All points are in the normal tracks table,
+                    charts, CSV and Sensors.</li>
+                <li>Charts: each point's position along the jet, the drops' speed, the drop's volume diameter and length minus width (the oscillation), and the
+                    ligament's length over time (or the gap to the drop ahead). Chips jump to the break-off, the tail merging and each merge.</li>
+            </ul>
+            <p>Below the results, <i>Outline the drops</i> runs the same node frame by frame for the viewer (each outline drawn) and a CSV of every outline; the
+                note under the cards compares the tracked drops with the outlines (centre RMS, speed against linking the outlines frame to frame).</p>
+            <p>Tested on a rendered pair of nozzles (a drop leaving with a 3 px ligament, its tail retracting and merging, a mode-2 oscillation at constant volume;
+                a drop with a faster satellite that catches and merges into it; dirt and faint mist): the drops are tracked 0.03&ndash;0.06 px RMS from the truth
+                with no ID swap; speeds within 0.08 %, jetting angles within 0.01&deg;, volumes within 2.1 % (the 11 px satellite included), the oscillation within
+                0.5 %, the break-off on the right frame, the tail merging within 0.8 frame and its speed within 0.5 %, the satellite's contact within 1 frame.
+                On the Cambridge I4T PEDOT:PSS drops (1 000 000 fps, Apollo hdl 1810/248096) at 1.0 &micro;m per pixel the drops measure 53.1 and 47.3 &micro;m
+                (published: 52 and 48; the scale is assumed, the ratio 1.12 against 1.08 is scale-free); the first drop oscillates at 17.3 kHz (published 18 kHz),
+                giving 30.7 mN/m (published 29); the second relaxes without oscillating, as published; the tail is tracked within 1 px of its dark end on every frame
+                and merges at frame 24.4. On the 140 kfps drop train every drop is sure on 98.5 % or more of its frames, 0.10 px from the outlines, four drops are seen
+                merging into the drop ahead, and the ejection period is 43 frames as the outlines give. On the Hashemi drop-on-demand stills the engine's ellipse
+                matches the authors' within 1.1 % (minor axis) and 1.3 % (major), 0.9 px on the centre.</p>
+            <p>Open: when only a few pixels of a thin (3 px) ligament are left before it merges, the tail can step onto the drop's back a frame early (one frame of
+                3.4 px on the rendered ligament); a ligament outside the outline (too thin or too faint for it) gets no tail point; the viscosity from the damping is
+                poorly set when under one period is in view (5 mPa s against the published apparent 3); a 28 fps web copy of a high-speed clip needs its true
+                rate per played frame (the 140 kfps clip skips one source frame in 15: 130 667 fps); drops already in flight when the range starts are grouped by
+                size alone.</p>
+        </div>
+
+        <div class="app" id="ballimpact" style="--a:#84cc16">
+            <h3><i class="bi bi-dribbble"></i>Ball Impact Studio</h3>
+            <p>Built on tracked points. A club, bat or racket strikes a ball: the ball and the striking face are tracked, and the speeds, the launch angle and the
+                duration of the strike come from the tracks. On the <b>Points</b> step press <i>Find the ball</i>: the contour node in the IW runtime engine outlines
+                the brightest compact blob on the first frame (the ball; a larger bright wall or a leg is not round, so it is passed over), follows it frame to frame
+                to see when it starts to move and which way it goes, and places <b>one point</b> on it with a window as large as the ball (a spinning ball's surface pattern moves about its centre, its outline does not, so a ball-sized template follows the centre best). Then go to
+                four frames before the ball moves (frame 5 when it moves on 9) and <b>click the club face</b> on its scorelines (a second point; its window is the application's). <b>Track</b>
+                follows both with the studio's template tracker; the ball's confidence floor is lowered because it turns and the light on it changes as it leaves.</p>
+            <ul>
+                <li><b>Ball speed</b> and <b>launch angle</b> (up from the frame's horizontal) with &plusmn;, from straight-line fits of the ball over its free flight, after its
+                    speed has reached 95 % of its final value. Speeds in m/s need the capture rate and the scale (a regulation golf ball is 42.67 mm: click its two sides).</li>
+                <li><b>Club speed</b>: a fit of the club face along the ball's flight over the four frames before the ball moves (the speed at which it arrives: after contact it slows and its scorelines fade); <b>ball / club speed</b> (the smash
+                    factor) with &plusmn; from both fits.</li>
+                <li><b>Strike duration</b>: from the ball leaving its rest position to its speed reaching 95 % of its final value (the ball accelerating); the club face may
+                    touch it a little longer. &plusmn; one frame at each end.</li>
+                <li><b>Ball bulge</b>: the ball outline's height across the flight, from the engine's outline in a window that follows the ball, as a change from its rest
+                    height before the strike, with &plusmn; from the rest scatter. A ball squeezed along its flight bulges across it, so this is a proxy for the squash; it is
+                    shown as &ldquo;not resolved&rdquo; when it is under three times the rest noise.</li>
+                <li><b>Peak deformation</b> and <b>Leaves the club</b> (with the club face placed): the distance from the club face to the ball's tracked point, frame by frame,
+                    against its value at first contact (the ball's first move). The face closes on the ball until the two move together (their relative speed is zero): the
+                    minimum, with a parabola through its neighbours for the time, is the ball at its most squeezed, and the depth is how much closer the face has come to
+                    the ball's point. The distance then opens again; where it is back at its first-contact value (interpolated between frames) the ball has regained its
+                    shape and leaves the face, which also gives the <b>contact time</b> from first contact. &plusmn; from the tracking scatter and a frame at each end. The
+                    depth is the face's approach to the ball's point, not the ball's full squash (that needs the ball's rear, see Open).</li>
+                <li>Charts: the ball's and the club face's position along the flight, their speeds (each frame's slope from a quadratic through the five frames around it, so the lines are smooth; the cards come from straight-line fits; the club is not followed within 16 px of the frame's border, where it is entering the picture), the ball outline's height, and the face-to-ball distance (its dip is the
+                    peak deformation, its return the ball leaving the club). Chips jump to the start and end of the strike, the bulge peak, the peak deformation and the
+                    ball leaving the club. The note under the cards compares the tracked ball with the engine's outline (centre RMS after the constant
+                    offset, and how much of the frames used the tracker was sure of).</li>
+            </ul>
+            <p>Tested on a rendered strike (a textured ball, a scored club face at a steady speed, a speed ramp over four frames, an 8 degree launch, a bright wall behind, a
+                +8 % bulge): the seed finds the ball within 1 px and the direction within 0.3 degrees, the speed and the angle come out exactly, the strike's frames within one
+                frame, the club speed within 3 %, the bulge within 1 point, the peak deformation within a frame and the ball leaving the club within a frame of the truth. On a driver and golf ball at 17 500 fps (frames &minus;8 to +116, 0.057 ms each) the ball speed
+                agrees to within 1 % with the ball's front rim read straight from the pixels (71.6 m/s at an assumed 0.2845 mm per pixel), the club face arrives at about 54 m/s (ratio
+                about 1.33, the same on eight different scorelines), the launch about 8.4 degrees, the strike from frame 10 to 13, the outline's height rises about 7.6 % at frame 10, the peak deformation is on frame 11 (the face about 1 mm closer to the ball's point), the ball leaves the club at frame 12.3, and the tracked ball is
+                1.8 px RMS from the outline.</p>
+            <p>The same measurements on a simulated take, whose truth is known (Sim Studio, Golf swing, path traced, 20 000 fps): the ball speed within 1 % (69.5 against 70.1 m/s), the club head within 1 % (47.7 against 48.0), the launch angle 8.5 against 8.4 degrees, the peak deformation on frame 25 (the truth 24.98), the marker dot on the club face within 0.4 px on every frame.</p>
+            <p>Open: the ball's <b>compression along the flight is not measured</b>. In a clip lit from the front the ball's rear is in shade (its brightness ramps
+                from 45 to 150 over 100 px while the club face is 35&ndash;100), so its rear outline cannot be separated from the club by brightness; a ball lit
+                from behind, or lit evenly, would let it. The scale is assumed (150 px for the ball) unless set; the angle and the ratio do not depend on it. The strike
+                duration is the ball's acceleration, not the instant the ball leaves the face. A wall as bright as the ball behind it limits the outline after about frame 20.</p>
+        </div>
+
+        <div class="app" id="combustion" style="--a:#ff7a45">
+            <h3><i class="bi bi-brightness-alt-high"></i>Combustion &amp; Flame Studio</h3>
+            <div class="mock" style="--a:#ff7a45;margin:8px 0 0"><div style="padding:8px;display:grid;gap:8px">
+                <div class="m-kpis"><div class="kpi hero"><div class="k">Front speed (tracked)</div><div class="v">603 <small>m/s &plusmn; 7</small></div><div class="s">leading edge, H2-air flame</div></div><div class="kpi"><div class="k">vs hand-measured</div><div class="v">6.2 <small>px RMS</small></div><div class="s">speed &minus;0.1 %</div></div></div>
+                <div class="ch"><div class="h">Front position &middot; leading edge, each front point</div><svg viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M10 46 L80 34 L150 22 L220 11 L290 5" stroke="#ff7a45" stroke-width="2" fill="none"/><path d="M10 46 L80 36 L150 30 L220 28 L290 27" stroke="#9ca3af" stroke-width="1" fill="none"/></svg></div>
+            </div></div>
+            <p>Built on tracked points. Set the range around the flame, then on the <b>Points</b> step press <i>Find the flame front</i>: the IW runtime engine
+                runs once over the range and finds the flame's <b>lit region</b> on every frame (grey above the <b>light level</b>: by default the background plus
+                5 % of the clip's peak light; thin bright lines such as a drawn chamber outline or burned-in text are removed by an opening). From how that region
+                grows it picks the layout (<i>Auto</i>, or choose it):</p>
+            <ul>
+                <li><b>Tube</b> (the flame runs one way): a line of <b>Front</b> points across the tube, one every 6 px, placed where the run starts (the lit
+                    area's growth jumps and the leading edge then advances steadily) and kept until the front stops (the end of the view). Each point moves only
+                    along the travel, on the lit region, so a dim tip counts as much as the bright core.</li>
+                <li><b>Kernel</b> (the flame grows from a spark): <b>Front</b> points on rays every 22.5&deg; out from the ignition point (the first lit blob's
+                    centre), not into a side the flame does not grow towards (a floor), kept until the flame stops growing or the frame saturates.</li>
+                <li><b>Schlieren</b> (a spherical flame filmed by schlieren or shadowgraph, which shows the hot gas, not light): the flame is where the grey
+                    <b>changed from a quiet frame</b> before the spark (the engine subtracts it, then a 5 px median and a change level of 12 grey; the electrodes and
+                    the window stay out because they do not change). <b>Front</b> points go on 12 rays from the spark, none along the axes (the electrodes lie
+                    across; a vertical knife edge barely sees the top and bottom of the flame). Set the <i>Quiet frame</i> (default: the range's first frame)
+                    and the <i>Expansion ratio</i> (unburned / burned density) in the <i>Flame pass</i> card.</li>
+                <li><b>Track</b> starts on the seed frame (the studio goes there). The points are in the normal tracks table, charts, CSV and Sensors.</li>
+                <li><b>Results from the tracks</b> (tube): the <b>leading edge</b> is the farthest sure front point on each frame; its <b>front speed</b> with
+                    &plusmn; from a straight-line fit over the run, the <b>peak speed</b> (a local fit), the <b>acceleration</b> (a quadratic fit), a <b>speed
+                    change</b> where the speed changes most (a two-line fit), the <b>run-up</b> time and the travel in view. (Kernel): the <b>flame radius</b> (the
+                    median distance of the sure ray points from the ignition point), the <b>front speed</b> with &plusmn;, its change (the kernel turning into a
+                    propagating flame) and the <b>ray spread</b> (each ray's speed: how round the flame grows). With the scale and the capture rate, the
+                    spherical-flame analysis of the tracked radius (the lab's standard method): the flame speed S<sub>b</sub> = dR/dt and the stretch K = 2 S<sub>b</sub> / R
+                    per frame, the straight line S<sub>b</sub> = S<sub>b0</sub> &minus; L<sub>b</sub> K fitted from 6 mm up to 90 % of the onset and extrapolated to
+                    zero stretch: the <b>burning velocity</b> S<sub>L</sub> = S<sub>b0</sub> / expansion ratio and the <b>Markstein length</b> L<sub>b</sub> (negative:
+                    unstable, cells grow); the <b>acceleration onset</b> (the speed leaves the line by 5 %, three frames running) and the <b>acceleration
+                    exponent</b> &alpha; (R ~ t<sup>&alpha;</sup>; 1.5 for a self-similar cellular flame). The third chart becomes <i>Flame speed against stretch</i>
+                    (the fit window orange, the line white).</li>
+                <li>From the engine's per-frame pass: <b>first light</b> (the first frame the lit region shows; <i>lit</i> when the clip starts lit, i.e. ignition
+                    came earlier), the <b>integrated light</b> above the darkest frame, the <b>lit area</b> and (tube) the <b>luminous length</b>, and the
+                    <b>knock / flash</b>: the first frame with more than 2 % of the frame newly saturated. Saturated frames are flagged: the light there is a lower
+                    bound.</li>
+                <li>Charts: front position (or flame radius) with each point, front speed, light and saturation, lit area. Chips jump to the run-up, the speed
+                    change, the peak speed and the flash. The viewer draws the tracked leading edge (or the flame radius) on the frame; <i>Display boost</i>
+                    brightens dim footage in the viewer only.</li>
+            </ul>
+            <p>Below the results, the <i>Flame pass</i> card runs the engine per frame for a CSV (lit pixels, box, light, saturated pixels; about 1 ms a frame on
+                a 1024 &times; 80 strip, 10 ms on 896 &times; 720) and sets the light level and opening by hand. <i>Reference x(t)</i> takes a CSV with
+                <code>t_s</code> (or frame) and an x px column (frame = t_s &times; the capture rate) and compares the tracked leading edge with it.</p>
+            <p>Tested on a rendered flame running along a tube after a slow start and on a half-disc flame growing from a spark under a drawn outline, then
+                flashing: the front points sit 0.24 px RMS (tube) and 0.30 px RMS (rays) from the truth front (where the light crosses the level), with no ID
+                swap; front speeds within 0.2 %, the run-up on the right frame, first light and the flash within one frame. On the US Navy H2-air flame
+                acceleration strip at 10 000 fps (3.0144 mm per pixel from the file's x_m columns; its hand-measured flame x(t) sits on frames 254&ndash;279, frame
+                = t_s &times; 10 000) the tracked leading edge is 6.2 px RMS from the hand-measured x (median 3.8 px, bias &minus;4.0 px) and the front speed,
+                603 &plusmn; 7 m/s, is within 0.2 % of the hand-measured 604 m/s. The demo shows the tube's pressure transducers as Sensors on the trigger's
+                clock (their positions along the tube are not given, so the flame and pressure arrivals are not compared). On the engine-knock chamber at
+                50 000 fps the rays grow monotonically from the spark (the clip starts lit), the front speeds up about five times at 1.8 ms and the chamber
+                flashes at 4.3 ms.</p>
+            <p><b>A simulated take</b> (Sim Studio, <i>Hydrogen flame (schlieren)</i>, <i>Open in Motion Studio</i>) opens set up: the scale, the frame rate,
+                time zero at the spark, Schlieren with the quiet frame 0 and the expansion ratio. After Track, a <b>vs simulation</b> card scores the tracked radius
+                against the exact mean radius per frame (RMS, bias, p95) and the burning velocity, Markstein length, acceleration onset and &alpha; against the
+                true values; <i>CSV</i> writes them beside the take. On the default lean flame (equivalence ratio 0.5): radius 0.09 mm RMS over 190 frames,
+                S<sub>L</sub> within 0.1 %, L<sub>b</sub> &minus;0.33 against &minus;0.30 mm, the onset within 5 %, &alpha; 1.49 against 1.48.</p>
+            <p><b>A simulated optical engine</b> (Sim Studio, <i>Optical engine: knock and SPCCI</i>, <i>Open in Motion Studio</i>) opens set up: the scale, the
+                frame rate, time zero at the spark, Kernel with the spark as the ignition point, and the cylinder pressure transducer as a <b>DAQ lane</b> under the
+                viewer (its CSV on the camera clock). After Track, a <b>vs simulation</b> card scores the tracked flame radius against the exact footprint, the
+                camera's flash, and the pressure's <b>knock onset</b> (where the 4&ndash;20 kHz ripple first passes 0.5 bar), <b>MAPO</b> and the <b>ringing
+                frequency</b> against the true values; <i>CSV</i> writes them beside the take.</p>
+            <p>Open: the hand-measured comparison misses its 3&ndash;5 px target: the 7 px line of a Front point under-reads a flame tip thinner than 4 px, and
+                a faint glow ahead of the flame (frames 266&ndash;269) is lit; no spray or liquid length (this footage has none); the knock clip has no scale
+                (lengths in pixels) and its rate per played frame is taken from the burned-in 50 000 fps.</p>
+        </div>
+
+        <div class="app" id="kymograph" style="--a:#c084fc">
+            <h3><i class="bi bi-soundwave"></i>Vocal Folds &amp; Kymograph Studio</h3>
+            <div class="mock" style="--a:#c084fc;margin:8px 0 0"><div style="padding:8px;display:grid;gap:8px">
+                <div class="m-kpis"><div class="kpi hero"><div class="k">F0</div><div class="v">301.8 <small>&plusmn; 0.5 Hz</small></div><div class="s">area agrees 0.00 %</div></div><div class="kpi"><div class="k">Open quotient</div><div class="v">0.79</div><div class="s">from the tracked width</div></div></div>
+                <div class="ch"><div class="h">Glottal width &middot; tracked edges, open phases shaded</div><svg viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M0 46 L8 20 L14 8 L20 30 L26 46 L34 46 L42 20 L48 8 L54 30 L60 46 L68 46 L76 20 L82 8 L88 30 L94 46 L102 46 L110 20 L116 8 L122 30 L128 46 L136 46 L144 20 L150 8 L156 30 L162 46 L170 46 L178 20 L184 8 L190 30 L196 46 L300 46" stroke="#60a5fa" stroke-width="2" fill="none"/></svg></div>
+            </div></div>
+            <p>Built on the studio's point tracking. On <b>Points</b>, <i>Find the fold edges</i> lets the IW runtime engine find the moving gap and place the
+                <b>left</b> and <b>right fold edge</b> points on the gap's first wide opening in the range (a cycle peak within 15 % of the widest, so tracking
+                covers every cycle; or click them yourself; a third point is a fixed reference that takes out endoscope shake). Both edges track with the
+                <b>Edge</b> method of the point tracker: each point moves along its own edge's normal and sits at the steepest fall to a fraction of a pixel; an
+                edge that vanishes (the folds meet) holds as <i>uncertain</i>. <i>Track</i> runs forward from the key and, when the key is after the range start,
+                back to it as well. The tracks show in the tracks table, the charts, the CSV and the Sensors comparison like every other application.</p>
+            <ul>
+                <li><b>Glottal width</b>: each tracked edge is read where it crosses the line through both edges (edges at different heights along the gap still
+                    give its width there); a frame where an edge vanished is closed (width 0), and so is an edge that leaps outward more than 5.5 px for a frame
+                    or a few and comes back (it handed over to the fold's outer edge while the gap was shut). From it, cycle by cycle: <b>F0</b> with &plusmn; (the periods'
+                    scatter), the <b>open quotient</b> (open: above the cycle's minimum by more than 10 % of its amplitude, read on the straight part of each flank;
+                    <i>Open level</i> changes the share), the <b>speed quotient</b> (opening / closing time), <b>jitter</b> and <b>shimmer</b> (consecutive periods and
+                    amplitudes, which include the tracking's own timing scatter), time and amplitude <b>periodicity</b>, and <b>glottal closure</b> on the line: a
+                    cycle closes when an edge vanishes, the gap narrows to 1.5 px, or it narrows below what the edges resolve on the clip (the widths just before
+                    an edge vanishes, about 5 px) while their contrast fades (two edges merging rather than a narrow open gap).</li>
+                <li><b>Left / right</b>: each edge's peak-to-peak excursion per cycle gives the <b>amplitude asymmetry</b> (left &minus; right) / (left + right);
+                    the time between their widest points, as a share of the period, the <b>phase asymmetry</b> (positive: the right edge peaks first). Left and
+                    right are the image's.</li>
+                <li><b>Run the kymograph</b>: the <b>Kymograph</b> node in the IW runtime engine reads the line through the two edges every frame (the
+                    <b>kymogram</b>: position down, time to the right, the tracked edges drawn on it) and segments the <b>glottal area</b> per frame (a learning
+                    pass finds the moving gap; the gap grows from its darkest pixels to half-way to the tissue beside it). The area goes through the same cycle
+                    analysis: the F0 card says how well it agrees, a <i>Tracks vs area</i> card gives their correlation, and the closure card adds the area's view
+                    (a gap elsewhere along the folds, e.g. a posterior chink). <i>Glottal area in the viewer</i> shows the engine's frame under the tracked points.</li>
+                <li><b>Any periodic part</b>: every tracked point's displacement along its main direction of motion gives its <b>frequency</b> (&plusmn;),
+                    <b>amplitude</b> (&plusmn;) and <b>phase</b> against the first point: wingbeats, vibrating or rotating parts, printheads.</li>
+                <li>Charts: the kymogram, the glottal width (and the area, own scale) with the open phases shaded, the spectrum with f0 and its harmonics, and the
+                    left / right phase portrait. Chips jump to irregular cycles (a period 10 % off the median). <i>CSV</i> writes the results, the tracked width and
+                    both edges per frame, and the engine's area and line edges per frame. Research use only, not a medical device.</li>
+            </ul>
+            <p>Tested: on rendered vocal folds (textured tissue, blur, noise; f0 217.3 Hz at 4 000 fps, open quotient 0.6, left / right amplitude 10 / 8 px, the right
+                lagging 0.06 period) the engine proposes both edges within 0.2 px; the tracked edges are 0.14 px RMS from the truth; f0 is within 0.005 %, the open
+                quotient within 0.01 and the speed quotient within 0.03 of the truth (same definition on the true width), the phase asymmetry within 0.001 period,
+                the amplitude asymmetry within 0.025, complete closure found; with periods jittered by 1.5 % the jitter is within 0.3 % (absolute); a posterior chink
+                shows as incomplete closure in the area while the middle line closes; a vibrating bar gives frequency within 0.1 %, amplitude within 0.06 px and phase
+                within 1&deg;. On BAGLS high-speed videoendoscopy (4 000 fps, raw 0 and raw 100, against the BAGLS baseline segmentation) the tracked edge distance
+                follows the segmentation's width on the same line with r 0.98 (1.3&ndash;1.6 px wider: the steepest fall sits just outside the segmented outline),
+                f0 within 0.3 % of it, the left / right phase asymmetry within 0.03 period; the engine's glottal area reaches r 0.993&ndash;0.999 with the
+                segmentation's area, IoU 0.89&ndash;0.90, f0 within 0.02 %. The open quotient from the tracked width differs from the segmentation's by up to
+                0.08 (the edge definitions differ at the narrow tips of the gap). Glottal closure per cycle from the tracks agrees with the segmentation on the same
+                line (gap &le; 1.5 px) in 99 % of the raw 100 cycles (75 % closed against 76 %). Find the fold edges on the raw 0 demo's range (181&ndash;999) then
+                Track gives 59&ndash;60 cycles and r 0.980&ndash;0.981 against the engine's area, as hand-placed points do.</p>
+        </div>
+
+        <div class="app" id="coverage" style="--a:#38bdf8">
+            <h3><i class="bi bi-camera-reels"></i>Camera Coverage Studio</h3>
+            <p>Where each camera of a rig really holds a moving target. A target's marks (three points on it, their spacing known) are tracked in every
+                camera of a <a href="#multicam">multi-camera</a> rig. Per camera: the share of frames it holds each mark (<i>sure</i>), the spans it holds them,
+                the <b>pixels per millimetre</b> from two marks' known spacing, and the <b>motion blur</b> from the image speed times the exposure; over the rig,
+                the frames <b>2+ cameras</b> hold the target. On a take from Sim Studio's <i>Camera placement &amp; coverage</i> template (Cameras &gt; Measure),
+                each camera's held frames are scored against the frames it can see the target (in front of it, inside the image, not behind the occluder):
+                agreement, <b>missed</b> frames (seen, not held: the tracker lost it) and <b>false</b> frames (held, not seen: it drifted onto something else),
+                the pixel error, px/mm and blur against the exact values. <i>CSV</i> writes, per camera, mark and frame, whether it was seen and held.</p>
+        </div>
+
+        <div class="app" id="traffic" style="--a:#facc15">
+            <h3><i class="bi bi-sign-stop"></i>Traffic &amp; Near-Miss Studio</h3>
+            <p>People and vehicles tracked from a ceiling camera. Each agent is a point on its top (head, overhead guard, deck); on a take from Sim Studio's
+                <i>AGV / forklift traffic and near-miss</i> template each is placed on the first frame it is well inside the picture and retired when it leaves,
+                and a vehicle's flat roof gets a template as large as the roof (a small one in the middle of a plain roof has nothing to follow). The tracks go
+                onto the floor in metres (the camera's pose and each agent's height on a simulated take; the stated scale otherwise): each agent's
+                <b>speed while moving</b> and path length, and for every person and vehicle tracked on the same frames their <b>closest approach</b> and whether
+                it is a <b>near miss</b> (closer than 2 m by default). Against the simulation: each path's error to the agent's true track, the speeds, and the
+                closest approaches and near misses <i>on the same frames</i> (a pair the tracks never hold together is not counted). <i>CSV</i> writes each
+                agent's floor position beside the truth per frame.</p>
+        </div>
+
+        <div class="app" id="lighting" style="--a:#fde047">
+            <h3><i class="bi bi-lightbulb"></i>Lighting &amp; Strobe Studio</h3>
+            <p>The light a moving part gets, read where the part is on every frame. Two points on a feature's corners are tracked; the <b>ROI</b> (a point on the
+                plain face, which cannot be tracked) is carried by their motion from the key frame. Per frame: the ROI's level in DN and its <b>SNR</b>
+                (mean over standard deviation, black level and dark charge off), the <b>feature contrast</b> (ROI against the feature's middle), the
+                <b>uniformity</b> along the pass (lowest over highest level) and the <b>motion blur</b> (the tracked speed times the light's time: the
+                strobe's pulse, or the exposure). A simulated camera is read as its <b>raw sensor DN</b>, not the 8-bit picture; a dim design is brightened in
+                the viewer only. On a take from Sim Studio's <i>Lighting &amp; strobe design</i> template every number sits beside the camera equation and the
+                light model at the ROI's true position on that frame.</p>
+        </div>
+
+        <div class="app" id="sim-templates" style="--a:#3987e5">
+            <h3><i class="bi bi-box"></i>Sim Studio templates in their application</h3>
+            <p>Every Sim Studio template opens in the Motion Studio application made for it: Cameras &gt; Measure (step 2 of Sim Studio) films the
+                cell with its own camera and hands the take over. Coverage (T1), Traffic (T3) and Lighting (T9) are above. The others open on their one
+                camera with the points placed where the simulation knows they are, each on the first frame it is well inside the picture:
+                <b>Robot cell</b> (Robot Path: the tool tip, from the robot's own kinematics), <b>Conveyor inspection</b> (Line QA: a printed target
+                on every part riding the belt), <b>Drop &amp; packaging</b> (Drop &amp; Impact: a printed checker on the face the camera sees),
+                <b>Crash sled</b> (Crash: targets on the dummy's head, chest and pelvis and on the seat, each in its body; the articulated dummy moves
+                in the picture), <b>Spray &amp; droplets</b> (Sprays: the largest drops, each with a centroid window its own size) and
+                <b>Blast &amp; fragments</b> (Blast: the charge and the largest fragments). A short exposure is lit as a high-speed shot is (LEDs: the
+                light of a 1 ms exposure); a dim picture is brightened in the viewer only. After tracking, the <i>vs simulation</i> card scores each
+                mark against its exact pixel: the frames held against the frames it is in view, the RMS error, and its speed (95th percentile, the
+                same scale on both); <i>CSV</i> writes the measured and true pixels per frame. Crowded look-alike particles (a dense spray) are the
+                hard case: the card shows how many frames each drop was held.</p>
         </div>
 
         <div class="app" style="--a:#94a3b8">
@@ -1029,6 +1611,28 @@
                 <b>Robot Path</b> (tool path, deviation, speed along the path), <b>Physics Lab</b> (pendulum swing angle, phase plot, rise heights), <b>Line QA</b>
                 (every machine cycle against a golden cycle, cycle times) and <b>Blast</b> (front position and speed, bright area). <b>Custom</b> gives displacement, speed,
                 acceleration and the path for any points.</p>
+            <p><b>A simulated piston and valve train</b> (Sim Studio, <i>Piston and valve train</i>, <i>Open in Motion Studio</i>) opens in Custom with the tappet,
+                cam and piston marks placed (Marker centroid: a painted dot's centre does not change as the cam turns). After Track, a <b>vs simulation</b> card
+                measures what a valve-train rig measures: the crank angle from the cam mark (the cam turns at half the crank's speed; the engine's steady speed
+                from a straight-line fit), the valve lift against the shut valve, the <b>float</b> (the lift above the cam's design lift, its peak and the frames
+                it lasts), the piston's stroke, its position against the slider-crank closed form and its acceleration at TDC; all against the exact truth,
+                with a CSV beside the take.</p>
+            <p><b>A simulated battery thermal runaway</b> (Sim Studio, <i>Battery thermal runaway</i>, <i>Open in Motion Studio</i>) opens in Custom with
+                two <b>Edge</b> points on the cell's faces and a <b>Front</b> point on the vent. After Track, a <b>vs simulation</b> card measures what an
+                abuse-test rig measures: the faces' bulge from the tracked silhouette width (less the cell's thickness) and from it the can's pressure
+                through the can's stiffness, the burst frame (from the pressure drop and from the jet's first rise), the blowdown's time constant from an
+                exponential fit to the falling pressure (against the choked-flow closed form) and the jet's front height and early speed; all against
+                the exact truth, with a CSV beside the take. The glowing <b>sparks</b> are tracked too: a dozen, each from the first frame it flies alone and clear of the jet's glow (its own span and a small template); the card sets their speeds and launch angles against each spark's exact launch.</p>
+            <p><b>A simulated blade flutter rig</b> (Sim Studio, <i>Blade flutter</i>, <i>Open in Motion Studio</i>) opens in Custom with the three blade
+                tips' painted dots and the window's mark placed (Marker centroid). After Track, a <b>vs simulation</b> card measures what a flutter rig
+                measures: the tip deflections (against the window's mark, zero at rest), the tapped blade's <b>ring-down</b> (frequency and damping ratio
+                from a damped-sine fit), the <b>flutter growth rate</b> above the flutter speed, the <b>flutter speed</b> from the damping trend (the
+                damping falls linearly with the flow speed: where it crosses zero) and each blade's <b>limit cycle</b>; all against the exact truth,
+                with a CSV beside the take.</p>
+            <p><b>A simulated paint bell</b> (Sim Studio, <i>Paint bell atomization</i>, <i>Open in Motion Studio</i>) opens in Sprays with the droplet sizing
+                set up (dark drops on the back light, no depth-of-field correction: every drop is in focus), the bell's rim as the spray's source and three drops placed. Track them, then
+                <b>Size the drops</b>: a <b>vs simulation</b> card sets D10, D32, Dv50 and Dv90, the paired drops' speed and the drops per frame against
+                every drop's exact size in the same frames, and the tracked drops' speeds against their exact paths, with a CSV beside the take.</p>
         </div>
     </div>
 
@@ -1102,6 +1706,10 @@
         filter, smoothing, units) and nothing changes until <b>Apply</b>. Later requests refine it (<i>"use optical flow"</i>, <i>"smooth more"</i>, <i>"it tumbles"</i>). With an empty prompt,
         <b>Set up from the clip</b> proposes a setup from what Knowledge Studio knows about the clip: its notes, timed boxes, activity, detections and calibration.
         The AI only reads this text, never the frames. Without an AI, built-in rules are used (<i>AI unavailable: rules used</i>).</p>
+    <p><b>Let the AI assistant do it.</b> <i>What do you want to measure?</i> in <b>My clips</b> (Source step) or on the Motion Edition home hands the request to
+        the chosen AI assistant, which works the open studio only through IW's MCP tools, as you would: it keeps the open clip (or finds one in My clips when
+        none is open), opens the application, applies a settings plan (with the camera's capture rate for a high-speed clip), looks at one frame to place the
+        named points, tracks and opens the results, then says what it did. Progress shows while it works; check its points before relying on the numbers.</p>
 
     <!-- ================= NODE ================= -->
     <h2 id="reset">14. Reset all</h2>

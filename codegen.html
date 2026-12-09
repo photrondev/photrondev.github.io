@@ -315,7 +315,7 @@
                 <li>Choose the type of output you want to create.</li>
                 <li>Enter an <b>Application Name</b> for generated applications.</li>
                 <li>Click <b>Proceed</b>.</li>
-                <li>If you selected <b>Sample App</b>, the GUI Designer opens so you can configure the application before generation.</li>
+                <li>If you selected <b>Sample App</b> or <b>PFV4 Plugin</b>, the GUI Designer opens so you can configure the interface before generation.</li>
             </ol>
 
             <h3>Application Name</h3>
@@ -358,7 +358,7 @@
             <p>Creates a C++ OpenFX plugin. This is intended for OpenFX-compatible hosts such as Resolve and Nuke.</p>
 
             <h3>PFV4 Plugin</h3>
-            <p>Creates a C++ Photron PFV4 plugin for camera frame buffers.</p>
+            <p>Creates a C++ Photron PFV4 plugin for camera frame buffers. Selecting this option also opens the GUI Designer, with Canvas, Views, Features (no playback controls) and a <b>Localization</b> tab for the plugin's name in six languages; there is no Style or Build tab.</p>
 
             <h3>MATLAB Ext</h3>
             <p>Creates a MATLAB MEX extension that can be called directly from MATLAB scripts.</p>
@@ -371,6 +371,8 @@
 
             <h3>Only Code — Python</h3>
             <p>Generates Python processing code without the sample application's GUI.</p>
+
+            <div class="callout warning"><b>Python nodes:</b> Sample App (C++), OFX, PFV4 and MATLAB are compiled C++ runtimes with no Python interpreter. If the workflow contains Python nodes, Proceed stops with a list of them - replace them with C++ nodes, or choose Sample App (Python), Jupyter Notebook or Only Code.</div>
 
             <p class="small">The available generation choices and their C++/Python modes are defined by the CodeGen configuration.</p>
         </section>
@@ -399,6 +401,7 @@
                 <li><b>Style</b> — where you configure the appearance and layout behavior.</li>
                 <li><b>Build</b> — where C++ applications can be configured for automatic compilation, execution, and packaging.</li>
             </ol>
+            <p class="small">For a PFV4 plugin, <b>Style</b> and <b>Build</b> are replaced by a <b>Localization</b> tab (the plugin name shown in PFV4's Special FX menu and panel; a blank language falls back to English).</p>
 
             <div class="mockdlg-caption">Example: the GUI Designer wizard, Canvas tab</div>
             <div class="mockdlg-frame">
@@ -736,7 +739,7 @@
             <div class="callout warning"><b>Run depends on Build.</b> Automatic execution is only useful when automatic compilation is enabled.</div>
 
             <h3>Packaging &amp; Installer</h3>
-            <p>Enable the installer/package option when you want the generated application prepared for distribution.</p>
+            <p>Check <b>Generate Standalone Installer</b> (off by default) when you want the generated application packaged for distribution after a successful build. Unchecked, the build runs but no installer is made.</p>
 
             <p>Installer information includes:</p>
             <table>
@@ -745,9 +748,10 @@
                 <tr><td><b>Version</b></td><td>The application's release version.</td></tr>
                 <tr><td><b>App Identifier / Bundle ID</b></td><td>The unique application identifier.</td></tr>
                 <tr><td><b>Description</b></td><td>A description of the application.</td></tr>
-                <tr><td><b>License File Path</b></td><td>An optional license file to include with the package.</td></tr>
                 <tr><td><b>Package all executables</b></td><td>If checked, packages all executables located in the <code>external/bin</code> directory. If unchecked, only the main application executable is packaged.</td></tr>
+                <tr><td><b>CUDA Enabled</b></td><td>On by default: the installer ships the CUDA runtime DLLs. Off: a smaller single-file installer without the CUDA / NVIDIA DLLs.</td></tr>
             </table>
+            <p>The license text comes from <code>EULA.txt</code> / <code>LICENSE.txt</code> (see <a href="#build-installer">Customizing Your App and Installer Branding</a>).</p>
 
             <p>The interface describes packaging targets as <b>NSIS Windows / DMG Mac / AppImage Linux</b>.</p>
 
@@ -760,16 +764,14 @@
                 <div class="mockdlg-body">
                     <div class="mockdlg-checkbox-row"><input type="checkbox" checked disabled> Enable Automatic Compilation (Build)</div>
                     <div class="mockdlg-checkbox-row"><input type="checkbox" checked disabled> Enable Automatic Execution (Run)</div>
-                    <div class="mockdlg-checkbox-row"><input type="checkbox" checked disabled> Package for distribution</div>
+                    <div class="mockdlg-checkbox-row"><input type="checkbox" checked disabled> Generate Standalone Installer (NSIS Windows / DMG Mac / AppImage Linux)</div>
                     <div class="mockdlg-field" style="margin-top:8px;"><label>Author / Company</label>
                         <input class="mockdlg-input" value="Photron USA Inc." disabled>
                     </div>
                     <div class="mockdlg-field"><label>Version</label>
                         <input class="mockdlg-input" value="1.0.0" disabled>
                     </div>
-                    <div class="mockdlg-field"><label>Package Target</label>
-                        <select class="mockdlg-select" disabled><option>NSIS (Windows)</option></select>
-                    </div>
+                    <div class="mockdlg-checkbox-row"><input type="checkbox" checked disabled> CUDA Enabled</div>
                 </div>
             </div>
         </section>
@@ -785,7 +787,7 @@
                 <li>When generation finishes, the generated files are displayed.</li>
             </ol>
 
-            <p>The generation request includes the selected generation mode, layout configuration, application name, workflow, and plugin/notebook options where applicable.</p>
+            <p>The generation request includes the selected generation mode, layout configuration, application name, workflow, and plugin/notebook options where applicable. Hidden helper nodes that IW adds and manages itself are not exported.</p>
         </section>
 
         <section id="source">
@@ -793,13 +795,14 @@
             <p>After generation, the application displays the generated files so you can inspect the result.</p>
 
             <h3>Build &amp; Run</h3>
-            <p>When the generated result contains a buildable application, <b>Build &amp; Run</b> is available. The generated result is considered buildable when the expected CMake or Python application files are present.</p>
+            <p>When the generated result contains a buildable application, <b>Build &amp; Run</b> is available. The generated result is considered buildable when the expected CMake or Python application files are present. For a PFV4 plugin the button is <b>Build PFV4 Plugin</b>: it builds the <code>.pfv</code> against a PFV4 checkout (qmake + jom) and puts it in PFV4's <code>bin/release</code> folder, with no installer step.</p>
 
             <h3>Copying build output</h3>
             <p>The build workspace provides a console showing compiler/build messages. Use this output when diagnosing a failed build.</p>
 
             <h3>Build progress</h3>
             <p>During compilation, the status can progress through workspace creation, CMake configuration, C++ compilation, deployment, and finally a successful running state.</p>
+            <p>If a generated file still contains an unfilled <code>{{PLACEHOLDER}}</code>, the log warns that the templates are newer than the codegen module, instead of leaving you with a confusing compile error.</p>
         </section>
 
         <section id="workflow">
@@ -1090,7 +1093,16 @@ Tracking Progress = Processando o Rastreamento
             <li><strong>Bidirectional Timeline:</strong> Off by default. When enabled, every spawned follower window shows its own embedded playback/timeline bar (instead of no transport controls at all), and dragging any one window's scrubber or Play/Pause - master or any follower - takes over as the group's "playback authority" and pushes that new frame/play-state to every other window in the group. Authority is a lightweight hand-off (a shared generation counter), not a fixed role, so control can pass back and forth between windows freely as different ones are interacted with; it costs nothing extra on windows that never touch their own transport controls.</li>
         </ul>
 
-        <h3>10. Logging</h3>
+        <h3>10. Settings Files, Reset to Factory &amp; Performance</h3>
+        <ul>
+            <li><strong>Load / Save Settings:</strong> With the Load / Save feature, File &gt; Load Settings... and Save Settings... read and write a settings file. The window title shows the name of the file last loaded or saved.</li>
+            <li><strong>Export App Settings:</strong> File &gt; Export App Settings... writes a settings file for the app generated from the open workflow, in the language it was last generated in (else you choose C++ or Python): <code>&lt;folder&gt;/&lt;name&gt;/&lt;name&gt;.ini</code>. Load it in the app with File &gt; Load Settings... . Values the app was generated with are written as the app itself saves them (for example <code>${assets}/...</code>). To export another line's settings, select its node on the canvas first (a node of the same type that is not wired into the app, for example a second U-Net with its own model and mask): its values are written under the app node's keys, and a file it uses that differs from the app's (for example its .onnx model) is copied next to the .ini and written as a bare file name, which the app reads from the .ini's folder. Inputs marked <code>"codegenHidden": true</code> in the catalog (the U-Net model and mask) are kept in the settings file and sent to the engine, but never shown in the app or offered in the GUI Designer. In the same dialog, Settings from: Choose package zip... takes the values from a package (for example an exported trained U-Net) instead: nothing is imported, the package node's model and mask go into the .ini and its model file is copied next to it.</li>
+            <li><strong>Reset to Factory:</strong> File &gt; Reset to Factory... (after a confirmation) returns every control and all Preferences to the generated defaults and clears the viewer, so no frame from the old settings stays on screen.</li>
+            <li><strong>Movie name:</strong> When the main source is a movie file, the menu bar shows the name of the file playing.</li>
+            <li><strong>Preferences &gt; Performance (C++):</strong> <b>CUDA zero-copy chaining</b> (on by default: frames stay on the GPU between CUDA nodes) and <b>Hardware accelerated video decode</b> (off by default: decodes on the GPU; unsupported formats fall back to software). Changes apply after a restart. The page is hidden on a PC without a CUDA device; File &gt; Preferences... is in the menu when the Spawn feature is enabled.</li>
+        </ul>
+
+        <h3>11. Logging</h3>
         <p>Every generated application (C++ and Python alike) writes a small diagnostic log file on every run, so a user who hits a problem has something concrete to send back rather than a screenshot of a crash.</p>
         <ul>
             <li><strong>Always on, basic:</strong> A handful of startup/lifecycle milestones (engine init, workflow setup, listener registration, configuration loading) plus any caught startup error, written to one file that's truncated fresh at the start of every run - only the most recent run ever matters, so there's nothing to prune or rotate.</li>

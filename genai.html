@@ -278,6 +278,7 @@
             <ul>
                 <li>The <code>fastmcp</code> Python package - installed automatically the first time you use the chatbox (or the MCP page's "Launch" button), or manually via <code>python -m pip install fastmcp</code>. See <code>app/packages/mcp.json</code>.</li>
                 <li>The CLI for whichever agent you want to use: <code>claude</code> (<a href="https://docs.claude.com/en/docs/claude-code" target="_blank">Claude Code</a>) for Claude, or <code>codex</code> (OpenAI's Codex CLI) for ChatGPT. Sign in once in a terminal so it has its own authentication configured.</li>
+                <li>No need to start InfiniWorkflow with <code>-mcp</code>: the MCP server starts on the first message you send.</li>
             </ul>
             <div class="callout tip">No Google Cloud / Vertex AI setup, API keys, or region selection are needed - the CLI handles its own authentication, the same way it would if you ran it in a terminal yourself.</div>
         </section>
@@ -285,6 +286,8 @@
         <section id="Opening">
             <h2>2. Opening the Chatbox</h2>
             <p>Click the <i class="bi bi-lightbulb"></i> Generative AI icon in the application toolbar. The first time you use it on a machine, it asks which CLI command to run (defaults to <code>claude</code>) before opening the chat - after that, the same setting is available in the dialog's own "Command" field, alongside a "CLI" dropdown for choosing between Claude and ChatGPT. Both are shared, via the same cookie, with the <a href="mcp.html">MCP page</a>'s own "Launch an agent" command field.</p>
+            <p>The <i class="bi bi-mic-fill"></i> button next to Send dictates a prompt (speech recognition in the browser; Chrome or Edge).</p>
+            <div class="callout">The chatbox has its own CLI choice. The other AI prompts in IW (an edition's "What do you want to measure?", Knowledge Studio's Ask, ...) use the separate <b>AI assistant</b> setting instead: the <b>Answered by</b> picker beside each prompt, or Settings &gt; AI assistant - Claude, ChatGPT, Copilot or Gemini, one choice for all of them.</div>
 
             <div class="mockdlg-caption">Example: the Generative AI chatbox, mid-conversation</div>
             <div class="mockdlg-frame">
@@ -347,7 +350,7 @@
                     </tr>
                     <tr>
                         <td><strong>Memory</strong></td>
-                        <td>Each thread keeps its own persistent CLI session, so later messages in the same conversation have full context of earlier ones - reattached via the CLI's own resume mechanism even after an InfiniWorkflow restart.</td>
+                        <td>Each thread keeps its own persistent CLI session, so later messages in the same conversation have full context of earlier ones - reattached via the CLI's own resume mechanism even after an InfiniWorkflow restart. A conversation is kept for 24 hours after its last message, then dropped.</td>
                     </tr>
                     <tr>
                         <td><strong>Deletion</strong></td>
@@ -355,7 +358,7 @@
                     </tr>
                     <tr>
                         <td><strong>Storage</strong></td>
-                        <td><code>app/chatbox_threads.json</code> on disk, not cookies.</td>
+                        <td><code>cookies/chatbox_threads.json</code> on disk (moved there from <code>app/</code> automatically on first run).</td>
                     </tr>
                 </tbody>
             </table>

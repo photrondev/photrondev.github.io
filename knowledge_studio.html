@@ -17,6 +17,7 @@
     ol li, ul li { margin: 4px 0; }
     .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
 </style>
+<script src="/iw_external.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -33,7 +34,7 @@
     <img src="images/knowledge_studio/ks_2_indexing.jpg" alt="Indexing progress in the Sources view">
 
     <h2 id="ask">3. Asking</h2>
-    <p>Type a question in <b>Ask</b> and press Enter. You get numbered citation chips and the passages that answer it; the first citation opens on the right at its page or section, and clicking any chip or passage opens that one. Tick <b>Answer written by Claude</b> to also get a written answer that cites the same numbers (this needs the Claude CLI on this machine). Recent questions are kept in the left rail.</p>
+    <p>Type a question in <b>Ask</b> and press Enter. You get numbered citation chips and the passages that answer it; the first citation opens on the right at its page or section, and clicking any chip or passage opens that one. <b>Answer written by</b> is on by default: you also get a written answer that cites the same numbers. It is written by the AI assistant chosen in <b>Answered by</b> next to it (Claude, ChatGPT, Copilot or Gemini; the same setting as in Settings), which needs that assistant's command-line tool on this PC; the label says <i>not installed</i> when it is missing. Untick it for passages only. While the question runs, a progress card shows the steps (searching, ranking, writing the answer) and the time. Recent questions are kept in the left rail; a library can also list suggested questions (a light bulb), shown until you ask them.</p>
     <img src="images/knowledge_studio/ks_3_answer.jpg" alt="An answer with numbered citations and the cited manual section open">
     <p>When nothing in the library answers the question, Knowledge Studio says <b>Not found in this library</b> instead of guessing.</p>
     <img src="images/knowledge_studio/ks_5_notfound.jpg" alt="Not found">
@@ -42,7 +43,7 @@
     <p>In <b>Sources</b>, type a tag in a source's <b>+ tag</b> box and press Enter (click the x on a tag to remove it). In <b>Ask</b>, click tags under the question to search only sources with those tags, e.g. only <code>#procedures</code> or only one customer's documents.</p>
 
     <h2 id="scripting">5. Scripting and workflows</h2>
-    <p>The same libraries are available to workflows through the <b>Recall Add</b> and <b>Recall Ask</b> nodes, and to scripts and AI agents through the <code>recall_*</code> MCP tools (see the MCP page).</p>
+    <p>The same libraries are available to workflows through the <b>Recall Add</b> and <b>Recall Ask</b> nodes, and to scripts and AI agents through the <code>recall_*</code> MCP tools (see the MCP page). The Showcase edition's clip library uses the same Ask and Sources views for its own library.</p>
 
     <h2 id="everywhere">6. Use Recall in dashboards, documents and sheets</h2>
     <p>A library can answer questions right next to your live data (see <a href="live_boards.html#recall">Sheets, Dashboards &amp; Documents</a>):</p>

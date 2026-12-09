@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Twin - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1f2a3a; --txt: #e6e9ef; --muted: #8b95a5; --acc: #60a5fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: #93c5fd; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 20px; margin: 36px 0 8px; color: #93c5fd; } h3 { font-size: 16px; margin: 20px 0 6px; }
+    .lede { color: var(--muted); max-width: 78ch; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1d4f8a; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    li { margin: 4px 0; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0d1828; border: 1px solid #1d4f8a; border-radius: 10px; padding: 10px 14px; color: #bfdbfe; margin: 12px 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    .rail { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+    .rail span { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #2a3342; border-radius: 8px; padding: 2px 10px; font-size: 13px; color: #cbd5e1; }
+    .rail b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--acc); color: #071526; font-size: 11px; }
+</style>
+</head>
+<body><div class="wrap">
+<h1><i class="bi bi-buildings"></i> Plant Twin</h1>
+<p class="lede">A live twin of a hall, in metres, that checks itself. Plant Twin takes a Gaussian-splat scan from Splat Studio, puts it in metres
+from tape distances, fits the floor, poses your fixed cameras in the scan, and tracks people and vehicles on the floor. Every number carries its
+&plusmn;: the scan scale, each camera pose, each floor position, each zone decision. Splat rendering, render-and-match pose, floor projection and
+floor tracking run in the IW runtime engine; the speed chip in the header shows their work time.</p>
+<p>Video: the studio's <strong>Video</strong> button plays its tutorial and opens its demos.</p>
+<p>Open it from <b>Studios &gt; Plant Twin</b>. The studio pauses playback, hides the toolbox and closes the editor; closing it restores them.</p>
+<div class="rail"><span><b>1</b>Scan</span><span><b>2</b>Scale &amp; floor</span><span><b>3</b>Pose cameras</span><span><b>4</b>Live</span><span><b>5</b>Zones &amp; rules</span><span><b>6</b>Share</span></div>
+<nav><a href="#scan">Scan</a><a href="#scale">Scale &amp; floor</a><a href="#pose">Pose cameras</a><a href="#live">Live</a><a href="#zones">Zones &amp; rules</a><a href="#share">Share</a><a href="#site">The site file</a><a href="#check">Self-check</a><a href="#nodes">Nodes</a><a href="#proof">What is proven</a><a href="#keys">Keys</a></nav>
+
+<h2 id="scan">1 &middot; Scan</h2>
+<p>The list shows every splat scan in <code>assets/splats</code> and <code>assets/plant_twin</code>, with its size and whether it is already in metres.
+Pick one: the floor plan is a top-down render of the scan (the ceiling is cut off above the capture path), and the blue dots are the positions the scan was walked from.
+<b>New scan</b> opens Splat Studio (walk the hall with a phone or camera; one video is enough).</p>
+<p><b>3D (orbit)</b> shows the scan through a Gaussian Splat Render node in your workflow. If there is none for this scan, <b>Add 3D view node</b> adds one. Drag orbits, the wheel zooms.</p>
+<div class="tip">For fixed ceiling cameras, also walk the hall once holding the phone at camera height. Splats look best from where they were captured, and the pose step matches against them.</div>
+
+<h2 id="scale">2 &middot; Scale &amp; floor</h2>
+<p>A scan comes out of reconstruction in arbitrary units. This step turns it into a <b>site frame</b>: metres, floor = z 0, origin and +x where you choose.</p>
+<ol>
+<li><b>Tape</b>: click both ends of a distance you measured in the hall (tape, laser distance meter or total station), then type it and its &sigma; in mm. Add at least two; three or more give a residual check.</li>
+<li><b>Find floor</b>: fits a plane through the scan's own floor splats (RANSAC, then total least squares), with the tilt and height &sigma;.</li>
+<li><b>Origin</b> and <b>+x axis</b>: click two floor points.</li>
+<li><b>Fit site frame</b>: a weighted least-squares scale with its &sigma; (inflated when the tapes disagree more than their &sigma;), and the residual of each tape.</li>
+</ol>
+<table class="t"><tr><th>Result</th><th>Meaning</th><th>Target</th></tr>
+<tr><td>Scan scale &plusmn; %</td><td>1&sigma; of metres per scan unit</td><td>&le; 0.1 % over 10 m</td></tr>
+<tr><td>Tape residual</td><td>tape value minus the fitted scan length; green when within 2&sigma;</td><td>&mdash;</td></tr>
+<tr><td>Floor height &plusmn;, tilt &plusmn;</td><td>how well the floor plane is known</td><td>tilt &le; 0.05&deg;</td></tr></table>
+<p>After the fit the plan shows a metre grid, and <b>Measure</b> gives any two-point distance with &plusmn; (scale &sigma; and the pick &sigma; of both ends).</p>
+<div class="note">A click within 12 px of a surveyed floor mark (a scan with a <code>.survey.json</code>) snaps to it and takes its surveyed length; a snapped end is exact, so its pick &sigma; is the same at any zoom. Other clicks are as sharp as the zoom: zoom in (wheel) before clicking tape ends, or their pick &sigma; can push the scale past 0.1 %.</div>
+<div class="note">Use long distances across the hall. A 10 m tape read to 2 mm is 0.02 %; a 1 m tape read to 2 mm is 0.2 % and cannot meet the 0.1 % target alone.</div>
+
+<h2 id="pose">3 &middot; Pose cameras</h2>
+<p><b>Add camera</b>, choose the workflow node that gives its live picture, and set its horizontal field of view (a camera clip with a lens calibration uses its K instead: the field shows the FOV it gives, greyed). Then <b>Place</b> it on the plan: click where it hangs and drag towards where it looks; set its height and pitch. That is the starting guess. <b>Place</b> stays on until you press <kbd>Esc</kbd> or pick another tool, so a second drag re-places the camera; <b>Pose loop</b> needs a placed camera.</p>
+<h3>From point pairs</h3>
+<p><b>Point pair</b>: click a point in the camera picture, then the same point on the floor plan (floor marks, column feet, lane corners). For a point above the floor, type its height first. With 6 or more pairs, <b>Solve from pairs</b> finds the pose (RANSAC, then Levenberg-Marquardt) and its 6&times;6 covariance. Each pair shows its reprojection as a white cross; red ones are outliers.</p>
+<h3>Automatic (render-and-match)</h3>
+<p>A <b>Splat Pose</b> node renders the scan from the guess, matches features between the render and the live frame, solves the pose from the render's depth, and repeats.
+Choose the camera's Splat Pose node and press <b>Auto</b> to store its pose.</p>
+<table class="t"><tr><th>Column</th><th>Meaning</th><th>Target</th></tr>
+<tr><td>Reproj.</td><td>rms reprojection error of the inliers</td><td>&le; 1.5 px</td></tr>
+<tr><td>Floor &sigma;</td><td>1&sigma; floor position error of a detection at 15 m on the image centre column (pixel 1.5 px + pose covariance, through the lens distortion), shown to 0.01 cm so a value just over the gate reads as over</td><td>&le; 5 cm</td></tr>
+<tr><td>re-pose</td><td>the pose misses a target; it is kept but flagged, never silently used</td><td>&mdash;</td></tr></table>
+<p><b>Overlay</b> blends the splat rendered from the solved pose over the live picture: edges that line up are the quickest visual check.</p>
+
+<h2 id="live">4 &middot; Live</h2>
+<p><b>Deploy twin graph</b> adds a <b>Floor Project</b> node for each posed camera that has a detections output (the pose and its covariance are written into the node), and one <b>Floor Tracker</b> over all of them. Press play: tracks appear on the plan as dots with their 2&sigma; circle, an id and a speed arrow. In the synthetic hall the second class is the AMR robots (Robot Tracker), elsewhere vehicles.</p>
+<p><b>People are placed from the head, not the feet.</b> Racks and other people often hide the feet, and the bottom of a cut-off box lands metres too far away. The top centre of each person box is projected onto a plane at head height (assumed <b>1.75 m</b>, with &plusmn;0.1 m for people&rsquo;s height spread in the error circle). The height is a setting: <code>person_height</code> in the site file (or the deploy call). A person track shows after 4 frames and coasts 5 frames. Robots and vehicles are still placed from the bottom of their box (the floor plate).</p>
+<p>While Live plays, the camera clips restart at their end (the chip shows frame / last frame), and the cameras' <b>Pose loops</b> are switched off so they do not slow playback; <b>Pose cameras</b> and <b>Twin self-check</b> switch them back on.</p>
+<ul><li><b>Cross-camera handovers</b>: how often an id was kept when an object passed from one camera to the next.</li>
+<li><b>Worst position &sigma;</b>: the largest 1&sigma; of the tracks on the floor right now.</li>
+<li>The alerts lane shows zone entries (yellow) and near-misses (red) of the last 5 minutes.</li></ul>
+
+<h2 id="zones">5 &middot; Zones &amp; rules</h2>
+<p><b>Draw zone</b>: click the corners on the floor, double-click or <kbd>Enter</kbd> to close. Kinds: keep out, vehicle lane, dwell. A track counts as inside when the probability from its position and &sigma; passes 0.6, and as outside again below 0.1, so a person standing on the line does not flicker in and out.
+<b>Test point</b> shows that probability and the edge distance &plusmn; for any floor point.</p>
+<p><b>Near miss</b>: a person and a vehicle closer than the set distance. Each alert carries the distance with its &sigma;; the pair clears once they are farther apart than the distance plus the margin.</p>
+
+<h2 id="share">6 &middot; Share</h2>
+<ul><li><b>Make live link</b>: a read-only dashboard (3D view, floor plan with camera pins, floor zones, live tracks and the latest events, camera tiles) and its address on your network (this PC's LAN address, so other machines can open it). Same login as IW.</li>
+<li><b>Download .site.json</b>: the site file.</li>
+<li>To a PLC or SCADA: wire the Floor Tracker outputs and zone states into an <b>OPC UA Server</b> node. <b>OPC UA Read</b> and <b>OPC UA Subscribe</b> bring tag values from the plant into the workflow.</li></ul>
+
+<h2 id="site">The site file</h2>
+<p><code>&lt;scan&gt;.site.json</code> sits beside the <code>.ply</code>: the scan &rarr; site similarity and its &sigma;, the tapes, the floor plane, each camera's intrinsics, pose and 6&times;6 covariance, the camera feeds, zones and rules. Dashboards, Plant Twin and Sim Studio read the same file.</p>
+
+<h2 id="check">Self-check</h2>
+<p>The twin checks itself against the live cameras. <b>Twin self-check</b> (Live step) compares each camera's fresh render-and-match pose with its stored pose:</p>
+<table class="t"><tr><th>Flag</th><th>Meaning</th></tr>
+<tr><td>Camera moved</td><td>the pose change is beyond its covariance (&chi;&sup2;, 6 dof, p = 10<sup>-4</sup>) and larger than 0.1&deg; or 2 cm</td></tr>
+<tr><td>pose holds</td><td>no significant change</td></tr>
+<tr><td>no pose this frame</td><td>render-and-match found too few matches on this frame (lighting, occlusion); try again</td></tr>
+<tr><td>not checked</td><td>the camera was posed from point pairs and has no Pose loop; add one in Pose cameras to check it</td></tr></table>
+
+<h2 id="nodes">Nodes</h2>
+<table class="t"><tr><th>Node</th><th>What it does</th></tr>
+<tr><td>Gaussian Splat Render</td><td>renders the scan; orbit camera, or a posed camera (intrinsics, pose, lens distortion, site frame) with depth in metres</td></tr>
+<tr><td>Splat Pose</td><td>render-and-match pose of a live camera, with 6&times;6 covariance, reprojection rms, inliers and a state (ok / re-pose)</td></tr>
+<tr><td>Floor Project</td><td>detections in pixels &rarr; floor positions in metres with a 2&times;2 covariance each (pixel, box, pose and floor &sigma;)</td></tr>
+<tr><td>Floor Tracker</td><td>fuses up to 8 cameras' floor positions into tracks (Kalman in metres, gating on the covariance, cross-camera handover)</td></tr>
+<tr><td>OPC UA Read / Subscribe</td><td>tag values from an OPC UA server into the workflow</td></tr></table>
+
+<h2 id="proof">What is proven</h2>
+<p>The math (scale fit, floor fit, pose and its covariance, floor projection &sigma;, tracker handover, zone probabilities, self-check flags) is proven on synthetic scenes with exact answers.
+The headline numbers on a real hall (scale 0.1 % against tape, floor 5 cm at 15 m, 95 % handover) need a surveyed capture of that hall, and are shown as targets until then.</p>
+
+<h2 id="keys">Keys</h2>
+<table class="t"><tr><td><kbd>Esc</kbd></td><td>cancel the drawing, then the tool, then close the studio</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>close the zone being drawn</td></tr>
+<tr><td><kbd>0</kbd></td><td>fit the floor plan</td></tr>
+<tr><td>wheel / drag</td><td>zoom / pan the floor plan (right-drag pans while a tool is on)</td></tr></table>
+</div></body>
+</html>
