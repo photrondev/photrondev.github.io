@@ -41,7 +41,7 @@
 <script>
 // One slide per screen of the studio: what is on screen, the outlined control and what clicking it does, and why.
 // ids are the anchors the studio's (i) links open (optimization_int8.js guideLink); "alias" lists extra anchors for the same slide.
-const IMG = "https://photrondev.github.io/iw_packages/assets/optimizationstudio_";  // screenshots live on github.io, not in the repo
+const IMG = "https://photrondev.github.io/assets/optimizationstudio_";  // screenshots live on github.io, not in the repo
 const SLIDES = [
     { id: "measure", alias: ["measured", "quality", "apply"], kick: "Steps 1-3 · Measure, Quality, Apply", title: "The safe win first: FP16 / TensorRT", img: "04_apply",
       on: "Open it from the Performance menu. <b>Measure</b> times every AI node in each backend (CPU reference, OpenCV FP32 / FP16, TensorRT FP16 engine) on a frame of this workflow, with the engine build % and an elapsed timer. Darknet YOLO models are converted once to ONNX and measured like the others. <b>Quality</b> (<b>Check quality</b>) checks each backend gives the same answers as the CPU reference. Click an AI node to include it or leave it out. TensorRT is proposed only when it is faster <i>and</i> passes; <b>Apply</b> keeps the engine for the nodes set to TensorRT and removes it for the others (restart InfiniWorkflow to load it); <b>Remove all optimizations</b> goes back to the plain models.",
