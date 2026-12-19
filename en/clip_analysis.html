@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-speed clip analysis - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-film"></i> High-speed clip analysis</h1>
+    <p class="lede">Analyse a whole high-speed clip once: an object's motion and deformation, strain in a tensile test, cracks in breaking glass, or a blast. The result scrubs frame by frame on a dashboard and ends in a finished report.</p>
+    <nav><a href="#nodes">The nodes</a><a href="#run">Running an analysis</a><a href="#block">The dashboard block</a><a href="#report">The report</a></nav>
+
+    <h2 id="nodes">1. The nodes</h2>
+    <p>Five C++ nodes (<b>Tracking</b> in the toolbox) analyse a whole high-speed clip once, on the GPU (a CPU version runs without CUDA), and keep the result:
+        opening it again, or changing only how it is shown, is instant. Each needs a licence (they are not among the free nodes).</p>
+    <table>
+        <tr><th>Node</th><th>For</th><th>What it gives</th></tr>
+        <tr><td><b>Clip Motion Analysis</b><br><code>cv.motion_analysis</code></td><td>a fast impact or kick: one moving object</td>
+            <td>Follows one object and separates its overall movement from its deformation (ripples, bending): a movie per view (deformation heat map, motion history,
+            direction arrows, picture) with speed, rotation and deformation per frame, in m/s when the clip has a saved scale. Uses RAFT optical flow on the GPU
+            (a much less accurate CPU flow without one).</td></tr>
+        <tr><td><b>Tensile Strain Analysis</b><br><code>cv.tensile_strain</code></td><td>a speckled or dotted flat specimen pulled until it breaks</td>
+            <td>2-D digital image correlation: strain fields (along, across, shear, principal, equivalent) and strain rate, necking and neck width, virtual extensometers,
+            crack path and speed, maps over time and a check of the method on made-up pictures. No load is measured, so no stress or modulus.</td></tr>
+        <tr><td><b>Crack Analysis</b><br><code>cv.crack_analysis</code></td><td>glass or another brittle object breaking</td>
+            <td>Times every new crack, where cracking started and which way it spread, the crack front speed, the crack network (length, junctions, radial and
+            crosswise cracks) and how the pieces fly (arrows, speed heat map, paths).</td></tr>
+        <tr><td><b>Blast Analysis</b><br><code>cv.blast_analysis</code></td><td>an explosive test: blast, fireball</td>
+            <td>The shock wave's radius and speed over time and by direction, the fireball and cloud outline sorted by brightness (flame, smoke), growth arrows,
+            movement inside the cloud, flying specks and camera shake. A <b>leave out box</b> keeps a test stand out of the cloud.</td></tr>
+        <tr><td><b>RAFT Optical Flow</b><br><code>cv.raft_optical_flow</code></td><td>any video, frame by frame</td>
+            <td>The movement of every pixel from the previous frame, by the RAFT neural network on the GPU, shown as a colour wheel or arrows.</td></tr>
+    </table>
+
+    <h2 id="run">2. Running an analysis</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_01_prompt.jpg" alt="On Solutions, with the runner clip chosen, the user asks for a frame-by-frame motion analysis with its full report and clicks Build the solution." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">On Solutions, with the runner clip chosen, the user asks for a frame-by-frame motion analysis with its full report and clicks Build the solution.</figcaption></figure>
+
+    <ul>
+        <li><b>By prompt</b>: in the Showcase Edition (<a href="showcase_edition.html#analysis">Building a solution</a>), an edition home's prompt or the AI chat, say what to
+            analyse, for example <i>analyse how the ball deforms when it hits</i>. The AI adds the node, sets it up and puts the result on a dashboard.
+            When you name what to follow (<i>the boot, not the ball</i>), the AI looks at the clip's frames, draws the object box round it on a frame where it is whole,
+            and names it; the dashboard says what is followed.</li>
+        <li><b>By hand</b>: add the node in the workflow editor, pick the clip (the file browser offers <code>.cihx .cih .mp4 .avi .mov</code> for motion and strain, <code>.mp4 .avi .mov</code> for crack and blast), and put its <code>results</code> output on a dashboard (one full-width block).</li>
+    </ul>
+    <p><b>frames per second</b> must be the camera's <i>recording</i> rate (0 reads it from the file; an mp4 usually holds only its playback rate). Without <b>mm per pixel</b>
+        (or a reference length, or the clip's saved <a href="clips.html#size">real-world size</a>, which <b>mm per pixel</b> = 0 reads) the scale is assumed and every number says so.
+        Each node also has a <code>summary</code> output: the findings in words. The RAFT model files (about 21 MB) download the first time a node needs them.
+        While it runs, the block shows the progress.</p>
+
+    <h2 id="block">3. The dashboard block</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_02_block_deformation.jpg" alt="The dashboard's clip analysis block: the Deformation view of the runner at the chosen frame, with speed, deformation speed, rotation and tracking readouts and graphs." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The dashboard's clip analysis block: the Deformation view of the runner at the chosen frame, with speed, deformation speed, rotation and tracking readouts and graphs.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_03_view_motion_history.jpg" alt="Motion history view: where the runner moved over recent frames." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Motion history view: where the runner moved over recent frames.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_04_view_direction.jpg" alt="Direction view: arrows show which way each part moves." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Direction view: arrows show which way each part moves.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_05_view_picture.jpg" alt="Picture view: the clip itself with the green outline of the followed object." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Picture view: the clip itself with the green outline of the followed object.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_06_time_slider.jpg" alt="Dragging the time slider scrubs the analysis frame by frame; the readouts and the graph cursor follow." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Dragging the time slider scrubs the analysis frame by frame; the readouts and the graph cursor follow.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_07_choose_object.jpg" alt="Choose object: pick a frame where the object is clear, drag a box round it, then Analyse this object to run the analysis again on it." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Choose object: pick a frame where the object is clear, drag a box round it, then Analyse this object to run the analysis again on it.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_08_3d_view.jpg" alt="3D view: the measured movement shown on a solid that turns and moves as the frames play." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">3D view: the measured movement shown on a solid that turns and moves as the frames play.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_09_save_video_menu.jpg" alt="Save video: picture only, or with the numbers and graphs, at the speed you choose; Save writes a video file." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Save video: picture only, or with the numbers and graphs, at the speed you choose; Save writes a video file.</figcaption></figure>
+
+    <p>The result is one block (<code>clip_analysis</code>, <code>clip_strain</code>, <code>clip_crack</code> or <code>clip_blast</code>):</p>
+    <ul>
+        <li>a button per <b>view</b> (for motion: the deformation heat map, motion history, direction arrows and the picture), and a <b>time slider</b> that scrubs every frame
+            of the rendered movies;</li>
+        <li>the <b>readouts</b> at that frame and the <b>graphs</b> over the clip, and for strain, cracks and blasts their maps;</li>
+        <li><b>Choose object</b> (motion): draw the box round another object; the line above says what is followed (<i>the biggest moving object</i>, <i>the box you drew</i>,
+            or the name found from your request);</li>
+        <li><b>3D</b> (motion): the measured movement on a solid you turn with the mouse and zoom with the wheel, shaped <b>Rounded</b>, <b>Shoe</b> or <b>Box</b>
+            (Box is chosen by itself when the followed object is a block, cube, box, brick or slab). Changing the shape does not analyse the clip again;</li>
+        <li><b>Save video</b>: the view on screen, the picture alone or with the numbers and graphs beside it, at 2&times;, 1&times;, &frac12;&times; or &frac14;&times; speed
+            (a map is saved as a still; the 3D view is drawn live and cannot be saved).</li>
+    </ul>
+
+    <h2 id="report">4. The report</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_10_report_top.jpg" alt="Report: the clip motion report opens in IW, with what was found, the key figures and graphs over time; Save as PDF keeps a copy." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Report: the clip motion report opens in IW, with what was found, the key figures and graphs over time; Save as PDF keeps a copy.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_11_report_frames.jpg" alt="Further down the report: the reference frame in every view (Picture, Deformation, Motion history, Direction) and on the 3D solid." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Further down the report: the reference frame in every view (Picture, Deformation, Motion history, Direction) and on the 3D solid.</figcaption></figure>
+
+    <p><b>Report</b> on the block opens the analysis's finished report: a summary, the graphs, the key moments in every view, the 3D view with its own frame slider,
+        how it was measured and what not to read into it. <b>Save as PDF</b> prints it. The page holds frames from the clip, so it is confidential whenever the clip is.
+        A document of the dashboard, its PDF export and its scheduled reports give this full report, not the short page.</p>
+
+</div>
+</body>
+</html>

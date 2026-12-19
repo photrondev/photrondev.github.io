@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="e50df2116aae226444b0687ddab268f66fd3542acc0fc16b2b6c4e4ff96337c2">
+    <meta name="iw-source-sections" content="(top)=fbcf592be8,h:High-speed clip analysis=ad1cb6917f,nodes=4caf26848e,run=77edd43dc0,block=f43131314b,report=da71793ad9">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハイスピードのクリップ解析 - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-film"></i> ハイスピードのクリップ解析</h1>
+    <p class="lede">ハイスピードのクリップ全体を一度に解析します。物体の動きと変形、引張試験のひずみ、ガラス破壊のき裂、爆発などを解析できます。結果はダッシュボード上でフレームごとにたどることができ、最後に完成したレポートにまとめられます。</p>
+    <nav><a href="#nodes">ノード</a><a href="#run">解析の実行</a><a href="#block">ダッシュボードのブロック</a><a href="#report">レポート</a></nav>
+
+    <h2 id="nodes">1. ノード</h2>
+    <p>5 つの C++ ノード（ツールボックスの<b>トラッキング</b>）が、ハイスピードのクリップ全体を GPU で一度だけ解析し（CUDA がなくても CPU 版が動作します）、結果を保持します。開き直したり、表示方法だけを変えたりする場合は、すぐに反映されます。どのノードもライセンスが必要です（無料のノードには含まれません）。</p>
+    <table>
+        <tr><th>ノード</th><th>対象</th><th>用途</th></tr>
+        <tr><td><b>Clip Motion Analysis</b><br><code>cv.motion_analysis</code></td><td>高速の衝突やキック：動く物体 1つ</td>
+            <td>1つの物体を追跡し、その全体の動きと変形（波打ち、曲がり）を分離します。ビューごとの動画（変形のヒートマップ、動きの履歴、方向の矢印、画像）と、フレームごとの速度、回転、変形を出力します。クリップにスケールが保存されていれば単位は m/s です。GPU 上で RAFT オプティカルフローを使用します（GPU がない場合は、精度が大きく劣る CPU のフローを使用します）。</td></tr>
+        <tr><td><b>Tensile Strain Analysis</b><br><code>cv.tensile_strain</code></td><td>スペックルやドットを付けた平板試験片を破断するまで引っ張る試験</td>
+            <td>2 次元デジタル画像相関法：ひずみ場（軸方向、幅方向、せん断、主ひずみ、相当ひずみ）とひずみ速度、くびれとくびれ幅、仮想伸び計、き裂の経路と速度、時間ごとのマップ、合成画像による手法の検証。荷重は計測しないため、応力や弾性率は求めません。</td></tr>
+        <tr><td><b>Crack Analysis</b><br><code>cv.crack_analysis</code></td><td>ガラスなどの脆性物体の破壊</td>
+            <td>新しいき裂が発生した時刻、き裂の起点と進展方向、き裂先端の速度、き裂のネットワーク（長さ、分岐点、放射状き裂と横断き裂）、破片の飛散の様子（矢印、速度のヒートマップ、軌跡）を求めます。</td></tr>
+        <tr><td><b>Blast Analysis</b><br><code>cv.blast_analysis</code></td><td>爆発試験：爆風、火球</td>
+            <td>衝撃波の半径と速度の時間変化と方向ごとの値、明るさで分類した火球と煙の輪郭（炎、煙）、成長の矢印、煙の内部の動き、飛散する粒子、カメラの揺れを求めます。<b>除外ボックス</b>で試験台を煙の領域から除外できます。</td></tr>
+        <tr><td><b>RAFT オプティカルフロー</b><br><code>cv.raft_optical_flow</code></td><td>あらゆる動画をフレームごとに</td>
+            <td>前のフレームからのすべてのピクセルの動きを GPU 上の RAFT ニューラルネットワークで求め、カラーホイールまたは矢印で表示します。</td></tr>
+    </table>
+
+    <h2 id="run">2. 解析の実行</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_01_prompt.jpg" alt="ソリューションでランナーのクリップを選んだ状態で、詳細なレポート付きのフレームごとの動き解析を依頼し、「ソリューションを作成」をクリックしているところ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ソリューションでランナーのクリップを選んだ状態で、詳細なレポート付きのフレームごとの動き解析を依頼し、「ソリューションを作成」をクリックしているところ。</figcaption></figure>
+
+    <ul>
+        <li><b>プロンプトで</b>：Showcase エディション（<a href="showcase_edition.html#analysis">ソリューションの作成</a>）、エディションホームのプロンプト、または AI チャットで、解析したい内容を入力します。例：<i>ボールが当たったときにどう変形するかを解析</i>。AI がノードを追加して設定し、結果をダッシュボードに配置します。追跡する対象を指定すると（<i>ボールではなくブーツ</i>）、AI がクリップのフレームを見て、対象の全体が映っているフレームでその周りに物体ボックスを描き、名前を付けます。ダッシュボードには追跡している対象が表示されます。</li>
+        <li><b>手動で</b>：ワークフローエディターでノードを追加し、クリップを選びます（ファイルブラウザーでは、動きとひずみには <code>.cihx .cih .mp4 .avi .mov</code>、き裂と爆発には <code>.mp4 .avi .mov</code> が表示されます）。ノードの <code>results</code> 出力をダッシュボードに配置します（全幅のブロック 1 つ）。</li>
+    </ul>
+    <p><b>フレーム/秒</b>には、カメラの<i>撮影</i>レートを指定する必要があります（0 にするとファイルから読み取ります。mp4 には通常、再生レートしか記録されていません）。<b>mm / ピクセル</b>（または基準長さ、あるいはクリップに保存された<a href="clips.html#size">実寸</a>。<b>mm / ピクセル</b> = 0 のとき読み取られます）を指定しない場合は、スケールを仮定し、すべての数値にその旨が表示されます。各ノードには <code>summary</code> 出力もあり、結果を文章で出力します。RAFT のモデルファイル（約 21 MB）は、ノードが初めて必要としたときにダウンロードされます。実行中は、ブロックに進捗が表示されます。</p>
+
+    <h2 id="block">3. ダッシュボードのブロック</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_02_block_deformation.jpg" alt="ダッシュボードのクリップ解析ブロック：選んだフレームでのランナーの変形ビューと、速度、変形速度、回転、トラッキングの読み取り値とグラフ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ダッシュボードのクリップ解析ブロック：選んだフレームでのランナーの変形ビューと、速度、変形速度、回転、トラッキングの読み取り値とグラフ。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_03_view_motion_history.jpg" alt="動きの履歴ビュー：直近のフレームでランナーがどこを動いたかを示します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">動きの履歴ビュー：直近のフレームでランナーがどこを動いたかを示します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_04_view_direction.jpg" alt="方向ビュー：各部分がどちらへ動くかを矢印で示します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">方向ビュー：各部分がどちらへ動くかを矢印で示します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_05_view_picture.jpg" alt="画像ビュー：追跡している物体を緑の輪郭で示したクリップそのもの。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">画像ビュー：追跡している物体を緑の輪郭で示したクリップそのもの。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_06_time_slider.jpg" alt="時間スライダーをドラッグすると、解析結果をフレームごとにたどれます。読み取り値とグラフのカーソルも連動します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">時間スライダーをドラッグすると、解析結果をフレームごとにたどれます。読み取り値とグラフのカーソルも連動します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_07_choose_object.jpg" alt="物体の選択：物体がはっきり映っているフレームを選んでその周りに枠をドラッグし、「この物体を解析」で、その物体を対象に解析をやり直します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">物体の選択：物体がはっきり映っているフレームを選んでその周りに枠をドラッグし、「この物体を解析」で、その物体を対象に解析をやり直します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_08_3d_view.jpg" alt="3D ビュー：計測した動きを立体上に表示し、フレームの再生に合わせて回転・移動します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">3D ビュー：計測した動きを立体上に表示し、フレームの再生に合わせて回転・移動します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_09_save_video_menu.jpg" alt="動画を保存：画像のみ、または数値とグラフ付きで、選んだ速度で保存します。「保存」で動画ファイルを書き出します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">動画を保存：画像のみ、または数値とグラフ付きで、選んだ速度で保存します。「保存」で動画ファイルを書き出します。</figcaption></figure>
+
+    <p>結果は 1つのブロック（<code>clip_analysis</code>、<code>clip_strain</code>、<code>clip_crack</code>、または <code>clip_blast</code>）にまとめられます。</p>
+    <ul>
+        <li><b>ビュー</b>ごとのボタン（動きの場合：変形のヒートマップ、動きの履歴、方向の矢印、画像）と、レンダリングされた動画のすべてのフレームをたどる<b>時間スライダー</b></li>
+        <li>そのフレームでの<b>読み取り値</b>とクリップ全体の<b>グラフ</b>。ひずみ、き裂、爆発ではそれぞれのマップも表示されます</li>
+        <li><b>Choose object</b>（物体を選択、動き）：別の物体の周りにボックスを描きます。上の行には追跡している対象（<i>the biggest moving object</i>（最も大きく動いている物体）、<i>the box you drew</i>（描いたボックス）、またはリクエストから見つけた名前）が表示されます</li>
+        <li><b>3D</b>（動き）：計測した動きを立体上に表示します。マウスで回転し、ホイールでズームできます。形状は <b>Rounded</b>（丸形）、<b>Shoe</b>（靴）、<b>Box</b>（箱）から選びます（追跡している物体がブロック、立方体、箱、れんが、板の場合は、Box が自動で選ばれます）。形状を変えても、クリップは解析し直されません</li>
+        <li><b>動画を保存</b>：画面上のビューを、画像だけ、または数値とグラフを横に並べて、2×、1×、½×、¼× の速度で保存します（マップは静止画として保存されます。3D ビューはリアルタイムに描画されるため保存できません）。</li>
+    </ul>
+
+    <h2 id="report">4. レポート</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_10_report_top.jpg" alt="レポート：クリップの動きのレポートが IW 内で開き、検出した内容、主要な数値、時間変化のグラフが表示されます。「Save as PDF」（PDF として保存）でコピーを保存できます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">レポート：クリップの動きのレポートが IW 内で開き、検出した内容、主要な数値、時間変化のグラフが表示されます。「Save as PDF」（PDF として保存）でコピーを保存できます。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_11_report_frames.jpg" alt="レポートの後半：基準フレームを各ビュー（Picture、Deformation、Motion history、Direction）と 3D の立体上に表示しています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">レポートの後半：基準フレームを各ビュー（Picture、Deformation、Motion history、Direction）と 3D の立体上に表示しています。</figcaption></figure>
+
+    <p>ブロックの<b>レポート</b>を押すと、解析の完成したレポートが開きます。要約、グラフ、各ビューの重要な瞬間、専用のフレームスライダー付きの 3D ビュー、計測方法、読み取るべきでない点が含まれます。<b>Save as PDF</b>（PDF として保存）で印刷できます。ページにはクリップのフレームが含まれるため、クリップが機密であればレポートも機密扱いになります。ダッシュボードのドキュメント、その PDF エクスポート、スケジュール設定したレポートでは、短いページではなく、この詳細なレポートが得られます。</p>
+
+</div>
+</body>
+</html>

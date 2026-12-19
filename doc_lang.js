@@ -1,44 +1,55 @@
 // Copyright (c) 2026 Photron USA Inc. - All rights reserved.
 
-// EN | Japanese switch for the user manual. A page with a Japanese version lives at ja/<page> beside it; JA_PAGES lists them.
-// Works without IW too (photrondev.github.io). The choice made here is kept in localStorage, so it never changes IW's own
-// language (the infiniworkflow/locale cookie); until a choice is made, that cookie decides. The #anchor is kept both ways,
+// EN | Japanese switch for the user manual (manual/en/<page> and manual/ja/<page>; JA_PAGES lists the pages that have both).
+// Works without IW too (photrondev.github.io). The choice made here is kept (cookie iw-doc-lang + localStorage) and always wins,
+// Back included; it never changes IW's own language (the infiniworkflow/locale cookie), which decides only until a choice. The #anchor is kept both ways,
 // and on a Japanese page the links to other pages that have a Japanese version go to their ja/ page.
 (function () {
-    var JA_PAGES = ["manual.html"];   // pages with a Japanese version in ja/
+    var JA_PAGES = ["index.html"];   // pages with a Japanese version in ja/
     var STORE = "iw-doc-lang";        // "en" or "ja", once chosen with this switch
     var JA = String.fromCharCode(0x65e5, 0x672c, 0x8a9e);   // the word Japanese in Japanese; ASCII here, the file may be served without a charset
     var path = location.pathname;
-    var underJa = /\/ja\/[^\/]*$/.test(path);
-    var page = path.slice(path.lastIndexOf("/") + 1) || "index.html";
-    var jaPage = page === "index.html" ? "manual.html" : page;   // the docs site's index is the manual
+    var parts = path.match(/^(.*\/)(en|ja)\/([^\/]*)$/) || ["", path.replace(/[^\/]*$/, ""), "en", path.slice(path.lastIndexOf("/") + 1)];
+    var page = parts[3] || "index.html";
+    var underJa = parts[2] === "ja";
     var isJaDoc = (document.documentElement.lang || "").toLowerCase().indexOf("ja") === 0;
-    var hasJa = isJaDoc || JA_PAGES.indexOf(jaPage) >= 0;
-    var enUrl = underJa ? path.replace(/ja\/([^\/]*)$/, "$1") : path;
-    var jaUrl = underJa ? path : path.replace(/[^\/]*$/, "ja/" + jaPage);
-    var forcedEn = /[?&]lang=en(?:&|$)/.test(location.search);
+    var hasJa = isJaDoc || JA_PAGES.indexOf(page) >= 0;
+    var enUrl = parts[1] + "en/" + page;
+    var jaUrl = parts[1] + "ja/" + page;
 
-    function stored() { try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
-    function store(v) { try { localStorage.setItem(STORE, v); } catch (e) { /* private mode */ } }
+    // The reader's choice: cookie iw-doc-lang (kept across browser sessions, the whole site), else localStorage. It always
+    // wins; ?lang=en|ja only counts with no choice yet, then IW's language cookie. IW's own locale cookie is never changed here.
+    function cookieChoice() { var m = document.cookie.match(/(?:^|;\s*)iw-doc-lang=(en|ja)(?:;|$)/); return m ? m[1] : ""; }
+    function stored() { var c = cookieChoice(); if (c) return c; try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
+    function store(v) {
+        document.cookie = STORE + "=" + v + "; path=/; max-age=31536000; SameSite=Lax";
+        try { localStorage.setItem(STORE, v); } catch (e) { /* private mode */ }
+    }
+    function urlLang() { var m = location.search.match(/[?&]lang=(en|ja)(?:&|$)/); return m ? m[1] : ""; }
     function cookieJa() { return /(?:^|;\s*)infiniworkflow\/locale=ja-JP(?:;|$)/.test(document.cookie); }
-    function goEn() { return enUrl + "?lang=en" + location.hash; }
+    function goEn() { return enUrl + location.hash; }
     function goJa() { return jaUrl + location.hash; }
 
-    // Follow the reader's language: IW in Japanese, or Japanese chosen here before
-    var want = stored();
-    if (!isJaDoc && hasJa && !forcedEn && (want === "ja" || (!want && cookieJa()))) { location.replace(goJa()); return; }
-    if (isJaDoc && !underJa && want === "en") { location.replace(goEn()); return; }   // IW served the Japanese page, English was chosen
+    // Follow the choice (replace, so Back never loops); again when Back / Forward shows this page from the cache
+    function decide() {
+        var want = stored() || urlLang() || (cookieJa() ? "ja" : "");
+        if (!isJaDoc && hasJa && want === "ja") { location.replace(goJa()); return true; }
+        if (isJaDoc && want === "en") { location.replace(goEn()); return true; }
+        return false;
+    }
+    window.addEventListener("pageshow", function (e) { if (e.persisted) decide(); });
+    if (decide()) return;
 
     // A Japanese page: links to pages that have a Japanese version go to ja/ (same anchor)
     function toJa(a) {
         var href = a.getAttribute("href") || "";
-        var m = href.match(/^\/([^\/?#]+)([?#].*)?$/);
-        if (m && JA_PAGES.indexOf(m[1]) >= 0) a.setAttribute("href", "/ja/" + m[1] + (m[2] || ""));
+        var m = href.match(/^\.\.\/en\/([^\/?#]+)([?#].*)?$/);
+        if (m && JA_PAGES.indexOf(m[1]) >= 0) a.setAttribute("href", m[1] + (m[2] || ""));
     }
-    if (isJaDoc) {
-        var links = document.querySelectorAll("a[href^='/']");
+    if (underJa) {
+        var links = document.querySelectorAll("a[href^='../en/']");
         for (var i = 0; i < links.length; i++) toJa(links[i]);
-        document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href^='/']"); if (a) toJa(a); }, true);
+        document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href^='../en/']"); if (a) toJa(a); }, true);
     }
 
     function mount() {

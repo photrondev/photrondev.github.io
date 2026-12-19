@@ -44,3 +44,8 @@ li > img[style*="scale("] { transform: none !important; }
     .info-tile-media { flex: none !important; max-width: 100% !important; width: 100% !important; }
     figure { margin: 12px 0 !important; }
 }
+
+/* Japanese tables: keep first-column labels readable (no one character per line) */
+@media (max-width: 767px) {
+    html:lang(ja) td:first-child, html:lang(ja) th:first-child { min-width: 5.5em; word-break: keep-all; overflow-wrap: anywhere; }
+}

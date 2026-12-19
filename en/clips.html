@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clips - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 10px 0 6px; }
+    .flow-step { display: block; border: 1px solid #222a36; border-radius: 10px; padding: 8px; text-decoration: none; color: #e6e9ef; background: #0f141c; }
+    .flow-step:hover { border-color: #3b82f6; }
+    .flow-step img { width: 100%; aspect-ratio: 16/10; object-fit: cover; margin: 0 0 6px; border-radius: 6px; }
+    .flow-step b { display: block; font-size: 14px; color: #93c5fd; } .flow-step span { font-size: 12.5px; color: #8b95a5; }
+    @media (max-width: 800px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-film"></i> Clips</h1>
+    <p class="lede">Your clips are where everything in IW starts. Import a video or a Photron recording once: IW reads it, tells you what it found, learns its real-world size, and from then on you can ask about it, measure it, analyse it or build a dashboard on it, from any edition.</p>
+    <nav><a href="#flow">From import to answer</a><a href="#steps">Step by step</a><a href="#where">Where clips live</a><a href="#import">Importing</a><a href="#size">Real-world size</a><a href="#index">Indexing</a><a href="#found">What IW found</a><a href="#tags">Tags and names</a><a href="#ask">Asking</a><a href="#askai">Ask AI on a clip</a><a href="#use">Using a clip</a><a href="#private">What stays on this PC</a><a href="#videos">Videos</a></nav>
+
+
+    <h2 id="flow">From import to answer</h2>
+    <div class="flow">
+        <a class="flow-step" href="#import"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_03_card_adding.jpg" alt="" loading="lazy"><b>1. Import a clip</b><span>Its card appears at once.</span></a>
+        <a class="flow-step" href="#size"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_06_size_choose.jpg" alt="" loading="lazy"><b>2. Set its real size</b><span>Right after the tags: Auto measure, Ruler or Rectangle, so results come out in mm, cm, m or inches.</span></a>
+        <a class="flow-step" href="#index"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_12_indexing.jpg" alt="" loading="lazy"><b>3. IW indexes it</b><span>Objects, activity and speech read on this PC; the card shows the progress; Stop any time.</span></a>
+        <a class="flow-step" href="#found"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_14_what_iw_found.jpg" alt="" loading="lazy"><b>4. The clip with its index</b><span>What IW found opens by itself: objects, counts over time, key moments, the player.</span></a>
+        <a class="flow-step" href="#ask"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_03_answer_cited.jpg" alt="" loading="lazy"><b>5. Ask about it</b><span>Answers cite the moments they come from; Ask AI to measure or analyse it.</span></a>
+    </div>
+
+    <h2 id="steps">Step by step: your first clip</h2>
+    <p>This is what you see, in order, the first time you bring a clip in. Every step after the import is optional, and you can come back to any of them from the clip's card.</p>
+    <ol>
+        <li><b>Import.</b> Open the <b>Clips</b> tab and click <b>Import a clip</b>. Pick the file in IW's file browser. Its card appears at once with <i>Adding the clip...</i>; indexing starts in the background.</li>
+        <li><b>Tags for this clip.</b> A small window asks for tags (Enter or a comma adds each one; IW suggests tags from your other clips). Tick <b>Name objects with AI</b> here if you want the AI to name what is in the clip after the next step. Press <b>OK</b>, or <b>Cancel</b> to skip it.</li>
+        <li><b>How big is what you see?</b> The real-world size step opens, marked <i>Clip added · indexing</i>. Choose <b>Auto measure</b>, <b>Ruler</b> or <b>Rectangle on the floor or a surface</b>, set the size, check the yellow line or the blue floor grid on the frame, then click <b>Use this scale</b>. The window shows <i>Saved with the clip</i> and the scale (for example <i>1 px = 10.4 mm</i>); click <b>Done</b>. <b>Later</b> or <b>Pixels are fine</b> skip it. Details in <a href="#size">Setting the real-world size</a>.</li>
+        <li><b>Indexing on the card.</b> Meanwhile the card shows what IW is doing: <i>Reading the clip</i> with frames read, percent, a yellow bar and the time so far, then <i>Measuring the activity profile</i>, <i>Transcribing speech</i> and <i>Saving what IW found</i>. <b>Stop</b> ends it. See <a href="#index">Indexing</a>.</li>
+        <li><b>The clip with its index.</b> When indexing finishes, the clip opens by itself with the note <i>Indexing finished: here is what IW found</i>: the player on the left, and on the right the objects IW counted, a graph of the counts over time and the list of moments. Click a moment to jump the player there. See <a href="#found">What IW found</a>.</li>
+        <li><b>Ask about it.</b> Open the <b>Ask</b> tab, pick the clip under <b>All clips</b>, and type a question such as <i>When are the most people in view, and how many?</i> The answer cites the moments it comes from. If the index cannot answer, let the AI look at 4 frames. See <a href="#ask">Asking</a>.</li>
+        <li><b>Measure or analyse it by prompt.</b> On an edition home, the card's <b>Ask AI</b> puts the clip in the prompt bar: type what you want (<i>impact speed and bounce of the dropped bottle</i>) and click <b>Go</b>. See <a href="#askai">Ask AI on a clip</a>.</li>
+    </ol>
+
+    <h2 id="where">1. Where clips live</h2>
+    <p>There is <b>one clip library</b> for the whole of IW. You see the same clips in:</p>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_01_edition_clips_tab.jpg" alt="The Clips tab of an edition home (Motion): each clip as a card with its length, frames, size and indexing state, and Use this clip, Ask AI and remove buttons." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Clips tab of an edition home (Motion): each clip as a card with its length, frames, size and indexing state, and Use this clip, Ask AI and remove buttons.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_03_motion_my_clips.jpg" alt="Motion Studio's Source step lists My clips: Open puts the clip in the studio, the play button previews it." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Motion Studio's Source step lists My clips: Open puts the clip in the studio, the play button previews it.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_04_knowledge_my_clips.jpg" alt="Knowledge Studio, the My clips library, Sources: every clip indexed, with its passages, status, tags and Describe." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Knowledge Studio, the My clips library, Sources: every clip indexed, with its passages, status, tags and Describe.</figcaption></figure>
+    <ul>
+        <li>the <b>Clips</b> tab of the edition homes (next to <b>Studios</b> and <b>Ask</b>; FASTCAM and INFINICAM have none),</li>
+        <li>the <b>Clips</b> page of the <a href="showcase_edition.html">Showcase Edition</a>,</li>
+        <li>the <b>My clips</b> grid in <a href="motionstudio.html">Motion Studio</a>'s Source step (<b>Open</b> on a clip opens it in the studio),</li>
+        <li><b>My clips</b> when Sim Studio builds a simulation from a clip, and</li>
+        <li><a href="knowledge_studio.html#myclips">Knowledge Studio</a>, which lists the clips' index as a library (its name starts with <code>showcase_</code>).</li>
+    </ul>
+    <p>A clip imported in one place is ready everywhere else: no second import, no second indexing.</p>
+
+    <h2 id="import">2. Importing a clip</h2>
+    <ol>
+        <li>Click <b>Import a clip</b> and pick a file. IW reads <code>.mp4 .avi .mov .mkv .wmv .m4v</code>, Photron recordings (<code>.cihx .cih</code>) and INFINICAM takes (<code>.mdat</code>). The file stays where it is; IW keeps a link to it. A file IW cannot read is not added, and the card says <i>Not added</i> and why.</li>
+        <li>The clip's card appears at once with <b>Adding the clip...</b>, then its progress while IW indexes it. Once added, the card shows the clip's length, frames, file size and state.</li>
+        <li><b>Tags for this clip</b> opens: give it tags (Enter or a comma adds each one) so you can find it and filter questions later. The tag box suggests tags from your other clips and from what IW found.</li>
+        <li>In the same window, tick <b>Name objects with AI</b> if you want the AI to name what is in the clip (off by default; see <a href="#tags">Tags and names</a>). It runs after the real-world size step.</li>
+        <li>The real-world size step opens next (<a href="#size">below</a>).</li>
+    </ol>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_01_clips_tab.jpg" alt="The Clips tab of Showcase is the clip library; Import a clip adds one." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Clips tab of Showcase is the clip library; Import a clip adds one.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_02_import_pick.jpg" alt="In the file browser, the user selects the clip traffic.mp4 and clicks Import." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">In the file browser, the user selects the clip traffic.mp4 and clicks Import.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_03_card_adding.jpg" alt="The clip's card appears at once while IW adds and indexes the clip." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The clip's card appears at once while IW adds and indexes the clip.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_04_tags.jpg" alt="Tags for this clip: the user types tags (Enter or a comma adds each one); Name objects with AI is an option." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Tags for this clip: the user types tags (Enter or a comma adds each one); Name objects with AI is an option.</figcaption></figure>
+
+    <h2 id="size">3. Setting the real-world size (right after the import)</h2>
+    <p>Right after the tags, while the clip indexes in the background, IW asks <b>How big is what you see?</b> This is the measurement you set at the beginning. Tell it one real size in the picture and every speed, distance, size and area comes out in real units (mm, cm, m or in) instead of pixels. The window shows a frame of the clip on the left; the slider under it picks another frame. Choose one:</p>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_05_set_real_size_card.jpg" alt="A clip card's second line: the runner clip has a real-world size (1 px = 9.23 mm); the others offer Set real size, What IW found and Tags." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">A clip card's second line: the runner clip has a real-world size (1 px = 9.23 mm); the others offer Set real size, What IW found and Tags.</figcaption></figure>
+    <table>
+        <tr><th>Option</th><th>What you do</th><th>Best when</th></tr>
+        <tr><td><b>Auto measure</b></td><td>Click <b>Go</b>: the AI looks at this one frame for something of known size (a pallet, a door, a person) and lists what it found, best first, each with its size and how sure it is (for example <i>±10%</i>). Pick one, drag its points if they are off, change the size if you know better, then <b>Use this scale</b>. <b>Look again</b> asks once more; <b>Cancel</b> stops it.</td><td>You don't know any size in the picture. Not done on this PC: only that one frame is sent, and it uses your AI plan. The scale is marked <i>estimated</i>.</td></tr>
+        <tr><td><b>Ruler</b></td><td>Drag the two ends of the yellow line onto something you know and type <b>Its real length</b> (choose the unit).</td><td>The camera looks straight at the scene.</td></tr>
+        <tr><td><b>Rectangle on the floor or a surface</b></td><td>Click its 4 corners in the order asked (top-left, top-right, bottom-right, bottom-left), type <b>Width</b> and <b>Height</b>, and drag a corner to fine-tune. A blue <b>Grid</b> (25 cm, 50 cm, 1 m, 2 m or Custom) shows how IW now sees the floor: if its lines run along the floor, the scale is right. <b>Start again</b> clears the corners.</td><td>A tilted camera (it corrects the perspective).</td></tr>
+        <tr><td><b>Later</b> / <b>Pixels are fine</b></td><td><b>Later</b> skips it for now (set it later with <b>Set real size</b> on the card). <b>Pixels are fine</b> keeps pixels and stops asking for this clip.</td><td>Counting, or comparing shapes only.</td></tr>
+    </table>
+    <p>After <b>Use this scale</b> the window says <b>Saved with the clip</b>, shows the scale (<i>1 px = 10.4 mm</i>, on the floor plane for a Rectangle) and offers <b>Remove</b>, <b>Change</b> and <b>Done</b>. The card then shows the scale in place of <b>Set real size</b> (for example <i>1 px = 10.4 mm</i> or <i>6 × 3 m floor</i>, with <i>· estimated</i> after Auto measure); click it to change or remove it. The scale is saved next to the clip (<code>clips.json</code>, the same place as Knowledge Studio's <a href="knowledge_studio.html#describe">Calibrate</a>), and Motion Studio, Showcase solutions and dashboards, clip analysis nodes and the AI assistant read it.</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_06_size_choose.jpg" alt="Right after the import, IW asks how big what you see is: Auto measure, Ruler or Rectangle (or Later / Pixels are fine)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Right after the import, IW asks how big what you see is: Auto measure, Ruler or Rectangle (or Later / Pixels are fine).</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_02_auto_measure_found.jpg" alt="Auto measure shows what the AI used and how sure it is; check it, then use this scale." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Auto measure shows what the AI used and how sure it is; check it, then use this scale.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_07_size_ruler.jpg" alt="Ruler: the user draws a line across one traffic lane and types its length, 3.5 m." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Ruler: the user draws a line across one traffic lane and types its length, 3.5 m.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_08_size_rectangle.jpg" alt="Rectangle: the user clicks four corners of a patch of road, types its width and depth, and the floor grid shows how IW now sees the ground." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Rectangle: the user clicks four corners of a patch of road, types its width and depth, and the floor grid shows how IW now sees the ground.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_09_size_saved.jpg" alt="Use this scale: the real-world size is saved with the clip, so its measurements come out in metres." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Use this scale: the real-world size is saved with the clip, so its measurements come out in metres.</figcaption></figure>
+
+    <h2 id="index">4. Indexing</h2>
+    <p>Indexing builds the clip's <b>index</b>: what is in it and when, so you can ask about it. It runs on this PC; no frame goes to an AI. The index holds:</p>
+    <ul>
+        <li><b>Objects and counts over time.</b> IW's detection model looks at 2 frames per second of the clip (Photron recordings: at least 120 frames spread over the recording) and records each kind of object with how many are in view and when. A kind counts only when the detector is sure of it in at least 3 of those frames, so a one-frame mistake does not show up.</li>
+        <li><b>The activity profile</b> (clips up to 2 minutes): how much of the picture changes, read at 10 frames per second, giving when the change starts, when it is complete and when motion settles.</li>
+        <li><b>Speech</b>, transcribed with time stamps (not for Photron recordings, which have no sound).</li>
+        <li><b>Passages</b> you can search and cite: an overview of the whole clip and one passage for every 5 seconds in which something is seen, plus your own notes and calibration from Knowledge Studio's <a href="knowledge_studio.html#describe">Describe</a>.</li>
+    </ul>
+    <p>The card shows the step (<i>Reading the clip</i> with frames read, percent and a bar, <i>Measuring the activity profile</i>, <i>Transcribing speech</i>, <i>Saving what IW found</i>; <i>Waiting for the clips before it</i> when several are queued) and the time so far.</p>
+    <ul>
+        <li><b>Stop</b> ends indexing; the card says <i>Indexing was stopped. Index again starts it over.</i></li>
+        <li>A clip imported before the detection model was installed is indexed without objects. Its card says so, and <b>Index again</b> asks to install the model, installs it (<i>Installing the detection model, then indexing again...</i>) and then indexes the clip.</li>
+        <li>A clip that failed shows <b>failed</b> and the reason (hover for the full text), with <b>Index again</b>.</li>
+        <li>If the file was moved or deleted, the card says <b>File missing: moved or deleted</b> and only offers <b>Remove</b>; import it again from its new place. Remove takes the clip out of the library, never the file.</li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_12_indexing.jpg" alt="While IW indexes the clip, its card shows the step, the time so far and a Stop button." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">While IW indexes the clip, its card shows the step, the time so far and a Stop button.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_13_stopped.jpg" alt="After Stop the card says the indexing was stopped and offers Index again." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">After Stop the card says the indexing was stopped and offers Index again.</figcaption></figure>
+
+    <h2 id="found">5. What IW found</h2>
+    <p>This is the clip with its index. When indexing of a clip you just imported finishes, it opens by itself with the note <i>Indexing finished: here is what IW found</i>; open it again any time with <b>What IW found</b> on the card. The player is on the left; on the right:</p>
+    <ul>
+        <li><b>What IW read from this clip</b>: the four kinds of object seen most, each with the most seen at once (for example <i>person up to 15</i>),</li>
+        <li><b>Named by AI</b>, when you asked for it (see <a href="#tags">Tags and names</a>), and the <b>Name objects with AI</b> button,</li>
+        <li>a graph of the counts over time, one coloured line per kind,</li>
+        <li>the <b>moments</b> (the index's passages), each with its time: the overview, when the change starts, when it is complete, when motion settles, what is in view every 5 seconds, and speech; click one to jump the player there and play,</li>
+        <li>under the player, the file's own facts: picture size, length, frames and frame rate.</li>
+    </ul>
+    <p>The clip plays in IW's own player (frame by frame, any speed), also for <code>.cihx</code> and <code>.mdat</code> recordings.</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_14_what_iw_found.jpg" alt="When indexing is done, What IW found opens by itself: what IW counted over time and what happens moment by moment." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">When indexing is done, What IW found opens by itself: what IW counted over time and what happens moment by moment.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_15_player.jpg" alt="The clip plays in IW's own player; click a moment in the list to jump to it." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The clip plays in IW's own player; click a moment in the list to jump to it.</figcaption></figure>
+
+    <h2 id="tags">6. Tags and names</h2>
+    <p><b>Tags</b> are your own words for a clip (<i>#traffic, #line3, #night</i>); edit them any time with <b>Tags</b> on the clip's card (the same chip box). In Ask you can limit the answer to clips with certain tags.</p>
+    <p><b>Name objects with AI</b> (ticked at import, or the button in What IW found): IW's detector knows a fixed list of everyday objects, so the AI can name what it does not know. IW shows the frames it would send (at most 4, never the video); you can fill in <b>What is this place?</b>, then click <b>Name the objects in these frames</b>. The AI's names are kept apart from what IW found, marked <i>named by AI</i>, with a one-line description of the scene and the <b>Frames it saw</b>, so questions can use those words (<i>forklift</i>, <i>pallet</i>) and not only the detector's. The names are saved, so opening it again does not ask the AI; <b>Name again</b> asks once more.</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_10_name_objects_frames.jpg" alt="Name objects with AI shows the 4 frames that will be sent; the user can say what the place is, then clicks Name the objects in these frames." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Name objects with AI shows the 4 frames that will be sent; the user can say what the place is, then clicks Name the objects in these frames.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_11_name_objects_result.jpg" alt="The AI's names for what is in the clip, marked named by AI, with a one-line description of the scene." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The AI's names for what is in the clip, marked named by AI, with a one-line description of the scene.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_16_library.jpg" alt="The library now shows both clips with their tags, real-world size and What IW found." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The library now shows both clips with their tags, real-world size and What IW found.</figcaption></figure>
+
+    <h2 id="ask">7. Asking about your clips</h2>
+    <p>Open the <b>Ask</b> tab and type a question in plain words, for example <i>When are the most people in view, and how many?</i></p>
+    <ul>
+        <li>The answer comes only from what IW indexed, with numbered citation chips: the moments it is based on. Click one to see that moment of the clip. The note under it says no frames were sent to an AI.</li>
+        <li><b>Answer written by</b> (on by default) has your AI assistant write the answer from the cited text; untick it for the cited passages only.</li>
+        <li>Choose <b>All clips</b> or one clip, and click tags after <b>Only sources tagged</b> to narrow it down. A card's <b>Ask</b> (Showcase) opens this tab on that clip only.</li>
+        <li>The next question is a follow-up: <b>Follow-up question</b> shows how many answers it remembers (the last 3). <b>New conversation</b> starts over.</li>
+        <li><b>Cancel</b> stops an answer that is being written; <b>Close</b> clears an answer. Thumbs up or down rate it.</li>
+        <li>If the index has no answer (<i>what kind of building is this?</i>), IW says <b>Not found in this library</b> and offers to let the AI look at the clip: it shows the 4 frames it would send (move <b>From</b> and <b>to</b> to pick the part of the clip); <b>Ask the AI to look at these frames</b> sends only them, never the video. The answer is marked <b>seen by the AI</b>, with the <b>Frames it saw</b>.</li>
+        <li>That AI look answer is saved in the clip library's index: asking the same question about the same frames again shows it at once as a <b>Saved answer</b>, with no second call to the AI. <b>Ask again</b> asks the AI once more.</li>
+        <li>Your recent questions are kept per library in this browser.</li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_01_ask_question.jpg" alt="In the Ask tab the user types a question about the clips in plain words." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">In the Ask tab the user types a question about the clips in plain words.</figcaption></figure>    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_03_answer_cited.jpg" alt="The answer comes from what IW indexed, with the moments (frames) it is based on." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The answer comes from what IW indexed, with the moments (frames) it is based on.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_04_ai_look_offer.jpg" alt="The index has no answer, so IW offers to let the AI look at the clip: only these 4 frames are sent, never the video." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The index has no answer, so IW offers to let the AI look at the clip: only these 4 frames are sent, never the video.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_05_ai_look_answer.jpg" alt="The answer, marked as seen by the AI, with the frames it looked at." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The answer, marked as seen by the AI, with the frames it looked at.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_06_saved_answer.jpg" alt="Asking the same question again brings back the saved answer at once, with no second call to the AI." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Asking the same question again brings back the saved answer at once, with no second call to the AI.</figcaption></figure>
+
+    <h2 id="askai">8. Ask AI on a clip: measure or analyse it by prompt</h2>
+    <p>On an edition home's <b>Clips</b> tab and in the Motion Edition's <b>My clips</b>, every clip card has <b>Ask AI</b> (<i>Ask the AI about this clip</i>). It puts the clip, as a chip with its name, in the prompt bar, so you do not type its name; a clip you have just imported is put there by itself. The chip's x takes it out. Type what you want, for example <i>impact speed and bounce of the dropped bottle</i>, and click <b>Go</b>: the AI assistant opens the right studio on that clip and sets it up for you, such as <a href="motionstudio.html#prompt">Motion Studio</a> to track points and measure distance, speed, angle and acceleration, or a <a href="clip_analysis.html">clip analysis</a> (motion, strain, cracks, blasts) with its report. It uses the clip's real-world size when one is saved. You watch each step in the <a href="showcase_edition.html#aipanel">AI panel</a> and can <b>Stop</b> it any time. (The Sports Edition has no Ask AI on a card: it picks the sport from your words.)</p>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_02_card_ask_ai.jpg" alt="Ask AI on the runner card puts the clip in the prompt bar; type the request (here the speed of the runner in km/h) and press Go." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Ask AI on the runner card puts the clip in the prompt bar; type the request (here the speed of the runner in km/h) and press Go.</figcaption></figure>
+    <ul>
+        <li><b>History.</b> Each request is a saved AI conversation, kept after IW restarts. On an edition home, the clock button next to the prompt bar lists <b>Recent AI conversations</b>; click one to reopen it in the AI panel, where you can edit the request or refine the result. Your next request goes on in the same conversation until you click <b>New conversation</b>.</li>
+        <li><b>In Showcase</b> a card has <b>Ask</b> instead (it opens the Ask tab on that clip). To measure there, choose the clip in the prompt bar on <b>Solutions</b> and pick <b>Measure with Motion Studio</b> from the menu next to <b>Build the solution</b>.</li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_03_measure_prompt.jpg" alt="With the runner clip chosen, the user says what to measure and picks Measure with Motion Studio from the menu beside Build the solution." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">With the runner clip chosen, the user says what to measure and picks Measure with Motion Studio from the menu beside Build the solution.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_04_ai_panel_steps.jpg" alt="The AI assistant panel shows each step live while the AI sets up Motion Studio; Stop ends it." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The AI assistant panel shows each step live while the AI sets up Motion Studio; Stop ends it.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_07_results_exercise.jpg" alt="Motion Studio's results for the jump-rope clip: the tracked point, the result cards and graphs in real units, with the AI's summary beside them." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Motion Studio's results for the jump-rope clip: the tracked point, the result cards and graphs in real units, with the AI's summary beside them.</figcaption></figure>
+
+    <h2 id="use">9. Using a clip</h2>
+    <ul>
+        <li><b>Build a solution</b> (Showcase): pick the clip in the prompt bar and say what to watch for; IW builds a dashboard, a sheet, a document and alerts on it. <a href="showcase_edition.html#build">More</a></li>
+        <li><b>Measure with Motion Studio</b>: from the menu next to Build the solution (Showcase), <b>Use this clip</b> on the Motion Edition home, or <b>Open</b> in Motion Studio's My clips. <a href="motionstudio.html">More</a></li>
+        <li><b>Clip analysis</b>: a frame-by-frame analysis of a high-speed clip (motion, strain, cracks, blasts) with views, 3D, Save video and a full report. <a href="clip_analysis.html">More</a></li>
+        <li><b>Use for a solution</b> (Showcase card): picks the clip for the next solution and goes to Solutions.</li>
+        <li><b>Knowledge Studio</b>: describe the clip moment by moment, add notes and calibration, and ask across clips, documents and tables together. <a href="knowledge_studio.html#describe">More</a></li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_03_01_prompt_clip_chip.jpg" alt="On Solutions the user says what to watch for; the clip chip shows which clip the solution uses." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">On Solutions the user says what to watch for; the clip chip shows which clip the solution uses.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_02_block_deformation.jpg" alt="The dashboard's clip analysis block: the Deformation view of the runner at the chosen frame, with speed, deformation speed, rotation and tracking readouts and graphs." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The dashboard's clip analysis block: the Deformation view of the runner at the chosen frame, with speed, deformation speed, rotation and tracking readouts and graphs.</figcaption></figure>
+
+    <h2 id="private">10. What stays on this PC</h2>
+    <p>Import, indexing, What IW found, real-world size by Ruler or Rectangle, and answers from the index all run on this PC; the clip never leaves it. Only three things use your AI plan, and each says so before it runs: <b>Auto measure</b> (one frame), <b>Name objects with AI</b> and <b>AI look</b> (up to 4 frames each). Writing an answer (<b>Answer written by</b>) sends the cited text of the index to your AI assistant, not the video or any frame; untick it to keep everything on this PC.</p>
+
+    <h2 id="videos">Videos</h2>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/RehReEX-Fw4" title="Showcase Edition tutorial" allowfullscreen style="max-width:100%;border:0;border-radius:10px"></iframe>
+    <p style="color:#8b95a5;font-size:13px">The Showcase Edition tutorial shows importing, asking and building on clips.</p>
+</div>
+</body>
+</html>

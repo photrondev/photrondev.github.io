@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation Edition - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-box-seam"></i> Simulation Edition</h1>
+    <p class="lede">Simulate a test, then measure its motion like real high-speed footage: Sim Studio builds and films the test, Motion Studio measures it against the known truth.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>For test and simulation engineers who want to try a high-speed test before the real shot: where to put the cameras, which frame rate and exposure,
+        how often the test passes, and whether the measurement finds the right answer. It has two studios, <a href="simstudio.html">Sim Studio</a> and
+        <a href="motionstudio.html">Motion Studio</a>; Sim Studio hands its simulated takes to Motion Studio, which measures them exactly as real footage.
+        The workflow editor, the catalog and the editor menus are never shown; closing a studio comes back home.</p>
+    <p>Licence: <b>Motion, Simulation &amp; 3D</b> (it also opens the Motion Edition). A full licence and the 90-day trial include it. Not free.
+        Its edition id is <code>dynamics</code>.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>This edition has no desktop shortcut of its own. Start it from the <b>InfiniWorkflow Editions</b> desktop shortcut (pick its tile), with
+        <code>INFINIWORKFLOW_SIMULATION_EDITION.bat</code> in the install folder, or with <code>app.py -edition dynamics</code>.</p>
+    <p>The edition opens on its home. <b>Settings</b> (bottom left) has Editions and licence, Check for updates, Packages, <b>Remote browser</b> and the User guide;
+        <b>Tutorial</b> (top) plays the edition's video; <b>Exit</b> (bottom right) asks first, then closes INFINIWORKFLOW. Started from the Editions shortcut, an
+        <b>Editions</b> button beside <b>Settings</b> goes back to the edition tiles.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <figure style="margin:10px 0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/klbRb0iLyqg" title="Simulation Edition tutorial" allowfullscreen style="max-width:100%;border:0;border-radius:10px"></iframe><figcaption style="color:#8b95a5;font-size:13px">Simulation Edition tutorial: a simulated test from the prompt to its measurement.</figcaption></figure>
+
+    <h3>Sim Studio templates</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/2DJ_JXJZOHw" title="Simulation templates: choose one or create one from a prompt" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Simulation templates: choose one or create one from a prompt</b>: a golf swing (4:08); also from the play button in the template panel</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Pr6jQqp-GqA" title="Simulation templates: the airbag all the way" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Simulation templates: the airbag all the way</b>: the same with an airbag, from the prompt to Motion Studio (3:58)</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/y0pnjYwMw5Q" title="Motion Studio tour" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Motion Studio tour</b>: the full tour of Motion Studio, where the simulated takes are measured</figcaption></figure>
+    </div>
+
+    <h2 id="home">4. The home</h2>
+    <p>The prompt bar asks <i>Describe the test, or pick a clip to recreate. e.g. a steel ball rolling down a 20 degree ramp</i>. Unlike the other editions,
+        <b>Create in Sim Studio</b> opens Sim Studio on the request: Sim Studio's own <i>Create a template from a prompt</i> turns it into a template
+        (with a clip chosen with <b>Ask AI</b> in Clips, its motion is recreated). The tiles:</p>
+    <table>
+        <tr><th>Tile</th><th>What it does</th><th>Guide</th></tr>
+        <tr><td><i class="bi bi-box-seam"></i> <b>Sim Studio</b></td><td>Build or open a simulated test: crash sled, airbag, fuel spray, engine, battery and more.</td><td><a href="simstudio.html">Sim Studio (manual)</a></td></tr>
+        <tr><td><i class="bi bi-bullseye"></i> <b>Motion Studio</b></td><td>Track points and measure distance, speed, angle and acceleration on a clip or a simulated take.</td><td><a href="motionstudio.html">Motion Studio guide</a></td></tr>
+    </table>
+    <ul>
+        <li><b>Clips</b>: the clip library shared with Knowledge Studio and Showcase: import, thumbnails, play, tags. Right after an import IW asks for the clip's
+            <a href="showcase_edition.html#size">real-world size</a> (<b>Auto measure</b>, <b>Ruler</b>, <b>Rectangle on the floor or a surface</b>, <b>Later</b> or <b>Pixels are fine</b>).
+            Each card has <b>Ask AI</b>: the clip's name goes on the prompt bar, so the request works on exactly that clip. See <a href="knowledge_studio.html#myclips">My clips</a>.</li>
+        <li><b>Ask</b>: questions about the clips in plain words, about one clip or <b>All clips</b>; each answer cites the frames it comes from. See <a href="knowledge_studio.html#ask">Ask</a>.</li>
+    </ul>
+
+    <h2 id="use">5. Step by step: a simulated test, measured</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/simulation_edition_01_home.jpg" alt="The Simulation home: Sim Studio and Motion Studio; Sim hands its simulated takes to Motion." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Simulation home: Sim Studio and Motion Studio; Sim hands its simulated takes to Motion.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/simulation_edition_02_templates.jpg" alt="Sim Studio, Pick a template: 35 ready-made tests, each with a picture, its physics and a known answer badge; or write one from a prompt on the right." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Sim Studio, Pick a template: 35 ready-made tests, each with a picture, its physics and a known answer badge; or write one from a prompt on the right.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/simulation_edition_03_simulated.jpg" alt="The Drop &amp; packaging test simulated: the box in the 3D view, the steps (Setup in 3D, Simulate, Play in 3D, Quick render, Full render, Open in Motion Studio) and the Results." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Drop &amp; packaging test simulated: the box in the 3D view, the steps (Setup in 3D, Simulate, Play in 3D, Quick render, Full render, Open in Motion Studio) and the Results.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/simulation_edition_04_motion_results.jpg" alt="Open in Motion Studio: the simulated take opens in Drop &amp; Impact Studio with its points placed; after Track, Results gives impact speed, rebound, contact time and g from the fall, each with its uncertainty." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Open in Motion Studio: the simulated take opens in Drop &amp; Impact Studio with its points placed; after Track, Results gives impact speed, rebound, contact time and g from the fall, each with its uncertainty.</figcaption></figure>
+    <ol>
+        <li>Type the test in the prompt bar and press <b>Create in Sim Studio</b>, or open the <b>Sim Studio</b> tile and choose <i>From a template</i>.</li>
+        <li>Fill in the template's form, press <i>Run known answer</i> to check the template against its sealed case, then <i>Create simulation</i>.</li>
+        <li>Go through Sim Studio's steps (<i>Simulate</i>, <i>Play in 3D</i>, <i>Quick render</i>, <i>Full render</i>) and press <i>Open in Motion Studio</i>: the take opens in the
+            Motion Studio application made for the template, with the points placed.</li>
+        <li>Track in Motion Studio; its <a href="motionstudio.html#vs-sim">vs simulation</a> card sets every measured result beside the simulation's exact value.</li>
+        <li>Optional: run <i>Trials</i> (how often it passes), compare with real check shots (<i>Fit sim to shots</i>) and earn autonomy levels.</li>
+    </ol>
+    <p>Every step, setting and template: <a href="simstudio.html">Sim Studio in the manual</a> and the <a href="motionstudio.html#sim-templates">Sim Studio templates in Motion Studio</a>.</p>
+    <p>While the AI works, the <b>AI assistant</b> panel (bottom right) shows your request, each IW tool it calls and its answer; <b>Stop</b> ends the work at once.
+        The clock button beside <b>Go</b> lists <b>Recent AI conversations</b> (also after a restart); a finished panel ends with a <b>Refine</b> box that goes on in the same conversation.</p>
+
+<h2 id="details">7. Details</h2>
+    <p>A home screen with Sim Studio and Motion Studio; Sim hands its simulated takes to Motion. The editor is never shown. Sports Coach Pro and INFINICAM Studio are
+        not part of this edition, and the <code>-studio</code>, <code>-coach</code>, <code>-infinicam</code> and <code>-mcp</code> start options are refused.
+        The Crash &amp; Safety and Impact &amp; Ballistics Editions build on this edition and keep only their own Sim Studio templates and Motion Studio applications
+        (<a href="crash_edition.html">Crash &amp; Safety</a>, <a href="impact_edition.html">Impact &amp; Ballistics</a>).</p>
+
+</div>
+</body>
+</html>

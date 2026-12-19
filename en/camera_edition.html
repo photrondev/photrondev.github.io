@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Edition - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-camera"></i> Camera Edition</h1>
+    <p class="lede">The free edition for cameras: Photron Camera Control for FASTCAM cameras, INFINICAM Studio for INFINICAM cameras and the
+        Streaming Camera Studio for webcams and GenTL machine-vision cameras, on one home with the workflow editor and every node.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#fastcam">FASTCAM</a><a href="#infinicam">INFINICAM</a><a href="#streamcam">Streaming cameras</a><a href="#details">More</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>For FASTCAM and INFINICAM users, labs and universities: find, set up, view, record and download Photron cameras, then use the takes in a workflow
+        with every node. <b>Free: no licence needed.</b> Without a licence, INFINIWORKFLOW is the full version for 90 days from the first start on the PC
+        (a free trial); after that it runs as the free Camera Edition, with no time limit. It replaces the earlier INFINICAM Edition and Photron Camera Control Edition.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <ul>
+        <li>The <b>Camera Edition</b> desktop / Start menu shortcut (it runs <code>INFINIWORKFLOW_CAMERA_EDITION.bat</code>), or <code>app.py -edition camera</code>,
+            or the Camera tile in the <b>InfiniWorkflow Editions</b> picker.</li>
+        <li>The earlier launchers still work: <code>-edition fastcam</code> opens the Camera Edition on Photron Camera Control, <code>-edition infinicam</code> on INFINICAM Studio;
+            their <b>Home</b> button goes to the Camera Edition's home.</li>
+        <li><code>app.py -fastcam</code> and <code>app.py -infinicam</code> (<code>INFINIWORKFLOW_INFINICAM_STUDIO.bat</code>) open one studio alone, in whatever edition your licence gives.</li>
+    </ul>
+    <p>The window is titled <i>INFINIWORKFLOW - Camera Edition</i>.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <p><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Fx9ofsmiVOc" title="INFINICAM Studio" allowfullscreen></iframe><br>
+        The INFINICAM Studio tutorial, with several cameras at once (the home's <b>Tutorial</b> button and the studio's own play it).</p>
+    <p><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/WsWuoOd-kd4" title="Photron Camera Control" allowfullscreen></iframe><br>
+        The Photron Camera Control tutorial (the studio's <b>Tutorial</b> button plays it).</p>
+
+    <h2 id="home">4. The home</h2>
+    <p>The edition opens on its home, a page of tiles:</p>
+    <ul>
+        <li><b>Photron Camera Control</b>: FASTCAM cameras, one or a grid of many: live view, settings, Rec ready and Trigger, the camera's memory and downloads.</li>
+        <li><b>INFINICAM Studio</b>: INFINICAM UC1 (USB) and GB2 (GigE) cameras: a set-up wizard, live view, every setting, presets, recording and playback, up to four cameras.</li>
+        <li><b>Streaming Camera Studio</b>: webcams and GenTL cameras (CoaXPress, GigE Vision, USB3 Vision): live view, settings, recording every frame in 8 or 16 bits, playback, up to four cameras.</li>
+        <li><b>Workflow editor</b>: the editor with every node; the <b>Home</b> button in its toolbar comes back here.</li>
+    </ul>
+    <p>Each studio's <b>Home</b> button comes back to this page. The top row has <b>Settings</b> (Editions and licence, Check for updates, Packages, Remote browser, User guide),
+        <b>User guide</b> (this page), <b>Tutorial</b>, the language (<b>EN | 日本語</b>) and <b>Exit</b>. Without a camera, every studio shows a <b>Demo camera</b>.
+        Left out: the AI, Performance, Studios and Analytics menus, and Motion Studio.</p>
+
+    <h2 id="fastcam">5. FASTCAM: Photron Camera Control</h2>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_01_no_camera.jpg" alt="Photron Camera Control with no camera connected: Search again, Find by IP, or the Demo camera." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Photron Camera Control with no camera connected: Search again, Find by IP, or the Demo camera.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_02_demo_live.jpg" alt="Demo camera: a simulated FASTCAM Nova S16 live, with frame rate, shutter, bit depth and trigger mode on the right and Rec ready, Trigger, Memory and Save to IW below." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Demo camera: a simulated FASTCAM Nova S16 live, with frame rate, shutter, bit depth and trigger mode on the right and Rec ready, Trigger, Memory and Save to IW below.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_03_recorded_memory.jpg" alt="Rec ready, then Trigger: the take is in the camera's memory (MEMORY); Save to IW downloads it." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Rec ready, then Trigger: the take is in the camera's memory (MEMORY); Save to IW downloads it.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_04_memory_takes.jpg" alt="Memory &amp; takes: play back the camera's memory, pick the range and format, Download; the take is listed under Takes with Play and Open in a workflow." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Memory &amp; takes: play back the camera's memory, pick the range and format, Download; the take is listed under Takes with Play and Open in a workflow.</figcaption></figure>
+    <p>Every step is in the <a href="fastcam_guide.html">Photron Camera Control guide</a>. In short:</p>
+    <ol>
+        <li><a href="fastcam_guide.html#connect">Connect</a> a camera (close PFV4 first: a camera opens in one program at a time), or use the <a href="fastcam_guide.html#demo">Demo camera</a>.</li>
+        <li><a href="fastcam_guide.html#setup">Set it up</a>: frame rate, shutter, resolution, trigger mode.</li>
+        <li><a href="fastcam_guide.html#record">Record</a>: <b>Rec ready</b>, then <b>Trigger</b>.</li>
+        <li><a href="fastcam_guide.html#memory">Download</a> the take from the camera's memory (<a href="fastcam_guide.html#files">the files</a>).</li>
+        <li>Several cameras: <b>Grid</b> (<a href="fastcam_guide.html#grid">Several cameras</a>).</li>
+        <li><b>Open as workflow</b> to use the camera in the editor.</li>
+    </ol>
+
+    <h2 id="infinicam">6. INFINICAM: INFINICAM Studio</h2>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_01_studio_demo_camera.jpg" alt="INFINICAM Studio with no camera connected: the Demo camera's live view at 1000 fps, with frame rate, resolution and recording settings on the right." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">INFINICAM Studio with no camera connected: the Demo camera's live view at 1000 fps, with frame rate, resolution and recording settings on the right.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_02_recording.jpg" alt="Record: every frame is held in memory while the status line counts frames, seconds and memory used; Stop writes the take to disk." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Record: every frame is held in memory while the status line counts frames, seconds and memory used; Stop writes the take to disk.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_03_player.jpg" alt="The saved take plays back in the player: recorded at 1000 fps and shown at 30 fps (33x slower), frame by frame." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The saved take plays back in the player: recorded at 1000 fps and shown at 30 fps (33x slower), frame by frame.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_04_open_as_workflow.jpg" alt="Open as workflow: the camera becomes an INFINICAM node in the workflow editor, wired to a viewer, with an Infinicam Save Movie node." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Open as workflow: the camera becomes an INFINICAM node in the workflow editor, wired to a viewer, with an Infinicam Save Movie node.</figcaption></figure>
+    <p>Every step is in the <a href="infinicam.html">INFINICAM guide</a>. In short:</p>
+    <ol>
+        <li>Connect the camera and follow the set-up wizard (<a href="infinicam.html#Connect">Connecting</a>, <a href="infinicam.html#Wizard">the wizard</a>);
+            no camera: <a href="infinicam.html#Demo">the Demo camera</a>.</li>
+        <li>Watch the <a href="infinicam.html#Live">live view</a> and change the <a href="infinicam.html#Settings">camera settings</a>; keep them as
+            <a href="infinicam.html#Presets">presets</a>.</li>
+        <li>Record and play back your <a href="infinicam.html#Takes">takes</a> in the <a href="infinicam.html#Player">player</a>.</li>
+        <li>Up to 4 cameras at once: <b>+ Add camera</b> (<a href="infinicam.html#Multi">Several cameras at once</a>).</li>
+        <li><b>Open as workflow</b> to use the camera in the editor (<a href="infinicam.html#Workflow">Using the camera in a workflow</a>).</li>
+        <li>Problems: <a href="infinicam.html#Troubleshooting">Troubleshooting</a>.</li>
+    </ol>
+
+    <h2 id="streamcam">7. Webcams and GenTL cameras: Streaming Camera Studio</h2>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_04_camera_home.jpg" alt="The Camera Edition home: Photron Camera Control, INFINICAM Studio, Streaming Camera Studio and the Workflow editor." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Camera Edition home: Photron Camera Control, INFINICAM Studio, Streaming Camera Studio and the Workflow editor.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_01_cameras.jpg" alt="Streaming Camera Studio with three cameras at once: the Demo camera, a GenTL camera and a webcam, with the settings and takes on the right." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Streaming Camera Studio with three cameras at once: the Demo camera, a GenTL camera and a webcam, with the settings and takes on the right.</figcaption></figure>
+    <p>Every step is in the <a href="streamcam_guide.html">Streaming Camera Studio guide</a>. In short:</p>
+    <ol>
+        <li>Pick a camera in the <b>Cameras</b> list (<a href="streamcam_guide.html#cameras">webcams, GenTL cameras</a>); no camera: <a href="streamcam_guide.html#demo">the Demo camera</a>.</li>
+        <li><a href="streamcam_guide.html#setup">Set it up</a>: resolution, frame rate, format, exposure, gain (GenTL: region, pixel format, trigger).</li>
+        <li><a href="streamcam_guide.html#record">Record</a> in 8 bits (MJPG .avi) or 16 bits lossless (.iwraw), then <a href="streamcam_guide.html#takes">play the takes</a>.</li>
+        <li>Up to 4 cameras at once: <b>+ Add camera</b> (<a href="streamcam_guide.html#multi">Several cameras</a>).</li>
+        <li><b>Open as workflow</b> to use the cameras in the editor.</li>
+    </ol>
+
+    <h2 id="details">8. More</h2>
+    <ul>
+        <li><a href="fastcam_guide.html">Photron Camera Control guide</a> and <a href="fastcam_guide.html#FASTCAM_Studio">Photron Camera Control (FASTCAM)</a> in the manual.</li>
+        <li><a href="infinicam.html">INFINICAM guide</a>, <a href="infinicam_quickstart.html#INFINICAM_Setup">INFINICAM Quick Start Guide</a> and <a href="infinicam.html#INFINICAM_Studio">INFINICAM Studio</a> in the manual.</li>
+        <li><a href="streamcam_guide.html">Streaming Camera Studio guide</a> and <a href="streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio</a> in the manual.</li>
+        <li><a href="editions_guide.html#Editions">All editions</a> in the manual.</li>
+    </ul>
+
+</div>
+</body>
+</html>

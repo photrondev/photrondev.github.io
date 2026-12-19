@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
+    <meta charset="utf-8">
+    <meta name="iw-source-sha256" content="8e27947b2b7b8fb778ad96dc9bd34506c988322c402213705545cdebb921d5e7">
+    <meta name="iw-source-sections" content="(top)=575b112b94,GettingStarted=a44ce24af8,EditionGuides=40a2b9ec23,HowItWorks=369863ebe8,Introduction=5f03d4ffef,EditorSection=be5c59fce7,hub=0951af4158,CamerasSection=c99c1a3375,DataSection=7e0e3e1ad7,PerformanceSection=60a9fe4864,StudiosSection=6392baec33,InstallSection=fe8ebfd07b,FeaturePackages=bca366a15b,EditionsSection=0318839797">
+    <title>INFINIWORKFLOW マニュアル</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
+
+    <link rel="stylesheet" href="../manual_page.css">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- Main Style Sheet for Webpage -->
+    <link rel="stylesheet" href="../manual.css">
+    <link rel="stylesheet" href="../manual_theme.css">
+<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+
+        <!-- TRANSLATION  -->
+
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
+                <ul class="nav navbar-nav">
+
+                    <li class="dropdown menu-start">
+                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#GettingStarted">使い始める</a></li>
+                            <li><a href="../en/editions_guide.html#Editions">エディションとライセンス</a></li>
+                            <li><a href="../en/editions_guide.html#Edition_Home">エディションホーム</a></li>
+                            <li><a href="../en/editions_guide.html#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="../en/install.html#Installation">インストール</a>
+                                <ul class="dropdown-menu">
+                                    <li class=""><a href="../en/install.html#SystemRequirements">システム要件</a></li>
+                                    <li class=""><a href="../en/install.html#DownloadablePackages">IW の入手先</a></li>
+                                    <li class=""><a href="../en/install.html#InstallationSteps">インストール手順</a></li>
+                                    <li class=""><a href="../en/install.html#FirewallAccess">ファイアウォールの許可</a></li>
+                                    <li class=""><a href="../en/install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
+                                    <li class=""><a href="../en/install.html#AutoRestartService">自動再起動サービス</a></li>
+                                    <li class=""><a href="../en/install.html#InstallPatches">パッチのインストール</a></li>
+                                    <li class=""><a href="../en/install.html#InstallPackages">パッケージのインストール</a></li>
+                                    <li class=""><a href="../en/install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
+                                    <li class=""><a href="../en/install.html#UserAuthentication">ユーザー認証</a></li>
+                                    <li class=""><a href="../en/install.html#Args">コマンドライン引数</a></li>
+                                    <li class=""><a href="../en/install.html#EnvVars">環境変数</a></li>
+                                    <li class=""><a href="../en/install.html#KnownIssues">既知の問題</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editions">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/editions_guide.html#Editions">すべてのエディション</a></li>
+                            <li class="dropdown-header">まずはここから</li>
+                            <li><a href="../en/showcase_edition.html">Showcase</a></li>
+                            <li class="dropdown-header">AI・ビジョン</li>
+                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
+                            <li><a href="../en/cad_edition.html">CAD</a></li>
+                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
+                            <li><a href="../en/motion_edition.html">Motion</a></li>
+                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
+                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
+                            <li><a href="../en/volumetric.html">Volumetric</a></li>
+                            <li class="dropdown-header">製造</li>
+                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
+                            <li class="dropdown-header">材料・安全・航空宇宙</li>
+                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
+                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
+                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
+                            <li class="dropdown-header">流体・熱・エネルギー</li>
+                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
+                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
+                            <li class="dropdown-header">物理科学</li>
+                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
+                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
+                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
+                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
+                            <li class="dropdown-header">ライフサイエンス</li>
+                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
+                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
+                            <li class="dropdown-header">その他</li>
+                            <li><a href="../en/sports_edition.html">Sports</a></li>
+                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
+                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
+                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
+                            <li class="dropdown-header">無料のカメラ向けエディション</li>
+                            <li><a href="../en/camera_edition.html">Camera（FASTCAM + INFINICAM）</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ai">
+                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/editions_guide.html#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
+                            <li><a href="../en/editions_guide.html#AI_Panel">AI アシスタントパネル</a></li>
+                            <li><a href="../en/editions_guide.html#AI_Stop">停止</a></li>
+                            <li><a href="../en/showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
+                            <li><a href="../en/editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
+                            <li><a href="../en/showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="../en/genai.html">生成 AI</a></li>
+                            <li><a href="../en/mcp.html">MCP：AI エージェントが IW を操作</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-clips">
+                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/clips.html"><b>クリップガイド</b></a></li>
+                            <li><a href="../en/clips.html#import">クリップの取り込み</a></li>
+                            <li><a href="../en/clips.html#index">インデックス作成</a></li>
+                            <li><a href="../en/clips.html#found">IW が見つけたもの</a></li>
+                            <li><a href="../en/clips.html#size">実寸</a></li>
+                            <li><a href="../en/clips.html#tags">タグと AI による物体の命名</a></li>
+                            <li><a href="../en/clips.html#ask">クリップについて質問する</a></li>
+                            <li><a href="../en/clips.html#askai">クリップについて AI に質問</a></li>
+                            <li><a href="../en/clips.html#use">クリップを使う</a></li>
+                            <li class="divider"></li>
+                            <li><a href="../en/motionstudio.html">動きの計測（Motion Studio）</a></li>
+                            <li><a href="../en/clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-dash">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
+                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
+                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
+                            <li><a href="../en/clip_analysis.html#report">解析レポート</a></li>
+                            <li><a href="../en/gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ml">
+                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/motionstudio.html">Motion Studio</a></li>
+                            <li><a href="../en/simstudio.html">Sim Studio</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
+                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
+                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
+                            <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
+                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
+                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
+                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
+                            <li><a href="../en/clip_analysis.html">ハイスピードクリップ解析</a></li>
+                            <li><a href="#SportsCoachPro">Sports Coach Pro</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-cam">
+                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
+                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
+                                    <li><a href="../en/infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
+                                    <li><a href="../en/cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
+                                    <li><a href="../en/cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editor">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ユーザーインターフェース</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#hub">Hub</a></li>
+                                    <li><a href="../en/app_menu.html#Menu">アプリメニュー</a></li>
+                                    <li><a href="../en/toolbox.html#Catalog">ツールボックス</a></li>
+                                    <li><a href="../en/toolbox.html#Layouts">レイアウト</a></li>
+                                    <li><a href="../en/parameter_editor.html#Editor">パラメーターエディター</a></li>
+                                    <li><a href="../en/browser.html#ImportExport">ブラウザー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ワークフロー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/flowgraph.html#Flowgraph">フローグラフ</a></li>
+
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../en/toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
+                                            <li><a href="../en/flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../en/flowgraph.html#NodeMenu">ノード</a></li>
+                                            <li><a href="../en/flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
+                                            <li><a href="../en/flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
+                                            <li><a href="../en/flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
+                                            <li><a href="../en/flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
+                                            <li><a href="../en/flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ネットワーク</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
+                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
+                                    <li><a href="../en/gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
+                                    <li><a href="../en/network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
+                                    <li><a href="../en/network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
+                                    <li><a href="../en/network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ビューアー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/viewer.html#Viewer">画像ビューアー</a></li>
+                                    <li><a href="../en/viewer.html#LiveTiles">ライブタイル</a></li>
+                                    <li><a href="../en/viewer.html#orbit">オービットカメラ（3D）</a></li>
+                                    <li><a href="../en/viewer.html#ProjectResolution">プロジェクト解像度</a></li>
+                                    <li><a href="../en/path_editor.html#PathEditor">パスエディター</a></li>
+                                    <li><a href="../en/viewer.html#DataFrame">データフレーム</a></li>
+                                    <li><a href="../en/viewer.html#NumpyArrays">NumPy 配列</a></li>
+                                    <li><a href="../en/viewer.html#Tensors">テンソル</a></li>
+                                    <li><a href="../en/utilities.html#Audio">オーディオ</a></li>
+                                    <li><a href="../en/viewer.html#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">AI と機械学習</a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/aistudio.html">AI ラベリングスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
+                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                                    <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">データサイエンス</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/viewer.html#DataFrame">データフレーム</a></li>
+                            <li><a href="../en/data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
+                            <li><a href="../en/data_science.html#PlotsSection">プロット</a></li>
+                            <li><a href="../en/viewer.html#NumpyArrays">NumPy 配列</a></li>
+                            <li><a href="../en/data_science.html#MLSection">scikit-learn による機械学習</a></li>
+                            <li><a href="../en/data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
+                            <li><a href="../en/data_science.html#Shadertoy">Shadertoy</a></li>
+                            <li><a href="../en/browser.html#Hyperparameters">ハイパーパラメーター</a></li>
+                            <li><a href="../en/browser.html#GridSearch">グリッドサーチ</a></li>
+                        </ul>
+                    </li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">ディープラーニング</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/viewer.html#Tensors">テンソル</a></li>
+                            <li><a href="../en/browser.html#PyTorchTutorial">PyTorch ディープラーニング</a></li>
+                            <li><a href="../en/browser.html#DeepLearningWizard">ディープラーニングウィザード</a></li>
+                            <li><a href="../en/browser.html#CreateMacro">モデルマクロの作成</a></li>
+                            <li><a href="../en/browser.html#YOLOX">YOLOX</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/genai.html">生成 AI</a></li>
+                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
+                                    <li><a href="../en/mcp.html">MCP サーバー</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/codegen.html">コード生成と GUI デザイナー</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-tools">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+
+                            <!-- START OF AUTO GENERATED TOC  -->
+<li><a href="../en/tools.html#Actions">アクション</a></li>
+<li><a href="../en/tools.html#Agents">エージェント</a></li>
+<li><a href="../en/tools.html#AI">AI</a></li>
+<li><a href="../en/tools.html#Audio">オーディオ</a></li>
+<li><a href="../en/tools.html#Color">カラー</a></li>
+<li><a href="../en/tools.html#Composite">合成</a></li>
+<li><a href="../en/tools.html#Database">データベース</a></li>
+<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
+<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
+<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
+<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
+<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
+<li><a href="../en/tools.html#Inputs">入力</a></li>
+<li><a href="../en/tools.html#Live">ライブ</a></li>
+<li><a href="../en/tools.html#Logic">ロジック</a></li>
+<li><a href="../en/tools.html#Math">数学</a></li>
+<li><a href="../en/tools.html#Matrix">行列</a></li>
+<li><a href="../en/tools.html#ML">ML</a></li>
+<li><a href="../en/tools.html#Outputs">出力</a></li>
+<li><a href="../en/tools.html#Photron">Photron</a></li>
+<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
+<li><a href="../en/tools.html#Plot">プロット</a></li>
+<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
+<li><a href="../en/tools.html#Recall">Recall</a></li>
+<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
+<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
+<li><a href="../en/tools.html#Statistics">統計</a></li>
+<li><a href="../en/tools.html#String">文字列</a></li>
+<li><a href="../en/tools.html#Thermal">サーマル</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Transform">変換</a></li>
+<li><a href="../en/tools.html#Triggers">トリガー</a></li>
+<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
+<li><a href="../en/tools.html#Verticals">業種別</a></li>
+<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
+
+                            <!-- END OF AUTO GENERATED TOC -->
+                            <li class="tools-manual-entry"><a href="../en/cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
+                            <li class="tools-manual-entry"><a href="../en/plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
+                            <li class="tools-manual-entry"><a href="../en/utilities.html#CreatingTriggers">トリガーの作成</a></li>
+                            <li class="tools-manual-entry"><a href="../en/utilities.html#LoopTriggers">ループトリガー</a></li>
+                            <li class="tools-manual-entry"><a href="../en/utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
+
+
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-sdk">
+                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
+                        <ul class="dropdown-menu" style="left: auto; right: 0;">
+                            <li><a href="../en/plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li><a href="../en/plugin_sdk.html#JsonSchema">JSON スキーマ</a></li>
+                            <li><a href="../en/plugin_sdk.html#PythonSDK">Python SDK</a></li>
+                            <li><a href="../en/plugin_sdk.html#CppSDK">C++ SDK</a></li>
+                            <li><a href="../en/plugin_sdk.html#ShaderSDK">シェーダー SDK</a></li>
+                            <li><a href="../en/plugin_sdk.html#AutomatedTesting">自動テスト</a></li>
+                            <li><a href="../en/app_sdk.html">アプリ SDK（iw_app）</a></li>
+                            <li><a href="../en/mcp.html">MCP / AI エージェント</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
+                        <form role="search" onsubmit="return false;" style="margin: 0;">
+                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
+                        </form>
+                    </li>
+                    <li class="nav-lang-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
+                        <span id="iw-doc-lang"></span>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <h2 id="GettingStarted" style="margin-top: 0;">INFINIWORKFLOW</h2>
+    <p class="iw-lede">やりたいことを普段の言葉で伝えるだけで、IW がそれを構築します。アラート付きのライブダッシュボード、物の動きの計測、ハイスピードクリップの解析とそのレポート、生産ラインのチェックなどです。用途に合った<b>エディション</b>を選び、<b><a href="../en/clips.html">クリップ</a></b>を取り込んで、<b>質問</b>するだけです。どの結果も中身は本物の IW ワークフローであり、フル機能の<a href="#Introduction">ワークフローエディター</a>で開くことができます。</p>
+    <h2 id="EditionGuides" style="margin-top: 14px;">エディションを選ぶ</h2>
+    <p>エディションをクリックすると、その手順ガイドが開きます。<i class="bi bi-youtube" style="color:#ff4e45"></i> をクリックすると動画を再生します。</p>
+    <div class="iw-tiles">
+        <a class="iw-tile" href="../en/showcase_edition.html" title="自分の映像を答えに変えます。1つのクリップライブラリと 1つのプロンプトから、ダッシュボード、シート、ドキュメント、アラートを作成します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/RehReEX-Fw4/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-stars"></i></span><span class="iw-tile-name">Showcase</span><span class="iw-tile-vid" data-v="https://youtu.be/RehReEX-Fw4" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/factory_automation_edition.html" title="部品の検査、機械の計測、ラインのシミュレーション：合否判定、異常、SPC、ロボット、コンベア、溶接。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/bU3yEZFp6W4/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-gear-wide-connected"></i></span><span class="iw-tile-name">Factory Automation</span><span class="iw-tile-vid" data-v="https://youtu.be/bU3yEZFp6W4" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/motion_edition.html" title="ハイスピード映像で動きを計測します。アプリケーションを選ぶか、計測したい内容を指示します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/RWg5fgy1roI/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-bullseye"></i></span><span class="iw-tile-name">Motion</span><span class="iw-tile-vid" data-v="https://youtu.be/RWg5fgy1roI" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/simulation_edition.html" title="試験をシミュレーションし、その動きを実際のハイスピード映像と同じように計測します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/simulation_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/klbRb0iLyqg/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-box-seam"></i></span><span class="iw-tile-name">Simulation</span><span class="iw-tile-vid" data-v="https://youtu.be/klbRb0iLyqg" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/ai_studio_edition.html" title="映像にラベルを付け、検出モデルまたはセグメンテーションモデルを学習させて実行します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/heiJ9RfPdIQ/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-bookmark"></i></span><span class="iw-tile-name">AI Studio</span><span class="iw-tile-vid" data-v="https://youtu.be/heiJ9RfPdIQ" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/cad_edition.html" title="CAD モデルから合成レンダリング画像とマスクを生成し、さらに学習済みモデルとその推論ノードを作成します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/HC8bk04cSx4/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-box"></i></span><span class="iw-tile-name">CAD</span><span class="iw-tile-vid" data-v="https://youtu.be/HC8bk04cSx4" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/digital_twin_edition.html" title="シーン、部品、プラントを 3D で取り込み、ライブで更新し続けます。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/1mpteauaJTM/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-badge-3d"></i></span><span class="iw-tile-name">Digital Twin</span><span class="iw-tile-vid" data-v="https://youtu.be/1mpteauaJTM" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/volumetric.html" title="マルチカメラリグをピクセル単位でキャリブレーションし、部品の動き、たわみ、振動を 3D で確認します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_thumb.jpg" data-yt="https://i.ytimg.com/vi/6ulRG8z0J2Q/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-boxes"></i></span><span class="iw-tile-name">Volumetric</span><span class="iw-tile-vid" data-v="https://youtu.be/6ulRG8z0J2Q" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/materials_edition.html" title="ハイスピード映像からひずみ、応力、振動、衝撃を求めます。すべての結果を真値と照合して検証しています。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/materials_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/YfWk7ieibps/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-bricks"></i></span><span class="iw-tile-name">材料・応力</span><span class="iw-tile-vid" data-v="https://youtu.be/YfWk7ieibps" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/crash_edition.html" title="ハイスピード映像による衝突試験とエアバッグの解析に加え、シミュレーション試験を真値と照合して検証します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/4YWElBJUI_4/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-car-front-fill"></i></span><span class="iw-tile-name">Crash &amp; Safety</span><span class="iw-tile-vid" data-v="https://youtu.be/4YWElBJUI_4" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/impact_edition.html" title="ハイスピード映像による飛翔体、爆発、落下、き裂の解析に加え、シミュレーション試験を真値と照合して検証します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/impact_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/zQSVoygxhnY/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-asterisk"></i></span><span class="iw-tile-name">Impact &amp; Ballistics</span><span class="iw-tile-vid" data-v="https://youtu.be/zQSVoygxhnY" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/flow_edition.html" title="ハイスピード映像から速度場、噴霧、火炎、気泡を計測します。すべての数値に不確かさを付け、真値と照合して検証しています。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/flow_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/JQN615YtT88/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-wind"></i></span><span class="iw-tile-name">流体・噴霧・燃焼</span><span class="iw-tile-vid" data-v="https://youtu.be/JQN615YtT88" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/thermal_edition.html" title="カメラから温度、熱流束、沸騰危機を計測します。すべての結果を真値と照合して検証しています。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/thermal_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/3hP1NznYqH4/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-thermometer-sun"></i></span><span class="iw-tile-name">Thermal</span><span class="iw-tile-vid" data-v="https://youtu.be/3hP1NznYqH4" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/tomography_edition.html" title="GPU でボリュームの内部を観察します：脳の MRI と CT、再構成、流れ、火炎、工業部品。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/tomography_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/k5ooNhmKyRs/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-layers"></i></span><span class="iw-tile-name">Tomography</span><span class="iw-tile-vid" data-v="https://youtu.be/k5ooNhmKyRs" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/plasma_edition.html" title="プラズマのモードを読み取り、複数のハイスピードカメラからプラズマの断面を再構成します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/CJPW_xacX88/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-lightning"></i></span><span class="iw-tile-name">Plasma</span><span class="iw-tile-vid" data-v="https://youtu.be/CJPW_xacX88" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/infinimath_edition.html" title="GPU 上の日常的な技術計算：配列、線形代数、スペクトル、フィルター、フィッティング、常微分方程式（ODE）を、ハイスピードクリップや計測結果に直接適用します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/infinimath_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/ZLoFQ3wL2EA/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-calculator"></i></span><span class="iw-tile-name">InfiniMath</span><span class="iw-tile-vid" data-v="https://youtu.be/ZLoFQ3wL2EA" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/astronomy_edition.html" title="ハイスピードカメラで天体と重力を捉えます。すべての結果を真値と照合して検証しています。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/astronomy_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/bTs5cZrRI-E/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-moon-stars"></i></span><span class="iw-tile-name">天文・一般相対論</span><span class="iw-tile-vid" data-v="https://youtu.be/bTs5cZrRI-E" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/biological_sciences_edition.html" title="顕微鏡やハイスピードカメラで細胞、ニューロン、繊毛、血流、動物を解析します。すべての結果を真値と照合して検証しています。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/fa2Z7Ndbw08/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-virus"></i></span><span class="iw-tile-name">生物科学</span><span class="iw-tile-vid" data-v="https://youtu.be/fa2Z7Ndbw08" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/cardiac_edition.html" title="ハイスピードカメラで心臓組織の電気的興奮波、リズム、拍動を解析します。すべての結果を真値と照合して検証しています。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/cardiac_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/bBAgqMjLof8/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-heart-pulse"></i></span><span class="iw-tile-name">心臓・興奮性組織</span><span class="iw-tile-vid" data-v="https://youtu.be/bBAgqMjLof8" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/sports_edition.html" title="競技とカメラを選ぶと、その分析が全画面で開きます。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/sports_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/ZjKjAS6sWJY/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-trophy"></i></span><span class="iw-tile-name">Sports</span><span class="iw-tile-vid" data-v="https://youtu.be/ZjKjAS6sWJY" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/road_edition.html" title="走行をシミュレーションし、路面のひび割れやポットホールを見つけて、その深さを計測します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/road_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/6h_xfx5MpHg/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-cone-striped"></i></span><span class="iw-tile-name">Road Inspection</span><span class="iw-tile-vid" data-v="https://youtu.be/6h_xfx5MpHg" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/broadcast_edition.html" title="ライブストリームを何本でも扱い、AI ディレクターまたは手動で番組をスイッチングし、すべてを記録します。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/F4zqx2S4BLI/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-camera-reels"></i></span><span class="iw-tile-name">Broadcast</span><span class="iw-tile-vid" data-v="https://youtu.be/F4zqx2S4BLI" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/education_edition.html" title="ハイスピード映像で学ぶ物理と、高速現象の撮影・計測コース。無料です。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/education_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/_9PilkjDNY0/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-mortarboard"></i></span><span class="iw-tile-name">Education</span><span class="iw-tile-vid" data-v="https://youtu.be/_9PilkjDNY0" title="動画を見る"><i class="bi bi-youtube"></i></span></a> <a class="iw-tile" href="../en/camera_edition.html" title="無料：FASTCAM カメラ用の Photron カメラコントロールと INFINICAM Studio、ワークフローエディター付き。"><span class="iw-tile-img"><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_thumb.jpg" data-yt="https://i.ytimg.com/vi/Fx9ofsmiVOc/hqdefault.jpg" alt="" loading="lazy" onerror="if(this.dataset.yt){this.src=this.dataset.yt;this.dataset.yt=''}else{this.remove()}"><i class="bi bi-camera"></i></span><span class="iw-tile-name">Camera</span><span class="iw-tile-vid" data-v="https://youtu.be/Fx9ofsmiVOc" title="動画を見る"><i class="bi bi-youtube"></i></span></a>
+    </div>
+    <script>
+        document.querySelectorAll('.iw-tile-vid').forEach(function (v) {
+            v.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.open(v.dataset.v, '_blank'); });
+        });
+    </script>
+    <h3 id="HowItWorks">しくみ</h3>
+    <div class="iw-start-grid">
+        <div class="iw-ed-card"><h4><i class="bi bi-grid-3x3-gap"></i> <a href="../en/editions_guide.html#Editions">1. エディションを選ぶ</a></h4><p>各エディションは専用のホームで開き、1つの用途に向けたスタジオと例が並びます。使えるエディションはライセンスによって決まります。90 日間の試用版ではすべてのエディションを使用できます。</p></div>
+        <div class="iw-ed-card"><h4><i class="bi bi-collection-play"></i> <a href="../en/clips.html">2. クリップを取り込む</a></h4><p>動画または Photron の撮影データを取り込みます。IW はそれにインデックスを付けて見つけたものを表示し、実際の単位で計測できるように物の大きさを尋ねます。</p></div>
+        <div class="iw-ed-card"><h4><i class="bi bi-stars"></i> <a href="../en/editions_guide.html#Edition_Home">3. 質問する</a></h4><p>知りたいことや計測したいことを入力します。AI は IW 自身のツールを使って作業します。そのすべてのステップを AI パネルで確認でき、途中で停止したり、指示を調整したりできます。</p></div>
+        <div class="iw-ed-card"><h4><i class="bi bi-speedometer2"></i> <a href="../en/live_boards.html#LiveBoards">4. 結果を使う</a></h4><p>ダッシュボード、シート、ドキュメント、アラート、解析レポート、動画のほか、定期的な PDF レポートや、単独のアプリとして動くダッシュボードも利用できます。</p></div>
+    </div>
+
+    <style>
+        .iw-lede { font-size: 16px; max-width: 90ch; }
+        .iw-start-grid, .iw-ed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 20px; }
+        .iw-ed-card { border: 1px solid #333; border-radius: 10px; padding: 10px 14px; background: rgba(255,255,255,0.03); }
+        .iw-ed-card h4 { margin: 2px 0 6px; font-size: 15px; } .iw-ed-card p { margin: 0 0 6px; font-size: 13.5px; }
+        .iw-ed-links a { margin-right: 12px; }
+        .iw-ed-thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; border-radius: 6px; margin: 2px 0 8px; border: 1px solid #2a2f3a; display: block; }
+        .iw-ed-grid .iw-ed-card:hover { border-color: #4a90d9; }
+        .iw-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 18px; }
+        .iw-tile { position: relative; display: block; border: 1px solid #333; border-radius: 8px; overflow: hidden; background: #111; text-decoration: none !important; }
+        .iw-tile:hover { border-color: #4a90d9; transform: none; }
+        .iw-tile-img { position: relative; display: block; aspect-ratio: 4/3; overflow: hidden; background: #1a1d24; }
+        .iw-tile-img img { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; max-height: none; margin: 0 !important; object-fit: cover; object-position: center; z-index: 1; }
+        .iw-tile-img > i { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 28px; color: #4a90d9; }
+        .iw-tile-name { display: block; position: relative; z-index: 2; background: #111; padding: 5px 8px; font-size: 13px; color: #e6e6e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .iw-tile-vid { position: absolute; z-index: 3; top: 5px; right: 5px; background: rgba(0,0,0,.7); border-radius: 5px; padding: 1px 6px; color: #ff4e45; font-size: 14px; }
+        .iw-tile-vid:hover { background: #000; } .iw-whatsnew li { margin: 4px 0; }
+    </style>
+
+    <h2 id="Introduction">IW のすべての機能：ワークフローエディター</h2>
+    <div class="info-tile-row">
+        <div class="info-tile-media">
+            <img src="https://photrondev.github.io/iw_packages/assets/manual/manual_ui.jpg" alt="ワークフローエディター：アプリメニュー、ビューアー、フローグラフ、パラメーターエディター、ツールボックス" />
+        </div>
+        <div class="info-tile-body">
+            <p>
+                すべてのエディションは、ワークフローエディターの上に構築されています。ワークフローはノードのグラフです。カメラやクリップが入力され、画像処理・AI・計測のノードがそれを処理し、結果はビューアー、ダッシュボード、ファイル、デバイスに送られます。ツールをキャンバスにドラッグして接続するだけで組み立てられ、コードは不要です。
+            </p>
+            <ul>
+                <li>1,000 を超えるツール：コンピュータービジョン、AI と機械学習、データサイエンス、カメラとデバイス</li>
+                <li>ツールが対応していれば GPU（CUDA）で実行</li>
+                <li>AI が自然な文章の指示からワークフローを作成・変更</li>
+                <li>ワークフローから C++ または Python のコードを生成し、自分のアプリケーションで利用可能</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 id="EditorSection">ワークフローエディター</h2>
+    <p>IW は Web ページとして動作します。Windows では専用の IW ウィンドウで、それ以外ではブラウザーで開きます（<a href="../en/install.html#PostInstallationSteps">インストール後の作業</a>を参照）。</p>
+    <div class="hub-cards">
+        <div class="hub-card" id="AppMenuPage"><a class="hub-card-title" href="../en/app_menu.html">アプリメニュー</a><p>アプリメニューは、キャンバス上部にドッキングされたフローティングツールバーです。ワークフローのファイル操作（開く、変更点の差分を確認して保存、インポートとエクスポート）と、Windows、Analytics、Performance、AI、Studios の各メニューがあります。</p></div>
+        <div class="hub-card" id="ToolboxPage"><a class="hub-card-title" href="../en/toolbox.html">ツールボックス</a><p>ツールボックスには、すべてのツールがカテゴリ別に検索ボックス付きで並んでいます。ツールをフローグラフにドラッグするとノードが追加され、ダブルクリックすると選択中のノードの後ろに追加されます。</p><p class="hub-card-links"><a href="../en/toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a> · <a href="../en/toolbox.html#Layouts">ツールボックスのレイアウト</a></p></div>
+        <div class="hub-card" id="FlowgraphPage"><a class="hub-card-title" href="../en/flowgraph.html">フローグラフ</a><p>フローグラフは、ノードをエッジでつなぐキャンバスです。</p><p class="hub-card-links"><a href="../en/flowgraph.html#EdgeGestures">エッジのジェスチャー</a> · <a href="../en/flowgraph.html#NodeGestures">ノードのジェスチャー</a> · <a href="../en/flowgraph.html#PortGestures">ポートのジェスチャー</a> · <a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a> · <a href="../en/flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a> · <a href="../en/flowgraph.html#NodeMenu">ノードのコンテキストメニュー</a></p></div>
+        <div class="hub-card" id="ParameterEditorPage"><a class="hub-card-title" href="../en/parameter_editor.html">パラメーターエディター</a><p>パラメーターエディターには、編集中のノードの設定が表示されます。スライダー、数値、色、点、パス、ファイル、カーブなどのコントロールがあり、<b>Ok</b>、<b>すべてリセット</b>、<b>キャンセル</b>で確定または取り消します。</p></div>
+        <div class="hub-card" id="ViewerPage"><a class="hub-card-title" href="../en/viewer.html">ビューアー</a><p>ビューアーには、任意のノードの出力を表示します。画像と動画、3D シーン、データフレーム、配列、テンソルを表示できます。</p><p class="hub-card-links"><a href="../en/viewer.html#measurement">計測</a> · <a href="../en/viewer.html#keystone">キーストーン</a> · <a href="../en/viewer.html#stabilize">手ブレ補正</a> · <a href="../en/viewer.html#orbit">オービットカメラ（3D シーン）</a> · <a href="../en/viewer.html#multiview">マルチビュー</a> · <a href="../en/viewer.html#LiveTiles">ライブタイル</a> · <a href="../en/viewer.html#DataFrame">データフレーム</a> · <a href="../en/viewer.html#NumpyArrays">NumPy 配列</a> · <a href="../en/viewer.html#Tensors">テンソル</a> · <a href="../en/viewer.html#ProjectResolution">プロジェクト解像度</a></p></div>
+        <div class="hub-card" id="PathEditorPage"><a class="hub-card-title" href="../en/path_editor.html">パスエディター</a><p>パスエディターでは、ノードのパスパラメーター用に、点、矩形、楕円、多角形、フリーハンドの線、なげなわをビューアー上に描画します。AI Smart Segment と AI Point Segment を使うと、対象物の輪郭を自動で描けます。</p></div>
+        <div class="hub-card" id="BrowserPage"><a class="hub-card-title" href="../en/browser.html">ブラウザー</a><p>ブラウザーでは、ワークフロー、メディア、モデルを開いたり保存したりします。</p><p class="hub-card-links"><a href="../en/browser.html#Customize">ノードのカスタマイズ</a> · <a href="../en/browser.html#Grouping">グループ化</a> · <a href="../en/browser.html#ProfileMenuFunc">プロファイル</a> · <a href="../en/browser.html#Synchronize">同期</a> · <a href="../en/browser.html#ThreadControl">スレッド制御</a> · <a href="../en/browser.html#Hyperparameters">ハイパーパラメーター</a> · <a href="../en/browser.html#GridSearch">グリッドサーチ</a> · <a href="../en/browser.html#CreateMacro">マクロを作成</a> · <a href="../en/browser.html#PyTorchTutorial">PyTorch ディープラーニング</a> · <a href="../en/browser.html#YOLOX">YOLOX</a></p></div>
+        <div class="hub-card" id="NetworkManagerPage"><a class="hub-card-title" href="../en/network_manager.html">ネットワークマネージャー</a><p>ネットワークマネージャーは、ワークフローの一部を別のプロセスやネットワーク上の別のマシンに移し、重い処理を複数のハードウェアに分散させます。</p><p class="hub-card-links"><a href="../en/network_manager.html#RenderToClip">クリップへのレンダリング</a> · <a href="../en/network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a> · <a href="../en/network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></p></div>
+        <div class="hub-card" id="GuiDesignerPage"><a class="hub-card-title" href="../en/gui_designer.html">GUI デザイナーとコード生成</a><p>GUI デザイナーはワークフローを単独で動くアプリケーションにし、CodeGen はワークフローからコードを生成します。ダッシュボードタイルもここに含まれます。</p><p class="hub-card-links"><a href="../en/gui_designer.html#CodegenDashboards">ダッシュボードタイル：ワークフローのアラート、ダッシュボード、シート、レポートを Python なしのアプリに</a></p></div>
+        <div class="hub-card" id="ToolsPage"><a class="hub-card-title" href="../en/tools.html">ツール</a><p>ツールボックスのすべてのノードのリファレンスです。カテゴリ別に入力と出力を記載し、システムパフォーマンスのカウンターも説明しています。マニュアルの各ページ上部の <b>Search tools</b> ボックスに入力すると、すべてのツールを検索できます。</p></div>
+    </div>
+
+    <h2 id="hub">HUB</h2>
+
+    <p><strong>HUB</strong> は IW の概要画面です。IW でできること、その実証結果、導入形態、追加できる機能を紹介します。ツールボックスの <strong>HUB</strong> <i class="bi bi-infinity"></i> ボタンで開きます（アプリメニューの <b>INFINIWORKFLOW HUB</b> からも開けます）。上部の <b>EN | JP</b> で表示言語を切り替えます。タブは次のとおりです。</p>
+
+    <div class="info-tile-row">
+        <div class="info-tile-media">
+            <img src="https://photrondev.github.io/iw_packages/assets/manual/manual_ui_hub.jpg" alt="Summary タブを開いた HUB" />
+        </div>
+        <div class="info-tile-body">
+            <ul class="hub-func-list">
+                <li><i class="bi bi-file-earmark-text-fill"></i> <span><strong>概要：</strong>主な機能を紹介します。機能にポインターを合わせると、その機能が画像でプレビューされます。INFINIWORKFLOW のタイトル横の再生ボタンで機能紹介ツアーを再生し、エディションの行からエディションページを開きます。</span></li>
+                <li><i class="bi bi-patch-check-fill"></i> <span><strong>実証：</strong>最新の Proof Bench の実行結果です。厳密な真値、公開規格（SAE J211 / ISO 6487）、公開されている試験値、ベンチマーク映像と照合して再計測したとき、いくつの主張が成り立つかを分野別に示します。</span></li>
+                <li><i class="bi bi-graph-up-arrow"></i> <span><strong>利点：</strong>IW で構築するメリットを紹介します。</span></li>
+                <li><i class="bi bi-pc-display-horizontal"></i> <span><strong>デプロイ：</strong>無料のパイプラインデザイナーから、生成 AI（サブスクリプション）、生成コードとランタイム（商用ライセンス）まで、PC、エッジデバイス、クラウド向けの導入形態を示します。</span></li>
+                <li><i class="bi bi-globe-americas"></i> <span><strong>市場：</strong>IW が対象とする業界を紹介します。</span></li>
+                <li><i class="bi bi-box-seam-fill"></i> <span><strong>Packages：</strong>インストール済みのものと追加できるもの（<a href="#FeaturePackages">機能パッケージ</a>を参照）。</span></li>
+                <li><i class="bi bi-mortarboard-fill"></i> <span><strong>教育：</strong>機能紹介ツアーを、Jupyter ノートブック、Fiji、MATLAB のスライドで開きます。</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 id="CamerasSection">カメラ</h2>
+    <div class="hub-cards">
+        <div class="hub-card" id="INFINICAM_SetupPage"><a class="hub-card-title" href="../en/infinicam_quickstart.html">INFINICAM クイックスタート</a><p>INFINICAM の開梱からライブのワークフローまでの 10 ステップ：ハードウェア、IW のインストール、USB ドライバー、INFINICAM Studio、そして INFINICAM ノードと Canny Edge を使った最初のワークフロー。</p></div>
+        <div class="hub-card" id="INFINICAM_Studio_Summary"><a class="hub-card-title" href="../en/infinicam.html">INFINICAM Studio</a><p>INFINICAM Studio では、INFINICAM（USB 接続の UC1、GigE 接続の GB2）の設定、表示、録画を行います。セットアップウィザード、すべてのカメラ設定、録画と再生があり、カメラがなくてもデモカメラで試せます。</p></div>
+        <div class="hub-card" id="FASTCAM_Studio_Summary"><a class="hub-card-title" href="../en/fastcam_guide.html">Photron カメラコントロール（FASTCAM）</a><p>Photron カメラコントロールは、Photron FASTCAM ハイスピードカメラを 1 台でも複数台のグリッドでも検出し、設定、録画、ダウンロードを行います。カメラがなくてもデモカメラで試せます。</p></div>
+        <div class="hub-card" id="Streaming_Camera_Studio_Summary"><a class="hub-card-title" href="../en/streamcam_guide.html">Streaming Camera Studio</a><p>Streaming Camera Studio は、Web カメラと GenTL カメラを表示・録画します。ライブ表示、カメラ設定、8 ビットまたは 16 ビットの録画ができ、カメラがなくてもデモカメラで試せます。</p></div>
+        <div class="hub-card" id="HighSpeedCamerasPage"><a class="hub-card-title" href="../en/cameras_nodes.html">Photron ハイスピードカメラ</a><p>INFINICAM ノードは INFINICAM の映像をワークフローに取り込み、動画（.avi、.mp4、圧縮 .mdat）を保存して読み込みます。Trio ノードは 3 台のカメラをまとめて扱います。</p></div>
+    </div>
+
+    <h2 id="DataSection">データ、ダッシュボード、AI</h2>
+    <div class="hub-cards">
+        <div class="hub-card" id="LiveBoardsSummary"><a class="hub-card-title" href="../en/live_boards.html">シート、ダッシュボード、ドキュメント</a><p>シート（ワークフローのライブ値と Excel 形式の数式を使うワークブック）、ダッシュボード（ライブタイル、グラフ、ゲージ、カメラ映像に、アラートと定期的な PDF レポート）、ドキュメント（ライブブロックを含むレポートで、署名すると内容が固定される）。3 つともワークフローに保存されます。</p></div>
+        <div class="hub-card" id="ClipAnalysis"><a class="hub-card-title" href="../en/clip_analysis.html">ハイスピードクリップ解析</a><p>5 つの C++／CUDA ノード（Clip Motion Analysis、Tensile Strain Analysis、Crack Analysis、Blast Analysis、RAFT Optical Flow）がハイスピードクリップ全体を一度に解析します。ダッシュボードのブロックでは全ビューの全フレームをスクラブでき、動画の保存と 3D ビュー付きの完成したレポートにまとまります。</p></div>
+        <div class="hub-card" id="DataSciencePage"><a class="hub-card-title" href="../en/data_science.html">データサイエンス、Jupyter、Shadertoy</a><p>表とプロット、scikit-learn による機械学習、ノードとして動く Jupyter ノートブック、ノードとして動く Shadertoy の GLSL シェーダー。</p><p class="hub-card-links"><a href="../en/data_science.html#PlotsSection">プロット</a> · <a href="../en/data_science.html#MLSection">scikit-learn による機械学習</a> · <a href="../en/data_science.html#JupyterOpen">ノートブックを開く</a> · <a href="../en/data_science.html#JupyterCells">セルとツールバー</a> · <a href="../en/data_science.html#JupyterCompletion">補完とヘルプ</a> · <a href="../en/data_science.html#JupyterMCP">MCP ツールの呼び出し</a> · <a href="../en/data_science.html#JupyterPorts">入力、出力、型</a> · <a href="../en/data_science.html#MapType">マップ型とマップ表示</a> · <a href="../en/data_science.html#ShadertoyEditor">コードエディター</a> · <a href="../en/data_science.html#ShadertoyInputs">シェーダーで使えるもの</a></p></div>
+        <div class="hub-card" id="UtilitiesPage"><a class="hub-card-title" href="../en/utilities.html">ユーティリティ</a><p>オーディオ、ウィジェット（フローグラフ上のボタン、リスト、ファイル選択、メモ）、表示用ノード、トリガー、ループトリガー。</p><p class="hub-card-links"><a href="../en/utilities.html#Audio">オーディオ</a> · <a href="../en/utilities.html#WidgetsSection">ウィジェット</a> · <a href="../en/utilities.html#DisplaysSection">ディスプレイ</a> · <a href="../en/utilities.html#CreatingTriggers">トリガーの作成</a> · <a href="../en/utilities.html#LoopTriggers">ループトリガー</a></p></div>
+        <div class="hub-card" id="GenerativeAI"><a class="hub-card-title" href="../en/genai.html">生成 AI</a><p>IW 自身の MCP サーバーに接続した AI コーディングエージェントとチャットできます。自然な文章の依頼だけで、開いているワークフローの変更、C++ プラグインの作成とコンパイル、AI Studio の操作、アプリの状態の確認、再生の制御を行えます。<strong>Claude</strong>（Anthropic、<code>claude</code> Claude Code CLI 経由）と <strong>ChatGPT</strong>（OpenAI、<code>codex</code> CLI 経由）に対応しています。必要なもの、チャットボックスの開き方、会話履歴、メッセージ送信時の動作は<a href="../en/genai.html">生成 AI ガイド</a>で説明しています。</p></div>
+        <div class="hub-card" id="mcpSummary"><a class="hub-card-title" href="../en/mcp.html">MCP サーバー</a><p>IW は MCP サーバー（AI メニュー &amp;gt; MCP AI Agent）を実行するので、Claude などの AI アシスタントが IW 自身のツールを使って、ワークフローの作成と実行、クリップやドキュメントへの質問、ラインのジョブの設定を行えます。</p></div>
+        <div class="hub-card" id="ROSSummary"><a class="hub-card-title" href="../en/utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a><p>ロボット用の ROS 2 ノード：トピックへのパブリッシュとサブスクライブ、ROS サーバーの起動、そのサービスとアクションの呼び出し。</p></div>
+    </div>
+
+    <h2 id="PerformanceSection">パフォーマンス</h2>
+    <div class="hub-cards">
+        <div class="hub-card" id="OptimizationStudioSummary"><a class="hub-card-title" href="../en/optimizationstudio.html">最適化スタジオ</a><p>最適化スタジオ（Performance メニュー）は、ワークフローの AI ノードを OpenCV FP32、FP16、NVIDIA TensorRT で自分のフレームを使って計測し、結果が一致するかを確認して、同じ結果になる最速のバックエンドを適用します。</p></div>
+        <div class="hub-card" id="GpuProfilerPage"><a class="hub-card-title" href="../en/gpu_profiler.html">GPU プロファイラー (Nsight)</a><p>GPU プロファイラー（Performance メニュー、またはノードの Profile...）は、ワークフローを NVIDIA Nsight Systems または Nsight Compute のもとで別プロセスとして実行し、フレーム時間、カーネル、メモリコピー、改善すべき点まで、すべての数値を説明します。</p></div>
+    </div>
+
+    <h2 id="StudiosSection">スタジオ</h2>
+    <p>スタジオは、1 つの種類の作業のためのガイド付き画面で、IW のワークフローの上に構築されています。エディションのホームまたはアプリメニューから開きます。<b>Studios</b> メニューには Motion Studio、Sim Studio、INFINICAM Studio、Photron カメラコントロール、Broadcast Studio があり、最後の項目の <b>Additional studios…</b>では、すべてのスタジオのタイル（Web カメラと GenTL カメラ用の <a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio</a>、3D CAD、Thermal、SPC &amp;amp; Quality、プラントツイン、Splat、Volumetric、Sports Coach Pro、トモグラフィーなど）を検索できるダイアログが開きます。AI 関連のスタジオ（AI Detection Studio、Video Segmentation Studio、Anomaly Studio、Object Tracking Studio）は <b>Artificial Intelligence</b> メニューにあります。各カードから、そのスタジオの詳しいガイドに移動できます。</p>
+    <ul class="gesture-grid gesture-grid-2col">
+        <li class="gesture-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/manual_studios_menu.jpg" alt="Studios メニュー" /><div class="gesture-card-caption">アプリメニューの <b>Studios</b> メニュー。</div></li>
+        <li class="gesture-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/manual_additional_studios.jpg" alt="Additional studios ダイアログ" /><div class="gesture-card-caption"><b>Additional studios…</b>：すべてのスタジオのタイルと <b>Search studios</b> ボックス。</div></li>
+    </ul>
+    <div class="hub-cards">
+        <div class="hub-card" id="MotionStudioSummary"><a class="hub-card-title" href="../en/motionstudio.html">Motion Studio</a><p>Motion Studio は、ハイスピード映像の動きを実寸の単位で、不確かさとともに計測します。アプリケーションを選ぶ（またはクリップから AI セットアップに選ばせる）と、スタジオが点、トラッキング、結果を設定します。</p></div>
+        <div class="hub-card" id="TrackingStudioSummary"><a class="hub-card-title" href="../en/trackingstudio.html">Object Tracking Studio</a><p>Object Tracking Studio は、検出器のボックスに持続的な ID を付け、5 つのトラッカーを HOTA、IDF1、MOTA のスコアで比較し、ラインの通過数やゾーン内の滞在時間をカウントします。</p></div>
+        <div class="hub-card" id="Tomography_Studio"><a class="hub-card-title" href="../en/tomographystudio.html">トモグラフィー スタジオ</a><p>GPU 上で CT／MRI のボリュームの内部を見て、再構成し、真値で評価されたアプリを実行します。</p></div>
+        <div class="hub-card" id="SimStudio"><a class="hub-card-title" href="../en/simstudio.html">Sim Studio</a><p>実際の撮影の前に高速試験をシミュレーションし、厳密な真値と照合しながら、実際の映像と同じように計測します。</p></div>
+        <div class="hub-card" id="CadStudio"><a class="hub-card-title" href="../en/cadstudio.html">3D CAD スタジオ</a><p>CAD モデルから直接、セグメンテーション、深度推定、6D 姿勢推定のモデルを学習させます。</p></div>
+        <div class="hub-card" id="SplatStudio"><a class="hub-card-title" href="../en/splatstudio.html">デジタルツインスタジオ</a><p>周囲を歩いて撮影した動画を、デジタルツイン用の 3D スプラットシーンに変換します。</p></div>
+        <div class="hub-card" id="AnomalyStudio"><a class="hub-card-title" href="../en/anomalystudio.html">Anomaly Studio</a><p>良品画像だけから良品を学習し、それと異なるものをすべて検出します。</p></div>
+        <div class="hub-card" id="InspectionStudio"><a class="hub-card-title" href="../en/inspectionstudio.html">Inspection Studio</a><p>ライン検査ステーションのすべての機能：計測、読み取り、合否（PASS / FAIL）の判定、PLC への応答。</p></div>
+        <div class="hub-card" id="SpcStudio"><a class="hub-card-title" href="../en/spcstudio.html">SPC &amp; Quality Studio</a><p>IW の計測値とその不確かさに基づく管理図、工程能力、ゲージ R&amp;amp;R。</p></div>
+        <div class="hub-card" id="CameraStudio"><a class="hub-card-title" href="../en/camerastudio.html">Camera Studio</a><p>ピクセルをミリメートルに変換します：レンズ、平面、スティッチング、3D リグ、同期撮影。</p></div>
+        <div class="hub-card" id="PlantTwinSummary"><a class="hub-card-title" href="../en/planttwin.html">プラントツイン</a><p>プラントツインは、現場のガウシアンスプラットのスキャンをメートル単位で配置し、固定カメラの位置と向きをその中に合わせて、カメラをまたいで人や車両を追跡します。</p></div>
+        <div class="hub-card" id="ThermalStudioSummary"><a class="hub-card-title" href="../en/thermalstudio.html">Thermal Studio</a><p>Thermal Studio は、放射測定対応の FLIR ファイル（JPG、SEQ、CSQ）を読み込み、温度を摂氏で求めます。放射率、赤外画像と可視画像の位置合わせ、解析、ロックイン、レポートに対応しています。</p></div>
+        <div class="hub-card" id="SportsCoachPro"><a class="hub-card-title" href="../en/sports_edition.html">Sports Coach Pro</a><p>全画面のダッシュボードでのスポーツ解析です。スポーツごとにタイルがあり（ゴルフスイング、ピッチング、テニスのサーブなど）、INFINICAM や Web カメラのライブ映像、またはデモクリップで解析します。</p></div>
+    </div>
+
+    <h2 id="InstallSection">インストール、パッケージ、SDK</h2>
+    <div class="hub-cards">
+        <div class="hub-card" id="InstallationPage"><a class="hub-card-title" href="../en/install.html">インストール</a><p>システム要件、IW の入手先、インストール手順（Windows、Linux、Jetson、Apple シリコン）、ファイアウォール、サーバーや自動再起動サービスとしての実行、パッチ、ユーザー認証、コマンドライン引数、既知の問題。</p><p class="hub-card-links"><a href="../en/install.html#SystemRequirements">システム要件</a> · <a href="../en/install.html#DownloadablePackages">IW の入手先</a> · <a href="../en/install.html#InstallationSteps">インストール手順</a> · <a href="../en/install.html#PostInstallationSteps">インストール後の作業</a> · <a href="../en/install.html#FirewallAccess">ファイアウォールの許可（Windows のみ）</a> · <a href="../en/install.html#ServerBat">この PC をサーバーにする：INFINIWORKFLOW_SERVER.bat</a> · <a href="../en/install.html#AutoRestartService">自動再起動サービスとして実行</a> · <a href="../en/install.html#InstallPatches">パッチのインストール</a> · <a href="../en/install.html#InstallPackages">パッケージのインストール</a> · <a href="../en/install.html#PackageImportExport">パッケージのインポートとエクスポート</a> · <a href="../en/install.html#UserAuthentication">ユーザー認証</a> · <a href="../en/install.html#Args">コマンドライン引数</a></p></div>
+        <div class="hub-card" id="PluginSDKPage"><a class="hub-card-title" href="../en/plugin_sdk.html">プラグイン SDK</a><p>Python、C++、GLSL で独自のツールを追加したり、組み込みのツールをコードなしでカスタマイズしたりできます。IW の上にアプリ全体を作る場合は、<a href="../en/app_sdk.html">アプリ SDK（iw_app）</a>を参照してください。</p><p class="hub-card-links"><a href="../en/plugin_sdk.html#QuickStart">5 分でツールを作る</a> · <a href="../en/plugin_sdk.html#CustomizingTools">コード不要のツール</a> · <a href="../en/plugin_sdk.html#JsonSchema">JSON スキーマ</a> · <a href="../en/plugin_sdk.html#PythonSDK">Python API</a> · <a href="../en/plugin_sdk.html#CppSDK">C++ API</a> · <a href="../en/plugin_sdk.html#ShaderSDK">シェーダー</a> · <a href="../en/plugin_sdk.html#AutomatedTesting">自動テスト</a></p></div>
+    </div>
+
+    <h3 id="FeaturePackages">機能パッケージ</h3>
+    <p>
+        スタジオ、ノード、モデル、デモクリップは自動的にインストールされます。スタジオを初めて開いたとき、ノードをドロップしたとき、またはワークフロー、デモ、ダッシュボードがファイルを必要としたときに、IW は不足しているものだけをダウンロードし（スタジオのバーまたは小さなダイアログに、キャンセルボタンとともに進捗が表示されます）、そのまま処理を続けます。インストール済みのものは変更されません。事前に確認を求めるのは、再起動が必要なインストール（PyTorch／CUDA、エンジン DLL）か、インストール済みのパッケージを変更するインストールの場合だけです。パッケージが必要なワークフローを開くときも、インストールの前に確認を求めます。IW がすでに使用しているパッケージを変更するパッケージは一覧表示され、対象外になります。<b>その他をインストール</b>で残りをインストールします。以下のパッケージはオンデマンドではダウンロードされません。オフライン（USB）インストーラーに含まれているか、<b>ファイル &gt; パッケージをインポート</b>でインストールする zip として提供されます。
+    </p>
+    <!-- PACKAGES START -->
+    <p>それ以外はすべて、スタジオ、ノード、デモ、ワークフローで初めて必要になったときに自動的にインストールされます。</p>
+    <table id="packages_table" class="tables-wide downloadable_table">
+        <thead>
+            <tr>
+                <th>名前</th>
+                <th>追加される機能</th>
+                <th>入手先</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="pkg_cityscapes"> Cityscapes セグメンテーションの学習とテスト </td>
+                <td> Cityscapes のセマンティックセグメンテーション：PyTorch の学習デモとテストデモ、およびその拡張機能。<a target="_blank" href="https://www.cityscapes-dataset.com/"><i class="bi bi-box-arrow-up-right"></i></a> </td>
+                <td> オフライン (USB) インストーラー </td>
+            </tr>
+            <tr>
+                <td id="pkg_industrial_qc"> 産業用品質管理（Industrial QC） </td>
+                <td> PCB 欠陥セグメンテーションツール用の欠陥セグメンテーションモデル。 </td>
+                <td> オフライン (USB) インストーラー </td>
+            </tr>
+            <tr>
+                <td id="pkg_personReiD"> 人物再識別の推論 </td>
+                <td> 人物再識別モデルと Suspect Identification（容疑者識別）デモ。<a target="_blank" href="https://github.com/opencv/opencv/blob/master/samples/dnn/person_reid.py"><i class="bi bi-box-arrow-up-right"></i></a> </td>
+                <td> <a target="_blank" class="ziplink" href="https://drive.google.com/file/d/1_F15sn-e5u2CaHf1xZLBE0ddXsh3oNSg/view?usp=sharing">Google Drive</a> </td>
+            </tr>
+            <tr>
+                <td id="pkg_safety"> 安全（Safety） </td>
+                <td> PPE（ヘルメット／ベスト）検出モデル。 </td>
+                <td> オフライン (USB) インストーラー </td>
+            </tr>
+        </tbody>
+    </table>
+
+<!-- PACKAGES END -->
+
+        
+
+    <h2 id="EditionsSection">エディション</h2>
+    <div class="hub-cards">
+        <div class="hub-card" id="EditionsPage"><a class="hub-card-title" href="../en/editions_guide.html">エディション、ホーム、ライセンス</a><p>IW は一度インストールすれば、複数のエディションのいずれかとして起動します。各エディションには、その利用者に必要なものだけが表示されます。</p></div>
+        <div class="hub-card" id="Edition_Guides_Summary"><a class="hub-card-title" href="../en/editions_guide.html">エディションガイド</a><p>エディションごとに、動画、ホーム、手順に沿った使い方、新機能をまとめた専用のガイドがあります。複数のエディションで共通のスタジオには、Studios メニューから開ける専用のガイドがあります。</p></div>
+    </div>
+
+
+    <script>
+        (function () {
+            // Old manual anchors that moved to their own pages
+            var map = [
+                [/^(Volumetric_|Ansys_Link)/, '../en/volumetric.html'], [/^Road_/, '../en/road_edition.html'],
+                [/^Tomography_Edition$/, '../en/tomography_edition.html'], [/^Tomography_(?!Studio$)/, '../en/tomographystudio.html'],
+                [/^Plasma_/, '../en/plasma_edition.html'], [/^Materials_/, '../en/materials_edition.html'],
+                [/^(Thermal_Edition|Heat_)/, '../en/thermal_edition.html'], [/^Crash_/, '../en/crash_edition.html'],
+                [/^Impact_/, '../en/impact_edition.html'], [/^Bio_/, '../en/biological_sciences_edition.html'],
+                [/^Astronomy_/, '../en/astronomy_edition.html'], [/^Cardiac_/, '../en/cardiac_edition.html'],
+                [/^Education_/, '../en/education_edition.html'], [/^(InfiniMath_|Paper_)/, '../en/infinimath_edition.html'],
+                [/^Broadcast_/, '../en/broadcast_edition.html', true], [/^Analytics_Edition$/, '../en/showcase_edition.html'],
+                [/^Sim_/, '../en/simstudio.html']
+            ];
+            // Sections that moved to their own pages in 2026-12: page -> the ids it now holds
+            var moved = {
+                '../en/app_menu.html': ["AIMenu", "AnalyticsMenu", "Lenses", "Menu", "PerformanceMenu", "Radar", "SaveDiff", "StudiosMenu", "WindowsMenu"],
+                '../en/browser.html': ["CreateMacro", "Customize", "DeepLearningWizard", "GridSearch", "Grouping", "Hyperparameters", "ImportExport", "ProfileMenuFunc", "PyTorchTutorial", "Synchronize", "ThreadControl", "YOLOX"],
+                '../en/cameras_nodes.html': ["HighSpeedCameras", "NetworkCameras"],
+                '../en/data_science.html': ["DataScienceSection", "JupyterCells", "JupyterCompletion", "JupyterMCP", "JupyterNotebook", "JupyterOpen", "JupyterPorts", "LivePlotsSection", "MLSection", "MapType", "PlotsSection", "Shadertoy", "ShadertoyEditor", "ShadertoyInputs"],
+                '../en/editions_guide.html': ["AI_History", "AI_Panel", "AI_Stop", "Analytics_Edition", "Assembly_Lines", "Back_To_Editions", "Clip_Ask_AI", "Clip_Import", "Edition_Guides_List", "Edition_Home", "Editions", "Editions_Licence", "Studio_Home", "Volumetric_Capture_Studio"],
+                '../en/fastcam_guide.html': ["FASTCAM_Studio"],
+                '../en/flowgraph.html': ["AttributeNodeMenuFuncs", "DynamicPorts", "EdgeGestures", "ExperimentalNodeMenuFuncs", "Flowgraph", "FlowingEdges", "InspectAdjustNodeMenuFuncs", "KnifeCut", "KnowledgeStudio", "MLNodeNodeMenuFuncs", "NodeGestures", "NodeMenu", "PerformanceNodeMenuFuncs", "PortGestures", "Recall", "RecallEverywhere", "RecallFootage", "Roadmap", "SelectionMenu", "SelectionStacking", "ViewportBookmarks", "ViewportGestures", "kiss-feature", "rip-feature"],
+                '../en/gpu_profiler.html': ["GpuProfiler"],
+                '../en/gui_designer.html': ["CodegenDashboards", "GuiDesignerCodegen"],
+                '../en/infinicam.html': ["INFINICAM_Studio"],
+                '../en/infinicam_quickstart.html': ["INFINICAM_Setup", "Infinicam"],
+                '../en/install.html': ["Args", "AutoRestartService", "BrowserGpu", "DistributedListenArg", "DownloadablePackages", "EnvVars", "FirewallAccess", "InstallPackages", "InstallPatches", "Installation", "InstallationSteps", "KnownIssues", "PackageImportExport", "PostInstallationSteps", "ServerBat", "SystemRequirements", "UnixInstall", "UserAuthentication", "WindowsSetupGuide", "iwsGuide"],
+                '../en/live_boards.html': ["AlertStudio", "AppSpecPanel", "CycleCheckTrainings", "DashboardRecorder", "DashboardStories", "DigitalTwinTiles", "ExportPDF", "LiveBoards", "LiveOrConnected", "MetricsLogger", "ObjectTrackerCounts", "OpenAnalytics", "RecipeStart"],
+                '../en/mcp.html': ["mcp"],
+                '../en/motionstudio.html': ["MotionStudio"],
+                '../en/network_manager.html': ["DistributedPyTorch", "DistributionProcessing", "RemoteScriptExecution", "RenderToClip"],
+                '../en/optimizationstudio.html': ["OptimizationInt8", "OptimizationStudio"],
+                '../en/parameter_editor.html': ["Editor"],
+                '../en/path_editor.html': ["PathEditor"],
+                '../en/planttwin.html': ["PlantTwin"],
+                '../en/plugin_sdk.html': ["AutomatedTesting", "CppSDK", "CreatingPluginsOnMacOrLunux", "CustomizingTools", "InputSchema", "JsonSchema", "OutputSchema", "PluginSDK", "PythonSDK", "ShaderSDK"],
+                '../en/streamcam_guide.html': ["Streaming_Camera_Studio"],
+                '../en/thermalstudio.html': ["ThermalStudio"],
+                '../en/toolbox.html': ["Catalog", "Layouts", "ToolboxGestures", "dbl-click-add", "drop-inbetween", "drop-port-feature", "swap-node-feature"],
+                '../en/trackingstudio.html': ["TrackingStudio"],
+                '../en/utilities.html': ["Audio", "CreatingTriggers", "DisplaysSection", "LoopTriggers", "StickyNotes", "Utilities", "WidgetsSection", "ROS"],
+                '../en/viewer.html': ["DataFrame", "LiveTiles", "LiveTilesPublish", "NumpyArrays", "PointViewer", "ProjectResolution", "Tensors", "ThumbnailViewer", "Viewer", "keystone", "measurement", "multiview", "orbit", "stabilize"]
+            };
+            var movedTo = {};
+            Object.keys(moved).forEach(function (p) { moved[p].forEach(function (id) { movedTo[id] = p; }); });
+            // Node reference (../en/tools.html): a tool identifier such as cv.canny, a category the navbar's
+            // Tools menu links to, or an id below that the generator does not emit
+            var toolsIds = ["AI", "Actions", "Agents", "Color", "Composite", "Database", "Datascience", "Experimental", "Grayscale", "Hugging Face", "ImageProcessing", "Inputs", "Live", "Logic", "ML", "Math", "Matrix", "Outputs", "Photron", "Plant Twin", "Plot", "Pytorch", "Rendering", "Simulation", "Statistics", "String", "SystemPerformance", "Thermal", "Tracking", "Transform", "Triggers", "Verticals", "Widgets"];
+            function toTools(h) {
+                if (document.getElementById(h)) return false;
+                if (/^[A-Za-z0-9_]+\.[A-Za-z0-9_.\-]+$/.test(h) || toolsIds.indexOf(h) !== -1) return true;
+                var links = document.querySelectorAll('a[href^="../en/tools.html#"]');
+                for (var i = 0; i < links.length; i++) {
+                    if (decodeURIComponent(links[i].getAttribute('href').slice(17)) === h) return true;
+                }
+                return false;
+            }
+            function go() {
+                var h = decodeURIComponent(location.hash.slice(1));
+                if (!h) return;
+                if (movedTo[h]) { location.replace(movedTo[h] + location.hash); return; }
+                for (var i = 0; i < map.length; i++) {
+                    if (map[i][0].test(h)) { location.replace(map[i][1] + (map[i][2] ? '#' + h : '')); return; }
+                }
+                var later = function () { if (toTools(h)) location.replace('../en/tools.html' + location.hash); };
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
+            }
+            go();
+            window.addEventListener('hashchange', go);
+        })();
+    </script>
+
+        <script>
+        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
+        (function () {
+            var s = document.getElementById('node-doc-nav-search');
+            if (!s) return;
+            var timer = null;
+            function go() {
+                var q = s.value.trim();
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
+            }
+            s.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
+            });
+            s.addEventListener('input', function () {
+                clearTimeout(timer);
+                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
+            });
+        })();
+    </script>
+    <script>
+        /* ─── Phone nav ───
+           The nav menus are hover-only above 768px. Touch devices never fire
+           hover, and no toggle carries data-toggle="dropdown", so below that
+           width nothing opened at all - these handlers do the opening. Desktop
+           returns early everywhere, leaving the hover behaviour untouched. */
+        (function () {
+            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
+
+            function closeAll() {
+                $('.navbar-nav > li.dropdown').removeClass('open');
+                $('.dropdown-submenu').removeClass('open');
+            }
+
+            $(function () {
+                // Top level: Start / Tools / ML / SDK
+                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
+                    if (!phone()) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var item = $(this).parent();
+                    var wasOpen = item.hasClass('open');
+                    closeAll();
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Submenu headings expand in place; only leaf links navigate
+                $('.dropdown-submenu > a').on('click', function (event) {
+                    if (!phone()) return;
+                    var item = $(this).parent();
+                    if (!item.children('.dropdown-menu').length) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var wasOpen = item.hasClass('open');
+                    item.siblings('.dropdown-submenu').removeClass('open');
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Following a link closes the menu behind it
+                $('.navbar-nav .dropdown-menu a').on('click', function () {
+                    if (!phone()) return;
+                    if ($(this).parent().hasClass('dropdown-submenu')) return;
+                    closeAll();
+                    $('#myNavbar').collapse('hide');
+                });
+
+                // Tapping the page outside the bar closes it too
+                $(document).on('click', function (event) {
+                    if (!phone()) return;
+                    if ($(event.target).closest('.navbar').length) return;
+                    closeAll();
+                });
+
+                $('#myNavbar').on('hidden.bs.collapse', closeAll);
+            });
+        })();
+    </script>
+<script src="../doc_lang.js"></script>
+<script>
+    // keep the page below the fixed navbar however many rows it wraps to
+    (function () {
+        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
+        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
+    })();
+</script>
+</body>
+</html>

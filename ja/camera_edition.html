@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="7566a2fc33133d8262bff286d9f11bb948fe177b9672a30755bd2304fe9effb1">
+    <meta name="iw-source-sections" content="(top)=452fae048d,h:Camera Edition=fa3b2ea1bc,for=e866242f7f,start=1aad9e04cf,videos=3ba1a2426d,home=0c666a95a8,fastcam=f562e03ac8,infinicam=d5061f25c6,streamcam=f20ce77dc3,details=d3614ceb67">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-camera"></i> Camera エディション</h1>
+    <p class="lede">カメラ向けの無料エディションです。FASTCAM カメラ用の Photron カメラコントロール、INFINICAM カメラ用の INFINICAM Studio、Web カメラと GenTL マシンビジョンカメラ用のストリーミングカメラスタジオを、ワークフローエディターとすべてのノードとともに 1つのホームにまとめています。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム </a><a href="#fastcam">FASTCAM</a><a href="#infinicam">INFINICAM </a><a href="#streamcam">ストリーミングカメラ</a><a href="#details">関連情報</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>FASTCAM や INFINICAM のユーザー、研究室、大学向けです。Photron のカメラを検出、設定、表示、撮影、ダウンロードし、撮影したテイクをすべてのノードを使ってワークフローで活用できます。<b>無料：ライセンスは不要です。</b>ライセンスがない場合、INFINIWORKFLOW はその PC で初めて起動してから 90 日間はフル版として動作し（無料試用）、その後は期限なしで無料の Camera エディションとして動作します。以前の INFINICAM エディションと Photron カメラコントロール エディションは、このエディションに置き換えられました。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <ul>
+        <li>デスクトップまたはスタートメニューの <b>Camera Edition</b> ショートカット（<code>INFINIWORKFLOW_CAMERA_EDITION.bat</code> を実行します）、<code>app.py -edition camera</code>、または <b>INFINIWORKFLOW エディション</b>の選択画面の Camera タイルから起動します。</li>
+        <li>以前のランチャーも引き続き使えます。<code>-edition fastcam</code> は Photron カメラコントロールを表示した状態で、<code>-edition infinicam</code> は INFINICAM Studio を表示した状態で Camera エディションを開きます。それぞれの<b>ホーム</b>ボタンで Camera エディションのホームに移動します。</li>
+        <li><code>app.py -fastcam</code> と <code>app.py -infinicam</code>（<code>INFINIWORKFLOW_INFINICAM_STUDIO.bat</code>）は、ライセンスで使えるエディションで、1つのスタジオだけを単独で開きます。</li>
+    </ul>
+    <p>ウィンドウのタイトルは <i>INFINIWORKFLOW - Camera Edition</i> です。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <p><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Fx9ofsmiVOc" title="INFINICAM Studio" allowfullscreen></iframe><br> 複数のカメラを同時に使う INFINICAM Studio のチュートリアル（ホームとスタジオの<b>チュートリアル</b>ボタンで再生します）。</p>
+    <p><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/WsWuoOd-kd4" title="Photron カメラコントロール" allowfullscreen></iframe><br> Photron カメラコントロールのチュートリアル（スタジオの<b>チュートリアル</b>ボタンで再生します）。</p>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>このエディションは、タイルが並んだホームページで開きます。</p>
+    <ul>
+        <li><b>Photron カメラコントロール</b>：FASTCAM カメラを 1 台、または複数台をグリッドで操作します。ライブビュー、設定、録画待機とトリガー、カメラのメモリとダウンロード。</li>
+        <li><b>INFINICAM Studio</b>：INFINICAM UC1（USB）および GB2（GigE）カメラ用。セットアップウィザード、ライブビュー、すべての設定、プリセット、撮影と再生、最大 4 台のカメラ。</li>
+        <li><b>ストリーミングカメラスタジオ</b>：Web カメラと GenTL カメラ（CoaXPress、GigE Vision、USB3 Vision）用。ライブビュー、設定、全フレームの 8 ビットまたは 16 ビットでの撮影、再生、最大 4 台のカメラ。</li>
+        <li><b>ワークフローエディター</b>：すべてのノードを使えるエディターです。ツールバーの<b>ホーム</b>ボタンでこのページに戻ります。</li>
+    </ul>
+    <p>各スタジオの<b>ホーム</b>ボタンでこのページに戻ります。上部の行には、<b>設定</b>（エディションとライセンス、アップデートを確認、パッケージ、リモートブラウザー、ユーザーガイド）、<b>ユーザーガイド</b>（このページ）、<b>チュートリアル</b>、言語（<b>EN | 日本語</b>）、<b>終了</b>があります。カメラがなくても、どのスタジオでも<b>デモカメラ</b>を使えます。AI、パフォーマンス、スタジオ、アナリティクスの各メニューと Motion Studio は含まれません。</p>
+
+    <h2 id="fastcam">5. FASTCAM：Photron カメラコントロール</h2>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_01_no_camera.jpg" alt="カメラが接続されていない状態の Photron カメラコントロール：「再検索」、「Find by IP」（IP で検索）、またはデモカメラ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">カメラが接続されていない状態の Photron カメラコントロール：「再検索」、「Find by IP」（IP で検索）、またはデモカメラ。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_02_demo_live.jpg" alt="デモカメラ：シミュレーションの FASTCAM Nova S16 のライブ映像。右側にフレームレート、シャッター、ビット深度、トリガーモード、下側に「録画待機」「トリガー」「メモリ」「IWに保存」があります。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">デモカメラ：シミュレーションの FASTCAM Nova S16 のライブ映像。右側にフレームレート、シャッター、ビット深度、トリガーモード、下側に「録画待機」「トリガー」「メモリ」「IWに保存」があります。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_03_recorded_memory.jpg" alt="「録画待機」、続いて「トリガー」：テイクがカメラのメモリ（MEMORY）に保存されます。「IWに保存」でダウンロードします。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「録画待機」、続いて「トリガー」：テイクがカメラのメモリ（MEMORY）に保存されます。「IWに保存」でダウンロードします。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_04_memory_takes.jpg" alt="メモリとテイク：カメラのメモリを再生し、範囲と形式を選んでダウンロードします。テイクは「テイク」の下に「再生」と「ワークフローで開く」付きで表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">メモリとテイク：カメラのメモリを再生し、範囲と形式を選んでダウンロードします。テイクは「テイク」の下に「再生」と「ワークフローで開く」付きで表示されます。</figcaption></figure>
+    <p>すべての手順は <a href="../en/fastcam_guide.html">Photron カメラコントロール ガイド</a>で説明しています。概要は次のとおりです。</p>
+    <ol>
+        <li>カメラを<a href="../en/fastcam_guide.html#connect">接続</a>します（先に PFV4 を閉じてください。カメラは一度に 1つのプログラムでしか開けません）。または<a href="../en/fastcam_guide.html#demo">デモカメラ</a>を使います。</li>
+        <li><a href="../en/fastcam_guide.html#setup">設定</a>：フレームレート、シャッター、解像度、トリガーモード。</li>
+        <li><a href="../en/fastcam_guide.html#record">撮影</a>：<b>録画待機</b>、続いて<b>トリガー</b>。</li>
+        <li>カメラのメモリからテイクを<a href="../en/fastcam_guide.html#memory">ダウンロード</a>します（<a href="../en/fastcam_guide.html#files">ファイル</a>）。</li>
+        <li>複数のカメラ：<b>グリッド</b>（<a href="../en/fastcam_guide.html#grid">複数のカメラ</a>）。</li>
+        <li><b>ワークフローとして開く</b>で、カメラをエディターで使えます。</li>
+    </ol>
+
+    <h2 id="infinicam">6. INFINICAM：INFINICAM Studio</h2>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_01_studio_demo_camera.jpg" alt="カメラが接続されていない状態の INFINICAM Studio：1000 fps のデモカメラのライブ映像。右側にフレームレート、解像度、撮影の設定があります。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">カメラが接続されていない状態の INFINICAM Studio：1000 fps のデモカメラのライブ映像。右側にフレームレート、解像度、撮影の設定があります。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_02_recording.jpg" alt="撮影：すべてのフレームがメモリに保持され、ステータス行にフレーム数、秒数、使用メモリが表示されます。「停止」でテイクをディスクに書き込みます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">撮影：すべてのフレームがメモリに保持され、ステータス行にフレーム数、秒数、使用メモリが表示されます。「停止」でテイクをディスクに書き込みます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_03_player.jpg" alt="保存したテイクをプレーヤーで再生しているところ。1000 fps で撮影し、30 fps（33 倍スロー）でコマ送り表示しています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">保存したテイクをプレーヤーで再生しているところ。1000 fps で撮影し、30 fps（33 倍スロー）でコマ送り表示しています。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/infinicam_edition_04_open_as_workflow.jpg" alt="ワークフローとして開く：カメラはワークフローエディターで INFINICAM ノードになり、ビューアーと Infinicam Save Movie ノードに接続されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ワークフローとして開く：カメラはワークフローエディターで INFINICAM ノードになり、ビューアーと Infinicam Save Movie ノードに接続されます。</figcaption></figure>
+    <p>すべての手順は <a href="../en/infinicam.html">INFINICAM ガイド</a>で説明しています。概要は次のとおりです。</p>
+    <ol>
+        <li>カメラを接続し、セットアップウィザードに従います（<a href="../en/infinicam.html#Connect">接続</a>、<a href="../en/infinicam.html#Wizard">ウィザード</a>）。カメラがない場合は<a href="../en/infinicam.html#Demo">デモカメラ</a>を使います。</li>
+        <li><a href="../en/infinicam.html#Live">ライブビュー</a>を見ながら<a href="../en/infinicam.html#Settings">カメラの設定</a>を変更し、<a href="../en/infinicam.html#Presets">プリセット</a>として保存します。</li>
+        <li><a href="../en/infinicam.html#Takes">テイク</a>を撮影し、<a href="../en/infinicam.html#Player">プレーヤー</a>で再生します。</li>
+        <li>最大 4 台のカメラを同時に使用：<b>+ カメラを追加</b>（<a href="../en/infinicam.html#Multi">複数のカメラを同時に使う</a>）。</li>
+        <li><b>ワークフローとして開く</b>で、カメラをエディターで使えます（<a href="../en/infinicam.html#Workflow">ワークフローでカメラを使う</a>）。</li>
+        <li>問題が起きたとき：<a href="../en/infinicam.html#Troubleshooting">トラブルシューティング</a>。</li>
+    </ol>
+
+    <h2 id="streamcam">7. Web カメラと GenTL カメラ：ストリーミングカメラスタジオ</h2>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_04_camera_home.jpg" alt="Camera エディションのホーム：Photron カメラコントロール、INFINICAM Studio、ストリーミングカメラスタジオ、ワークフローエディター。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Camera エディションのホーム：Photron カメラコントロール、INFINICAM Studio、ストリーミングカメラスタジオ、ワークフローエディター。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_01_cameras.jpg" alt="3 台のカメラ（デモカメラ、GenTL カメラ、Web カメラ）を同時に使うストリーミングカメラスタジオ。右側に設定とテイクがあります。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">3 台のカメラ（デモカメラ、GenTL カメラ、Web カメラ）を同時に使うストリーミングカメラスタジオ。右側に設定とテイクがあります。</figcaption></figure>
+    <p>すべての手順は<a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a>で説明しています。概要は次のとおりです。</p>
+    <ol>
+        <li><b>カメラ</b>の一覧でカメラを選びます（<a href="../en/streamcam_guide.html#cameras">Web カメラ、GenTL カメラ</a>）。カメラがない場合は<a href="../en/streamcam_guide.html#demo">デモカメラ</a>を使います。</li>
+        <li><a href="../en/streamcam_guide.html#setup">設定</a>：解像度、フレームレート、形式、露光、ゲイン（GenTL：領域、ピクセル形式、トリガー）。</li>
+        <li>8 ビット（MJPG .avi）または 16 ビット可逆圧縮（.iwraw）で<a href="../en/streamcam_guide.html#record">撮影</a>し、<a href="../en/streamcam_guide.html#takes">テイクを再生</a>します。</li>
+        <li>最大 4 台のカメラを同時に使用：<b>+ カメラを追加</b>（<a href="../en/streamcam_guide.html#multi">複数のカメラ</a>）。</li>
+        <li><b>ワークフローとして開く</b>で、カメラをエディターで使えます。</li>
+    </ol>
+
+    <h2 id="details">8. 関連情報</h2>
+    <ul>
+        <li><a href="../en/fastcam_guide.html">Photron カメラコントロール ガイド</a>、およびマニュアルの <a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a>。</li>
+        <li><a href="../en/infinicam.html">INFINICAM ガイド</a>、<a href="../en/infinicam_quickstart.html#INFINICAM_Setup">INFINICAM クイックスタートガイド</a>、およびマニュアルの <a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a>。</li>
+        <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a>、およびマニュアルの<a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ</a>。</li>
+        <li>マニュアルの<a href="../en/editions_guide.html#Editions">すべてのエディション</a>。</li>
+    </ul>
+
+</div>
+</body>
+</html>

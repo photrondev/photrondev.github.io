@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspection Studio - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-clipboard-check"></i> Inspection Studio</h1>
+    <p class="lede">A full inspection station: find each part, measure it with uncertainty, read its codes, add an AI check, decide PASS / FAIL / UNCERTAIN and answer the PLC.</p>
+    <nav><a href="#for">What it is for</a><a href="#open">Opening it</a><a href="#videos">Videos</a><a href="#steps">Step by step</a><a href="#mcp">MCP tools</a><a href="index.html">User Guide</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>Inspection Studio is a full inspection station for a production line: it finds each part, measures it with gauges (every value with its uncertainty),
+        reads codes and printed text, adds an AI anomaly check, decides PASS / FAIL / UNCERTAIN with the reasons, and deploys the result as workflow nodes that
+        answer a PLC over OPC UA. A <b>recipe</b> (template, gauges, code regions and spec) is saved in <code>${assets}/inspection_studio/&lt;name&gt;.json</code>.</p>
+    <p>It is in the full INFINIWORKFLOW and in the <a href="factory_automation_edition.html">Factory Automation Edition</a> (the <b>Inspection Studio</b> tile). Its results feed the <a href="spcstudio.html">SPC &amp; Quality Studio</a>;
+        its first two steps are <a href="anomalystudio.html">Anomaly Studio</a>.</p>
+
+    <h2 id="open">2. Opening it</h2>
+    <ul>
+        <li>From the Factory Automation home: the <b>Inspection Studio</b> tile.</li>
+        <li>In the workflow editor: <b>Studios &gt; Additional studios</b>, group <i>AI and inspection</i> &gt; <b>Inspection Studio</b>.</li>
+        <li>A rail across the top has six steps: <b>Source</b> and <b>Anomaly</b> (marked <b>AI</b>: the Anomaly Studio panes), <b>Measure</b>, <b>Read</b> and <b>Decide</b> (marked &plusmn;:
+            every value comes with its uncertainty) and <b>Deploy</b>. <b>Run</b> is the operator's screen.</li>
+        <li>Demos: the studio's <b>Video</b> button plays its tutorial and offers <i>Metal nut - measure and AI check</i> and <i>Metal nut - decide on the MVTec test clip</i>.
+            Each opens the Metal nut recipe on a measured part, or on the whole MVTec test clip (a quick batch). A demo replaces the open workflow; it downloads its recipe, clip,
+            truth and AI model on a fresh install.</li>
+    </ul>
+
+    <h2 id="videos">3. Videos</h2>
+    <h3>Inspection Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/cUxjv8LCu9M" title="Inspection Studio" allowfullscreen></iframe>
+    <h3>Factory Automation Edition tour</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/bU3yEZFp6W4" title="Factory Automation Edition tour" allowfullscreen></iframe>
+
+    <h2 id="steps">4. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_01_source.jpg" alt="Source: the good images of the metal nut sample, the optional known defects and test clip, and the anomaly model's Vary and Train settings." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Source: the good images of the metal nut sample, the optional known defects and test clip, and the anomaly model's Vary and Train settings.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_02_measure.jpg" alt="Measure on the Metal nut recipe: the part located at any angle, the hole and tips circle gauges with their value and uncertainty, the anomaly score, and the results against the spec (PASS)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Measure on the Metal nut recipe: the part located at any angle, the hole and tips circle gauges with their value and uncertainty, the anomaly score, and the results against the spec (PASS).</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_03_decide.jpg" alt="Decide, Run on the whole clip: every part located, measured and decided; run charts per feature with their limits, PASS / FAIL / UNCERTAIN counts and Cpk with its 95 % lower bound." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Decide, Run on the whole clip: every part located, measured and decided; run charts per feature with their limits, PASS / FAIL / UNCERTAIN counts and Cpk with its 95 % lower bound.</figcaption></figure>
+    <h3 id="source">Source and Anomaly</h3>
+    <p>Pick the clip and, optionally, train or choose an anomaly model from good images: see <a href="anomalystudio.html#steps">Anomaly Studio</a>.</p>
+    <h3 id="measure">Measure</h3>
+    <p><b>Shape match</b> first: drag a box around the part on a good frame; it becomes the template that finds
+        every part at any angle (<code>cv.shape_match</code>) and fixes every gauge to the part. Then drag the gauges on the frame:
+        <b>Circle fit</b> (centre to edge), <b>Edge pair</b> (across a slot or bar: the width), <b>Line fit</b> (along an edge: its angle),
+        <b>Distance</b> and <b>Caliper</b> (<code>cv.edge_gauge</code>). Each shows its value &plusmn; &sigma;, the edge points it used and
+        the fitted line or circle; the tools list shows each one's time. A circle finds its own centre from its edges, so the result does not depend on where the template box was drawn. Its edge rule
+        (in the tools list): <b>inner envelope</b> for a bore inside chamfers and threads (the circle through the plateaus of the innermost
+        edges), <b>outer envelope</b> for tabs or teeth (the outermost; flanks and gaps never pull it), <b>one ring</b> (the edge nearest the
+        fitted circle on every ray) or the old <b>strongest edge</b>. Fixture GR&amp;R on the metal nuts: hole 9.2&nbsp;% of the tolerance (ndc 7),
+        tip circle 2.3&nbsp;% (ndc 5). While the deployed workflow plays, the decision, the SPC chart and the OPC UA result each take one part's
+        values from one frame only (a frame whose values never all arrive is skipped and counted). Units are pixels, or millimetres from a Camera Studio plane
+        calibration. Arrow keys step through the parts; Del removes the selected gauge.
+        Region tools (<code>cv.region_tool</code>, a box that follows the part): <b>Blob</b> counts the blobs in it (presence / absence,
+        area, position), <b>Intensity</b> its mean brightness and spread, <b>Colour</b> teaches the colour on a good part and checks every
+        part by its CIEDE2000 &Delta;E. <b>Parts / frame</b> finds several parts in one frame (a tray) and inspects each one on its own row,
+        with an optional expected count.</p>
+    <h3 id="read">Read</h3>
+    <p>drag a <b>Code region</b> around a DataMatrix or Code128 code (<code>cv.code_reader</code>); the text and its
+        print-quality grade (A-F) are shown, with the lowest grade that passes. The region is in the part's coordinates: it follows the
+        found part, also in the deployed workflow (the shape match's pose goes into the code reader's <b>pose</b> input).
+        <b>Text (OCR)</b> reads a printed line in a box that follows the part (<code>cv.text_spotting</code> in region mode) with a confidence
+        graded A-F, and verifies it (OCV) against the expected text taught from the first part; <code>#</code> stands for a digit,
+        <code>@</code> for a letter and <code>?</code> for any character.</p>
+    <h3 id="decide">Decide</h3>
+    <p>a spec per feature (<code>50.00 +-0.05</code>, <code>7.9..8.1</code>, <code>&gt;= 12</code>), k and the
+        rule, and the <b>anomaly</b> score of an Anomaly Studio model (pick it under the spec) with its upper limit (circles and lines also take a <b>roundness</b> / <b>straightness</b> limit: the form error from every edge point, in mm when calibrated): 1.0 is just above
+        every held-out good image, so one decision combines the dimensions, the code grades and the AI's verdict. <b>Guard band</b> (ISO 14253-1): a part passes only when its value &plusmn; U (U = k &sigma;) is inside the tolerance, and is
+        UNCERTAIN when U straddles a limit. <b>Run on the whole clip</b> inspects every part: PASS / FAIL / UNCERTAIN counts, Cpk per feature
+        with its 95&nbsp;% lower bound, a run chart per feature with its limits, and a row per part: click one to see its heat map, anomaly score and decision beside the table, double-click to open it in
+        Measure (which shows the same heat-map inset on the frame). When the
+        clip has a truth file the result is also scored against it. <b>CSV</b> exports the per-part table. <b>Open in SPC</b> sends the features to the <a href="spcstudio.html">SPC &amp; Quality Studio</a>.</p>
+    <h3 id="deploy">Deploy</h3>
+    <p>the chain the recipe becomes (source &rarr; locate &rarr; one gauge per tool &rarr; code readers &rarr;
+        <b>Tolerance Check</b> &rarr; <b>OPC UA Server</b>), <b>Create the workflow</b> to add it wired, the OPC UA endpoint and tags
+        (Pass, Status, Parts, Rejects), and <b>Measure the reject latency</b>: how long a result takes to reach a subscriber (the PLC side)
+        on this PC, added to the time per part. The deployed decision reads the same numbers as the studio: each gauge's <b>form</b> output (roundness / straightness), the region tools, the anomaly score and the shape match's count (a part that is not found fails), so the studio, the batch, the line and the deployed workflow decide every part identically. The tools read the shape match's <b>frame</b> output with its pose, so while the workflow plays (every node on its own thread, the reader running ahead) a pose is never paired with a later frame's pixels, and a live chart labels each value with the frame it was measured on. A part's reason names every feature that caused its status, the worst first.</p>
+    <h3 id="run">Run</h3>
+    <p>the operator's screen: a big PASS / FAIL, the counts, the yield, the cycle time and the last reject's frame.
+        <b>Free-run on the clip</b>, or <b>Triggered by the PLC (OPC UA)</b>: the PLC writes <code>Trigger</code> (a part arrived) and
+        <code>Recipe</code> (a changeover, by recipe name); the studio answers <code>PartID</code>, <code>Pass</code>, <code>Status</code>,
+        <code>Parts</code>, <code>Rejects</code>, <code>CycleMs</code> and <code>ActiveRecipe</code>, and the stopwatch button measures the
+        trigger-to-result time as the PLC sees it (40 triggers, a part every 200 ms; the first part is inspected before the line reports ready, so loading the model never delays the PLC). Every reject is kept with its frame and data (optionally the UNCERTAIN parts too) in
+        <code>${assets}/inspection_studio/archive/&lt;recipe&gt;</code>, the oldest dropped beyond the number you keep, and listed with a search.
+        The <b>Audit trail</b> tab lists every saved change to the recipe: who, when, the field, before and after
+        (<code>&lt;recipe&gt;.audit.jsonl</code>).</p>
+    <p>Gauges catch what changes a dimension or the outline (on the metal-nut test clip, every flipped nut); surface defects such as scratches or colour are the Anomaly step's job.
+        The <i>Metal nut</i> sample combines both: its anomaly model was trained in Anomaly Studio on 32 good images (8 held out to set the limit) from
+        <code>${assets}/anomaly_studio/metal_nut</code>, never on the test clip. The OPC UA nodes need the <b>OPC UA</b> package (Settings &gt; Packages).</p>
+
+<h2 id="mcp">5. MCP tools</h2>
+    <p>Scripts and AI agents drive Inspection Studio with these tools (see <a href="mcp.html#tools">the MCP page</a>):</p>
+    <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>inspection_info()</code></td><td>Saved recipes, sample part clips (with truth), Camera Studio scales and the Anomaly Studio models a recipe can use.</td></tr>
+        <tr><td><code>inspection_recipe(name, recipe, audit)</code></td><td>Reads a saved recipe, saves a new / changed one (every change audited), or returns its change log.</td></tr>
+        <tr><td><code>inspection_run(recipe, frame, clip, archive)</code></td><td>One part on the engine: PASS / FAIL / UNCERTAIN, the reason, every gauge / code / anomaly value with its sigma, the frame as a JPEG file. E.g. <code>inspection_run("Metal nut", 12)</code>.</td></tr>
+        <tr><td><code>inspection_batch(recipe, job, start, end, step, csv)</code></td><td>A batch over a clip in the background: counts, Cpk with its 95 % lower bound per feature, vs-truth table; CSV of every part.</td></tr>
+        <tr><td><code>inspection_archive(recipe, status, query, id)</code></td><td>The reject archive, or one reject with its frame and heat map.</td></tr>
+        <tr><td><code>inspection_deploy(recipe, plan_only)</code></td><td>The recipe as workflow nodes ending in a Tolerance Check and an OPC UA Server (changes the open workflow).</td></tr>
+    </table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomography Studio - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-layers"></i> Tomography Studio</h1>
+    <p class="lede">Look inside volumes on the GPU: brain MRI and CT, DICOM series, reconstruction from projections, and apps for 3D flow, flames, plasmas, industrial parts and moving bones, each checked against an exact truth. For research, not for diagnosis.</p>
+    <nav><a href="#for">What it is for</a><a href="#open">Opening it</a><a href="#videos">Videos</a><a href="#steps">Step by step</a><a href="#mcp">MCP tools</a><a href="index.html">User Guide</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>Tomography Studio looks inside volumes on the GPU: it opens CT and MRI scans, DICOM series and other 3D files, shows linked slices and a 3D render,
+        measures lengths, areas and angles, and rebuilds volumes from projections. Its apps rebuild flows, flames, plasmas, industrial parts and moving bones from
+        camera or X-ray views, each scored against an exact truth. It is for research, not for diagnosis.</p>
+    <p>Which editions include it, and which apps each one opens:</p>
+    <table>
+        <tr><th>Edition</th><th>What it opens</th></tr>
+        <tr><td>Full INFINIWORKFLOW and the <a href="tomography_edition.html">Tomography Edition</a></td><td>The whole studio: View, Reconstruct and every app (the <b>Tomography Studio</b> tile).</td></tr>
+        <tr><td><a href="plasma_edition.html">Plasma Edition</a></td><td>Only the <a href="#plasma_cross_section">Plasma cross-section</a> app (the <b>Plasma cross-section</b> tile).</td></tr>
+        <tr><td><a href="biological_sciences_edition.html">Biological Sciences Edition</a></td><td>Only the <a href="#brain">Brain analysis</a> app (the <b>Brain imaging</b> tile).</td></tr>
+        <tr><td><a href="materials_edition.html">Materials &amp; Stress Edition</a></td><td>Only the <a href="#industrial_ct">Industrial CT</a> app (the <b>Industrial CT</b> tile).</td></tr>
+    </table>
+
+    <h2 id="open">2. Opening it</h2>
+    <ul>
+        <li>From an edition home: the <b>Tomography Studio</b> tile, or the edition's app tile (it opens the studio on that app only).</li>
+        <li>In the workflow editor: <b>Studios &gt; Additional studios</b>, group <i>Tomography</i> &gt; <b>Tomography Studio</b> (group <i>Plasma</i> &gt; <b>Plasma cross-section</b> opens that app).</li>
+        <li>The studio opens in its own page, on <b>Start</b>.</li>
+        <li><b>Start</b>: open a volume file (NIfTI <code>.nii</code> / <code>.nii.gz</code>, NRRD <code>.nrrd</code> / <code>.nhdr</code> as 3D Slicer writes them, MetaImage
+            <code>.mhd</code> / <code>.mha</code>, NumPy <code>.npy</code>), a <b>DICOM series</b> folder (uncompressed CT or MR: slices sorted by position, spacing from the positions,
+            values rescaled to HU for CT; a compressed series says so), a pasted path, an example or a recent volume. The volume is put in RAS order (patient right, anterior,
+            superior) by flips and axis swaps only, no resampling.</li>
+        <li>The apps are on the Start screen under <b>Apps</b>.</li>
+    </ul>
+    <p><b>Examples</b>: <b>Brain MRI (T1)</b> (OpenNeuro ds000001 sub-01, CC0), <b>Head CT</b> in HU and <b>Head MRI</b> (3D Slicer sample data,
+        donated for use without restrictions), and the <b>Shepp-Logan phantom (3D)</b>, generated with exact truth. The scans come with the
+        <i>Tomography Studio demo library</i> package: an example that is not on this PC shows its size, and the first click downloads it (the
+        usual download dialog and queue, checked by sha256), then opens it. The same package holds the real data for the apps (a walnut CT
+        scan for Reconstruct, a printed-metal CT scan for Industrial CT, an fMRI series and a brain atlas), each downloaded the
+        first time it is used.</p>
+    <p id="gpu"><b>GPU and CPU</b>: the views, reconstruction, 3D flow, flame, X-ray bone motion, fly-through, photoacoustic
+        and atlas work run on an NVIDIA GPU (CUDA). Without one (or in the non-CUDA installation) each runs the same calculation on the
+        CPU, with the same results, only slower: from a few times slower to about 50x for X-ray tracking; the views are then
+        drawn by the browser. The industrial CT inspection, the brain's skull removal, the STL export and the plasma cross-section
+        run on the CPU, where they take a second or less.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <h3>Tomography Studio: every app, one chapter each</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/k5ooNhmKyRs" title="Tomography Studio: every app, one chapter each" allowfullscreen></iframe>
+
+    <p>In an edition that opens some apps only, the studio's video button plays that edition's own tutorial: see the <a href="plasma_edition.html">Plasma Edition</a>, <a href="biological_sciences_edition.html">Biological Sciences Edition</a> and <a href="materials_edition.html">Materials &amp; Stress Edition</a> pages.</p>
+
+    <h2 id="steps">4. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/tomographystudio_01_view.jpg" alt="View: the Head CT example in axial, coronal and sagittal slices linked by one cross-hair, the Bone window in HU, and the 3D Surface view." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">View: the Head CT example in axial, coronal and sagittal slices linked by one cross-hair, the Bone window in HU, and the 3D Surface view.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/tomographystudio_02_reconstruct.jpg" alt="Reconstruct: a scan of the open volume is simulated (180 views), rebuilt with FBP and shown as the Reconstruction; Result gives the error and PSNR, the sinogram of the middle slice, and Runs keeps each result to compare." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Reconstruct: a scan of the open volume is simulated (180 views), rebuilt with FBP and shown as the Reconstruction; Result gives the error and PSNR, the sinogram of the middle slice, and Runs keeps each result to compare.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/tomographystudio_03_flame_tomography.jpg" alt="The Flame tomography app: a turbulent flame seen by eight cameras, rebuilt in 3D and checked against the truth (match 0.995)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Flame tomography app: a turbulent flame seen by eight cameras, rebuilt in 3D and checked against the truth (match 0.995).</figcaption></figure>
+    <h3 id="view">1 View</h3>
+    <p><b>1 View</b>: axial, coronal and sagittal slices
+        (radiological: the patient's right on the screen's left; letters at the edges, a scale bar, the slice and its position in mm) linked by one
+        cross-hair, and a 3D view: <b>MIP</b>, <b>Volume</b> (shaded by the gradient; Opacity) or <b>Surface</b> (the first point above
+        <i>Surface at</i>, lit; for CT it starts at bone, +300 HU), with <b>Cut away at the cross-hair</b> to open the octant facing you.</p>
+    <p>Click or drag on a slice to move the cross-hair, wheel for the next slice (arrow keys, Page Up / Down by 10), Ctrl + wheel to zoom,
+        middle-drag to pan, right-drag for window and level, drag on the histogram for a new window, presets (Auto, Full range; for CT also Brain,
+        Soft tissue, Bone, Lung). Drag the 3D view to turn it, wheel to come closer. Double-click (or keys 1-4) shows one view large, Escape goes
+        back to four, R resets the view. The status line gives the value under the pointer (in HU for CT), its voxel and its position in mm.
+        <b>Snapshot</b> saves the four views as a PNG. For research, not for diagnosis.</p>
+    <p><b>Measuring</b> (the View panel): <b>Ruler</b> - drag on a slice for a length in mm and the values along the line (a profile);
+        <b>Region</b> - drag a circle for its area (mm&sup2;), the mean, the spread and the lowest and highest value, in real units (HU for CT);
+        <b>Angle</b> - drag the first arm from the corner, then drag (or click) the second arm: the angle in degrees and both arms in mm;
+        <b>Cross-hair</b> goes back to moving the cross-hair and clears the measurement. A measurement stays on its slice. <b>STL</b> saves the
+        3D surface at the <i>Surface at</i> level as an STL file in mm (for 3D printing or CAD) and downloads it. <b>Fly-through</b> makes an
+        8-second video (MP4, 1280 x 720) of the 3D view turning once round the volume, coming in closer half way, with the current window,
+        colours, mode and cut-away; the engine renders it on the GPU in about a second and it downloads.</p>
+    <p id="slices"><b>Slices</b> (the View panel): <i>Tilt forward</i> and <i>Turn</i> turn the three slice planes together about the
+        cross-hair, so they stay at right angles (oblique slices, for a structure that does not lie along the scan's axes); the wheel then
+        steps along the turned plane. <i>Slab (MIP)</i> shows, at each point, the brightest value over that thickness (up to 40 mm) across the
+        plane: vessels, bone edges or a contrast agent stand out. The view labels say <i>tilted</i> and the slab; <b>Straighten</b> puts both
+        back.</p>
+    <p id="4d"><b>Volumes over time</b>: a 4D NIfTI file (a series of volumes, such as fMRI or a dynamic CT) opens with a time bar
+        under the views: play it, or drag to a time point; the window, the cross-hair and the 3D view stay as they are. The
+        <i>Brain fMRI (4D)</i> example (OpenNeuro ds000001, sub-01, CC0) has 300 volumes of 64 x 64 x 33, one every 2 seconds.
+        <b>Signal</b> / <b>Change</b> on the time bar: <i>Change</i> shows each voxel against its own average over the whole series, in %
+        (averaged over 3 x 3 x 3 voxels and 9 time points so slow changes show above the noise; inside the head only), in heat colours
+        from 0.8 to 3 % with the 3D view as a MIP: where the signal rises, it glows, and it moves as the series plays. It is the raw change,
+        not a statistical map of the task.</p>
+    <h3 id="reconstruct">2 Reconstruct</h3>
+    <p><b>2 Reconstruct</b> simulates a scan of the open volume and rebuilds the volume from it, so every method is scored against a
+        known truth. <b>Simulated scan</b>: the number of <i>Views</i> over half a turn (12 to 720) and the <i>Dose</i> (No noise, High, Low: the
+        counting noise of fewer photons). <b>Method</b>: <b>FBP</b> (filtered back-projection, one pass and the fastest; filter Ram-Lak,
+        Shepp-Logan or Hann; it needs many views), <b>FDK</b> (cone beam: one X-ray source and a flat detector on a full turn,
+        as in micro and industrial CT; the views then cover a full turn), <b>SART</b> (iterative; better with few views or noise; <i>Iterations</i>) or <b>SART + TV</b>
+        (iterative with an edge-keeping smoothing; the best with few views; <i>Smoothing</i>). <b>Reconstruct</b> shows the result in the same
+        four views; <b>Show</b> switches between the <i>Original</i>, the <i>Reconstruction</i> and the <i>Difference</i> (the error, in heat
+        colours). <b>Result</b> gives the error as a share of the value range, the PSNR in dB, the time, and the scan of the middle slice (one
+        row per view). <b>Runs</b> keeps the last eight results to compare: click one to show it. On the 128<sup>3</sup> phantom with 30 views,
+        SART + TV comes out about 10 dB above FBP; FDK with 360 views about 25.5 dB, rebuilt in about 15 ms.</p>
+    <p id="walnut"><b>Real walnut scan</b> (<b>Data</b> at the top of the Reconstruct panel, or <i>Real CT scan: a walnut</i>
+        under <b>Apps</b>): a real micro-CT scan of a walnut, 1200 X-ray views over a full turn through its middle (University of Helsinki,
+        Hämäläinen et al. 2015, CC BY 4.0; downloaded on first use, 3.8 MB). IW rebuilds the slice with FDK from every view or from fewer
+        (<i>Views</i> snaps to even steps of the 1200, 24 to 1200); the <i>Original</i> is the reconstruction published with the data, made
+        from all 1200 views. <b>Result</b> adds the match with it: about 0.996 (39 dB) with all views, rebuilt in about 5 ms; 0.98 with 300
+        views; 0.87 with 60, where the streaks of too few views show in the <i>Difference</i>. Opening a volume switches back to simulated
+        scans of it.</p>
+    <h3 id="3d_flow">App: 3D flow from fast cameras</h3>
+        <p>On the Start screen under <b>Apps</b>. Tracer particles in a known flow (<i>Vortices</i>: four counter-rotating vortices; or a
+        <i>Swirling column</i>) are filmed by four fast cameras at two instants. IW rebuilds the particles in 3D from the four camera
+        images, finds each particle, follows it from the first instant to the second and turns that into a velocity, then checks every
+        velocity against the flow's truth. Set the number of <i>Particles</i> (more particles give more velocities but also more
+        <i>ghost particles</i>: places where the rebuild sees a particle that is not there), the <i>Camera angle</i> (wider angles see depth
+        better), the rebuild's <i>Iterations</i> and <i>Clean</i> or <i>Noisy</i> images, then <b>Measure</b>. The four views show the particles
+        (<i>First frame</i> or <i>Second frame</i>) with the <b>velocity arrows</b> coloured by speed: in each slice the arrows of the particles
+        in it, in 3D all of them (the 3D view starts from above, where the vortices turn). <b>Result</b>: the share of particles found, the
+        share of ghosts, the number of velocities, and the velocity error against the truth as a share of the top speed (outliers removed
+        by comparing each velocity with its neighbours). With 4,000 particles: about 96 % found, 3 % ghosts and a velocity error near 3 %.</p>
+    <h3 id="plasma_cross_section">App: Plasma cross-section</h3>
+        <p>On the Start screen under <b>Apps</b>. If the plasma is the same all the way round the torus, each sight line of a camera measures
+        the emission summed along one line through the torus's cross-section, and the cross-section can be rebuilt from many such lines.
+        The truth is a peaked core, a bright edge ring with an <i>Edge ripple m</i> and a small impurity spot. Choose the number of
+        <i>Views</i> (fans of sight lines from around the vessel), the <i>Lines per view</i> and the <i>Noise</i>, and a <b>Method</b>:
+        <b>Fourier-Bessel</b> (smooth rings and ripples fitted to the lines, the usual choice for a tokamak), <b>Smooth fit</b> (every pixel,
+        kept smooth) or <b>SART</b> (every pixel, iterative); the last two need many more lines. <b>Rebuild</b> shows the truth with the sight
+        lines, the rebuild and the difference, with the error as a share of the peak and the match with the truth (correlation). With 5 views
+        of 60 lines the rebuild matches the truth at about 0.94; with 2 views at about 0.6. Small features such as the impurity spot need
+        more lines than the large ones.</p>
+    <h3 id="industrial_ct">App: Industrial CT</h3>
+        <p>On the Start screen under <b>Apps</b>. A cast aluminium part (32 x 26 x 19 mm, 0.2 mm voxels) with two bores, a pocket with a thin
+        floor, round pores hidden inside and a small bulge on one face is scanned by cone-beam CT, then inspected. Set the number of
+        <i>Pores</i>, the <i>Views</i> and the <i>Dose</i>, then <b>Scan and inspect</b>. <b>Show</b>: the <i>Scan</i> (the 3D surface and the
+        slices), the <i>Pores</i> (glowing, the part faint), the <i>Walls</i> (blue thin, red thick) and <i>Against CAD</i> (the surface compared
+        with the part as designed: blue on size, red where there is extra material). <b>Result</b>: the pores found against the real number
+        (and any that are not real), the smallest pore found, the error in the pores' size, the thinnest wall (against the design) and the most
+        extra material (against the real bulge). <b>Pores found</b> lists each pore's diameter: click one to go to it. With the defaults every
+        pore is found with no false ones, sized to within about 0.06 mm, the 0.8 mm floor and the 0.4 mm bulge measured right.</p>
+        <p id="real_cube"><b>Data &gt; Real printed cube</b>: a real industrial micro-CT scan (Nikon MCT 225, 9.4 &micro;m voxels,
+        250<sup>3</sup>) of a region inside a metal cube made by laser powder-bed printing (STFC, UK, CC BY 4.0; downloaded on first use, 10.9 MB).
+        <b>Inspect</b> finds the pores the printing left: a pore is a spot darker than the metal's own noise can make it (five robust standard
+        deviations below the metal's median grey). <b>Result</b>: the pores found (about 800), the porosity (about 0.08 % of the volume), the
+        largest pore (about 70 &micro;m across) and the voxel size; <b>Pores found</b> lists the 200 largest. The region is all metal and has no
+        CAD, so <i>Walls</i> and <i>Against CAD</i> are not offered.</p>
+    <h3 id="brain">App: Brain analysis</h3>
+        <p>On the Start screen under <b>Apps</b>; for research, not for diagnosis. On a T1 head MRI (the <i>Brain MRI (T1)</i> or <i>Head MRI</i>
+        example) IW separates the brain from the skull and scalp, sorts it into fluid (CSF), grey matter and white matter by brightness and
+        measures each in cm&sup3;. <b>Show</b>: <i>Tissues</i> (the three classes in colour), <i>Brain only</i> (the scan without skull and scalp)
+        or the <i>Original</i>. <b>Volumes</b>: the brain (grey + white), each class and the volume inside the skull. A real scan has no exact
+        truth: the results are in the normal adult range (about 1,100 to 1,500 cm&sup3; inside the skull for the two examples).
+        <b>Regions</b>: an atlas is fitted to the brain (an affine fit: position, turn, size and shear, about a second) and its 102 regions,
+        51 a side (cortex areas, the deep grey structures, the ventricles, brainstem and cerebellum), are carried into the scan, each in its
+        own colour with its volume in cm&sup3;. Click a region in the list to go to it; in the slices, the region under the pointer is named beside it (and in the status line). An affine fit
+        lines up the lobes and the deep structures, not every fold. Atlas: CerebrA (Manera et al. 2020, CC0) on the MNI ICBM 2009c brain
+        (McConnell Brain Imaging Centre, MNI, McGill University), downloaded with the other demo data (2 MB).</p>
+    <h3 id="photoacoustic">App: Photoacoustic and ultrasound</h3>
+        <p>On the Start screen under <b>Apps</b>. A short laser pulse warms the blood a little; it expands and sends out sound, which
+        transducers round the tissue record. IW rebuilds where the sound came from (universal back-projection). Choose the <i>Probe</i>
+        (<i>Full ring</i> round the tissue, <i>Half ring</i>, or a <i>Linear</i> probe on one side, as in a hand-held scanner), the number of
+        <i>Transducers</i> and the <i>Noise</i>, then <b>Rebuild</b>. The screen shows the truth (the vessels), the rebuild and the recorded
+        signals (one row per transducer, time across). <b>Result</b> gives the match with the truth: about 0.8 for a full ring, less for a
+        half ring, and less again for a linear probe, which cannot see vessels that run along it.</p>
+    <h3 id="flame">App: Flame tomography</h3>
+        <p>On the Start screen under <b>Apps</b>. Cameras set round a flame each see its light summed along every line of sight; IW rebuilds
+        the flame's light in 3D from all of them and checks it against the truth. The flame is a <i>Laminar</i> cone over a burner or a
+        <i>Turbulent</i> one with a wrinkled sheet and hot pockets, 40 x 40 x 80 mm. Set the number of <i>Cameras</i> (spread over half a turn
+        round the flame), the <i>Camera height</i> above it, the rebuild's <i>Iterations</i> and <i>Clean</i> or <i>Noisy</i> images, then
+        <b>Rebuild</b>. The result opens in the four views (slices and 3D) in heat colours; <b>Show</b> switches between the <i>Rebuilt</i>
+        flame, the <i>Truth</i> and the <i>Difference</i>, all on one scale. <b>Result</b> gives the match with the truth (correlation), the
+        error as a share of the flame, and the time. With 8 cameras the turbulent flame matches the truth at about 0.99 (error near 10 %);
+        2 cameras are not enough.</p>
+    <h3 id="xray_bone_motion">App: X-ray bone motion</h3>
+        <p>On the Start screen under <b>Apps</b>. Two high-speed X-ray cameras, set at an angle to each other, film a bone while it moves; IW finds
+        the bone's position and turn in 3D in every frame by matching it to the bone's CT, seen from both cameras at once. This is how
+        biomechanics labs measure joint and skeletal motion to a fraction of a millimetre, with no markers on the body. The app uses the real
+        head CT from the examples (downloaded on first use) and simulates the two X-ray videos of the skull moving, so the motion is known
+        exactly. Set the <i>Movement</i> (mm) and <i>Turn</i> (degrees), the <i>Camera angle</i> between the two X-ray cameras, the number of
+        <i>Frames</i> (filmed at 1,000 frames a second) and the <i>Dose</i>, then <b>Track the bone</b>. The two videos play with the tracked
+        bone's outline drawn over them (<b>Tracked bone outline</b> turns it off); drag the time bar or press play. The chart below shows the
+        position and the turn over the recording, the truth dashed and the tracked motion solid. <b>Result</b> gives the position error (mm)
+        and the turn error (degrees), the mean and the worst frame, and the time per frame. With the defaults the bone is tracked to about
+        0.03 mm and 0.05 degrees.</p>
+
+<h2 id="mcp">5. MCP tools</h2>
+    <p>Scripts and AI agents drive Tomography Studio with these tools (see <a href="mcp.html#tools">the MCP page</a>):</p>
+    <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>tomography_info()</code></td><td>Example volumes, recent volumes, the apps this edition opens and their parameters.</td></tr>
+        <tr><td><code>tomography_open(example, path)</code></td><td>Opens an example or a file / DICOM folder; returns its id, size, spacing and value range.</td></tr>
+        <tr><td><code>tomography_run(app, params)</code></td><td>Runs <code>reconstruct</code>, <code>flow</code>, <code>flame</code>, <code>part</code>, <code>brain</code>, <code>pa</code>, <code>xsec</code> or <code>xray</code>, scored against the truth;
+            new volumes come back with ids. E.g. <code>tomography_run("reconstruct", {"id": vid, "method": "sirt_tv", "views": 60})</code>.</td></tr>
+        <tr><td><code>tomography_stl(id, iso)</code></td><td>A volume's surface at <code>iso</code> (0..1 of its range) as a binary STL in mm.</td></tr>
+    </table>
+
+</div>
+</body>
+</html>

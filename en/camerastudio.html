@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Studio - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-camera"></i> Camera Studio</h1>
+    <p class="lede">Turn pixels into millimetres: check the setup, calibrate lenses and planes, stitch cameras, calibrate a 3D rig and capture synced takes from several cameras.</p>
+    <nav><a href="#for">What it is for</a><a href="#open">Opening it</a><a href="#videos">Videos</a><a href="#steps">Step by step</a><a href="#mcp">MCP tools</a><a href="index.html">User Guide</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>Camera Studio turns pixels into millimetres. It checks the setup and lighting, calibrates a camera's lens and the plane you measure on, stitches several cameras into one
+        picture, calibrates a rig of 2 or more cameras for real 3D, and captures synced takes from several cameras with one trigger. Its results are saved with the clip (or as a file)
+        and used by <a href="motionstudio.html">Motion Studio</a>, <a href="knowledge_studio.html">Knowledge Studio</a>, <a href="simstudio.html">Sim Studio</a>,
+        <a href="inspectionstudio.html">Inspection Studio</a> and the measurement nodes.</p>
+    <p>It is in the full INFINIWORKFLOW and in these editions (the <b>Camera Studio</b> tile, or kept in the workflow editor): <a href="astronomy_edition.html">Astronomy &amp; General Relativity Edition</a>, <a href="biological_sciences_edition.html">Biological Sciences Edition</a>, <a href="cardiac_edition.html">Cardiac &amp; Excitable Tissue Edition</a>, <a href="crash_edition.html">Crash &amp; Safety Edition</a>, <a href="education_edition.html">Education Edition</a>, <a href="flow_edition.html">Flow, Spray &amp; Combustion Edition</a>, <a href="impact_edition.html">Impact &amp; Ballistics Edition</a>, <a href="infinimath_edition.html">InfiniMath Edition</a>, <a href="factory_automation_edition.html">Factory Automation Edition</a>, <a href="materials_edition.html">Materials &amp; Stress Edition</a>, <a href="plasma_edition.html">Plasma Edition</a>, <a href="road_edition.html">Road Inspection Edition</a>, <a href="thermal_edition.html">Thermal Edition</a>, <a href="tomography_edition.html">Tomography Edition</a>, <a href="infinicam_edition.html">Infinicam Edition</a>, <a href="camera_control_edition.html">Photron Camera Control Edition</a>.</p>
+
+    <h2 id="open">2. Opening it</h2>
+    <ul>
+        <li>From an edition home: the <b>Camera Studio</b> tile.</li>
+        <li>In the workflow editor: <b>Windows &gt; Camera Studio</b>. It opens on the source picker: a camera or movie node of the open workflow, a Trio, or the Demo trio.</li>
+        <li>From <a href="simstudio.html">Sim Studio</a>'s road template: <b>Calibrate in Camera Studio</b>.</li>
+        <li>The tabs: <b>Rig</b>, <b>Setup &amp; lighting</b>, <b>Lens</b>, <b>Plane</b>, <b>Stitch</b> (Trio only), <b>Color</b> and <b>Check &amp; save</b>; each shows
+            <i>to do</i>, <i>done</i> or <i>needs recheck</i> (a Lens change after Plane or Stitch were solved marks them for a recheck).</li>
+        <li>Demos: the studio's <b>Video</b> button plays its tutorial and offers <i>Drill drop - 3-camera rig calibrated (rendered)</i>, <i>Trio stitch - simulated lens and colour flaws</i>
+            and <i>Road surface - 3 INFINICAMs calibrated (rendered)</i>. A demo replaces the open workflow.</li>
+    </ul>
+
+    <h2 id="videos">3. Videos</h2>
+    <h3>Camera Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/LZjGozuH1cg" title="Camera Studio" allowfullscreen></iframe>
+    <h3>Camera Studio: three INFINICAMs under a car</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/WQdvhd7bBeI" title="Camera Studio: three INFINICAMs under a car" allowfullscreen></iframe>
+
+    <h2 id="steps">4. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_01_choose_source.jpg" alt="Camera Studio opens on Choose a source: a camera of the workflow, or one of the demos." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Camera Studio opens on Choose a source: a camera of the workflow, or one of the demos.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_02_rig_demo.jpg" alt="Demo 3D rig: three rendered cameras on the Rig step; the steps Lens, Sync, Wand and Check &amp; save are on the left." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Demo 3D rig: three rendered cameras on the Rig step; the steps Lens, Sync, Wand and Check &amp; save are on the left.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_03_wand_solved.jpg" alt="Wand step: the wand marked and tracked in all three cameras, then Solve the rig." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Wand step: the wand marked and tracked in all three cameras, then Solve the rig.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_04_accuracy_report.jpg" alt="Check &amp; save: the accuracy report (wand length error, pixel noise, consistency, reprojection per camera) and Save rig." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Check &amp; save: the accuracy report (wand length error, pixel noise, consistency, reprojection per camera) and Save rig.</figcaption></figure>
+    <h3 id="setup">Setup &amp; lighting</h3>
+    <p>clipped (saturated) areas are painted red and the motion blur at your shutter is previewed, so the
+        recording is right before you measure.</p>
+    <h3 id="lens">Lens</h3>
+    <p>from checkerboard shots (or simulated boards), the lens distortion with its RMS (under half a pixel is good) and the
+        board coverage; <b>Check &amp; save</b> writes a <code>.calib</code> file.</p>
+    <h3 id="plane">Plane</h3>
+    <p>click points of known distance on the surface (a 4&times; loupe helps) and every floor pixel maps to millimetres,
+        including perspective.</p>
+    <h3 id="stitch">Stitch (Trio)</h3>
+    <p>a lens per camera, stitch and colour match three cameras into one picture; the seam is scored (PSNR) and
+        the stitch runs per frame on the GPU. <b>Color</b> matches the white balance of the cameras.</p>
+    <h3 id="rig3d">3D rig</h3>
+    <p>(2 or more cameras): each camera's lens, time sync from an LED strobe (or a trigger or an event) and a wand of known
+        length waved through the volume. The solve gives every camera's pose and an accuracy report: wand length error in mm with &plusmn;, the
+        pixel noise measured on the wand, the consistency ratio (1.25 or less is good) and the reprojection error per camera; a wrong lens or a bad
+        sync is flagged. The rig is saved as a <code>.rig</code> file for Motion Studio's <b>Multi-camera (3D)</b> source. A calibration
+        (wand) clip per camera can be separate from the measurement clips, as in a lab.</p>
+    <p><b>Demos with exact truth:</b> <b>Demo 3D rig</b> (LED flash, wand, a thrown ball) and <b>Demo: drill drop test</b>
+        (three rendered high-speed cameras at 1,000 fps, a cordless drill with printed targets dropped 1 m onto concrete, separate wand clips).</p>
+    <h3 id="capture">Capture</h3>
+    <p>(up to 8 cameras, one trigger): <b>Cameras</b> (the live camera nodes on the graph, or the demo's simulated
+        cameras), <b>Settings</b> (one rate, shutter and record window for every camera, the part before the trigger, an LED check, a rig for 3D),
+        <b>Arm &amp; trigger</b> (arm all, one trigger; each camera keeps its own memory and the event window is downloaded from each by itself),
+        <b>Save &amp; review</b> (per camera: frames, the trigger frame t0, the sync skew from the frame stamps with &plusmn;, an independent check from an
+        LED flash at sub-frame precision, dropped frames from the frame counters; the take library) and <b>Send to studio</b> (Motion Studio 3D
+        opens with the rig's cameras on the take's clips, the offsets, t0 and the capture rate). A take is a folder in <code>assets/takes</code>:
+        one clip per camera, <code>run.json</code> and <code>frames.json</code>. INFINICAM, webcams and RTSP are captured through the engine's
+        frame ring; a FASTCAM is armed and triggered through its node (its memory is downloaded from the camera).</p>
+
+<h2 id="mcp">5. MCP tools</h2>
+    <p>Scripts and AI agents drive Camera Studio with these tools (see <a href="mcp.html#tools">the MCP page</a>):</p>
+    <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>camera_studio_open(node, demo, clip)</code></td><td>A session on a camera / movie node of the open workflow, or in Demo mode. <code>camera_studio_state()</code>: its state.</td></tr>
+        <tr><td><code>camera_studio_lens(action, cam, count)</code></td><td>Lens calibration: view, demo_boards, solve (focal, distortion, rms with sigma), truth, clear.</td></tr>
+        <tr><td><code>camera_studio_plane(cam, points)</code></td><td>mm per pixel on a plane from 4 or more marked points.</td></tr>
+        <tr><td><code>camera_studio_stitch(seam, blend_px, devignette)</code></td><td>Stitches the cameras; seam errors and the picture (file).</td></tr>
+        <tr><td><code>camera_studio_setup(check, cam, fps, exposure_s, speed_mm_s, mm_per_px)</code></td><td>view, flicker, motion blur, INFINICAM capture plan. <code>camera_studio_save()</code> writes the camera profiles.</td></tr>
+        <tr><td><code>camera_rig3d(action, demo, clips, names, cam, wand_mm, name, auto)</code></td><td>A multi-camera 3D rig with a wand: open, state, sync, track, solve, save. <code>camera_capture(action, name, rig, demo, cameras, settings)</code>: cameras, takes, take, rigs, send; a session: setup, arm, trigger, status, download.</td></tr>
+    </table>
+
+</div>
+</body>
+</html>

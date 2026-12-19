@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D CAD Studio - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-box"></i> 3D CAD Studio</h1>
+    <p class="lede">Train an AI model for your product straight from its 3D model: segmentation, depth or 6D pose, with no photos to take and nothing to label.</p>
+    <nav><a href="#for">What it is for</a><a href="#open">Opening it</a><a href="#videos">Videos</a><a href="#steps">Step by step</a><a href="#mcp">MCP tools</a><a href="index.html">User Guide</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>3D CAD Studio trains a model for your product straight from its 3D model: no photos to take and nothing to label. It renders the part in many rooms, lights and
+        angles with exact masks, trains a segmentation, depth or 6D pose model, and adds it to the toolbox as an AI node.</p>
+    <p>It is in the full INFINIWORKFLOW and in the <a href="cad_edition.html">CAD Edition</a> and the <a href="ai_studio_edition.html">AI Studio Edition</a> (the <b>3D CAD Studio</b> tile).</p>
+
+    <h2 id="open">2. Opening it</h2>
+    <ul>
+        <li>From an edition home: the <b>3D CAD Studio</b> tile.</li>
+        <li>In the workflow editor: <b>Studios &gt; Additional studios</b>, group <i>AI and inspection</i> &gt; <b>3D CAD Studio</b>. It asks which goal to open on:
+            <b>Segmentation</b> (find the part pixel by pixel; a box comes from the same mask), <b>Depth</b> (distance per pixel on the part)
+            or <b>6D Pose</b> (position and rotation of every part; it also trains a small part finder that the pose node needs). The goal can be changed later in the Train step.</li>
+        <li>Demos: the studio's <b>Video</b> button plays its tutorial and offers <i>Drill - 6D pose (trained)</i> and <i>Drill - segmentation (trained)</i>. Each opens on the drill model
+            with its trained result (no training). A demo replaces the open workflow.</li>
+    </ul>
+
+    <h2 id="videos">3. Videos</h2>
+    <h3>3D CAD Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Q0BVeSPC2r8" title="3D CAD Studio" allowfullscreen></iframe>
+    <h3>3D CAD Studio: drill 6D pose and depth</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/u25dEq1eFLc" title="3D CAD Studio: drill 6D pose and depth" allowfullscreen></iframe>
+    <h3>CAD Edition tour</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/HC8bk04cSx4" title="CAD Edition tour" allowfullscreen></iframe>
+
+    <h2 id="steps">4. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_01_model_loaded.jpg" alt="Tick drill/drill.obj and Load: the model in the CAD look (drag to orbit, wheel to zoom)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Tick drill/drill.obj and Load: the model in the CAD look (drag to orbit, wheel to zoom).</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_02_classes.jpg" alt="Classes: add the class drill with +, give the part that class; the Classes look shows it in its colour." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Classes: add the class drill with +, give the part that class; the Classes look shows it in its colour.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_03_training_samples.jpg" alt="Show 8 training samples: path-traced renders in new rooms, lights and angles, each with its exact mask." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Show 8 training samples: path-traced renders in new rooms, lights and angles, each with its exact mask.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_04_result.jpg" alt="Generate &amp; train: when Done, the Result shows the model's predictions on new renders, Create node and Test detection on new footage." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Generate &amp; train: when Done, the Result shows the model's predictions on new renders, Create node and Test detection on new footage.</figcaption></figure>
+    <ol>
+        <li><b>Load a model:</b> glTF / GLB, OBJ, STL, PLY, 3MF, or native CAD STEP / IGES with the <b>cad_studio</b> package. Tick several files to make an assembly; a large assembly
+            is grouped by material so its parts stay few. The model appears in an interactive 3D view: drag to orbit, wheel to zoom, click a part to select it.</li>
+        <li><b>Looks:</b> <b>Realistic</b> is path traced on the GPU (Mitsuba 3) under real workshop lighting, so the renders look like
+        camera pictures; <b>CAD</b> is a fast shaded view with edge lines; <b>Classes</b> shows each part in its class colour.</li>
+        <li><b>Classes:</b> add class names and assign parts to them (unassigned parts are background). One class is enough to find a
+        whole object, for example a drill. In <b>Classes</b> look, a model with no class given yet says so.</li>
+        <li><b>Training data:</b> every image is a new room light, camera angle, distance and position in the frame, with exact masks.
+        Give a movie or image folder from your own camera as backgrounds so the model works on real video. <b>Show 8 training samples</b>
+        renders a preview grid.</li>
+        <li><b>Vary:</b> part colour (hue), saturation, lightness, lighting exposure and light colour change between renders, so the model
+        learns the shape rather than one paint or light. The defaults are small; keep the colour range small if colour tells parts apart.</li>
+        <li><b>Train:</b> Quick, Standard or Best (images and epochs), on <b>This machine</b> or a Network Manager peer, as a one-shot job
+        (render, then train the goal's models); only the trained models come back. Progress, the loss chart and the log show in the studio.</li>
+        <li><b>Result:</b> the model's own predictions on new renders; <b>Create node</b> adds it to the toolbox (AI category) as an
+        inference node; <b>Test detection on new footage</b> renders a clip in a room the model never saw and opens
+        Movie Reader &rarr; the new node &rarr; Bounding Rect in the viewer, so the object is found and boxed (Depth: footage &rarr; the depth
+        node; 6D Pose: the part finder and the pose node, with 3D axes on every part).</li>
+    </ol>
+    <h3 id="pose">The 6D Pose node</h3>
+    <p>(<code>cv.pose_6d</code>, C++ on OpenCV DNN CUDA): takes the footage and finds the parts either from a <b>mask</b> input (for example
+        the part finder's mask) or by itself, when its <b>segmentation model</b> is set to the part finder trained with the pose model (then no
+        mask or separate segmentation node is needed). It finds keypoints on every part and solves its pose with the camera field of view
+        (or fx, fy, cx, cy). Outputs: <b>preview</b> (X / Y / Z axes, a box and the keypoints on every part, red with an alarm banner when a part is
+        out of tolerance), <b>pose</b>, a matrix with one row per part: the 4x4 pose (<code>r00</code>..<code>tz</code>, row-major),
+        the error in degrees, ok, crossed, guessed (predicted from its last pose while missed), the rotation rx ry rz and a confidence;
+        <b>summary</b> (one row: parts in view, out of tolerance now, alarm, parts counted, counted out of tolerance, the last counted part's error and ok)
+        and <b>alarm</b>. Set <b>expected rotation</b> (x, y, z in degrees) and <b>tolerance</b> to flag wrongly turned parts; <b>count line</b> (0-1 of the width) counts each part once
+        as it passes, with crossed = 1 on that frame; <b>smoothing</b> steadies the rotation over frames. Parts cut off by the
+        frame edge are skipped until they are whole.</p>
+    <h3 id="samples">Samples and packages</h3>
+    <p>Sample models in <code>${assets}/cad</code>: a cordless drill, a gearbox assembly and NIST's public-domain machined parts (STEP); the HDR rooms are CC0 from Poly Haven.
+        The package also has a trained drill pose model, the <b>Drill Segmentation</b> and <b>Drill Pose</b> tools and the <i>Robot cell</i> demo app (Analytics) with a robot-infeed clip,
+        which flags drills turned more than 20 degrees on a robot infeed. Needs a CUDA GPU and the <b>pyrender</b> (<i>PyRender</i>) and <b>cad_studio</b> (<i>3D CAD Studio libraries (Mitsuba renderer, STEP / IGES import)</i>) packages
+        (see <a href="install.html#DownloadablePackages">Downloadable Packages</a>).</p>
+
+<h2 id="mcp">5. MCP tools</h2>
+    <p>Scripts and AI agents drive 3D CAD Studio with these tools (see <a href="mcp.html#tools">the MCP page</a>):</p>
+    <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>cad_info()</code></td><td>Models under <code>${assets}/cad</code>, photoreal support, training jobs.</td></tr>
+        <tr><td><code>cad_load(files)</code></td><td>Loads a model / assembly as named parts.</td></tr>
+        <tr><td><code>cad_preview(yaw, pitch, distance, mode, classes, class_names)</code></td><td>A render (cad, mask or real) as a JPEG file; <code>cad_samples(classes, class_names, background, look, seed)</code>: 8 randomised training samples.</td></tr>
+        <tr><td><code>cad_train(name, classes, class_names, goal, count, epochs, img_size, background, look, files, target)</code></td><td>Starts a segmentation / depth / pose training job (<code>background</code>: a movie or image folder of the real scene; <code>target</code>: this PC or a peer); poll <code>cad_status(name, offset)</code> (pass back its <code>next_offset</code>). E.g. <code>cad_train("drill", {"body": "drill"}, ["drill"])</code>.</td></tr>
+        <tr><td><code>cad_finish(name, reopen)</code></td><td>The trained model's stats and sheets (files); <code>cad_make_node(name, title)</code> makes it an AI node; <code>cad_test_clip(name, frames)</code> a moving-camera test clip (default 120 frames).</td></tr>
+    </table>
+
+</div>
+</body>
+</html>

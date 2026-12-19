@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="1cc7107e39c667f5644f045627aa2e9feee5f63e236ff07dcc8d5f55c347ceba">
+    <meta name="iw-source-sections" content="(top)=4a7edd3b00,h:Clips=db1bac1292,flow=772f5e788b,steps=0f94c5b8ff,where=500a01508c,import=9752f1abe4,size=ef95aa3675,index=be0536ef03,found=9d40fe029d,tags=457db398de,ask=84ca4f16ee,askai=e8f68f8de4,use=afa243bfd3,private=f32bba20e2,videos=7f94e90879">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリップ - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 10px 0 6px; }
+    .flow-step { display: block; border: 1px solid #222a36; border-radius: 10px; padding: 8px; text-decoration: none; color: #e6e9ef; background: #0f141c; }
+    .flow-step:hover { border-color: #3b82f6; }
+    .flow-step img { width: 100%; aspect-ratio: 16/10; object-fit: cover; margin: 0 0 6px; border-radius: 6px; }
+    .flow-step b { display: block; font-size: 14px; color: #93c5fd; } .flow-step span { font-size: 12.5px; color: #8b95a5; }
+    @media (max-width: 800px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-film"></i> クリップ</h1>
+    <p class="lede">IW のすべてはクリップから始まります。動画や Photron の撮影データを一度取り込むだけで、IW がそれを読み取り、見つけた内容を伝え、実寸を把握します。それ以降は、どのエディションからでも、そのクリップについて質問したり、計測・解析したり、ダッシュボードを作成したりできます。</p>
+    <nav><a href="#flow">取り込みから回答まで</a><a href="#steps">手順</a><a href="#where">クリップの置き場所</a><a href="#import">取り込み</a><a href="#size">実寸</a><a href="#index">インデックス作成 </a><a href="#found">IW が見つけたもの</a><a href="#tags">タグと名前</a><a href="#ask">質問</a><a href="#askai">クリップについて AI に質問</a><a href="#use">クリップの活用</a><a href="#private">この PC に残るもの</a><a href="#videos">動画</a></nav>
+
+
+    <h2 id="flow">取り込みから回答まで</h2>
+    <div class="flow">
+        <a class="flow-step" href="#import"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_03_card_adding.jpg" alt="" loading="lazy"><b>1. クリップを取り込む</b><span>すぐにカードが表示されます。</span></a> <a class="flow-step" href="#size"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_06_size_choose.jpg" alt="" loading="lazy"><b>2. 実寸を設定する</b><span>タグの直後に、自動測定・定規・長方形のいずれかで設定します。結果は mm、cm、m、インチで表示されます。</span></a> <a class="flow-step" href="#index"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_12_indexing.jpg" alt="" loading="lazy"><b>3. IW がインデックスを作成</b><span>物体、動き、音声をこの PC 上で読み取ります。進捗はカードに表示され、いつでも停止できます。</span></a> <a class="flow-step" href="#found"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_14_what_iw_found.jpg" alt="" loading="lazy"><b>4. インデックス付きのクリップ</b><span>「IWが見つけたもの」が自動で開きます：物体、時間ごとの数、重要な瞬間、プレーヤー。</span></a> <a class="flow-step" href="#ask"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_03_answer_cited.jpg" alt="" loading="lazy"><b>5. 質問する</b><span>回答には根拠となる瞬間が引用されます。「AIに聞く」で計測や解析もできます。</span></a>
+    </div>
+
+    <h2 id="steps">手順：はじめてのクリップ</h2>
+    <p>はじめてクリップを取り込んだときに表示される画面を、順に説明します。取り込み後の各ステップはすべて省略でき、あとからクリップのカードでいつでもやり直せます。</p>
+    <ol>
+        <li><b>取り込み。</b><b>クリップ</b>タブを開き、<b>クリップを読み込む</b>をクリックします。IW のファイルブラウザーでファイルを選ぶと、すぐに<i>クリップを追加中...</i>と表示されたカードが現れ、バックグラウンドでインデックス作成が始まります。</li>
+        <li><b>このクリップのタグ。</b>小さなウィンドウでタグを入力します（Enter キーまたはカンマで 1つずつ追加。IW はほかのクリップのタグから候補を示します）。次のステップのあとで、クリップに映っているものに AI で名前を付けたい場合は、ここで <b>AI で物体に名前を付ける</b>にチェックを入れます。<b>OK</b> を押すか、<b>キャンセル</b>で省略します。</li>
+        <li><b>映っている物の大きさは？</b>実寸のステップが<i>クリップを追加 · インデックス作成中</i>の表示とともに開きます。<b>自動測定</b>、<b>定規</b>、<b>床または面の上の長方形</b>のいずれかを選んでサイズを設定し、フレーム上の黄色い線または青い床グリッドを確認してから、<b>このスケールを使う</b>をクリックします。ウィンドウに<i>クリップと一緒に保存しました</i>とスケール（例：<i>1 px = 10.4 mm</i>）が表示されたら、<b>完了</b>をクリックします。<b>後で</b>または<b>ピクセルのままでよい</b>を選ぶと、このステップを省略します。詳しくは<a href="#size">実寸の設定</a>を参照してください。</li>
+        <li><b>カード上のインデックス作成。</b>その間、カードには IW の処理内容が表示されます。まず<i>クリップを読み込み中</i>（読み込んだフレーム数、パーセント、黄色いバー、経過時間）、続いて<i>動きのプロファイルを測定中</i>、<i>音声を文字起こし中</i>、<i>IW が見つけた内容を保存中</i>です。<b>停止</b>で中止できます。<a href="#index">インデックス作成</a>を参照してください。</li>
+        <li><b>インデックス付きのクリップ。</b>インデックス作成が終わると、<i>インデックス作成が完了しました。IW が見つけたものです</i>というメッセージとともに、クリップが自動で開きます。左にプレーヤー、右に IW が数えた物体、時間ごとの数のグラフ、瞬間の一覧が表示されます。瞬間をクリックすると、プレーヤーがその位置に移動します。<a href="#found">IW が見つけたもの</a>を参照してください。</li>
+        <li><b>質問する。</b><b>質問</b>タブを開き、<b>すべてのクリップ</b>からクリップを選んで、<i>人がいちばん多く映っているのはいつで、何人ですか？</i>のような質問を入力します。回答には根拠となる瞬間が引用されます。インデックスで答えられない場合は、AI に 4 フレームを見てもらうこともできます。<a href="#ask">質問</a>を参照してください。</li>
+        <li><b>プロンプトで計測・解析する。</b>エディションホームでカードの <b>AI に聞く</b>を押すと、クリップがプロンプトバーに入ります。やりたいこと（<i>落としたボトルの衝突速度と跳ね返り</i>）を入力し、<b>実行</b>をクリックします。<a href="#askai">クリップについて AI に質問</a>を参照してください。</li>
+    </ol>
+
+    <h2 id="where">1. クリップの置き場所</h2>
+    <p>IW 全体で<b>クリップライブラリは 1つ</b>です。同じクリップが次の場所に表示されます。</p>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_01_edition_clips_tab.jpg" alt="エディションホーム（Motion）のクリップタブ：クリップごとにカードが並び、長さ、フレーム数、サイズ、インデックスの状態と、「このクリップを使う」「AIに聞く」、削除の各ボタンが表示されています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">エディションホーム（Motion）のクリップタブ：クリップごとにカードが並び、長さ、フレーム数、サイズ、インデックスの状態と、「このクリップを使う」「AIに聞く」、削除の各ボタンが表示されています。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_03_motion_my_clips.jpg" alt="Motion Studio の Source ステップに表示されるマイクリップ：「開く」でクリップをスタジオに読み込み、再生ボタンでプレビューします。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Motion Studio の Source ステップに表示されるマイクリップ：「開く」でクリップをスタジオに読み込み、再生ボタンでプレビューします。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_04_knowledge_my_clips.jpg" alt="ナレッジスタジオのマイクリップ ライブラリの Sources：インデックス済みのすべてのクリップが、箇所、状態、タグ、「説明」とともに表示されています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ナレッジスタジオのマイクリップ ライブラリの Sources：インデックス済みのすべてのクリップが、箇所、状態、タグ、「説明」とともに表示されています。</figcaption></figure>
+    <ul>
+        <li>エディションホームの<b>クリップ</b>タブ（<b>スタジオ</b>と<b>質問</b>の隣。FASTCAM と INFINICAM にはありません）</li>
+        <li><b>クリップ</b>ページ（<a href="showcase_edition.html">Showcase エディション</a>）</li>
+        <li><b>マイクリップ</b>のグリッド（<a href="../en/motionstudio.html">Motion Studio</a> の Source ステップ。クリップの<b>開く</b>でスタジオに読み込みます）</li>
+        <li>Sim Studio がクリップからシミュレーションを作成するときの<b>マイクリップ</b></li>
+        <li>クリップのインデックスをライブラリとして一覧表示する<a href="../en/knowledge_studio.html#myclips">ナレッジスタジオ</a>（ライブラリ名は <code>showcase_</code> で始まります）</li>
+    </ul>
+    <p>ある場所で取り込んだクリップは、ほかのどこでもすぐに使えます。取り込みやインデックス作成をやり直す必要はありません。</p>
+
+    <h2 id="import">2. クリップの取り込み</h2>
+    <ol>
+        <li><b>クリップを読み込む</b>をクリックしてファイルを選びます。IW は <code>.mp4 .avi .mov .mkv .wmv .m4v</code>、Photron の撮影データ（<code>.cihx .cih</code>）、INFINICAM のテイク（<code>.mdat</code>）を読み込めます。ファイルは元の場所に置いたままで、IW はそのファイルへのリンクを保持します。IW が読み込めないファイルは追加されず、カードに<i>追加できません</i>と理由が表示されます。</li>
+        <li>クリップのカードがすぐに<b>クリップを追加中...</b>と表示されて現れ、続いて IW がインデックスを作成する間の進捗が表示されます。追加が終わると、カードにクリップの長さ、フレーム数、ファイルサイズ、状態が表示されます。</li>
+        <li><b>このクリップのタグ</b>が開きます。タグを付けておくと（Enter キーまたはカンマで 1つずつ追加）、あとでクリップを探したり、質問の対象を絞り込んだりできます。タグ入力欄には、ほかのクリップのタグや IW が見つけた内容から候補が表示されます。</li>
+        <li>クリップに映っているものに AI で名前を付けたい場合は、同じウィンドウで <b>AI で物体に名前を付ける</b>にチェックを入れます（既定ではオフ。<a href="#tags">タグと名前</a>を参照）。この処理は実寸のステップのあとで実行されます。</li>
+        <li>次に実寸のステップが開きます（<a href="#size">下記</a>）。</li>
+    </ol>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_01_clips_tab.jpg" alt="Showcase のクリップタブはクリップライブラリです。「クリップを読み込む」でクリップを追加します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Showcase のクリップタブはクリップライブラリです。「クリップを読み込む」でクリップを追加します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_02_import_pick.jpg" alt="ファイルブラウザーでクリップ traffic.mp4 を選び、「インポート」をクリックしているところ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ファイルブラウザーでクリップ traffic.mp4 を選び、「インポート」をクリックしているところ。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_03_card_adding.jpg" alt="IW がクリップを追加してインデックスを作成している間、すぐにクリップのカードが表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">IW がクリップを追加してインデックスを作成している間、すぐにクリップのカードが表示されます。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_04_tags.jpg" alt="このクリップのタグ：タグを入力します（Enter キーまたはカンマで 1つずつ追加）。「AIで物体に名前を付ける」も選べます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">このクリップのタグ：タグを入力します（Enter キーまたはカンマで 1つずつ追加）。「AIで物体に名前を付ける」も選べます。</figcaption></figure>
+
+    <h2 id="size">3. 実寸の設定（取り込みの直後）</h2>
+    <p>タグの入力が終わると、クリップのインデックスをバックグラウンドで作成している間に、IW が<b>映っている物の大きさは？</b>と尋ねます。計測の基準は、この最初の段階で設定します。画像の中の実際の寸法を 1つ教えれば、速度、距離、サイズ、面積がすべてピクセルではなく実単位（mm、cm、m、in）で求められます。ウィンドウの左にクリップのフレームが表示され、その下のスライダーで別のフレームを選べます。次のいずれかを選びます。</p>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_05_set_real_size_card.jpg" alt="クリップカードの 2 行目：ランナーのクリップには実寸（1 px = 9.23 mm）が設定され、ほかのクリップには「実寸を設定」「IWが見つけたもの」「タグ」が表示されています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">クリップカードの 2 行目：ランナーのクリップには実寸（1 px = 9.23 mm）が設定され、ほかのクリップには「実寸を設定」「IWが見つけたもの」「タグ」が表示されています。</figcaption></figure>
+    <table>
+        <tr><th>方法</th><th>操作</th><th>適した場面</th></tr>
+        <tr><td><b>自動測定</b></td><td><b>実行</b>をクリックすると、AI がこの 1 枚のフレームから大きさの分かっているもの（パレット、ドア、人など）を探し、見つかったものを確度の高い順に、サイズと確度（例：<i>±10%</i>）を付けて一覧表示します。1つを選び、点がずれていればドラッグして直し、より正確な寸法が分かっていればサイズを変更してから、<b>このスケールを使う</b>をクリックします。<b>もう一度見る</b>でもう一度 AI に尋ね、<b>キャンセル</b>で中止します。</td><td>画像の中に寸法の分かっているものがない場合。この処理はこの PC 上では行われません。送信されるのはその 1 枚のフレームだけで、お使いの AI プランを使用します。スケールには<i>推定</i>と表示されます。</td></tr>
+        <tr><td><b>定規</b></td><td>黄色い線の両端を寸法の分かっているものに合わせてドラッグし、<b>実際の長さ</b>を入力します（単位を選択）。</td><td>カメラがシーンを正面から捉えている場合。</td></tr>
+        <tr><td><b>床または面の上の長方形</b></td><td>指示された順序（左上、右上、右下、左下）で 4つの角をクリックし、<b>幅</b>と<b>高さ</b>を入力します。角をドラッグして微調整できます。青い<b>グリッド</b>（25 cm、50 cm、1 m、2 m、またはカスタム）は、IW が床をどのように捉えているかを示します。グリッドの線が床に沿っていれば、スケールは正しく設定されています。<b>やり直す</b>で角を消去します。</td><td>カメラが傾いている場合（遠近を補正します）。</td></tr>
+        <tr><td><b>後で</b> / <b>ピクセルのままでよい</b></td><td><b>後で</b>を選ぶと、ここでは設定を省略します（あとでカードの<b>実寸を設定</b>で設定できます）。<b>ピクセルのままでよい</b>を選ぶとピクセル単位のままになり、このクリップについては以後尋ねられません。</td><td>数を数えるだけの場合や、形の比較だけを行う場合。</td></tr>
+    </table>
+    <p><b>このスケールを使う</b>をクリックすると、ウィンドウに<b>クリップと一緒に保存しました</b>と表示され、スケール（<i>1 px = 10.4 mm</i>。長方形の場合は床面上の値）とともに、<b>削除</b>、<b>変更内容</b>（変更）、<b>完了</b>の各ボタンが表示されます。以後、カードには<b>実寸を設定</b>の代わりにスケールが表示されます（例：<i>1 px = 10.4 mm</i>、<i>6 × 3 m 床</i>。自動測定の場合はあとに<i>· 推定</i>が付きます）。クリックすると変更または削除できます。スケールはクリップの隣に保存され（<code>clips.json</code>。ナレッジスタジオの<a href="../en/knowledge_studio.html#describe">キャリブレーション</a>と同じ場所）、Motion Studio、Showcase のソリューションとダッシュボード、クリップ解析ノード、AI アシスタントがこれを読み取ります。</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_06_size_choose.jpg" alt="取り込みの直後に、IW が映っている物の大きさを尋ねます：自動測定、定規、長方形（または「後で」「ピクセルのままでよい」）。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">取り込みの直後に、IW が映っている物の大きさを尋ねます：自動測定、定規、長方形（または「後で」「ピクセルのままでよい」）。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_02_auto_measure_found.jpg" alt="自動測定では、AI が何を使ったか、どの程度確かかが表示されます。確認してから、このスケールを使います。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">自動測定では、AI が何を使ったか、どの程度確かかが表示されます。確認してから、このスケールを使います。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_07_size_ruler.jpg" alt="定規：車線 1 本の幅に線を引き、その長さ 3.5 m を入力しているところ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">定規：車線 1 本の幅に線を引き、その長さ 3.5 m を入力しているところ。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_08_size_rectangle.jpg" alt="長方形：道路の一区画の 4つの角をクリックして幅と奥行きを入力すると、IW が地面をどのように捉えているかが床グリッドで示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">長方形：道路の一区画の 4つの角をクリックして幅と奥行きを入力すると、IW が地面をどのように捉えているかが床グリッドで示されます。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_09_size_saved.jpg" alt="「このスケールを使う」：実寸がクリップと一緒に保存され、計測結果がメートル単位で求められるようになります。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「このスケールを使う」：実寸がクリップと一緒に保存され、計測結果がメートル単位で求められるようになります。</figcaption></figure>
+
+    <h2 id="index">4. インデックス作成</h2>
+    <p>インデックス作成では、クリップの<b>インデックス</b>、つまり何がいつ映っているかの情報を作成し、クリップについて質問できるようにします。処理はこの PC 上で行われ、フレームが AI に送られることはありません。インデックスには次の情報が含まれます。</p>
+    <ul>
+        <li><b>物体と時間ごとの数。</b>IW の検出モデルがクリップを毎秒 2 フレームの割合で調べ（Photron の撮影データでは、撮影全体から少なくとも 120 フレーム）、物体の種類ごとに、いくつ映っているか、いつ映っているかを記録します。ある種類が数に入るのは、検出器がそのうち少なくとも 3 フレームで確信をもって検出した場合だけなので、1 フレームだけの誤検出は表示されません。</li>
+        <li><b>動きのプロファイル</b>（2 分までのクリップ）：画像のどれだけが変化するかを毎秒 10 フレームで読み取り、変化が始まる時点、変化が終わる時点、動きが収まる時点を求めます。</li>
+        <li><b>音声</b>：タイムスタンプ付きで文字起こしします（音声のない Photron の撮影データは対象外）。</li>
+        <li>検索や引用ができる<b>箇所</b>：クリップ全体の概要と、何かが映っている 5 秒ごとの箇所に加え、ナレッジスタジオの<a href="../en/knowledge_studio.html#describe">説明</a>で追加した独自のメモやキャリブレーションも含まれます。</li>
+    </ul>
+    <p>カードには、処理中のステップ（<i>クリップを読み込み中</i>（読み込んだフレーム数、パーセント、バー）、<i>動きのプロファイルを測定中</i>、<i>音声を文字起こし中</i>、<i>IW が見つけた内容を保存中</i>。複数のクリップが順番待ちの場合は<i>前のクリップを待っています</i>）と経過時間が表示されます。</p>
+    <ul>
+        <li><b>停止</b>でインデックス作成を中止します。カードには<i>インデックス作成を停止しました。「再インデックス」でやり直せます。</i>と表示されます。</li>
+        <li>検出モデルをインストールする前に取り込んだクリップは、物体なしでインデックスが作成されます。カードにはその旨が表示され、<b>再インデックス</b>を押すとモデルのインストールを確認したうえでインストールし（<i>検出モデルをインストールしてから再インデックスします...</i>）、クリップのインデックスを作成します。</li>
+        <li>失敗したクリップには<b>失敗</b>と理由（ポインターを合わせると全文を表示）が、<b>再インデックス</b>とともに表示されます。</li>
+        <li>ファイルが移動または削除された場合、カードには<b>ファイルがありません：移動または削除されました</b>と表示され、<b>削除</b>だけが選べます。新しい場所から取り込み直してください。削除で取り除かれるのはライブラリ内のクリップだけで、ファイルそのものは削除されません。</li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_12_indexing.jpg" alt="IW がクリップのインデックスを作成している間、カードには処理中のステップ、経過時間、停止ボタンが表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">IW がクリップのインデックスを作成している間、カードには処理中のステップ、経過時間、停止ボタンが表示されます。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_13_stopped.jpg" alt="停止すると、インデックス作成を停止したことがカードに表示され、「再インデックス」が選べるようになります。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">停止すると、インデックス作成を停止したことがカードに表示され、「再インデックス」が選べるようになります。</figcaption></figure>
+
+    <h2 id="found">5. IW が見つけたもの</h2>
+    <p>インデックス付きのクリップを表示する画面です。取り込んだばかりのクリップのインデックス作成が終わると、<i>インデックス作成が完了しました。IW が見つけたものです</i>というメッセージとともに自動で開きます。カードの <b>IW が見つけたもの</b>でいつでも開き直せます。左にプレーヤーがあり、右には次の内容が表示されます。</p>
+    <ul>
+        <li><b>IW がこのクリップから読み取った内容</b>：最も多く映っていた物体の種類 4 つと、それぞれが同時に映っていた最大数（例：<i>person up to 15</i>）</li>
+        <li>依頼した場合は <b>AI による命名</b>（<a href="#tags">タグと名前</a>を参照）、および <b>AI で物体に名前を付ける</b>ボタン</li>
+        <li>時間ごとの数のグラフ（種類ごとに色分けした線）</li>
+        <li><b>瞬間</b>（インデックスの箇所）とそれぞれの時刻：概要、変化が始まる時点、変化が終わる時点、動きが収まる時点、5 秒ごとに映っているもの、音声。クリックするとプレーヤーがその位置に移動して再生します</li>
+        <li>プレーヤーの下には、ファイル自体の情報（画像サイズ、長さ、フレーム数、フレームレート）</li>
+    </ul>
+    <p>クリップは IW 独自のプレーヤー（コマ送り、任意の速度）で再生されます。<code>.cihx</code> や <code>.mdat</code> の撮影データも同様です。</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_14_what_iw_found.jpg" alt="インデックス作成が終わると「IWが見つけたもの」が自動で開き、IW が数えた時間ごとの数と、瞬間ごとの出来事が表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">インデックス作成が終わると「IWが見つけたもの」が自動で開き、IW が数えた時間ごとの数と、瞬間ごとの出来事が表示されます。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_15_player.jpg" alt="クリップは IW 独自のプレーヤーで再生されます。一覧の瞬間をクリックすると、その位置に移動します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">クリップは IW 独自のプレーヤーで再生されます。一覧の瞬間をクリックすると、その位置に移動します。</figcaption></figure>
+
+    <h2 id="tags">6. タグと名前</h2>
+    <p><b>タグ</b>は、クリップに付ける独自の言葉です（<i>#traffic, #line3, #night</i>）。クリップのカードの<b>タグ</b>（同じチップ入力欄）でいつでも編集できます。質問では、特定のタグの付いたクリップだけに回答を絞り込めます。</p>
+    <p><b>AI で物体に名前を付ける</b>（取り込み時にチェックするか、「IWが見つけたもの」のボタン）：IW の検出器が知っているのは決まった種類の日常的な物体だけなので、知らないものには AI が名前を付けます。IW は送信するフレーム（最大 4 枚。動画そのものは送りません）を表示します。<b>ここはどんな場所ですか？</b>を入力してから、<b>これらのフレームの物体に名前を付ける</b>をクリックします。AI が付けた名前は IW が見つけた内容とは区別して、<i>AI による命名</i>の印、シーンの 1 行の説明、<b>見たフレーム</b>とともに保存されます。そのため、質問では検出器の言葉だけでなく、AI が付けた言葉（<i>フォークリフト</i>、<i>パレット</i>）も使えます。名前は保存されるので、開き直しても AI に再度問い合わせることはありません。<b>もう一度名前を付ける</b>で改めて問い合わせます。</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_10_name_objects_frames.jpg" alt="「AIで物体に名前を付ける」では、送信される 4 枚のフレームが表示されます。場所の説明を入力し、「これらのフレームの物体に名前を付ける」をクリックします。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「AIで物体に名前を付ける」では、送信される 4 枚のフレームが表示されます。場所の説明を入力し、「これらのフレームの物体に名前を付ける」をクリックします。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_11_name_objects_result.jpg" alt="AI がクリップの内容に付けた名前。「AIによる命名」の印と、シーンの 1 行の説明が付いています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">AI がクリップの内容に付けた名前。「AIによる命名」の印と、シーンの 1 行の説明が付いています。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_16_library.jpg" alt="ライブラリに 2 つのクリップが、タグ、実寸、「IWが見つけたもの」とともに表示されています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ライブラリに 2 つのクリップが、タグ、実寸、「IWが見つけたもの」とともに表示されています。</figcaption></figure>
+
+    <h2 id="ask">7. クリップについて質問する</h2>
+    <p><b>質問</b>タブを開き、ふだんの言葉で質問を入力します。例：<i>人がいちばん多く映っているのはいつで、何人ですか？</i></p>
+    <ul>
+        <li>回答は IW がインデックスに登録した内容だけから作られ、根拠となる瞬間を示す番号付きの引用チップが付きます。チップをクリックすると、クリップのその瞬間が表示されます。回答の下には、フレームを AI に送っていないことが表示されます。</li>
+        <li><b>回答の作成</b>（既定でオン）では、引用したテキストをもとに AI アシスタントが回答を書きます。チェックを外すと、引用した箇所だけが表示されます。</li>
+        <li><b>すべてのクリップ</b>か 1つのクリップを選び、<b>タグ付きのソースのみ</b>の後ろのタグをクリックして対象を絞り込みます。カードの<b>質問</b>（Showcase）を押すと、そのクリップだけを対象にこのタブが開きます。</li>
+        <li>次の質問は追加の質問として扱われます。<b>追加の質問</b>には、記憶している回答の数（直近の 3 件）が表示されます。<b>新しい会話</b>で最初からやり直します。</li>
+        <li><b>キャンセル</b>で作成中の回答を中止し、<b>閉じる</b>で回答を消去します。高評価・低評価のボタンで回答を評価できます。</li>
+        <li>インデックスに答えがない場合（<i>これはどんな種類の建物ですか？</i>）、IW は<b>このライブラリには見つかりません</b>と表示し、AI にクリップを見てもらうかどうかを尋ねます。送信する 4 枚のフレームが表示されます（<b>開始</b>と<b>～</b>のスライダーでクリップの範囲を選びます）。<b>これらのフレームを AI に見てもらう</b>で送信されるのはそのフレームだけで、動画そのものは送られません。回答には <b>AI が確認</b>の印と、<b>見たフレーム</b>が表示されます。</li>
+        <li>この AI による確認の回答は、クリップライブラリのインデックスに保存されます。同じフレームについて同じ質問をすると、AI に再度問い合わせることなく、<b>保存された回答</b>としてすぐに表示されます。<b>もう一度質問</b>で改めて AI に問い合わせます。</li>
+        <li>最近の質問は、このブラウザーにライブラリごとに保存されます。</li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_01_ask_question.jpg" alt="質問タブで、クリップについての質問をふだんの言葉で入力しているところ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">質問タブで、クリップについての質問をふだんの言葉で入力しているところ。</figcaption></figure>    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_03_answer_cited.jpg" alt="回答は IW がインデックスに登録した内容から作られ、根拠となる瞬間（フレーム）が示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">回答は IW がインデックスに登録した内容から作られ、根拠となる瞬間（フレーム）が示されます。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_04_ai_look_offer.jpg" alt="インデックスに答えがないため、IW は AI にクリップを見てもらうことを提案します。送られるのはこの 4 枚のフレームだけで、動画そのものは送られません。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">インデックスに答えがないため、IW は AI にクリップを見てもらうことを提案します。送られるのはこの 4 枚のフレームだけで、動画そのものは送られません。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_05_ai_look_answer.jpg" alt="AI が確認したことを示す印と、AI が見たフレームの付いた回答。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">AI が確認したことを示す印と、AI が見たフレームの付いた回答。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_06_saved_answer.jpg" alt="同じ質問をもう一度すると、AI に再度問い合わせることなく、保存された回答がすぐに表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">同じ質問をもう一度すると、AI に再度問い合わせることなく、保存された回答がすぐに表示されます。</figcaption></figure>
+
+    <h2 id="askai">8. クリップについて AI に質問：プロンプトで計測・解析する</h2>
+    <p>エディションホームの<b>クリップ</b>タブと Motion エディションの<b>マイクリップ</b>では、すべてのクリップカードに <b>AI に聞く</b>（<i>このクリップについて AI に聞く</i>）があります。これを押すとクリップが名前付きのチップとしてプロンプトバーに入るので、クリップ名を入力する必要はありません。取り込んだばかりのクリップは自動で入ります。チップの x で取り除けます。やりたいこと（例：<i>落としたボトルの衝突速度と跳ね返り</i>）を入力して<b>実行</b>をクリックすると、AI アシスタントがそのクリップで適切なスタジオを開き、設定まで行います。たとえば、点を追跡して距離、速度、角度、加速度を計測する <a href="../en/motionstudio.html#prompt">Motion Studio</a> や、レポート付きの<a href="clip_analysis.html">クリップ解析</a>（動き、ひずみ、き裂、爆発）です。クリップに実寸が保存されていれば、それが使われます。各ステップは <a href="showcase_edition.html#aipanel">AI パネル</a>で確認でき、いつでも<b>停止</b>できます。（Sports エディションのカードには「AIに聞く」はありません。入力した言葉から競技を選びます。）</p>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_02_card_ask_ai.jpg" alt="ランナーのカードの「AIに聞く」でクリップがプロンプトバーに入ります。依頼（ここではランナーの速度を km/h で）を入力し、「実行」を押します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ランナーのカードの「AIに聞く」でクリップがプロンプトバーに入ります。依頼（ここではランナーの速度を km/h で）を入力し、「実行」を押します。</figcaption></figure>
+    <ul>
+        <li><b>履歴。</b>各リクエストは AI との会話として保存され、IW を再起動しても残ります。エディションホームでは、プロンプトバーの隣の時計ボタンに<b>最近の AI との会話</b>が一覧表示されます。1つをクリックすると AI パネルで開き直し、リクエストを編集したり、結果を調整したりできます。<b>新しい会話</b>をクリックするまで、次のリクエストは同じ会話の続きになります。</li>
+        <li><b>Showcase では</b>、カードには代わりに<b>質問</b>があります（そのクリップを対象に質問タブを開きます）。Showcase で計測するには、<b>ソリューション</b>のプロンプトバーでクリップを選び、<b>ソリューションを作成</b>の隣のメニューから <b>Motion Studio で測定</b>を選びます。</li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_03_measure_prompt.jpg" alt="ランナーのクリップを選んだ状態で、計測したい内容を入力し、「ソリューションを作成」の隣のメニューから「Motion Studio で測定」を選んでいるところ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ランナーのクリップを選んだ状態で、計測したい内容を入力し、「ソリューションを作成」の隣のメニューから「Motion Studio で測定」を選んでいるところ。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_04_ai_panel_steps.jpg" alt="AI が Motion Studio を設定している間、AI アシスタントパネルに各ステップがリアルタイムで表示されます。「停止」で中止します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">AI が Motion Studio を設定している間、AI アシスタントパネルに各ステップがリアルタイムで表示されます。「停止」で中止します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_07_results_exercise.jpg" alt="縄跳びのクリップに対する Motion Studio の結果：追跡した点、結果カード、実単位のグラフと、その横に AI による要約が表示されています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">縄跳びのクリップに対する Motion Studio の結果：追跡した点、結果カード、実単位のグラフと、その横に AI による要約が表示されています。</figcaption></figure>
+
+    <h2 id="use">9. クリップの活用</h2>
+    <ul>
+        <li><b>ソリューションを作成</b>（Showcase）：プロンプトバーでクリップを選び、何を監視するかを入力すると、IW がそのクリップに対してダッシュボード、シート、ドキュメント、アラートを作成します。<a href="showcase_edition.html#build">詳しく</a></li>
+        <li><b>Motion Studio で測定</b>：「ソリューションを作成」の隣のメニュー（Showcase）、Motion エディションのホームの<b>このクリップを使う</b>、または Motion Studio のマイクリップの<b>開く</b>から始めます。<a href="../en/motionstudio.html">詳しく</a></li>
+        <li><b>クリップ解析</b>：ハイスピードのクリップをフレームごとに解析し（動き、ひずみ、き裂、爆発）、ビュー、3D、ビデオの保存、詳細なレポートを提供します。<a href="clip_analysis.html">詳しく</a></li>
+        <li><b>ソリューションに使う</b>（Showcase のカード）：次のソリューションに使うクリップとして選び、ソリューションに移動します。</li>
+        <li><b>ナレッジスタジオ</b>：クリップの内容を瞬間ごとに説明し、メモやキャリブレーションを追加して、クリップ、ドキュメント、表をまとめて対象に質問できます。<a href="../en/knowledge_studio.html#describe">詳しく</a></li>
+    </ul>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_03_01_prompt_clip_chip.jpg" alt="ソリューションで、何を監視するかを入力しているところ。クリップのチップに、ソリューションが使うクリップが表示されています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ソリューションで、何を監視するかを入力しているところ。クリップのチップに、ソリューションが使うクリップが表示されています。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_02_block_deformation.jpg" alt="ダッシュボードのクリップ解析ブロック：選んだフレームでのランナーの変形ビューと、速度、変形速度、回転、トラッキングの読み取り値とグラフ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ダッシュボードのクリップ解析ブロック：選んだフレームでのランナーの変形ビューと、速度、変形速度、回転、トラッキングの読み取り値とグラフ。</figcaption></figure>
+
+    <h2 id="private">10. この PC に残るもの</h2>
+    <p>取り込み、インデックス作成、「IWが見つけたもの」、定規または長方形による実寸の設定、インデックスからの回答は、すべてこの PC 上で実行され、クリップが PC の外に出ることはありません。お使いの AI プランを使うのは次の 3 つだけで、いずれも実行前にその旨が表示されます：<b>自動測定</b>（1 フレーム）、<b>AI で物体に名前を付ける</b>と <b>AI による確認</b>（それぞれ最大 4 フレーム）。回答の作成（<b>回答の作成</b>）では、インデックスから引用したテキストを AI アシスタントに送りますが、動画やフレームは送りません。チェックを外せば、すべてをこの PC 内で完結できます。</p>
+
+    <h2 id="videos">動画</h2>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/RehReEX-Fw4" title="Showcase エディションのチュートリアル" allowfullscreen style="max-width:100%;border:0;border-radius:10px"></iframe>
+    <p style="color:#8b95a5;font-size:13px">Showcase エディションのチュートリアルでは、クリップの取り込み、質問、クリップを使った作成の流れを紹介しています。</p>
+</div>
+</body>
+</html>
