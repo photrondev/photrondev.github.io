@@ -55,13 +55,25 @@
                 if (ja !== isJaDoc) location.href = ja ? goJa() : goEn();
             });
         });
+        // Phones: the menu folds into its button, so a copy of the switch stays in the top bar
+        var head = document.querySelector(".navbar-header");
+        if (head && !document.getElementById("iw-doc-lang-bar")) {
+            var bar = box.firstChild.cloneNode(true);
+            bar.id = "iw-doc-lang-bar";
+            bar.querySelectorAll("[data-lang]").forEach(function (b) {
+                b.addEventListener("click", function (e) { e.preventDefault(); var o = box.querySelector('[data-lang="' + b.getAttribute("data-lang") + '"]'); if (o) o.click(); });
+            });
+            head.appendChild(bar);
+        }
         if (!document.getElementById("iw-doc-lang-style")) {
             var st = document.createElement("style");
             st.id = "iw-doc-lang-style";
             st.textContent = ".iw-doc-lang{display:inline-flex;height:30px;border:1px solid #2a3040;border-radius:6px;overflow:hidden;white-space:nowrap}" +
                 ".iw-doc-lang a{display:flex;align-items:center;padding:0 10px;color:#aab2bf;font-size:13px;text-decoration:none}" +
                 ".iw-doc-lang a:hover{color:#fff;text-decoration:none}" +
-                ".iw-doc-lang a[aria-current=true]{background:#4fa3e3;color:#0d0f14;font-weight:600}";
+                ".iw-doc-lang a[aria-current=true]{background:#4fa3e3;color:#0d0f14;font-weight:600}" +
+                "#iw-doc-lang-bar{display:none}" +
+                "@media (max-width:767px){#iw-doc-lang-bar{display:inline-flex;float:right;margin:10px 12px 0 0}}";
             document.head.appendChild(st);
         }
     }
