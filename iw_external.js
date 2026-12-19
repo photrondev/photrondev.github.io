@@ -7,7 +7,7 @@
     let inIw = !!window.iwNative;
     try { inIw = inIw || !!window.top.iwNative; } catch (e) { /* another site above */ }
     const T = (s) => (typeof window.tr === "function" ? window.tr(s) : s);
-    const MANUAL = /\/(?:ja\/)?(manual|user_guide|aistudio|app_sdk|codegen|fastcam_guide|streamcam_guide|genai|infinicam|knowledge_studio|live_boards|mcp|motionstudio|optimizationstudio|planttwin|thermalstudio|trackingstudio|volumetric|simstudio|tomographystudio|inspectionstudio|anomalystudio|spcstudio|camerastudio|cadstudio|splatstudio|clip_analysis|clips|tools|viewer|browser|app_menu|network_manager|flowgraph|plugin_sdk|[a-z_]+_edition)\.html$/;   // the manual and the guides (ja/: the Japanese pages)
+    const MANUAL = /\/(?:ja\/)?(manual|user_guide|aistudio|app_sdk|codegen|fastcam_guide|streamcam_guide|genai|infinicam|knowledge_studio|live_boards|mcp|motionstudio|optimizationstudio|planttwin|thermalstudio|trackingstudio|volumetric|simstudio|tomographystudio|inspectionstudio|anomalystudio|spcstudio|camerastudio|cadstudio|splatstudio|clip_analysis|clips|tools|viewer|browser|app_menu|network_manager|flowgraph|plugin_sdk|toolbox|parameter_editor|path_editor|cameras_nodes|utilities|data_science|gui_designer|install|editions_guide|gpu_profiler|infinicam_quickstart|[a-z_]+_edition)\.html$/;   // the manual and the guides (ja/: the Japanese pages)
     const IS_TOP = window.top === window;
     const LAYER_FRAME = "iw-layer-frame";
     const inLayer = !IS_TOP && !!window.frameElement && window.frameElement.id === LAYER_FRAME;

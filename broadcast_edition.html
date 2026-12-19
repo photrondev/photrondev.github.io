@@ -215,7 +215,7 @@
         <li>The live picture is the reader's own output: receive &rarr; decoded &rarr; on screen, measured and shown on the overlay. With
             <i>low latency</i> (on in the studio) a picture is closed as soon as the stream pauses after it and NVDEC shows it without a display delay.</li>
         <li>Every workflow runs in <i>event-driven wake</i>: a node that publishes a frame wakes the nodes reading it at once (no polling hop); see
-            <a href="manual.html#EnvVars">IW_POLL_MODE</a>.</li>
+            <a href="/install.html#EnvVars">IW_POLL_MODE</a>.</li>
         <li>Measured on an RTX 3080 Ti Laptop GPU, 720p60 SRT inputs: switcher + program out add about 4 ms (reader &rarr; switcher 0.05 ms,
             switcher 0.7 ms, switcher &rarr; program out 0.35 ms, NVENC + TS + send 2.6 ms, medians); 8 &times; 1080p30 inputs with their anomaly
             nodes, switcher and program out use about 4 % of the CPU, 28 % of the GPU and 60 % of NVDEC.</li>

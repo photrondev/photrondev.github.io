@@ -18,9 +18,10 @@
 .gesture-grid, .gesture-grid-2col, .gesture-grid-3col, .gesture-grid-4col {
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
 }
+.gesture-grid { align-items: start; }
 .gesture-card img, .media-row-item img {
     height: auto !important;
-    aspect-ratio: 16 / 10;
+    max-height: 420px !important;
     object-fit: contain !important;
     object-position: center !important;
     background: #0a0a0a;

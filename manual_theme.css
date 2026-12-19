@@ -1,0 +1,106 @@
+/* Manual theme: loaded after manual.css on every manual page, so the old pages read like the edition guides
+   (clips.html): one font, readable size, content centred at about 1000 px, plain tables, code that scrolls. */
+html, body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; color: #e6e9ef; background: #0b0d11; }
+body p, body li { max-width: 80ch; }
+body > :not(nav):not(script):not(style):not(.param-desc-modal-overlay):not(.modal) { max-width: 1000px; margin-left: auto; margin-right: auto; }
+p.manual-crumb { margin: 0 auto 6px !important; }
+a { color: #93c5fd; }
+table { table-layout: auto; width: 100%; max-width: 100%; margin: 12px 0 20px; border-collapse: collapse; }
+table, th, td { border: none; }
+th, td { border-bottom: 1px solid #222a36; padding: 6px 10px; font-size: 14px; vertical-align: top; text-align: left; }
+th { background: #111722; color: #cbd5e1; position: static; backdrop-filter: none; }
+table.tables-wide { width: 100%; max-width: 100%; border: 1px solid #222a36; border-radius: 8px; border-collapse: separate; border-spacing: 0; }
+pre { overflow-x: auto; white-space: pre; background: #0f141c; border: 1px solid #222a36; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #d6e6f5; }
+pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+details { margin: 8px 0 14px; border: 1px solid #222a36; border-radius: 8px; padding: 6px 12px; background: #0f141c; }
+details > summary { cursor: pointer; color: #93c5fd; }
+
+/* Parameter Editor control reference: one compact row per control; cards on phones */
+.ctl-table { width: 100%; margin: 8px 0 16px; }
+.ctl-table th, .ctl-table td { border-bottom: 1px solid #2b2b2b; padding: 5px 8px; vertical-align: middle; text-align: left; }
+.ctl-table th { color: #aaa; font-weight: 600; }
+.ctl-table .ctl-name { font-weight: 600; white-space: nowrap; width: 1%; }
+.ctl-table .ctl-img { width: 1%; white-space: nowrap; }
+.ctl-table .ctl-type { width: 26%; }
+.ctl-table .ctl-img img { max-height: 80px; max-width: 260px; width: auto; height: auto; margin: 2px 6px 2px 0; vertical-align: middle; border-radius: 3px; }
+.ctl-table .ctl-type { font-size: 13px; }
+ul.ctl-keys { margin: 8px 0 10px; padding-left: 20px; }
+ul.ctl-keys li { margin: 3px 0; }
+img.ctl-inline { max-height: 70px; width: auto; vertical-align: middle; border-radius: 3px; }
+@media (max-width: 767px) {
+    .ctl-table thead { display: none; }
+    .ctl-table, .ctl-table tbody, .ctl-table tr, .ctl-table td { display: block; width: 100%; }
+    .ctl-table tr { border: 1px solid #2b2b2b; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
+    .ctl-table td { border: none; padding: 2px 0; }
+    .ctl-table .ctl-img img { max-width: 100%; max-height: 70px; }
+    img.ctl-inline { display: block; margin-top: 4px; max-width: 100%; }
+}
+
+/* Readable line length: page content centred at about 1000 px (the navbar stays full width) */
+body > :not(nav):not(script):not(style):not(.param-desc-modal-overlay):not(.modal) {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+body > p, body > ul, body > ol, body > h1, body > h2, body > h3, body > h4, body > table, body > pre, body > details, body > div { box-sizing: border-box; }
+
+@media (max-width: 767px) {
+    html, body { font-size: 15px; }
+    body { padding-left: 12px; padding-right: 12px; }
+    table:not(.ctl-table) { display: block; overflow-x: auto; }
+}
+@media (max-width: 767px) {
+    .ctl-table td, .ctl-table .ctl-name, .ctl-table .ctl-img, .ctl-table .ctl-type { width: auto !important; white-space: normal; }
+}
+
+/* Plugin SDK reference */
+nav.sdk-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px auto 18px; }
+nav.sdk-toc a { border: 1px solid #1e40af; border-radius: 99px; padding: 2px 12px; font-size: 13px; text-decoration: none; }
+.sdk-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sdk-cols > div { min-width: 0; }
+.sdk-cap { color: #8b95a5; font-size: 13px; margin: 14px 0 4px; }
+table.sdk-ref td.k { white-space: nowrap; width: 1%; }
+table.sdk-ref td.t { color: #9aa4b2; font-size: 13px; width: 18%; }
+table.sdk-tasks td.t { width: 30%; }
+table.sdk-ref .dim, .sdk-sigs .dim { color: #8b95a5; }
+.sdk-sigs { border: 1px solid #222a36; border-radius: 8px; margin: 4px 0 16px; }
+.sdk-sigs .sig { padding: 6px 10px; border-bottom: 1px solid #222a36; }
+.sdk-sigs .sig:last-child { border-bottom: none; }
+.sdk-sigs pre.sig-code { margin: 0 0 2px; padding: 0; border: none; background: none; font-size: 13px; color: #cfe3ff; }
+.sdk-sigs .sig-d { font-size: 14px; color: #c9d1dc; }
+@media (max-width: 767px) {
+    .sdk-cols { grid-template-columns: 1fr; }
+    table.sdk-ref { display: table; }
+    table.sdk-ref thead { display: none; }
+    table.sdk-ref, table.sdk-ref tbody, table.sdk-ref tr, table.sdk-ref td { display: block; width: auto !important; }
+    table.sdk-ref tr { border-bottom: 1px solid #222a36; padding: 6px 0; }
+    table.sdk-ref td { border: none; padding: 1px 0; white-space: normal !important; }
+}
+
+body pre, body pre code { white-space: pre !important; word-break: normal !important; overflow-wrap: normal !important; word-wrap: normal !important; }
+body > nav.sdk-toc { max-width: 1000px; margin: 10px auto 18px; }
+body table td pre, body table td pre code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
+body table td code { overflow-wrap: anywhere; }
+
+/* INFINICAM Quick Start: step cards, two per row; one per row on phones */
+.qs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px auto; }
+.qs-card { border: 1px solid #222a36; border-radius: 10px; padding: 12px 16px; background: #0f141c; min-width: 0; }
+.qs-card h3 { margin-top: 0; font-size: 18px; }
+.qs-card img { max-width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 767px) { .qs-grid { grid-template-columns: 1fr; } }
+
+/* Manual hub: one card per topic, linking to its page */
+.hub-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 12px auto 26px; }
+.hub-card { border: 1px solid #222a36; border-radius: 10px; padding: 10px 14px; background: #0f141c; min-width: 0; }
+.hub-card .hub-card-title { display: block; font-weight: 600; font-size: 16px; margin-bottom: 4px; text-decoration: none; }
+.hub-card .hub-card-title::after { content: " \203A"; }
+.hub-card p { margin: 0 0 4px; font-size: 14px; color: #c9d1dc; max-width: none; }
+.hub-card p.hub-card-links { font-size: 12.5px; color: #8b95a5; }
+
+/* Dense tile grids: chart thumbnails (four a row) and short-caption tiles (three a row) */
+ul.gesture-grid.gesture-grid-thumbs { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; }
+ul.gesture-grid.gesture-grid-dense { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important; }
+@media (max-width: 767px) {
+    ul.gesture-grid.gesture-grid-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    ul.gesture-grid.gesture-grid-dense { grid-template-columns: 1fr !important; }
+}

@@ -66,7 +66,7 @@
         <tr><td><i class="bi bi-camera"></i> <b>Camera Studio</b></td><td>Calibrate the cameras and check what each one covers.</td><td><a href="/camerastudio.html">guide</a></td></tr>
         <tr><td><i class="bi bi-camera-reels"></i> <b>INFINICAM Studio</b></td><td>Record synced INFINICAM takes straight to disk.</td><td><a href="infinicam.html">guide</a></td></tr>
         <tr><td><i class="bi bi-camera-video"></i> <b>Photron Camera Control</b></td><td>Record FASTCAM takes: Rec ready, trigger and memory download per camera.</td><td><a href="fastcam_guide.html">guide</a></td></tr>
-        <tr><td><i class="bi bi-diagram-3"></i> <b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="manual.html#Editor">guide</a></td></tr>
+        <tr><td><i class="bi bi-diagram-3"></i> <b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="/parameter_editor.html#Editor">guide</a></td></tr>
     </table>
     <p>The <b>InfiniMath Studio</b> and <b>Paper Studio</b> tiles also have a <b>Demo</b> link: the cylinder wake notebook and its journal paper, already computed.
         Camera Studio, INFINICAM Studio and Photron Camera Control are shared studios: see <a href="/camerastudio.html">Camera Studio</a>, the <a href="infinicam.html">INFINICAM guide</a> and the <a href="fastcam_guide.html">Photron Camera Control guide</a>. The workflow editor shows only this edition's nodes (the matrix family, with the <a href="#InfiniMath_Nodes">InfiniMath nodes</a>).</p>
@@ -122,7 +122,7 @@
     <p>Licence <b>Physical Sciences</b> (<code>-edition infinimath</code>, <code>INFINIWORKFLOW_INFINIMATH_EDITION.bat</code>). Everyday technical
         computing on the IW runtime engine: its home opens <a href="#InfiniMath_Studio">InfiniMath Studio</a> and its example notebooks (Signals and
         filters, A fit at every pixel, 10 000 ODEs at once, Measured data in, Wake of a cylinder), Motion Studio's PIV, vibration and tracking
-        applications for your own clips (see <a href="manual.html#MotionStudio">Motion Studio</a>), Camera Studio, INFINICAM Studio, Photron Camera Control and the
+        applications for your own clips (see <a href="/motionstudio.html#MotionStudio">Motion Studio</a>), Camera Studio, INFINICAM Studio, Photron Camera Control and the
         workflow editor with this edition's nodes (the matrix family, including the five <a href="#InfiniMath_Nodes">InfiniMath nodes</a>). A full licence
         and the 90-day trial include it. Tutorial: <a href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> InfiniMath Edition</a>.</p>
 
@@ -130,7 +130,7 @@
     <p>Studios &gt; Additional studios &gt; <b>InfiniMath Studio</b> (the InfiniMath group), or the InfiniMath Edition home. A notebook of Python cells
         whose arrays live in the engine: on the GPU in the CUDA engine (arrays of 16 384 values or more; smaller ones stay in host memory, where they
         are faster), in host memory in the non-CUDA engine. <code>from infinimath import *</code> is already done in every notebook; numpy, scipy and
-        pandas work as usual. Each notebook is a <a href="manual.html#JupyterNotebook">Jupyter Notebook</a> node in the workflow, so <code>set_output("name", value)</code>
+        pandas work as usual. Each notebook is a <a href="/data_science.html#JupyterNotebook">Jupyter Notebook</a> node in the workflow, so <code>set_output("name", value)</code>
         makes a typed port of that node (matrix, image, table, number) that any node can use, and the notebook is saved with the workflow.</p>
     <ul>
         <li><b>Start:</b> New notebook, the examples, your notebooks (the InfiniMath notebook nodes of the open workflow) and Motion Studio for your own footage.

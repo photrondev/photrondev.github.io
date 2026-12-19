@@ -328,6 +328,8 @@
             <a href="#line-jobs">Line jobs (Assembly lines)</a>
             <a href="#line-scenes">Line scenes (training clips)</a>
         </nav>
+    <span class="old-anchors"><a id="mcp"></a></span>
+
 
         <section id="status">
             <h2>1. Status &amp; Launch</h2>
@@ -387,7 +389,7 @@
 }</pre>
                 <button class="copy-btn" data-target="anythingllm-cfg">Copy</button>
             </div>
-            <p>Then, in <b>Workspace Settings &gt; Agent Configuration</b>, paste a system prompt telling the agent how to map requests to tools (see <a href="manual.html#mcp">the manual's MCP section</a> for a starting point) - unlike Claude, AnythingLLM's agent doesn't already know the tool names, so it needs to be told.</p>
+            <p>Then, in <b>Workspace Settings &gt; Agent Configuration</b>, paste a system prompt telling the agent how to map requests to tools (see <a href="#mcp">the manual's MCP section</a> for a starting point) - unlike Claude, AnythingLLM's agent doesn't already know the tool names, so it needs to be told.</p>
             <div class="callout warning">
                 <b>Prefix required:</b> AnythingLLM only uses tools in a chat message that starts with <code>@agent</code> - that's AnythingLLM's own convention for switching a message into agent/tool-use mode, not anything specific to InfiniWorkflow. Plain chat messages (no <code>@agent</code>) never call tools, no matter what you ask. Example: <code>@agent add a canny node connected to the movie reader</code>.
             </div>
@@ -401,7 +403,7 @@
 
         <section id="tools">
             <h2>6. Available Tools</h2>
-            <p class="small">Also kept in sync in <a href="manual.html#mcp">the manual's MCP Server section</a>. A node can be addressed by its uuid or by its human-readable name shown on the canvas; if a name matches more than one node, tools that take a node name will report the ambiguity instead of guessing.</p>
+            <p class="small">Also kept in sync in <a href="#mcp">the manual's MCP Server section</a>. A node can be addressed by its uuid or by its human-readable name shown on the canvas; if a name matches more than one node, tools that take a node name will report the ambiguity instead of guessing.</p>
 
             <table>
                 <thead>
