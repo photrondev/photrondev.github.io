@@ -1348,6 +1348,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="#FASTCAM_Studio">Photron Camera Control (FASTCAM)</a></li>
                             <li><a href="/fastcam_guide.html">FASTCAM guide</a></li>
+                            <li><a href="#Streaming_Camera_Studio">Streaming Camera Studio (webcams, GenTL)</a></li>
+                            <li><a href="/streamcam_guide.html">Streaming Camera Studio guide</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);">
                                     INFINICAM
@@ -1635,33 +1637,21 @@
         </div>
         <div class="info-tile-body">
             <p>
-                INFINIWORKFLOW is a node-based platform for building AI, ML, and Computer Vision pipelines, with real-time support for sensor acquisition and device control.
+                Every edition is built on the workflow editor. A workflow is a graph of nodes: cameras and clips go in, image processing, AI and
+                measurement nodes work on them, and the results go to the viewer, a dashboard, a file or a device. You build it by dragging tools
+                onto the canvas and connecting them; no code is needed.
             </p>
             <ul>
-                <li>
-                    Rapid Prototyping (No Coding)
-                </li>
-                <li>
-                    Intuitive Browser-Based UI
-                </li>
-                <li>
-                    GPU Accelerated (Performance)
-                </li>
-                <li>
-                    Comprehensive toolset (over 900+ tools)
-                </li>
-                <li>
-                    Enhanced with integrated AI tools
-                </li>
-                <li>
-                    Automatic Code Generation for integrating to your app
-                </li>
+                <li>More than 1,000 tools: computer vision, AI and ML, data science, cameras and devices</li>
+                <li>Runs on the GPU (CUDA) where the tool supports it</li>
+                <li>The AI can build and change workflows from a plain prompt</li>
+                <li>Generates C++ or Python code from a workflow, to use in your own application</li>
             </ul>
         </div>
     </div>
 
     <h2>User Interface Elements</h2>
-    <p>INFINIWORKFLOW runs as web pages: on Windows in its own IW window, otherwise in your browser (see <a href="#PostInstallationSteps">Post Installation</a>). Its main UI components are:</p>
+    <p>IW runs as web pages: on Windows in its own IW window, elsewhere in your browser (see <a href="#PostInstallationSteps">Post Installation</a>). The editor has these parts:</p>
     <ul>
         <li><a href="#hub">HUB</a></li>
         <li><a href="/app_menu.html#Menu">App Menu</a></li>
@@ -1694,7 +1684,7 @@
                 <li><i class="bi bi-graph-up-arrow"></i> <span><strong>Benefits:</strong> the advantages of building with IW.</span></li>
                 <li><i class="bi bi-pc-display-horizontal"></i> <span><strong>Deploy:</strong> from the free pipeline designer, to Generative AI (subscription), to generated code and the runtime (commercial licence) for PCs, edge devices and the cloud.</span></li>
                 <li><i class="bi bi-globe-americas"></i> <span><strong>Markets:</strong> the industries IW serves.</span></li>
-                <li><i class="bi bi-box-seam-fill"></i> <span><strong>Packages:</strong> what is installed and what can be added - see <a href="#FeaturePackages">Feature Packages</a>.</span></li>
+                <li><i class="bi bi-box-seam-fill"></i> <span><strong>Packages:</strong> what is installed and what you can add (see <a href="#FeaturePackages">Feature Packages</a>).</span></li>
                 <li><i class="bi bi-mortarboard-fill"></i> <span><strong>Teaching:</strong> opens the features tour on its Jupyter notebooks, Fiji and MATLAB slide.</span></li>
             </ul>
         </div>
@@ -1705,15 +1695,16 @@
     <p>The App Menu is the floating toolbar docked to the top of the canvas: the workflow file commands (open, save with a diff of what changed, import and export), and the Windows, Analytics, Performance, AI and Studios menus. Its own page describes every button. <b>Full page:</b> <a href="/app_menu.html">App Menu</a>.</p>
 
     <h2 id="Catalog">Toolbox</h2>
-    <p>The Toolbox is where you add new tools to your flowgraph as nodes.</p>
+    <p>The Toolbox holds every tool. You add a tool to the flowgraph as a node.</p>
 
     <p>
-        The first tab shows every tool; the remaining tabs each show a subset, such as tools related to Computer Vision or ML. Hover over a tab icon to see
-        a tooltip with its category name. Once you've selected a category tab, you can further narrow the list by typing keywords into the search field -
-        useful for quickly finding a specific tool to insert into your workflow.
+        The first tab shows all tools. The star tab lists the tools you used recently. Each other tab is one category, such as Computer Vision or ML;
+        point at a tab to see its name. Type in <b>Search tools...</b> to narrow the current tab. The pin docks the Toolbox. The gear button next to <b>Layouts</b>
+        has <b>Fuzzy Search</b>, <b>New Category</b>, the layout commands, <b>Factory defaults</b> and <b>Animate Tooltip</b>.
+        A dimmed tile needs a package that is not installed.
     </p>
 
-    <div class="mockdlg-caption">Example: the Toolbox docked at the bottom of the canvas - category tabs, search, and a grid of draggable tool tiles</div>
+    <div class="mockdlg-caption">Example: the Toolbox docked at the bottom of the canvas, with category tabs, search and tool tiles you drag</div>
     <div class="mockdlg-frame" style="max-width:50%; background:#0a0a0a; margin-left:auto; margin-right:auto;">
         <div style="display:flex; align-items:center; gap:6px; padding:8px 12px; background:#111; border-bottom:1px solid #262626; overflow-x:auto;">
             <i class="bi bi-tools" title="All tools" style="color:#999; padding:6px 9px; font-size:0.95em;"></i>
@@ -1756,118 +1747,108 @@
             </div>
         </div>
     </div>
-    <p class="mockdlg-note">Tool tile colors indicate language: purple = C++, blue = Python, green = CUDA, orange = OpenCL, pink = OpenGL, gray = Widget. The highlighted tile shows a hover/selected state.</p>
+    <p class="mockdlg-note">The icon color shows the tool's language: purple = C++, blue = Python, green = CUDA, orange = OpenCL, pink = OpenGL, gray = widget. The outlined tile is the one under the pointer.</p>
 
     <h3 id="ToolboxGestures">Toolbox Gestures</h3>
     <p>
-        Hovering over a tool shows a tooltip describing it. You can insert a tool into the workflow using any of the following gestures:
+        Point at a tool to see what it does. To add it to the workflow:
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_drag_drop.gif" />
-            <div class="gesture-card-caption">Drag and Drop</div>
+            <div class="gesture-card-caption">Drag the tool onto the canvas.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_double_click_add.gif" />
             <div class="gesture-card-caption" id="dbl-click-add">
-                Insert a node with edge automatically: select the node you wish to connect it to, then double click the tool - a new node is inserted with a link added automatically.
+                Select a node, then double-click a tool: the new node is placed to its right and connected to it.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_drag_drop_inbetween.gif" />
             <div class="gesture-card-caption" id="drop-inbetween">
-                Insert new tool in between by dropping a node from the catalog over an edge - the edge highlights to show it can accept the drop.
+                Drop a tool on an edge to insert it between two nodes. The edge lights up when the drop will work.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_drag_drop_inbetween2.gif" />
             <div class="gesture-card-caption">
-                Insert an existing node by dragging it over an edge, which highlights to show it can be inserted in between.
+                Drag a node that is already in the workflow onto an edge to insert it there.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_drag_drop_after_port.gif" />
             <div class="gesture-card-caption" id="drop-port-feature">
-                Insert new tool after a port: drag a node from the catalog and drop it over a port to connect an edge from that port.
+                Drop a tool on an output port: the new node is connected to that port.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_drag_drop_switch.gif" />
-            <div class="gesture-card-caption" id="swap-node-feature">Replace with a new tool by dropping it over the title</div>
+            <div class="gesture-card-caption" id="swap-node-feature">Drop a tool on a node's title to replace that node.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_rename.gif" />
-            <div class="gesture-card-caption">Rename node: click the title and type</div>
+            <div class="gesture-card-caption">Rename a node: click its title and type.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_node_show_hide_inputs.gif" />
-            <div class="gesture-card-caption">Show/Hide node inputs: double click any input port</div>
+            <div class="gesture-card-caption">Double-click an input port to show or hide the node's inputs.</div>
         </li>
         <li class="gesture-card gesture-card-blank" aria-hidden="true"></li>
     </ul>
 
     <h3 id="Layouts">Toolbox Layouts</h3>
     <p>
-        Infiniworkflow has several hundred nodes available, which allows for many possibilities but also can be daunting for new users or can stand in the way of users who
-        are only looking to build a specific application (if you are building a Data Science workflow, you probably don't need to see the many Color Correction nodes that are
-        available). As such, Layouts have been added as a feature for controlling which categories and nodes show up in your Toolbox. They are straightforward to use,
-        but by no means necessary to learn about if you do not wish to change how your Toolbox appears, so you may skip this section and not lose any critical information.
+        A layout sets which categories and tools the Toolbox shows. <b>All</b> shows everything; <b>Computer Vision</b>, <b>Data Science</b> and
+        <b>Machine Learning</b> show only the tools for that work. You can also make your own. Layouts are optional: skip this section if the full Toolbox suits you.
     </p>
     <ul class="gesture-grid gesture-grid-2col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_change_layouts.gif" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                Layout can be defined as a set of categories, and the respective nodes inside them, that will appear within the Tool Bar if the Layout is selected. You can switch
-                between Layouts. By default the Layout is "All", as that shows
-                all categories and all nodes inside those categories. However, this is but 1 of a handful of pre-made Layouts that are available. These pre-made Layouts include
-                "Computer Vision", "Data Science", and "Machine Learning"; as can be expected, when we switch to one of those Layouts, only the categories / nodes relevant to the
-                respective topic (Computer Vision, for example) will appear. The video shows how the toolbar changes when switching between Layouts.
+                Click <b>Layouts</b> and pick a layout. The Toolbox tabs change to match.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_add_custom_layout.gif" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                In addition to the Layouts seen here, users can also choose to add their own custom Layouts. To add a Layout, go to Settings, which can be found in the bottom right
-                side by the Layouts button, and click on the "New Layouts" option within Settings. Enter in your Layout name, and save. If you click on the Layouts button now, you
-                will now see that your new Layout has been added to the list of other Layouts, as shown here.
+                To add a layout, click the gear button next to <b>Layouts</b>, choose <b>New layout</b>, type a name and save. It then appears in the <b>Layouts</b> list.
             </div>
         </li>
     </ul>
     <p>
-        To begin changing how the categories / nodes appear within your Layout's Toolbox, click on the Layouts button and then click on the Layout you wish to change.
-        Now that you're in, you may begin moving both categories and nodes as you like. The following operations are possible:
+        To edit a layout, pick it in <b>Layouts</b>, then drag tools and categories:
     </p>
     <ul class="gesture-grid gesture-grid-4col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_layout_delete_nodes.gif" />
-            <div class="gesture-card-caption">I. Moving single Nodes into the Trash: these nodes no longer show up in the category they were in previously</div>
+            <div class="gesture-card-caption">Drag a tool to the Trash: it no longer shows in its category.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_layout_delete_categories.gif" />
-            <div class="gesture-card-caption">II. Moving an entire Category to the Trash: the category is no longer in view, and all its nodes go to the Trash</div>
+            <div class="gesture-card-caption">Drag a category to the Trash: the tab goes, and all its tools go to the Trash.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_layout_move_nodes.gif" />
-            <div class="gesture-card-caption">III. Moving single Nodes into different Categories: the node's symbol is unchanged, but it now belongs to the new category</div>
+            <div class="gesture-card-caption">Drag a tool onto another category: it moves there and keeps its icon.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_layout_move_categories.gif" />
-            <div class="gesture-card-caption">IV. Moving an entire Category into another Category: only the target category appears in the Toolbox list, holding all nodes from both</div>
+            <div class="gesture-card-caption">Drag a category onto another: the two merge into the target category.</div>
         </li>
     </ul>
     <p>
-        If you are unhappy with your Layout and want to start over, simply go to the Settings button and click on the "Reset Layout" button. Alternatively, you may delete the
-        Layout all together by clicking on the "Delete Layout" button within Settings. NOTE: Make sure that you are IN the Layout that you want to reset / delete, or you may
-        end up resetting / deleting the wrong Layout! Do this by clicking on the desired Layout after clicking the Layouts button before making any changes.
-
+        To start again, pick the layout, then choose <b>Reset layout</b> from the gear button: it resets the layout that is showing.
+        <b>Delete layout</b> (shown once you have your own layouts) asks which of your layouts to remove; the four built-in layouts cannot be deleted.
+        <b>Factory defaults</b> resets the whole Toolbox.
     </p>
 
     <h2 id="FlowgraphPage">Flowgraph</h2>
-    <p>The flowgraph is where you build a workflow from nodes and edges. Its page covers the gestures for edges, nodes, ports and the viewport (knife cut, flowing edges, viewport bookmarks), adding and removing ports, the node context menu, and Recall, Knowledge Studio and the Roadmap. <b>Full page:</b> <a href="/flowgraph.html">Flowgraph</a>.</p>
+    <p>The flowgraph is the canvas where you connect nodes with edges. Its page covers the gestures for edges, nodes, ports and the view (knife cut, flowing edges, view bookmarks), adding and removing ports, the node menu, Recall, Knowledge Studio and the Roadmap. <b>Full page:</b> <a href="/flowgraph.html">Flowgraph</a>.</p>
     <p class="moved-sections">On that page: <a href="/flowgraph.html#EdgeGestures">Edge Gestures</a> &middot; <a href="/flowgraph.html#NodeGestures">Node Gestures</a> &middot; <a href="/flowgraph.html#PortGestures">Port Gestures</a> &middot; <a href="/flowgraph.html#DynamicPorts">Adding and Removing Ports</a> &middot; <a href="/flowgraph.html#ViewportGestures">Viewport Gestures</a> &middot; <a href="/flowgraph.html#NodeMenu">Node Context Menu</a></p>
 
     <h2 id="Editor">Parameter Editor</h2>
-    <p>The Parameter Editor allows you to edit the parameters of the currently edited node</p>
+    <p>The Parameter Editor shows the settings of one node. Double-click a node, or right-click it and choose <b>Edit...</b> or <b>View &amp; Edit...</b>, to open it.</p>
 
     <div class="mockdlg-caption">Example: editing a YOLO8 Classification node</div>
     <div class="mockdlg-frame" style="max-width:520px; margin-left:auto; margin-right:auto;">
@@ -1914,19 +1895,16 @@
     </div>
 
     <p>
-        The dialog is laid out as the tool icon and the name of the node being edited, followed by the list of that node's input parameters, and finally the dialog buttons.
-        Clicking the node's name opens a webpage with the tool's full description.
-        Only inputs that aren't already connected via the flowgraph show up as editable parameters here - a connected input's value comes from its upstream node instead.
+        The title shows the tool's icon and name; click the name to open the tool's reference page. The switch at the top right enables or disables the node.
+        Below are the node's inputs. An input that is connected in the flowgraph is not listed, because its value comes from the node upstream.
     </p>
     <p>
-        Hovering over the parameter will show the description of the parameter:
+        Point at a parameter to see what it does:
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_tooltip_control.jpg" />
     <p>
-        The dialog buttons allow you to close the dialog - either you can accept the changes made by clicking OK, or reject any changes made to the
-        parameters by clicking Cancel. A button also allows you to Reset All the parameters to the original default tool settings.
-        The UI for each parameter input will be based on the type of the input, but all of them will have a reset icon <i class="bi bi-arrow-counterclockwise"></i> that
-        allows you to reset that particular parameter input back to its default value. The different types of parameter UI controls are as follows
+        Changes apply as you make them. <b>Ok</b> keeps them, <b>Cancel</b> puts the old values back, and <b>Reset All</b> returns every parameter to the tool's default.
+        Each parameter also has its own reset icon <i class="bi bi-arrow-counterclockwise"></i>. The control depends on the parameter's type:
     </p>
 
     <ul class="gesture-grid gesture-grid-4col">
@@ -1934,76 +1912,67 @@
             <img src="https://photrondev.github.io/iw_packages/assets/ui_numeric_control.jpg" />
             <div class="param-tile-caption"><span>Numeric textfield</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                A numeric input allows you to enter a value. There are also step controls that allow you to increment one unit up and down.
-                Dragging below the numeric input reveals a range slider. While dragging, hold Shift for smaller step changes or Ctrl for larger ones.
-                For whole number and decimal parameters (not the multi-component numeric2/numeric3 versions), an icon <i class="bi bi-calculator"></i> next to the reset icon opens a
-                standalone calculator so you can compute a value with +, -, &times;, &divide; and type it directly into the field.
+                Type a value, or use the step arrows. Drag below the field to get a slider; hold Shift for finer steps or Ctrl for larger ones.
+                Single numbers (whole or decimal) also have a calculator icon <i class="bi bi-calculator"></i> next to the reset icon: work out a value with +, -, &times;, &divide; and it goes into the field.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_numeric2_control.jpg" />
             <div class="param-tile-caption"><span>Numeric2 textfield</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                Two numeric inputs allow you to enter both numerical values.
-                Dragging below the numeric input reveals a range slider. While dragging, hold Shift for smaller step changes or Ctrl for larger ones.
+                Two values side by side. Drag below a field to get a slider; hold Shift for finer steps or Ctrl for larger ones.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_slider_control.jpg" />
             <div class="param-tile-caption"><span>Numeric slider</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                A slider appears whenever the parameter declares minimum and maximum values.
-                While dragging, hold Shift for smaller step changes or Ctrl for larger ones.
+                Shown when the parameter has a minimum and a maximum. Hold Shift for finer steps or Ctrl for larger ones.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_slider2_control.jpg" />
             <div class="param-tile-caption"><span>Numeric2 slider</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                Two numeric inputs with sliders that can optionally be locked together to modify both values
-                at the same time.
-                While dragging, hold Shift for smaller step changes or Ctrl for larger ones.
+                Two sliders. The lock icon ties them so both values change together. Hold Shift for finer steps or Ctrl for larger ones.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_checkbox_control.jpg" />
             <div class="param-tile-caption"><span>Checkbox</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
-            <template>A checkbox toggle for setting a true/false value</template>
+            <template>On or off (true or false).</template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_select_control.jpg" />
             <div class="param-tile-caption"><span>Selection menu</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                A dropdown menu for setting the value to one of a predefined set of choices.
+                Pick one value from a list.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_multi_select_control.jpg" />
             <div class="param-tile-caption"><span>Multi selection menu</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                Lets you add several values as tags. Click the widget to see the list of permitted values;
-                some multi-selection parameters also accept your own custom values outside that permitted list.
+                Several values, shown as tags. Click the field to see the allowed values. Some parameters also accept values of your own.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_text_control.jpg" />
             <div class="param-tile-caption"><span>Textfield</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
-            <template>A multi line textfield to allow you to enter the value for string parameters</template>
+            <template>A text box for text parameters; it can hold several lines.</template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_point_control.jpg" />
             <div class="param-tile-caption"><span>Point</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                A point allows you to set the values with a textfield and also
-                has an icon <i class="bi bi-plus-circle"></i> that when clicked opens the viewer and you can select a point by clicking
-                in the <a href="/viewer.html#PointViewer">image</a> directly
+                Type the x and y values, or click the <i class="bi bi-plus-circle"></i> icon and click the point in the <a href="/viewer.html#PointViewer">viewer's image</a>.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_color_control.jpg" />
             <div class="param-tile-caption"><span>Color</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                A color button when clicked allows you to set the color using a color dialog
+                Click the color button to pick a color:
                 <img src="https://photrondev.github.io/iw_packages/assets/ui_color_dialog_control.jpg" />
             </template>
         </li>
@@ -2011,7 +1980,7 @@
             <img src="https://photrondev.github.io/iw_packages/assets/ui_curve_control.jpg" />
             <div class="param-tile-caption"><span>Curve</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                An icon <i class="bi bi-bezier2"></i> when pressed opens the bezier curve editor
+                The <i class="bi bi-bezier2"></i> icon opens the curve editor:
                 <img src="https://photrondev.github.io/iw_packages/assets/ui_graph_control.jpg" />
             </template>
         </li>
@@ -2019,8 +1988,7 @@
             <img src="https://photrondev.github.io/iw_packages/assets/ui_map_control.jpg" />
             <div class="param-tile-caption"><span>Map</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                A map is a series of key/value pairs.
-                Clicking the widget opens a dialog editor that shows documentation and lets you enter each key/value pair
+                A list of key/value pairs. Click the field to open an editor that lists the keys with their documentation:
                 <img src="https://photrondev.github.io/iw_packages/assets/ui_map_dialog_control.jpg" />
             </template>
         </li>
@@ -2028,14 +1996,13 @@
             <img src="https://photrondev.github.io/iw_packages/assets/ui_file_control.jpg" />
             <div class="param-tile-caption"><span>Filebrowser</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
             <template>
-                An icon <i class="bi bi-folder-fill"></i> when pressed opens the IO Dialog that allows you to set the file location.
-                The prefix ${assets} is used to specify the file location is in the assets folder.
+                The <i class="bi bi-folder-fill"></i> icon opens the file browser to pick a file. A path that starts with ${assets} is in IW's assets folder.
             </template>
         </li>
         <li class="gesture-card param-tile">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_tabs_control.jpg" />
             <div class="param-tile-caption"><span>Tabs</span><i class="bi bi-info-circle-fill" onclick="openParamDescModal(this)"></i></div>
-            <template>Some tools lay out their controls across several tabs instead of one long list.</template>
+            <template>Tools with many parameters group them on tabs.</template>
         </li>
         <li class="gesture-card gesture-card-blank" aria-hidden="true"></li>
         <li class="gesture-card gesture-card-blank" aria-hidden="true"></li>
@@ -2080,50 +2047,57 @@
     <p class="moved-sections">On that page: <a href="/viewer.html#measurement">Measurement</a> &middot; <a href="/viewer.html#keystone">Keystone</a> &middot; <a href="/viewer.html#stabilize">Stabilize</a> &middot; <a href="/viewer.html#orbit">Orbit camera (3D scenes)</a> &middot; <a href="/viewer.html#multiview">Multi-View</a> &middot; <a href="/viewer.html#LiveTiles">Live Tiles</a> &middot; <a href="/viewer.html#DataFrame">Data frames</a> &middot; <a href="/viewer.html#NumpyArrays">Numpy Arrays</a> &middot; <a href="/viewer.html#Tensors">Tensors</a> &middot; <a href="/viewer.html#ProjectResolution">Project Resolution</a></p>
 
     <h2 id="PathEditor">Path Editor</h2>
-    <p>The Path Editor allows you to draw, modify, and manage vector-based shapes and paths over the viewer. These tools are primarily used for measurements, defining regions of interest (ROI), or masking.</p>
+    <p>The Path Editor draws shapes over the image in the viewer. Nodes use them as regions of interest, masks or measurement lines.
+        It opens on the viewer toolbar when you edit a node that has a path parameter. Which buttons show depends on the node: a node that takes one point shows only <b>Insert Point</b>.</p>
 
     <div class="tool-section">
         <h3>Creation Tools</h3>
         <ul class="viewer-help-list">
             <li>
                 <i class="bi bi-circle"></i>
-                <strong>Insert Point:</strong> Places a single coordinate marker at the clicked location. Useful for pinpointing specific features.
+                <strong>Insert Point</strong> (P): places a single point where you click.
             </li>
             <li>
                 <i class="bi bi-square-fill"></i>
-                <strong>Insert Rectangle:</strong> Creates a 4-point closed rectangular path. Click and drag or click corners to define the .
+                <strong>Insert Rectangle</strong> (R): drag to draw a rectangle (four points, closed).
             </li>
             <li>
                 <i class="bi bi-circle-fill"></i>
-                <strong>Insert Ellipse:</strong> Generates a circular or elliptical path, ideal for measuring rounded objects or apertures.
+                <strong>Insert Ellipse</strong> (E): drag to draw a circle or ellipse.
             </li>
             <li>
                 <i class="bi bi-pentagon-fill"></i>
-                <strong>Insert Shape:</strong> The standard polygon tool. Click to place vertices; the path will automatically close if you click the initial point.
+                <strong>Insert Shape</strong> (M): click to place corners; click the first point again to close the shape.
             </li>
             <li>
                 <i class="bi bi-pencil"></i>
-                <strong>Insert Freehand:</strong> Allows for organic path creation by following the movement of your cursor while the mouse button is held down. <em>Supports Vector Brush mode (long press to select brush thickness).</em>
+                <strong>Insert Freehand</strong> (F): hold the mouse button and draw. Long-press the button to draw a brush stroke instead of a filled shape.
             </li>
             <li>
                 <i class="bi bi-magic"></i>
-                <strong>Insert Lasso:</strong> An intelligent selection tool that helps wrap complex shapes by detecting edges or following specific mouse gestures. <em>Supports stroke-envelope drawing (long press to select stroke thickness).</em>
+                <strong>Insert Lasso</strong> (L): draw roughly around an object; the line snaps to strong edges in the image. Long-press the button for a brush stroke.
+            </li>
+            <li>
+                <i class="bi bi-chat-dots-fill"></i>
+                <strong>AI Smart Segment:</strong> type what to find (for example "bottle"); the AI draws its outline.
+            </li>
+            <li>
+                <i class="bi bi-bullseye"></i>
+                <strong>AI Point Segment:</strong> click on the object (and outside it to exclude areas); the AI draws its outline.
             </li>
         </ul>
     </div>
 
-
-
     <div class="tool-section">
-        <h3>Modification & Geometry</h3>
+        <h3>Modification &amp; Geometry</h3>
         <ul class="viewer-help-list">
             <li>
                 <i class="bi bi-arrows-angle-expand"></i>
-                <strong>Convert to Bezier:</strong> Transforms sharp linear segments into smooth curves using control handles for high-precision curvature.
+                <strong>Convert to Bezier:</strong> turns the selected corners into smooth curve points with handles.
             </li>
             <li>
                 <i class="bi bi-arrows-angle-contract"></i>
-                <strong>Convert to Point:</strong> Reverts smooth Bezier curves back into sharp, linear corner points (polygonal vertices).
+                <strong>Convert to Point:</strong> turns the selected curve points back into sharp corners.
             </li>
         </ul>
     </div>
@@ -2132,95 +2106,62 @@
         <h3>Editor Management</h3>
         <ul class="viewer-help-list">
             <li>
-                <i class="bi bi-trash-fill" style="color: #e74c3c;"></i>
-                <strong>Delete Selected:</strong> Removes the currently highlighted point or the entire active shape from the canvas.
+                <i class="bi bi-trash-fill"></i>
+                <strong>Delete Selected</strong> (Delete or Backspace): removes the selected points.
             </li>
             <li>
                 <i class="bi bi-arrow-bar-left"></i>
-                <strong>Undo:</strong> Reverts the last action performed in the path editor (e.g., a moved point or a newly added vertex).
+                <strong>Undo:</strong> undoes the last change to the path.
             </li>
             <li>
                 <i class="bi bi-arrow-bar-right"></i>
-                <strong>Redo:</strong> Re-applies the action that was just undone.
+                <strong>Redo:</strong> redoes it.
             </li>
         </ul>
+        <p>Press a tool's key again, or Esc, to stop drawing.</p>
     </div>
 
     <div class="path-editor-docs">
-        <h4>Advanced Path Editing</h4>
+        <h4>More path editing</h4>
 
         <div class="tool-section">
-            <h3><i class="bi bi-pentagon-fill"></i> Insert Shape (Polygons & Curves)</h3>
-            <p>The Shape tool is used for creating both sharp-edged polygons and smooth, complex curves.</p>
+            <h3><i class="bi bi-pentagon-fill"></i> Insert Shape (Polygons &amp; Curves)</h3>
             <ul>
-                <li><strong>Click:</strong> Places a standard linear point (corner).</li>
-                <li><strong>Click & Drag:</strong> If you hold the mouse button down and drag while placing a point, <strong>Bezier control handles</strong> will automatically extend from the vertex. This allows you to create curved segments in real-time without needing to convert the point later.</li>
-            </ul>
-
-        </div>
-
-        <div class="tool-section">
-            <h3><i class="bi bi-brush"></i> Vector Brush & Stroke Mode</h3>
-            <p>The <strong>Insert Freehand</strong> and <strong>Insert Lasso</strong> tools support an advanced <strong>Vector Brush / Stroke Mode</strong>. Instead of always generating solid, filled shapes, this mode allows you to draw strokes and outlines of a specific thickness following your hand path.</p>
-            <ul>
-                <li><strong>Activating Brush Mode:</strong> Long-press (click and hold for 450ms) on either the <strong>Insert Freehand</strong> (<i class="bi bi-pencil"></i>) or <strong>Insert Lasso</strong> (<i class="bi bi-magic"></i>) toolbar buttons to open the <strong>Brush Flyout Menu</strong>.</li>
-                <li>
-                    <strong>Brush Options:</strong>
-                    <ul>
-                        <li><strong>Filled Shape:</strong> (Default) Draws a standard closed, solid-filled vector shape.</li>
-                        <li><strong>Small Brush (2px):</strong> Draws a thin 2px vector stroke envelope.</li>
-                        <li><strong>Medium Brush (6px):</strong> Draws a medium 6px vector stroke envelope.</li>
-                        <li><strong>Large Brush (10px):</strong> Draws a thick 10px vector stroke envelope.</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>Visual Indicators:</strong>
-                    <ul>
-                        <li>When a brush thickness greater than 0px is active, the <strong>Insert Freehand</strong> icon dynamically updates from a pencil (<i class="bi bi-pencil"></i>) to a brush (<i class="bi bi-brush"></i>).</li>
-                        <li>An active tool with a custom brush thickness will be highlighted with a distinctive blue active-ring indicator in the toolbar.</li>
-                    </ul>
-                </li>
-                <li><strong>Stroke Envelope Generation:</strong> When drawing with a non-zero brush thickness, the path editor automatically generates a closed polygonal boundary (a stroke envelope) representing the thickness of your stroke rather than just connecting the start and endpoints as a solid polygon.</li>
+                <li><strong>Click:</strong> places a corner.</li>
+                <li><strong>Click and drag:</strong> places a curve point and pulls out its Bezier handles, so you draw the curve as you go.</li>
+                <li><strong>Click on an edge</strong> of an existing shape: adds a point there.</li>
             </ul>
         </div>
 
         <div class="tool-section">
-            <h3>Selection & Grouping</h3>
-            <p>Managing multiple points is essential for complex adjustments.</p>
+            <h3><i class="bi bi-brush"></i> Vector Brush &amp; Stroke Mode</h3>
+            <p>Long-press (about half a second) <strong>Insert Freehand</strong> (<i class="bi bi-pencil"></i>) or <strong>Insert Lasso</strong> (<i class="bi bi-magic"></i>) to choose:</p>
             <ul>
-                <li><strong>Alt + Shift + Click/Drag:</strong> Holding <code>Alt</code> and <code>Shift</code> allows you to draw a selection marquee (box) around multiple points or click individual points to add them to your current selection group.</li>
+                <li><strong>Filled Shape</strong> (default): a closed, filled shape.</li>
+                <li><strong>Small Brush (2px)</strong>, <strong>Medium Brush (6px)</strong> or <strong>Large Brush (10px)</strong>: a band of that width along the line you draw, stored as a closed outline.</li>
+            </ul>
+            <p>With a brush chosen, the Freehand icon changes from a pencil (<i class="bi bi-pencil"></i>) to a brush (<i class="bi bi-brush"></i>) and the button has a blue ring.</p>
+        </div>
+
+        <div class="tool-section">
+            <h3>Selection &amp; Grouping</h3>
+            <ul>
+                <li><strong>Click</strong> a point to select it; drag it to move it, also after the shape is closed.</li>
+                <li><strong>Shift + click</strong> adds a point to the selection or removes it.</li>
+                <li><strong>Alt + drag</strong> draws a selection box; add Shift to keep the points already selected.</li>
             </ul>
         </div>
 
         <div class="tool-section">
             <h3>Shape Transformation Mode</h3>
-            <p>When you have selected all points in a path (or a specific group of points), the editor enters <strong>Shape Mode</strong>.</p>
-
+            <p>When every point of one shape is selected (Ctrl + click on its edge does this), a box appears around it:</p>
             <ul>
-                <li><strong>The Bounding Box:</strong> A rectangular frame will appear around the selected points with handles at the corners and sides.</li>
-                <li><strong>Moving:</strong> Click and drag anywhere inside the bounding box to move the entire shape as a single unit without changing its proportions.</li>
-                <li><strong>Resizing:</strong> Click and drag the corner handles to scale the shape. Holding <code>Shift</code> while resizing will maintain the aspect ratio.</li>
+                <li><strong>Move:</strong> drag the cross in the middle. Start the drag on one of its bars to move only across or only up and down.</li>
+                <li><strong>Resize:</strong> drag a corner or side handle.</li>
             </ul>
-        </div>
-
-        <div class="usage-tips" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-top: 20px;">
-            <h4>Pro-Tip:</h4>
-            <p style="font-size: 0.9em; color: #ccc;">
-                To quickly enter Shape Mode for a single object, you can often double-click a segment of the path to select all connected vertices instantly.
-            </p>
+            <p>In the <b>Color Path</b> node, a click inside a shape selects the whole shape, and the toolbar's <b>Fill</b> and <b>Outline</b> controls set its colors and opacity. Ctrl + click on an edge adds a point there.</p>
         </div>
     </div>
-
-
-    <div class="usage-tips" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-top: 20px;">
-        <h4>Quick Tips:</h4>
-        <ul style="font-size: 0.9em; color: #ccc;">
-            <li><strong>Selection:</strong> Click on an existing point to select it; its color will change to indicate it is active.</li>
-            <li><strong>Dragging:</strong> You can drag individual points to refine a shape even after the path is closed.</li>
-            <li><strong>Keyboard Shortcuts:</strong> Use <code>Ctrl + Z</code> for Undo and <code>Del</code> for deleting selected points.</li>
-        </ul>
-    </div>
-
 
 
     <h2 id="INFINICAM_Studio">INFINICAM Studio</h2>
@@ -2248,7 +2189,7 @@
             network 192.168.0.x, or a camera by the IP printed on it; each shows Ready, Open or <i>In use by another program</i> (close PFV4 first:
             a camera opens in one program at a time). <b>Open as workflow</b> (the bonsai button) writes a workflow with the camera node and a viewer and
             opens it in the editor.</li>
-        <li><b>Demo camera</b> (no hardware): a simulated FASTCAM whose picture the engine draws - INFINICAM's demo fan, 4 blades at 50 rev/s. Live
+        <li><b>Demo camera</b> (no hardware): a simulated FASTCAM. The engine draws INFINICAM's demo fan, 4 blades at 50 rev/s. Live
             runs in real time, so the fan spins at full speed; in memory, frame <i>n</i> is drawn at <i>n</i> / frame rate through the recording's
             shutter, so a recording plays back in slow motion. Recording, the memory player, downloads, takes, the grid and the advanced settings
             all work on it. For tests and demos, <code>IW_FASTCAM_SIM=N</code> starts N simulated cameras.</li>
@@ -2268,7 +2209,7 @@
 
     <h3>Memory &amp; takes</h3>
     <ul>
-        <li><b>Memory player:</b> plays a partition in the camera before download - slider, arrow keys a frame, <kbd>Space</kbd> play / pause,
+        <li><b>Memory player:</b> plays a partition in the camera before download: slider, arrow keys a frame, <kbd>Space</kbd> play / pause,
             <b>T</b> to the trigger frame, <b>Set in</b> / <b>Set out</b>.</li>
         <li><b>Download:</b> all, in-out or trigger &plusmn; N frames, <b>Every Nth frame</b>; <b>MRAW + CIHX</b> (lossless, PFV4's format), a
             <b>TIFF</b> sequence, an <b>MP4 preview</b>; bits as recorded, 8 or 16. <b>Parallel cameras</b> sets how many cameras download at once;
@@ -2318,51 +2259,72 @@
         the 10GbE transfer rate and memory read speed, multi-camera sync and IRIG lock, FAST Drive and SD card, lens and I/O ports, and the
         <i>In use by another program</i> detection.</p>
 
+    <h2 id="Streaming_Camera_Studio">Streaming Camera Studio (webcams, GenTL cameras)</h2>
+
+    <p>The <b>Streaming Camera Studio</b> shows webcams and GenTL machine-vision cameras (CoaXPress, GigE Vision, USB3 Vision, through the GenTL producer
+        that comes with the camera's or frame grabber's driver) live, sets them up and records every frame they send. It needs no licence: it is the third tile on the
+        free <a href="camera_edition.html">Camera Edition</a>'s home, it is in <b>Studios &gt; Additional studios</b> (Cameras), and <code>app.py -streamcam</code> opens it directly.
+        The cameras are normal <b>cv.webcam</b> and <b>cv.gentl_camera</b> nodes and all camera work runs in the IW runtime engine. Step-by-step help is in the
+        <a href="streamcam_guide.html" target="_blank" rel="noopener"><i class="bi bi-webcam"></i> Streaming Camera Studio guide</a> (the studio's guide button).</p>
+    <ul>
+        <li><b>Cameras:</b> every webcam Windows lists and every GenTL camera (producers in <code>assets/gentl</code> or <code>GENICAM_GENTL64_PATH</code>), plus a
+            <b>Demo camera</b> (a clip from the install played as a camera) when none is attached. Up to 4 at once with <b>+ Add camera</b>, each in its own live tile.</li>
+        <li><b>Settings</b> are checked against what the camera reports and read back: webcam resolution, frame rate, format, exposure, gain, focus and white balance (with Auto);
+            GenTL width, height, offsets, pixel format, frame rate, exposure, gain and trigger.</li>
+        <li><b>Record</b>: every frame, as an 8-bit MJPG movie or a 16-bit lossless <code>.iwraw</code> take (10/12/16-bit values and Bayer mosaics kept exactly), with each frame's
+            camera number and time so dropped frames are counted. Several selected cameras record together (a group, not hardware synchronised).
+            Takes play in IW's player, in a tile beside the live cameras, export to MP4 and open in a workflow.</li>
+    </ul>
+
     <h2 id="HighSpeedCameras">Photron High Speed Cameras</h2>
 
-    <p>INFINICAM UC1 (USB) and INFINICAM GB2 (GigE) are high-speed streaming cameras capable of capturing and transferring 1.2-megapixel of image data to PC memory at 1,000fps, over USB 3.1 (UC1) or Gigabit Ethernet (GB2). Infiniworkflow, on top of all of its many other functionalities, is designed to be a platform for using INFINICAM(s) and saving their footage. There are certain differences between nodes related to INFINICAM and most other nodes, so if you will be using an INFINICAM, reading through this section is the fastest way to understand everything Infiniworkflow can do with your camera.</p>
+    <p>INFINICAM UC1 (USB 3.1) and INFINICAM GB2 (Gigabit Ethernet) are high-speed streaming cameras: they send 1.2-megapixel images to the PC at 1,000 fps.
+        The easiest way to set one up is <a href="#INFINICAM_Studio">INFINICAM Studio</a>. This section describes the INFINICAM nodes you use in your own workflows.</p>
 
     <h4>1. INFINICAM Viewer node:</h4>
 
-    <p>When an INFINICAM (UC1 over USB or GB2 over GigE) is connected, a node called "Infinicam" will come up. This node allows you to view the camera feed, and also set the preroll and postroll frames (pre/postroll frames will be discussed later). If multiple cameras are connected, each one will show up as its own node (i.e. "Infinicam", "Infinicam #2", etc). Note that the camera may take a few seconds to open. Also note that this node only allows you to view the feed; saving is done separately.</p>
+    <p>Each connected INFINICAM appears in the Toolbox as an <b>INFINICAM</b> node. It shows the live picture and holds the camera settings, including the
+        pre-roll and post-roll frame counts used when saving. Opening a camera can take a few seconds. The node only shows the picture; the save node records it.</p>
 
     <h4>2. INFINICAM Saving node:</h4>
 
-    <p>Footage is saved with the "Infinicam Save Movie" node. It comes up for each camera that is connected to your machine (in other words, if you have 2 INFINICAM cameras connected, "Infinicam Save Movie" saves footage from the first and "Infinicam Save Movie #2" from the second). Note that the saving node does not need to be connected to the viewer node itself; all that is required is that the Trigger is clicked.</p>
+    <p><b>Infinicam Save Movie</b> records a connected camera. It does not need an edge from the viewer node: it records when its trigger fires.</p>
 
-    <img src="https://photrondev.github.io/iw_packages/assets/infinicam_save_nodes.jpg" width="50%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/infinicam_save_nodes.jpg" />
 
-    <p>Upon hitting the Trigger, "Infinicam Save Movie" saves footage from the selected camera to any file location, in the format chosen by its "format" input: .avi, .mp4 or .mdat (compressed). The total number of frames that will be saved when the Trigger is clicked is based on your camera's pre-roll and post-roll number of frames. To explain what these terms mean, consider the following example: you wish to save footage whenever an object falls off a conveyor belt in a factory. You have a workflow that will set a Trigger to True as soon as it detects that an object has just begun to fall off the belt. To understand why objects sometimes fall off the belt, you want to save the 2000 frames of footage from before the moment the object begins falling, as well as 1000 frames of footage after that point for good measure. Thus, you will set your pre-roll to 2000, and your post-roll to 1000. When the node is Triggered, a total of 3000 frames will be saved precisely as you want them to.</p>
+    <p>When triggered, it saves the frames before the trigger (pre-roll) and after it (post-roll). Example: a workflow sets the trigger when a part starts to fall
+        off a conveyor. With pre-roll 2000 and post-roll 1000 you get the 2000 frames before the fall and the 1000 after it: 3000 frames in all.</p>
 
-    <p>The .avi and .mp4 formats tend to be slower, as they need to decompress and re-encode data on the fly. The ".mdat (compressed)" format, on the other hand, saves out the camera's compressed images, which means footage gets saved to your computer faster and is more informationally dense (a single 2 second video can be a few hundred megabytes). Whereas .avi/.mp4 let users select the Codec, .mdat always uses the camera's own compression, so 2 files are always returned: a MDAT file of the footage itself and a CIH file of the footage metadata.</p>
+    <p>The <b>format</b> input picks <b>.avi</b>, <b>.mp4</b> or <b>.mdat (compressed)</b>. .avi and .mp4 decode and re-encode every frame, with the codec you choose, so they are slower.
+        .mdat stores the camera's own compressed frames: it saves faster, keeps every detail, and writes two files, the .mdat with the images and a .cih with the recording's settings.
+        A 2-second .mdat can be a few hundred megabytes. Open an .mdat with the <b>Infinicam Movie Reader</b> node.</p>
 
-    <p>Note for all saving nodes: if the Trigger has already been pressed and you wish to stop saving (i.e. save a shorter clip of footage), you can simply click the Trigger again to immediately save out all frames already gathered to your machine.</p>
+    <p>Trigger again while it is saving to stop early: the frames collected so far are written.</p>
 
-    <p>If you wish to view footage saved as .mdat, use the "Infinicam Movie Reader" node, which reads MDAT/CIH files.</p>
-
-    <p>Important note: by default, when the node is Triggered in .mdat (compressed) format, the number of frames saved will equal the camera's preroll plus postroll. However, if you wish to save footage continually, you can click the checkbox in the editing menu for "Constant Saving". When true, you may set the maximum file size for the saved footage. When the node is Triggered, footage will continue to save into the file you created until the maximum file size limit has been reached.</p>
+    <p>For .mdat, <b>constant saving</b> keeps recording after the trigger until the file reaches <b>file size (mb)</b>, instead of stopping after pre-roll plus post-roll.</p>
 
     <h4>3. INFINICAM Trio (3-camera RGB composite) node:</h4>
 
-    <p>When 3 or more INFINICAM devices (UC1 or GB2) are connected, an additional node called "Infinicam Trio" becomes available in the catalog. A Trio node drives three devices as one synchronized unit and packs them into a single 3-channel image - the Left camera becomes the Red channel, Middle becomes Green, and Right becomes Blue. All three cameras share one settings panel (fps, shutter, resolution, expose); there is no way to give the three cameras different acquisition settings, by design.</p>
+    <p>With three or more INFINICAMs connected, the Toolbox also has <b>Infinicam Trio</b>. It runs three monochrome cameras as one synchronized unit and packs their
+        frames into one color image: Left is red, Middle is green, Right is blue. The three cameras share one set of settings (frame rate, shutter, resolution, exposure).</p>
 
-    <p>Which three physical cameras play the roles of Left/Middle/Right is chosen once, in a picker dialog, the moment you drag a Trio node onto the canvas - drag each detected camera tile into a Left/Middle/Right slot, then confirm. This assignment is then locked for the lifetime of that node: to point the node at different cameras, delete it and drag a new Trio node onto the canvas to pick again. This mirrors how a regular Infinicam node's device cannot be changed after it is placed either.</p>
+    <p>When you drop a Trio node on the canvas, a picker opens: drag a camera into each of the Left, Middle and Right slots. The choice is fixed for that node; to use other
+        cameras, delete it and add a new Trio node. A color camera is refused. The Left camera is the sync master; Middle and Right follow it. If the frames fall out of step
+        (a dropped frame, a loose cable), the node keeps its last good image and reports that sync is degraded.</p>
 
-    <p>Trio nodes require monochrome cameras - a device reporting a color sensor is refused with an error naming that device. The Left camera is automatically the synchronization (genlock) master; Middle and Right automatically slave to it. If the three cameras' frames ever drift out of alignment (a dropped frame, a disconnected cable), the node holds its last good composite and reports a sync-degraded status rather than silently showing a misaligned image.</p>
+    <p>Outputs: <b>out</b> (the color composite), <b>strip</b> (the three frames side by side) and <b>stitched</b> (one wide image, using the <b>stitch</b> matrix from Camera Studio).
+        strip and stitched are only computed while something uses them.</p>
 
-    <p>Besides its main packed-RGB output, a Trio node has a second output called "strip", showing the three source frames laid out side by side (Left | Middle | Right) rather than merged into channels - useful for monitoring what each individual camera sees. This is only computed while something is actually connected to or viewing that output, so leaving it unused costs nothing.</p>
-
-    <p>Saving a Trio composite works the same way as a regular Infinicam: connect (or simply enable) an "Infinicam Trio Save Movie" node and click its Trigger. It saves the packed RGB composite as a normal color .avi/.mp4 (with the same preroll/postroll behavior described above for the single-camera Save Movie nodes), or as a single still .png image - there is no .mdat (compressed) equivalent for Trio, since a software-composited RGB frame has no camera-native compressed form to preserve.</p>
-
-    <p>If no INFINICAM hardware is connected on a development machine, both the regular viewer nodes and the Trio nodes fall back to a simulated noise feed (clearly labeled "SIMULATED" on the image) so workflows remain buildable and testable without hardware attached; this simulated fallback never occurs on a production install.</p>
+    <p>To record a Trio, connect its output to <b>Infinicam Trio Save Movie</b> and fire its trigger. It saves a color .avi or .mp4 (with pre-roll and post-roll as above) or a
+        still .png. There is no .mdat for a Trio, because the composite is made on the PC.</p>
 
     <h4 id="NetworkCameras">4. Network (GbE) cameras:</h4>
 
-    <p>An INFINICAM GB2 (GigE) connects to a Gigabit Ethernet port instead of USB. Infiniworkflow finds USB (INFINICAM UC1) and network cameras together, so a network camera shows up as an "Infinicam" node like any other. Before the first use, set up the PC's Ethernet port once (administrator rights needed):</p>
+    <p>An INFINICAM GB2 (GigE) connects to a Gigabit Ethernet port instead of USB. IW finds USB and network cameras together, so a GB2 appears as an INFINICAM node like a UC1. INFINICAM Studio's setup wizard checks and fixes the steps below; to do them by hand (administrator rights needed):</p>
     <ol>
-        <li><b>IP address:</b> give the Ethernet port a fixed address on the camera's subnet. The camera's factory address is <b>192.168.0.10</b>, so use e.g. 192.168.0.1, subnet mask 255.255.255.0, no gateway (Settings &gt; Network &amp; internet &gt; Ethernet &gt; IP assignment &gt; Manual).</li>
-        <li><b>Jumbo frames:</b> in Device Manager, open the network adapter's Properties &gt; Advanced and set <b>Jumbo Packet</b> (or Jumbo Frame) to 9014 Bytes, to receive frames without drops.</li>
-        <li><b>Firewall:</b> allow the camera's image data (UDP) in. Without it the camera is found but opening it fails with error 9. In an administrator PowerShell:<br>
+        <li><b>IP address:</b> give the Ethernet port a fixed address on the camera's subnet. The camera's factory address is <b>192.168.0.10</b>, so use, for example, 192.168.0.1, subnet mask 255.255.255.0, no gateway (Settings &gt; Network &amp; internet &gt; Ethernet &gt; IP assignment &gt; Manual).</li>
+        <li><b>Jumbo frames:</b> in Device Manager, open the network adapter's Properties &gt; Advanced and set <b>Jumbo Packet</b> (or Jumbo Frame) to 9014 Bytes, so no frames are dropped.</li>
+        <li><b>Firewall:</b> let the camera's image data (UDP) in. Without this rule the camera is found but fails to open with error 9. In an administrator PowerShell:<br>
             <code>New-NetFirewallRule -DisplayName "INFINICAM GB2" -Direction Inbound -Protocol UDP -RemoteAddress 192.168.0.10 -Action Allow -Profile Any</code></li>
     </ol>
     <p>The port must link at 1 Gbps or faster. For several cameras, address ranges and removing the rule, see Photron's setup instructions at <a href="https://infinicam.ai/en/" target="_blank" rel="noopener">infinicam.ai</a>.</p>
@@ -2373,74 +2335,62 @@
 
     <h3 id="Audio">Audio</h3>
     <p>
-        Audio is represented by a list of numerical intensity values over time and they are implemented using the <a target="_blank" href="https://numpy.org/">Numpy</a> Python module.
-        You can get audio using the Read Audio tool for audio files or the Input Audio tool for streaming input through the microphone.
-        The viewers in Audio nodes can display audio arrays in two different ways: a waveform and a spectrogram.
-        It will default to the waveform visualization first, which shows the loudness of the sound at every sample over time.
-        By clicking the <i class="bi bi-arrow-repeat"></i>, it allows you to cycle through visualizations.
-        The other visualization is a spectrogram, which is a colormap of frequencies over time where colors represent the volume of each frequency in decibels (dB).
+        Audio is a list of sample values over time (a <a target="_blank" href="https://numpy.org/">NumPy</a> array). <b>Read Audio</b> reads an audio file;
+        <b>Input Audio</b> records from the microphone. The viewer shows audio as a waveform (loudness over time). Click <i class="bi bi-arrow-repeat"></i> to switch to
+        a spectrogram: frequency over time, with color for the level in decibels (dB).
     </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_audio.gif" width="400" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_audio.gif" />
 
 
     <h3 id="WidgetsSection">Widgets</h3>
-    <p>A set of tools, called Widgets, are available that provide user interface controls directly in the flowgraph</p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_widgets.jpg" width="80%" />
+    <p>Widget tools put controls straight on the flowgraph, so you can change a value without opening the Parameter Editor.</p>
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_widgets.jpg" />
     <p>
-        These widgets are an easy way to modify the parameters without having to open the Parameter Editor - you can
-        selectively decide which parameters are important enough to add as widgets to the flowgraph. For example, the following
-        flowgraph has a number of widgets added: a "Filebrowser Widget", a "Selection List Widget" and a "Slider Widget" are added to the
-        flowgraph as well as two "Output Widgets":
+        Add widgets only for the values you change often. This flowgraph has a <b>Widget Filebrowser</b>, a <b>Widget Select List</b>, a slider and two <b>Widget Output</b> nodes:
     </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_widgets_graph.jpg" width="40%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_widgets_graph.jpg" />
     <p id="StickyNotes">
-        The <b>Widget Note</b> tool adds a sticky note to the flowgraph for comments and reminders. Type straight into it; drag it by its yellow title strip,
-        and click the title to rename it. Drag the folded bottom-right corner to resize it. The text and size are saved with the workflow.
-        Notes stay visible when you zoom far out, and Auto arrange leaves them where they are.
+        <b>Widget Note</b> adds a sticky note for comments. Type straight into it, drag it by its yellow title strip, and click the title to rename it.
+        Drag the folded bottom-right corner to resize it. The text and size are saved with the workflow. Notes stay visible when you zoom far out, and Auto arrange leaves them in place.
     </p>
 
     <p>
-        You can now modify those controls directly in the flowgraph. You can refine how each widget is shown by editing it in the
-        Parameter Editor and setting its widget attributes. Widget attributes include the name which will show for each
-        widget. Widgets such as Sliders allow you to set their specific attributes such as the minimum, maximum and step value for the Slider widget.
-        All widgets have the common attributes of the name and description (used for tooltips) as well as layouts. The layouts allow you to specify an optional
-        Tab that the widget will be placed in and also the order in which the control will be ordered in the UI (a lower order will allow the control at the top of the
-        layout). An example of the Widget Slider's parameters are as follows:
+        To set how a widget looks, edit it in the Parameter Editor. Every widget has a name and a description (the tooltip), and an optional tab and order that place it
+        in a published UI (a lower order puts it higher). Some widgets have more settings; a slider, for example, has its minimum, maximum and step. The Widget Slider's parameters:
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_publishing_controls.gif" />
     <p>
-        See the reference section for the full list of <a href="/tools.html#Widgets">Widget Tools</a>
+        All widgets: <a href="/tools.html#Widgets">Widget Tools</a>.
     </p>
 
     <h3 id="DisplaysSection">Displays</h3>
     <p>
-        A set of tools, called Displays, are available that provide viewing displays directly in the flowgraph
-        This allows you to constantly monitor the output of multiple nodes and avoid switching back and for using the <a href="/viewer.html#Viewer">Viewer</a>.
+        Display tools show a node's output on the flowgraph itself, so you can watch several outputs at once without switching the <a href="/viewer.html#Viewer">Viewer</a>.
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_thumbnail_viewer.gif" />
-            <div class="gesture-card-caption">Thumbnail Image Display: shows a node's image output</div>
+            <div class="gesture-card-caption"><b>Thumbnail Image Display</b>: a small copy of an image output.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_display_fullimage.jpg" />
-            <div class="gesture-card-caption">Full Image Display: shows the image at actual pixel resolution</div>
+            <div class="gesture-card-caption"><b>Full Image Display</b>: the image at full resolution.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_display_matrix.jpg" />
-            <div class="gesture-card-caption">Matrix2D Display: shows a matrix2D output as a table</div>
+            <div class="gesture-card-caption"><b>Matrix2D Display</b>: a matrix as a table.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_display_dataframe.jpg" />
-            <div class="gesture-card-caption">DataFrame Display: shows the first few rows; double click for statistics/datatypes views</div>
+            <div class="gesture-card-caption"><b>DataFrame Display</b>: the first rows of a table. Double-click for statistics and data types.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_display_tensor.jpg" />
-            <div class="gesture-card-caption">Tensor Display: double click for its other tensor visualizations</div>
+            <div class="gesture-card-caption"><b>Tensor Display</b>: double-click to switch between tensor views.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_display_primitives.gif" />
-            <div class="gesture-card-caption">Displays are also available for ints, doubles, booleans, etc. for realtime output visualization</div>
+            <div class="gesture-card-caption">Int, Double, Bool, String and other displays show single values live.</div>
         </li>
     </ul>
     <p>
@@ -2449,89 +2399,81 @@
 
 
     <p>
-        See the reference section for the full list of <a href="/tools.html#Outputs">Display Tools</a>
+        All displays: <a href="/tools.html#Outputs">Display Tools</a>.
     </p>
 
     <h3 id="CreatingTriggers">Creating Triggers</h3>
     <p>
-        You can create triggers to activate certain nodes that require the trigger to start execution. Typically, you can use the various boolean expression - for example,
-        in the workflow below, the number of detected faces is applied to a "Numeric a>b" tool, this will yield a true value whenever the number of faces is greater
-        than a certain amount. The output of this node is a "trigger" that is used to execute the "Text to Speech" node.
+        Some nodes run only when their trigger input fires, for example a save or a speech node. Any true/false output can drive a trigger. In the workflow below,
+        <b>Numeric a &gt; b</b> compares the number of faces found with a threshold; its output triggers <b>Text to Speech</b>.
     </p>
     <ul class="gesture-grid gesture-grid-2col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_trigger_example.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a; transform:scale(0.5);" />
-            <div class="gesture-card-caption">Automatic trigger: a "Numeric a&gt;b" node compares detected faces against a threshold, its true output triggering "Text to Speech"</div>
+            <div class="gesture-card-caption">Automatic trigger: <b>Numeric a &gt; b</b> compares the faces found with a threshold and triggers <b>Text to Speech</b> when true.</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_manual_trigger.gif" style="object-fit:contain; object-position:center; background:#0a0a0a; transform:scale(0.5);" />
-            <div class="gesture-card-caption">Manual triggers: the <a href="#WidgetsSection">Widgets</a> "Widget Bool Trigger" (binary pulse) and "Widget Int Trigger" (staircase function) can trigger one or several nodes by hand</div>
+            <div class="gesture-card-caption">Manual triggers: the <a href="#WidgetsSection">widgets</a> <b>Widget Bool Trigger</b> (a single pulse) and <b>Widget Int Trigger</b> (a count that goes up by one each click) fire one or more nodes by hand.</div>
         </li>
     </ul>
 
     <h3 id="LoopTriggers">Loop Triggers</h3>
     <p>
-        Loop Triggers is allows you to update a Trigger Variable based on when downstream Python nodes have executed and trigger an upstream Python node.
-        This allows you to do "for" loops as the workflow graph is acyclic - meaning no edges can connect a downstream node to an upstream node, so loops are not allowed.
-        However, with this feature you can make a trigger happen upstream when a downstream node is executed. You can add two new nodes, 'Loop Variable' and 'Loop Trigger':
+        A workflow cannot have an edge from a node back to an earlier node, so it has no loops. <b>Loop Variable</b> and <b>Loop Trigger</b> give you one:
+        when a later node has run, Loop Trigger fires the Loop Variable placed earlier in the workflow, and the nodes after it run again.
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_loop_trigger.jpg" />
     <p>
-        The Loop Trigger when the source has changed (or you click the next trigegr), will use the referenced Loop Variable and will trigger the output of the Loop Variable.
-        The Loop Variable can be placed upstream and flow back to the Loop Trigger, and thus this forms a loop cycle.
-        You can use Loop triggers to perform simulations which may require multiple passes of the workflow nodes.
+        Loop Trigger fires when its <b>source</b> changes, or when you click <b>next</b>. Its <b>loop variable</b> parameter names the Loop Variable node,
+        <b>range</b> sets the start and end values, and <b>repeat</b> starts the loop again at the end. Use loops for work that needs several passes,
+        such as a simulation that steps forward in time.
     </p>
 
 
 
     <h2 id="DataScienceSection">Data Science</h2>
     <p>
-        The Data Science tools are all under the <i class="bi bi-table"> Data Frame</i> category.
-        The implementation is based on <a target="_blank" href="https://pandas.pydata.org/">Pandas</a>, an open source data analysis and manipulation library.
-        A DataFrame can be loaded with the "Read CSV" or "Read Excel" tools or created programmatically with the "Random Table" tool or converting from
-        numpy or tensors. For many of the tools, they will use "Column" or "Columns" properties representing a choice of a single column or a subset of columns.
-        Some of the tools also have an "arg" property which is a map parameter that allows you to pass in additional key/value pair optional arguments
-        The Key/Value Dialog UI will show the corresponding Pandas function's documentation which is useful to determine the additional parameters you wish to set.
+        The data science tools are in the <b>Datascience</b> category (<i class="bi bi-table"></i>). They work on tables (DataFrames) and use
+        <a target="_blank" href="https://pandas.pydata.org/">pandas</a>. Load a table with <b>Read CSV</b> or <b>Read Excel</b>, make a test table with <b>Random Table</b>,
+        or convert a NumPy array or a tensor. Many tools have a <b>Column</b> or <b>Columns</b> parameter to pick the columns they work on.
+        Some have an <b>args</b> map for extra pandas options: its key/value editor shows the pandas documentation for that function.
     </p>
 
     <p>
-        See the reference section for the full list of <a href="/tools.html#Datascience">Data Science Tools</a>
+        All data science tools: <a href="/tools.html#Datascience">Data Science Tools</a>.
     </p>
 
-    <h3 id="PlotsSection">Plotting</h3>
+        <h3 id="PlotsSection">Plotting</h3>
     <p>
-        A number of tools are available to create charts for DataFrames. These tools are all under the <i class="bi bi-bar-chart-fill"> Plot</i> category.
-        Each plot tool has parameters placed into two different tabs: Data and Layout.
-        The Data parameters allow you to set the columns you wish to plot and the Layout parameters allow you to adjust the title of the chart etc.
+        The <b>Plot</b> category (<i class="bi bi-bar-chart-fill"></i>) draws charts from tables. Each plot tool has two tabs:
+        <b>Data</b> picks the columns to plot, <b>Layout</b> sets the title, labels and look.
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_lineplot_data.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                For example, the "Line Plot" tool has the following Data parameters. The X and Y allow you to set the columns you wish for the X and Y-axis. If no
-                columns are set for the Y-axis then the plot will include all numerical columns in the DataFrame. If the X parameter is not set then the index of
-                the DataFrame will be used as the X-axis.
+                <b>Line Plot</b>'s Data tab: <b>X</b> and <b>Y</b> pick the columns for each axis.
+                With no Y column, every numeric column is plotted. With no X column, the table's index is used.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_lineplot_data2.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                In this example, two columns (sbp and tobacco) are plotted for Y against the "row.names" column.
+                Here two columns (sbp and tobacco) are plotted against the row.names column.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_lineplot_layout.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                The Layout tab allows you to specify the title for the chart as well as the labels for the axis. You can also hide or show the Legend and
-                set the size of the figure in inches. The "color" parameter is a multi-selection list parameter that you can set colors such as "red", or #6580ab
-                etc. If you have two Y columns you plot then if you set one color both line charts will use the same color but if you set two colors in the list
-                then you can distinguish each line chart.
+                The Layout tab sets the title, the axis labels, the legend and the figure size in inches.
+                <b>color</b> takes a list of colors, by name ("red") or code (#6580ab): give one color per Y column to tell the lines apart, or one color for all.
             </div>
         </li>
     </ul>
 
     <p>
-        An subset of the plot tool visualizations are as follows:
+        Some of the plot types:
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
@@ -2562,16 +2504,16 @@
 
     <h4 id="LivePlotsSection">Live plots (native)</h4>
     <p>
-        For a graph that redraws every frame (a tracker's speed, a PIV profile, a sensor value) use the native live plots: the engine draws
-        them in C++ with no Matplotlib, so a redraw takes about a millisecond instead of over 100 ms and memory stays flat. The Matplotlib
-        plots above remain the choice for static reports.
+        For a graph that redraws every frame (a tracker's speed, a PIV profile, a sensor value), use the live plots. The engine draws
+        them in C++ without Matplotlib: a redraw takes about a millisecond instead of over 100 ms, and memory use stays flat. Use the Matplotlib
+        plots above for static reports.
     </p>
     <ul>
-        <li><b>Live Line Plot</b> - a matrix, each column one series (like Matrix2D Line Plot); a 1xN vector is one series. <i>x column</i> picks a column as X.</li>
-        <li><b>Live Scatter Plot</b> - column 0 is X, the other columns are Y series.</li>
-        <li><b>Live Histogram</b> - one histogram per column (up to 8; a wider matrix such as a 2D field is binned as one), <i>bins</i>.</li>
-        <li><b>Live Bar Plot</b> - a vector gives one bar per value; a matrix one group per row and one bar per column, from a zero baseline.</li>
-        <li><b>Live Value Graph</b> - a rolling graph of a number stream (connect a number to <i>value</i>) or of a matrix's last row; <i>history</i> sets how many samples are kept.</li>
+        <li><b>Live Line Plot</b>: a matrix, each column one series (like Matrix2D Line Plot); a 1xN vector is one series. <i>x column</i> picks a column as X.</li>
+        <li><b>Live Scatter Plot</b>: column 0 is X, the other columns are Y series.</li>
+        <li><b>Live Histogram</b>: one histogram per column (up to 8; a wider matrix such as a 2D field is binned as one), <i>bins</i>.</li>
+        <li><b>Live Bar Plot</b>: a vector gives one bar per value; a matrix one group per row and one bar per column, from a zero baseline.</li>
+        <li><b>Live Value Graph</b>: a rolling graph of a number stream (connect a number to <i>value</i>) or of a matrix's last row; <i>history</i> sets how many samples are kept.</li>
     </ul>
     <p>
         All five share the Layout parameters: title, x / y labels, series names (comma separated) and legend, auto range or a fixed range,
@@ -2580,7 +2522,7 @@
     </p>
 
     <p>
-        See the reference section for the full list of <a href="/tools.html#Plot">Plot Tools</a>
+        All plot tools: <a href="/tools.html#Plot">Plot Tools</a>.
     </p>
 
 
@@ -2588,56 +2530,49 @@
 
     <h3 id="MLSection">Machine Learning with scikit-learn</h3>
     <p>
-        The Machine Learning filters are based using <a target="_blank" href="https://scikit-learn.org/stable/">scikit-learn</a> Python module
-        are all under the <i class="bi bi-lightbulb-fill"> ML</i> category.
-        Each ML tool has 3 tabs: Train, Hyperparameters and Export. The Train parameters allow you to set the X and Y columns as well as a trigger to start the training.
-        Since training can be slow, a trigger is used to start the process - though when running a grid search, that trigger is generated automatically.
+        The machine learning tools are in the <b>ML</b> category (<i class="bi bi-lightbulb-fill"></i>) and use
+        <a target="_blank" href="https://scikit-learn.org/stable/">scikit-learn</a>. Each model tool has three tabs: <b>Train</b>, <b>Hyperparameters</b> and <b>Export</b>.
+        On Train you pick the <b>X</b> and <b>Y</b> columns. Training can take a while, so it starts only when the <b>train</b> trigger fires; a grid search fires it for you.
     </p>
     <ul class="gesture-grid gesture-grid-4col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_ml_train.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                An example of the training parameters for the 'Logistic Regression' ML Tool. In this scenario, we are training a model based on the tobacco column to predict heart disease (chd) - clicking the "train" trigger starts the process of fitting the data to create an ML model.
+                <b>Logistic Regression</b>'s Train tab, set to predict heart disease (chd) from the tobacco column. Click <b>train</b> to fit the model.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_ml_hyperparameters.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                The Hyperparameters tab has the specific hyperparameters that allow customization and tuning of the model - shown here for the logistic regression tool. Each ML training tool will have a different set of hyperparameters, and these will show up in the <a href="/browser.html#GridSearch">Grid Search</a> dialog.
+                The Hyperparameters tab holds the settings that tune the model; each model has its own. These are the values a <a href="/browser.html#GridSearch">Grid Search</a> tries.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_map_dialog_control.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                An "arg" map parameter is also included which allows you to set any parameters that are not in the UI - this is a map of key/value pairs. After clicking the "arg" widget, the Key/Value dialog appears showing the documentation of the ML model, useful to review any additional parameters you may wish to set.
+                <b>args</b> passes any scikit-learn option that has no field of its own, as key/value pairs. Its editor shows the model's scikit-learn documentation.
             </div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_ml_export.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                The Export tab lets you set whether to save the model to a file - by default models are not saved, but it's recommended to save complex models that take time to execute. A common practice during grid search is to connect the "Is Batch" tool to the model's "save" input, so models are saved during the grid search process.
+                The Export tab saves the trained model to a file (<b>filename</b>, <b>save</b>). Models are not saved by default; save the ones that take long to train. In a grid search, connect <b>Is Batch</b> to <b>save</b> so every model of the search is saved.
             </div>
         </li>
     </ul>
 
     <p>
-        The typical approach to building models involves splitting your training data into test and train splits.
-        The following workflow illustrates the steps involved and the nodes
-        required to implement the training:
+        A typical training workflow:
     </p>
     <img style="width:100%;" src="https://photrondev.github.io/iw_packages/assets/ui_ml_example.jpg" />
     <p>
-        The CSV file is read and then a test train split is done, the training table is then passed to the ML model.
-        In this case the "Is Batch" Tool is used to set the "save" parameter which
-        will automatically save the model for any <a href="/browser.html#GridSearch">Grid Search</a>. The output of the model is then passed to a model predict
-        and the predicted values can be compared against the ground truth
-        to establish the accuracy of the model. In this scenario, we use a confusion matrix to plot the accuracy of the results.
-        And a ML metric nodes such as "R2 Score" allow you to see the accuracy
-        and it can be further used to initiate a <a href="/browser.html#GridSearch">Grid Search</a>.
+        <b>Read CSV</b> loads the data and <b>Train Test Split</b> divides it. The training part goes to the model; <b>Is Batch</b> drives <b>save</b>, so a
+        <a href="/browser.html#GridSearch">Grid Search</a> saves its models. <b>Model Predict</b> runs the model on the test part, and the predictions are compared
+        with the true values: here in a confusion matrix, and with a score such as <b>R2 Score</b>, which a grid search can also optimize.
     </p>
 
     <p>
-        See the reference section for the full list of <a href="/tools.html#ML">ML Tools</a>
+        All ML tools: <a href="/tools.html#ML">ML Tools</a>.
     </p>
 
 
@@ -2646,7 +2581,7 @@
     <p>
         The <i class="bi bi-journal-code"></i> <strong>Jupyter Notebook</strong> node (Utilities) runs Python cells in a real Jupyter kernel,
         one kernel per node. Cells can read the node's inputs, call every <a href="#JupyterMCP">MCP tool</a> of the running workflow, and send typed
-        values out of the node - so a notebook can be a quick experiment, a custom processing step, or a script that builds and inspects the workflow itself.
+        values out of the node. A notebook can be a quick experiment, a custom processing step, or a script that builds and inspects the workflow itself.
         It needs the <strong>notebook</strong> package (installed on first use, see <a href="#FeaturePackages">Feature Packages</a>); calling MCP tools also needs the <strong>mcp</strong> package.
     </p>
     <p>
@@ -2659,7 +2594,7 @@
     <ul>
         <li><strong>Double click</strong> the node: View &amp; Edit opens as for any node and the notebook opens straight away
             (the same as pressing its <strong>open</strong> parameter, which is in the parameter editor only, not on the node). With several outputs, pick one from the port menu first.</li>
-        <li>The dialog closes with <i class="bi bi-x-lg"></i> or <strong>Esc</strong> - clicking outside it does not close it.</li>
+        <li>The dialog closes with <i class="bi bi-x-lg"></i> or <strong>Esc</strong>; clicking outside it does not close it.</li>
         <li>The <strong>run</strong> trigger on the node runs every cell in order without opening the dialog, stopping at the first error; the last cell sets the output,
             exactly like <i class="bi bi-fast-forward-fill"></i> Run all. Press it on the node, or connect a trigger to it.</li>
         <li>Otherwise cells run only from the dialog. When the graph renders, the node sends its last saved result again without running any code,
@@ -2675,14 +2610,14 @@
             <i class="bi bi-fast-forward-fill"></i> run all, <i class="bi bi-stop-fill"></i> interrupt, <i class="bi bi-arrow-clockwise"></i> restart the kernel
             (clears all variables), <i class="bi bi-upload"></i> import, <i class="bi bi-download"></i> export and <i class="bi bi-clock-history"></i> run history.</li>
         <li>Outputs show inline: printed text, errors with their traceback, values, tables (pandas DataFrames and numeric numpy arrays), images
-            (OpenCV/numpy image arrays, PIL images, matplotlib figures and plots). A cell that succeeds silently - an <code>import</code>, say - shows
+            (OpenCV/numpy image arrays, PIL images, matplotlib figures and plots). A cell that succeeds without output (an <code>import</code>, say) shows
             <em>Done in 0.02s</em>.</li>
         <li><strong>Run history</strong> keeps every run with its time, code, output and duration; <i class="bi bi-box-arrow-in-left"></i> puts an old run
             back as a new cell. Cells and history are saved with the workflow.</li>
         <li><strong>Import / export</strong>: export writes a standard Jupyter <code>.ipynb</code> with the cells and their outputs; import reads an
             <code>.ipynb</code> (markdown cells come in as comments) or a <code>.py</code> file split into cells at <code># %%</code> lines.</li>
         <li><strong>Interrupt</strong> stops normal Python code within a second or two. A single long call into C code (for example one
-            <code>time.sleep(30)</code>) cannot be interrupted on Windows - use restart instead.</li>
+            <code>time.sleep(30)</code>) cannot be interrupted on Windows; restart the kernel instead.</li>
     </ul>
 
     <h3 id="JupyterCompletion">Completion and help</h3>
@@ -2710,8 +2645,8 @@ mcp.set_parameter(blur, "ksize", "15,15")</pre>
     <h3 id="JupyterPorts">Inputs, outputs and types</h3>
     <p>
         The first output, <strong>out</strong>, is the value of the <strong>last cell</strong> (or what it printed, if it has no value); running the last cell
-        updates it, and an error leaves the previous value in place. After each run the port <strong>takes the value's type</strong> and the real value -
-        not a string - goes to the connected nodes. Links the new type cannot feed are removed, and the dialog says so.
+        updates it, and an error leaves the previous value in place. After each run the port <strong>takes the value's type</strong>, and the value itself
+        (not a string) goes to the connected nodes. Links the new type cannot feed are removed, and the dialog says so.
     </p>
     <table class="tables-wide">
         <thead><tr><th>Last cell value</th><th>Output type</th></tr></thead>
@@ -2728,7 +2663,7 @@ mcp.set_parameter(blur, "ksize", "15,15")</pre>
     <p>
         More ports are added with the node's <strong>+</strong> buttons (see <a href="/flowgraph.html#DynamicPorts">Adding and Removing Ports</a>); each one asks for its type.
         Inputs can be <em>any</em>, int, double, string, map, image2D, matrix2D or DataFrame; outputs can be one of those types or <em>auto</em>, which
-        follows the value like <strong>out</strong> does. A bar at the top of the dialog lists the ports - click one to insert the code for it.
+        follows the value like <strong>out</strong> does. A bar at the top of the dialog lists the ports: click one to insert the code for it.
     </p>
     <pre>img = get_input(0)          # or get_input("in 1") - images arrive as OpenCV BGR arrays
 n = get_input(1)            # numbers as int/float, maps as dicts, tables as DataFrames
@@ -2745,7 +2680,7 @@ set_output("out 3", {"fps": 20000})</pre>
     <h3 id="MapType">Map type and Map Display</h3>
     <p>
         A <strong>map</strong> is a JSON object (a Python dict). It is output by <strong>Set JSON</strong>, <strong>JSON File Reader</strong> and notebooks,
-        and read by the <strong>Get JSON</strong> nodes. A map can connect to any string input - it arrives as its JSON text - and a JSON string can connect
+        and read by the <strong>Get JSON</strong> nodes. A map can connect to any string input, where it arrives as JSON text, and a JSON string can connect
         to a map input. Viewing a map shows it as a collapsible, colour-coded JSON tree, and the <i class="bi bi-braces"></i> <strong>Map Display</strong>
         shows one directly in the flowgraph (see <a href="#DisplaysSection">Displays</a>).
     </p>
@@ -2788,17 +2723,30 @@ set_output("out 3", {"fps": 20000})</pre>
 
     <h2 id="LiveBoards">Sheets, Dashboards &amp; Documents</h2>
     <p>
-        <b>Analytics &gt; Sheets / Dashboards / Documents</b> (the chart icon next to Windows on the top toolbox) turn what your workflow measures into a spreadsheet, a live dashboard and a
-        signed report. A <b>sheet</b> is a workbook with tabs and Excel-style formulas; use the sheet's <b>Workflow</b> toolbar (<b>Live value</b>, <b>Live picture</b>, <b>Live table</b> for matrix / DataFrame outputs that fill right and down from the cell, <b>History</b>, <b>Parameter</b>, <b>From results</b>) or right-click a cell and choose <b>Bind to workflow output…</b> to pick a node's
-        output port on the schematic, and the cell shows its value (or a refreshed thumbnail for pictures) live, as <code>=IW("Node", port)</code>. A live value can
-        also keep its last N values (<code>=IW.HISTORY</code>), which spill into a range you can chart, pivot and use in formulas; the <b>History</b> button opens a wizard (what, how many, how often, layout, extras) so no formula is needed, and <b>fx</b> next to the formula bar inserts any function with a live preview. Dynamic-array formulas (<code>FILTER</code>, <code>SORT</code>, <code>SORTBY</code>, <code>UNIQUE</code>, <code>SEQUENCE</code>, <code>TAKE</code>, <code>DROP</code>) spill into the cells below as in Excel 365, and <code>A2#</code> refers to the whole spilled range. A <b>dashboard</b> shows sheet cells,
-        logged results or node outputs as KPI tiles, charts (chosen automatically from the data), gauges, heat maps and live cameras; click a chart to filter the
-        whole dashboard or to jump the viewer to that moment, and set alerts and scheduled PDF reports. A <b>document</b> is a report page with live blocks; the final
-        sign-off freezes every value and picture into a signed version. All three are saved <b>inside the workflow</b> (use Save Workflow), export as
-        <code>.iwboard.json</code>, and print to PDF; documents also export to and import from Word (.docx), and sheets open and save Excel workbooks (.xlsx) with their formatting. <b>Suggest from this workflow</b> proposes a sheet or dashboard from the workflow's outputs.
-        Sheet charts include combo (bars + line, with a right axis when the scales differ), scatter, histogram, box plot and waterfall, with linear, moving-average or exponential trend lines (R&sup2; on request) and forecasts (Holt-Winters or linear, dashed with a 95% band).
+        <b>Analytics &gt; Sheets</b>, <b>Dashboards</b> and <b>Documents</b> (the chart icon next to Windows in the App Menu) turn what your workflow measures into a
+        spreadsheet, a live dashboard and a signed report. All three are saved <b>inside the workflow</b> (use Save Workflow), export as <code>.iwboard.json</code> and print to PDF.
+        <b>Suggest from this workflow</b> proposes a sheet or dashboard from the workflow's outputs.
+    </p>
+    <p>
+        A <b>sheet</b> is a workbook with tabs and Excel-style formulas. To show a workflow value in a cell, use the sheet's <b>Workflow</b> toolbar (<b>Live value</b>,
+        <b>Live picture</b>, <b>Live table</b> for matrix and DataFrame outputs, which fill right and down from the cell, <b>History</b>, <b>Parameter</b>, <b>From results</b>), or
+        right-click a cell, choose <b>Bind to workflow output…</b> and pick the node's output port on the schematic. The cell then shows the value live as
+        <code>=IW("Node", port)</code>, or a thumbnail that refreshes for a picture.
+        A live value can also keep its last N values (<code>=IW.HISTORY</code>), which spill into a range you can chart, pivot and use in formulas; the <b>History</b> button
+        sets this up without a formula (what, how many, how often, layout, extras). <b>fx</b> next to the formula bar inserts any function with a live preview.
+        Dynamic-array formulas (<code>FILTER</code>, <code>SORT</code>, <code>SORTBY</code>, <code>UNIQUE</code>, <code>SEQUENCE</code>, <code>TAKE</code>, <code>DROP</code>) spill into the cells
+        below as in Excel 365, and <code>A2#</code> refers to the whole spilled range. Sheets open and save Excel workbooks (.xlsx) with their formatting.
+        Sheet charts include combo (bars and a line, with a right axis when the scales differ), scatter, histogram, box plot and waterfall, with linear, moving-average or
+        exponential trend lines (R&sup2; on request) and forecasts (Holt-Winters or linear, dashed, with a 95% band).
+    </p>
+    <p>
+        A <b>dashboard</b> shows sheet cells, logged results or node outputs as KPI tiles, charts (picked to suit the data), gauges, heat maps and live cameras.
+        Click a chart to filter the whole dashboard or to move the viewer to that moment. Dashboards also hold alerts and scheduled PDF reports.
+        A <b>document</b> is a report page with live blocks; the final sign-off freezes every value and picture into a signed version. Documents export to and import from Word (.docx).
+    </p>
+    <p>
         Answers from a Recall library can sit next to the data: see <a href="/flowgraph.html#RecallEverywhere">Recall in dashboards, documents and sheets</a>.
-        See the full <a href="live_boards.html">Sheets, Dashboards &amp; Documents guide</a>; scripts and AI agents use the <code>sheet_*</code>, <code>dashboard_*</code>
+        Full guide: <a href="live_boards.html">Sheets, Dashboards &amp; Documents</a>. Scripts and AI agents use the <code>sheet_*</code>, <code>dashboard_*</code>
         and <code>document_*</code> tools on the <a href="mcp.html#live-boards">MCP page</a>.
     </p>
     <p id="DashboardStories">
@@ -2908,7 +2856,7 @@ set_output("out 3", {"fps": 20000})</pre>
         happen. The result is stored as a new version: check the <b>Needs review</b> list (values the AI had to guess are marked assumed, unknown ones todo),
         then <b>Preview changes</b> and <b>Apply</b>. When the open workflow was never saved, Apply first saves it under the app's own name so its demo data stay
         separate. <b>Change with AI</b> edits the stored app (for example "make leaks critical" or "add a camera at the gate") and keeps everything else; every
-        request is kept with the app. The result also lists <b>model opportunities</b>: places where a trained or public model would be more robust than the
+        request is kept with the app. The result also lists <b>model opportunities</b>: places where a trained or public model would be more reliable than the
         rule-based node the app uses today (the app still works as it is), with the node to run it and the classes to label. Only text is sent to the AI,
         never frames. See the <a href="/app_sdk.html">App SDK (iw_app)</a> page for writing apps by hand.
     </p>
@@ -2924,11 +2872,10 @@ set_output("out 3", {"fps": 20000})</pre>
 
     <h2 id="GuiDesignerCodegen">GUI Designer & Code Generation</h2>
     <p>
-        The GUI Designer compiles your workflow into a standalone application - a generated C++ or Python program with its own
-        window, viewer, and parameter sidebar - instead of running inside INFINIWORKFLOW itself. It's opened from the same CodeGen
-        entry point used to export OFX/PFV4 plugins and other generated-code targets. For the full walkthrough (Canvas, Views,
-        Features, Style, and Build tabs, plus generating and running the output) see the dedicated
-        <a href="codegen.html">CodeGen & GUI Designer guide</a>.
+        The GUI Designer turns your workflow into a standalone application: a generated C++ or Python program with its own
+        window, viewer and parameter sidebar, which runs without IW. Open it from CodeGen, where you also export OFX and PFV4 plugins and the
+        other code targets. The <a href="codegen.html">CodeGen &amp; GUI Designer guide</a> walks through the Canvas, Views, Features, Style and Build tabs,
+        and generating and running the program.
     </p>
     <p>
         The GUI setup is kept in the workflow file. Controls reconnect by themselves when a node is deleted and added again or replaced by
@@ -2941,7 +2888,7 @@ set_output("out 3", {"fps": 20000})</pre>
         File &gt; Load Settings... . Select a node that is not part of the app first (for example a second U-Net with another model and
         mask) to export its values under the app node of the same type; a file it uses is copied next to the .ini. One app then serves
         several lines, one settings folder each. The U-Net model and mask travel in the settings file but are never shown in the app.
-        Settings from: Choose package zip... does the same from a package's trained node, without importing it.
+        <b>Settings from: Choose package zip...</b> does the same from a package's trained node, without importing it.
     </p>
     <h3 id="CodegenDashboards">Dashboards tile: the workflow's alerts, dashboard, sheet and report as an app with no Python</h3>
     <p>
@@ -2999,7 +2946,7 @@ set_output("out 3", {"fps": 20000})</pre>
     </p>
 
     <h2 id="BrowserPage">Browser</h2>
-    <p>The Browser opens and saves workflows, media and models: navigating, view modes and search, previews and training overlays, loading and saving. Its page also covers Customize Node, Grouping, Profile, Synchronize, Thread Control, Hyperparameters, Grid Search, Create Macro, PyTorch deep learning and YOLOX. <b>Full page:</b> <a href="/browser.html">Browser</a>.</p>
+    <p>The Browser opens and saves workflows, media and models. Its page covers navigating, view modes and search, previews, training overlays, loading and saving, and also Customize Node, Grouping, Profile, Synchronize, Thread Control, Hyperparameters, Grid Search, Create Macro, PyTorch deep learning and YOLOX. <b>Full page:</b> <a href="/browser.html">Browser</a>.</p>
     <p class="moved-sections">On that page: <a href="/browser.html#Customize">Customize Node</a> &middot; <a href="/browser.html#Grouping">Grouping</a> &middot; <a href="/browser.html#ProfileMenuFunc">Profile</a> &middot; <a href="/browser.html#Synchronize">Synchronize</a> &middot; <a href="/browser.html#ThreadControl">Thread Control</a> &middot; <a href="/browser.html#Hyperparameters">Hyperparameters</a> &middot; <a href="/browser.html#GridSearch">Grid Search</a> &middot; <a href="/browser.html#CreateMacro">Create Macro</a> &middot; <a href="/browser.html#PyTorchTutorial">PyTorch Deep Learning</a> &middot; <a href="/browser.html#YOLOX">YOLOX</a></p>
 
     <h2 id="NetworkManagerPage">Network Manager</h2>
@@ -3009,69 +2956,43 @@ set_output("out 3", {"fps": 20000})</pre>
     <h2>Experimental Features</h2>
     <h3 id="ROS">Robot Operating System (ROS)</h3>
 
-    <p>ROS is a set of libraries used to communicate with robotic devices including robotic cars and arms.</p>
+    <p>ROS is a set of libraries for talking to robots such as robot cars and arms. IW supports ROS 2. In a ROS system everything is a node, and nodes talk
+        through topics, services and actions. Each ROS tool in IW acts as one ROS node.</p>
 
-    <p>Everything in a ROS system is a node, communicating with one another through topics, services, and actions.</p>
-
-    <p>Every ROS node in INFINIWORKFLOW corresponds to a ROS node in a ROS system.</p>
-
-    <p>Technically, INFINIWORKFLOW only supports ROS2, but they are referred to interchangeably in this manual.</p>
-
-    <br />
-
-    <p>ROS Publishers and Subscribers communicate by streaming data to and from a ROS topic.</p>
+    <p><b>Topics</b> stream data: publishers send to a topic, subscribers receive from it.</p>
 
     <h4>ROS Publisher</h4>
 
-    <p>The ROS2 Publisher node takes in a ROS topic name and a string message.</p>
-
-    <p>On trigger, it broadcasts the string message to the specified ROS topic once a second.</p>
+    <p><b>ROS2 Publisher</b> takes a topic name and a text message. When triggered, it sends the message to the topic once a second.</p>
 
     <h4>ROS Subscriber</h4>
 
-    <p>The ROS2 Subscriber node takes in a ROS topic name as input.</p>
+    <p><b>ROS2 Subscriber</b> takes a topic name. When triggered, it outputs the messages that arrive on the topic.</p>
 
-    <p>On trigger, it outputs received messages from the specified ROS topic.</p>
-
-    <br />
-
-    <p>Devices that support ROS manifest themselves as ROS servers, which typically contain both service servers and action servers.</p>
-
-    <p>Instead of getting continual updates like publishers and subscribers, services only provide data or take effect when requested to by a client.</p>
-
-    <p>Like services, actions are only executed when called by a client. Unlike services, actions typically involve sending a goal and the action server can provide feedback on its progress towards that goal.</p>
+    <p>A ROS device runs as a ROS server with <b>services</b> and <b>actions</b>. A service answers or acts only when a client calls it. An action also runs on request,
+        but works towards a goal and can report progress on the way.</p>
 
     <h4>ROS Server</h4>
 
-    <p>The ROS2 Server node takes in a ROS package name and executable file.</p>
+    <p><b>ROS2 Server</b> takes a ROS package and an executable. When triggered, it starts that ROS server with its services and actions.
+        By default it starts <code>turtlesim_node</code> from the turtlesim package; any ROS node works, for example a robot arm or car.</p>
 
-    <p>On trigger, this launches a ROS server that includes service and action servers.</p>
-
-    <p>By default, the ROS2 Server node launches the turtlesim_node of the turtlesim package, but this can be robotic arms, cars, or any other ROS node.</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_turtlesim.png" width="40%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_turtlesim.png" />
 
     <h4>ROS Service Client</h4>
 
-    <p>The ROS2 Service Client node takes in a ROS service name, the input type of the service, and args representing the input.</p>
+    <p><b>ROS2 Service Client</b> takes a service name, the service's input type and the arguments. When triggered, it calls the service.
+        By default it calls turtlesim's <code>/spawn</code>, which adds a turtle at the default position (bottom left).</p>
 
-    <p>On trigger, this queries the specified ROS service with the args input for some information or effect.</p>
-
-    <p>By default, the node calls the /spawn service of the turtlesim_node, which spawns a turtle at its default position in the bottom left corner.</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_ros2_service_client.gif" width="40%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_ros2_service_client.gif" />
 
     <h4>ROS Action Client</h4>
 
-    <p>The ROS2 Action Client node takes in a ROS action name, the input type of the action, args representing the input, and a feedback bool.</p>
+    <p><b>ROS2 Action Client</b> takes an action name, the action's input type, the arguments and a <b>feedback</b> switch. When triggered, it sends the goal to the action
+        and, with feedback on, outputs the progress. By default it calls <code>/turtle1/rotate_absolute</code>, which turns turtle1 to an angle, here <code>{theta: 1.57}</code>.
+        Both client nodes work with any service or action of any ROS node, so they can drive robot arms and cars.</p>
 
-    <p>On trigger, this uses the args input to set an objective for the specified ROS action and outputs its progression to that goal if feedback is true.</p>
-
-    <p>By default, the node calls the /turtle1/rotate_absolute action of the turtlesim_node, which rotates turtle1 to a specified angle; in this case, {theta: 1.57}.</p>
-
-    <p>The service can be any supported service on any ROS node, so the ROS2 Service and Action Client nodes can interact with devices like robotic arms and cars.</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_ros2_action_client.gif" width="40%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_ros2_action_client.gif" />
 
     <h3 id="mcp">MCP server: AI agents drive IW</h3>
 
@@ -3080,7 +3001,7 @@ set_output("out 3", {"fps": 20000})</pre>
         (Claude Code, Claude Desktop, AnythingLLM or any MCP client) can build and change your workflow from a prompt.
     </p>
 
-    <p>See <a href="/mcp.html" target="_blank">the MCP / AI Agent page</a> for live server status, how to start the server, copy-button setup snippets for Claude Code / Claude Desktop / AnythingLLM, the full tools reference, and a large set of example prompts. The app's Artificial Intelligence menu also has a quick "MCP AI Agent" launcher that opens a terminal running your agent CLI directly.</p>
+    <p>The <a href="/mcp.html" target="_blank">MCP / AI Agent page</a> shows whether the server is running and how to start it, has setup snippets with copy buttons for Claude Code, Claude Desktop and AnythingLLM, the full tools reference and many example prompts. <b>MCP AI Agent</b> in the App Menu's AI menu opens a terminal that runs your agent's command line.</p>
 
     <p>The tools, in the same groups as the reference on the MCP page (that page lists every tool with its arguments):</p>
     <ul>
@@ -3107,54 +3028,35 @@ set_output("out 3", {"fps": 20000})</pre>
             (<code>line_check_create</code>, <code>line_check_test</code>) and its tile (<code>line_tile_add</code>). What these tools write (the job's
             workflow, preview pictures) goes to the user's folder <code>${assets}/line_jobs/user</code>, not IW's <code>demos</code>. The Factory Automation
             Edition keeps <code>-mcp</code> at startup (other editions drop it). See <a href="/mcp.html#line-jobs">Line jobs</a> on the MCP page.</li>
-        <li><b>Line scenes</b> (<code>line_scene_*</code>, Factory Automation Edition): a photoreal, seamlessly looping training clip of the customer's
-            machine from a template (star-wheel capper, rotary dial filler, aerosol can carousel, forging press / blow moulder, a blister line filmed at 1000 fps) with faults planted at chosen cycles, class masks per frame and the truth
-            (<code>line_scene_templates</code>, <code>line_scene_plan</code>, <code>line_scene_stills</code> for the user's OK, <code>line_scene_render</code>,
-            <code>line_scene_status</code>, <code>line_scene_cancel</code>), then a U-Net / anomaly training set (<code>line_scene_dataset</code>). The plan
-            and the stills tell the render time for draft and full before anything long starts (the stills time it on this PC); the status gives
-            the ETA from the start. The render can start from the customer's own photo or movie of the line: ingested into Knowledge Studio
-            (<code>recall_add_sources</code>) and read back with <code>line_scene_reference</code> (pictures, objects found, cap colour and container shape
-            measured, the cycle) for the template's params, passed as <code>ref_clip</code>; the stills then put it beside the healthy still
-            (<code>reference_vs_still.jpg</code>). <code>line_job_evaluate</code> saves each alert's evidence clip (video before and after the alert,
-            the job's clip length centred as the live job saves it, or <code>clip_pre_s</code> / <code>clip_post_s</code>); a recipe sets it with
-            <code>app.alarm_events(..., pre_s=3, post_s=3)</code>. With no model for the line, the assistant trains one on the render (<code>line_model_train</code>: AI Studio's
-            U-Net training in the background, time told up front, progress and ETA with <code>line_model_status</code>, the frames with a planted
-            fault held out and scored as IoU per class; the ONNX goes to <code>${assets}/line_jobs/user/models</code> for a job's <code>model</code> slot)
-            and scores any U-Net, a shipped one too, on the line (<code>line_model_test</code>). A per-frame check of its own can read the U-Net's class
-            mask (wired in the recipe; <code>line_check_test</code> with <code>inputs_from</code>), for a fault no shipped node judges, e.g. a cap of the
-            wrong colour (the capper template plants one: <code>wrong_colour</code>).
-            A customer's own machine is built <b>from scratch</b>, not from a template: the assistant writes the line as a scene spec
-            (<code>line_scene_kit</code>: the product from shapes such as lathe profiles, the transport path and its index motion, the stations
-            and their tools' motion, static and moving machine parts, the camera matched to the reference, colours, the reference's clean plate
-            as backdrop, and the faults as effects on parts), <code>line_scene_create</code> checks it, renders a small still + mask beside the
-            reference and scores the likeness (layout, structure, colour, foreground, product size and place, motion direction / speed / cycle,
-            how many products are in view, where they go, and contact: what they stand on takes their shadows, so nothing floats;
-            with a pass bar and hints; each try's side-by-side kept; the path can go round a star wheel, with <code>transport.spacing</code> per segment for a queue of touching bottles at the infeed), and <code>line_scene_plan(template=&lt;the scene&gt;)</code> then plans,
-            renders and makes datasets as for a template. Its job is composed the same way: <code>line_recipe_template("blank")</code> (a generic
-            skeleton) with the nodes from <code>line_job_nodes</code> and the user's own checks.
+        <li><b>Line scenes</b> (<code>line_scene_*</code>, Factory Automation Edition): a photoreal, looping training clip of the customer's machine, from a
+            template (star-wheel capper, rotary dial filler, aerosol can carousel, forging press or blow moulder, a blister line filmed at 1000 fps) or built from scratch
+            as a scene spec (<code>line_scene_kit</code>, <code>line_scene_create</code>), with faults planted at chosen cycles, a class mask per frame and the truth.
+            The plan and the stills give the render time before anything long starts; the customer's own photo or movie of the line can guide the render
+            (<code>line_scene_reference</code>). From the render: a U-Net or anomaly training set (<code>line_scene_dataset</code>), a U-Net trained in the background
+            (<code>line_model_train</code>, <code>line_model_status</code>) and scored on the line (<code>line_model_test</code>).
             See <a href="/mcp.html#line-scenes">Line scenes</a> on the MCP page.</li>
         <li><b>GPU Profiler</b>: <code>profiler_status</code>, <code>profile_workflow</code>, <code>list_node_kernels</code>, <code>profile_kernel</code> and
             <code>get_profile</code> (Nsight Systems / Nsight Compute, see <a href="#GpuProfiler">GPU Profiler</a>).</li>
     </ul>
 
-    <p><strong>Security note:</strong> the server listens on all network interfaces with no authentication, so anything on your network that can reach port 8000 can read and modify your workflow while it's running. Only use <code>-mcp</code> on a trusted machine/network.</p>
+    <p><strong>Security note:</strong> the server listens on all network interfaces and has no authentication. Anything on your network that can reach port 8000 can read and change your workflow while it runs. Use <code>-mcp</code> only on a trusted machine and network.</p>
 
     <h2 id="OptimizationStudio">Optimization Studio</h2>
     <p>
         The Optimization Studio makes the workflow's AI nodes faster, with evidence. It runs each AI model on a real frame of
-        your own workflow three ways - OpenCV in full precision (FP32), OpenCV in half precision (FP16) and as an NVIDIA
-        TensorRT engine - checks every result against the same model on the CPU, and proposes the fastest backend that gives
-        the same result. It is opened from the toolbox's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu's
-        <i class="bi bi-lightning-charge"></i> Optimization Studio button, next to the Network Manager.
+        your own workflow three ways (OpenCV in full precision, FP32; OpenCV in half precision, FP16; and as an NVIDIA
+        TensorRT engine), checks every result against the same model on the CPU, and proposes the fastest backend that gives
+        the same result. Open it with the <i class="bi bi-lightning-charge"></i> Optimization Studio button in the
+        <a href="/app_menu.html#PerformanceMenu">Performance</a> menu, next to the Network Manager.
     </p>
     <p>
-        Opening the studio pauses the workflow, so every measurement has the GPU to itself, closes the editor and the viewer,
-        and hides the toolbox; closing it brings back the toolbox and playback.
+        Opening the studio pauses the workflow, so every measurement has the GPU to itself. It also closes the editor and the viewer
+        and hides the toolbox; closing the studio brings them back and resumes playback.
     </p>
     <h4>1 Measure</h4>
     <p>
-        The studio draws the workflow as a schematic. Every AI node - YOLO detection and segmentation, U-Net segmentation,
-        Hugging Face classification / detection / segmentation / depth, anomaly detection and Darknet YOLO - has a panel
+        The studio draws the workflow as a schematic. Every AI node (YOLO detection and segmentation, U-Net segmentation,
+        Hugging Face classification / detection / segmentation / depth, anomaly detection and Darknet YOLO) has a panel
         under it with its FP32, FP16 and TensorRT times; the <b>&#9679;</b> marks what the node runs today (TensorRT when its
         engine is in use). Each AI node has a tick box: only ticked nodes are measured and changed, so click a node to leave
         it out. <b>Measure</b> starts the measurement.
@@ -3182,7 +3084,7 @@ set_output("out 3", {"fps": 20000})</pre>
         proposal. <b>Apply</b> keeps the TensorRT engine for the nodes switched to TensorRT and removes it for the others;
         <b>Remove all optimizations</b> goes back to OpenCV everywhere. The engines are loaded when InfiniWorkflow starts, so
         restart it to see the change. The workflow keeps pointing at the same model file: a PC without TensorRT, or with another
-        GPU, simply runs OpenCV.
+        GPU, runs OpenCV.
     </p>
     <h4>Darknet YOLO models</h4>
     <p>
@@ -3203,7 +3105,7 @@ set_output("out 3", {"fps": 20000})</pre>
     <p>
         The <b>4 INT8</b> tab builds an 8-bit TensorRT engine for one AI node and proves whether it is worth using. INT8 has
         only 256 levels, so every tensor needs a <i>scale</i>: weight scales come from the weights, activation scales from
-        <i>calibration</i> - running real frames through the model and recording each layer's range. TensorRT 11 builds
+        <i>calibration</i>: running real frames through the model and recording each layer's range. TensorRT 11 builds
         engines <i>strongly typed</i>, so the precision is written into the model itself: the studio writes an ONNX copy with
         Quantize / Dequantize (Q/DQ) nodes and TensorRT compiles it to INT8 kernels. Pick the AI node at the top left;
         <b>Profile kernels</b> opens the <a href="#GpuProfiler">GPU Profiler</a> on it. Needs an NVIDIA GPU of compute
@@ -3237,8 +3139,8 @@ set_output("out 3", {"fps": 20000})</pre>
             layer table (slowest first) shows which layers really run INT8, FP16 or FP32 and the reformat layers between them.</li>
         <li><b>Results:</b> <b>Compare accuracy and speed</b> runs FP32 (CPU reference), TensorRT FP16 and TensorRT INT8 on
             the held-out frames (ms per frame: median of interleaved rounds, copies included). INT8 is proposed only if it
-            passes - classification top-1 agreement &ge; 99 %, segmentation mask IoU &ge; 0.98, detection mean box IoU
-            &ge; 0.9 with no box lost or added, other outputs mean difference &le; 2 % - <i>and</i> is at least 15 % faster
+            passes (classification top-1 agreement &ge; 99 %, segmentation mask IoU &ge; 0.98, detection mean box IoU
+            &ge; 0.9 with no box lost or added, other outputs mean difference &le; 2 %) <i>and</i> is at least 15 % faster
             than FP16. <b>Use INT8</b> puts the INT8 engine where the node loads it (restart needed; the FP16 engine is kept as
             <code>&lt;engine&gt;_fp16.engine</code>), <b>Back to FP16</b> restores it. <i>Interview notes</i> summarise PTQ vs
             QAT, calibration methods, per-channel, symmetric INT8, explicit Q/DQ, mixed precision and how to debug an accuracy
@@ -3273,7 +3175,7 @@ set_output("out 3", {"fps": 20000})</pre>
         <li><b>Node kernel</b> (Nsight Compute): <b>Find its kernels</b> lists the kernels the node launches (its own, and
             ones also launched upstream); pick one and <b>Run profile</b>. Nsight Compute stops at one launch (after about 3
             frames of warm-up, <code>--launch-skip</code>), replays that kernel about 40 times to read all hardware counters,
-            at the locked base clock - so the duration is longer than in a real run. The card shows a verdict
+            at the locked base clock, so the duration is longer than in a real run. The card shows a verdict
             (compute-bound, memory-bound or latency-bound), duration, achieved vs theoretical occupancy and its limiter,
             SM throughput, memory throughput and DRAM GB/s, registers per thread, block &times; grid and waves, shared memory,
             L1/L2 hit rates, why warps wait (cycles per instruction and the top stall reasons), a roofline (FP32 or FP64,
@@ -3296,19 +3198,19 @@ set_output("out 3", {"fps": 20000})</pre>
         a rule limited to this PC (127.0.0.1) is enough. Reports are saved in <code>${assets}/.profiles</code>
         (<code>.nsys-rep</code> / <code>.ncu-rep</code>, the workflow snapshot that ran, the parsed numbers).
         Limits: Windows only, one profile at a time, Python-only nodes have no kernels to profile, and the profiler adds
-        overhead to every number - compare ratios rather than single milliseconds.
+        overhead to every number: compare ratios rather than single milliseconds.
     </p>
 
     <h2 id="GenerativeAI">Generative AI</h2>
 
-    <p>Chat with an AI coding agent wired to InfiniWorkflow's own MCP server, so it can edit the live workflow graph, generate and compile C++ plugins, drive AI Studio, inspect state, and control playback, all from natural-language requests. Both <strong>Claude</strong> (Anthropic, via the <code>claude</code>/Claude Code CLI) and <strong>ChatGPT</strong> (OpenAI, via the <code>codex</code> CLI) are supported. For the full walkthrough (prerequisites, opening the chatbox, conversation history, and what happens when you send a message) see the dedicated <a href="/genai.html">Generative AI guide</a>.</p>
+    <p>Chat with an AI coding agent that is connected to IW's own MCP server. From a plain request it can change the open workflow, write and compile C++ plugins, drive AI Studio, read the app's state and control playback. It works with <strong>Claude</strong> (Anthropic, through the <code>claude</code> Claude Code CLI) and <strong>ChatGPT</strong> (OpenAI, through the <code>codex</code> CLI). The <a href="/genai.html">Generative AI guide</a> covers what you need, opening the chat box, the conversation history and what happens when you send a message.</p>
 
 
 
     <h2 id="StudiosSection">Studios</h2>
     <p>A studio is a guided screen for one kind of work, built on IW workflows. Open them from an edition's home or from the App Menu:
         <b>Studios</b> holds Motion Studio, Sim Studio, INFINICAM Studio, Photron Camera Control and Broadcast Studio, and its last entry,
-        <b>Additional studios&hellip;</b>, opens a searchable dialog with a tile for every studio (3D CAD, Thermal, SPC &amp; Quality, Plant Twin, Splat,
+        <b>Additional studios&hellip;</b>, opens a searchable dialog with a tile for every studio (the <a href="#Streaming_Camera_Studio">Streaming Camera Studio</a> for webcams and GenTL cameras, 3D CAD, Thermal, SPC &amp; Quality, Plant Twin, Splat,
         Volumetric, Sports Coach Pro, Tomography and more). The AI studios (AI Detection Studio, Video Segmentation Studio, Anomaly Studio,
         Object Tracking Studio) are in the <b>Artificial Intelligence</b> menu. Each studio below has its own full guide; this section gives the short version and the nodes behind it.</p>
 
@@ -3335,9 +3237,8 @@ set_output("out 3", {"fps": 20000})</pre>
         <strong>AI &gt; Object Tracking Studio</strong> gives detector boxes persistent IDs and measures them the way the tracking benchmarks do. Six steps:
         <em>Source</em>, <em>Detector</em>, <em>Tracker</em>, <em>Zones &amp; lines</em>, <em>Evaluate</em> and <em>Deploy</em>. Five presets
         (SORT, ByteTrack, OC-SORT, BoT-SORT, BoT-SORT + re-ID) run on the same detections and are scored with HOTA, IDF1 and MOTA &plusmn; &sigma;;
-        the full guide is <a href="trackingstudio.html" target="_blank">Object Tracking Studio - User Guide</a>.
+        the full guide is <a href="trackingstudio.html" target="_blank">Object Tracking Studio guide</a>.
     </p>
-    <p>Video: the studio's <strong>Video</strong> button plays its tutorial and opens its demos.</p>
     <p>
         <strong>Multi-Object Tracker (re-ID)</strong> (<code>cv.multi_object_tracker2</code>) outputs <em>tracks</em> (id, class, x, y, w, h, confidence,
         age, dwell, first seen, last seen, re-links; the first 9 columns match Object Tracker), a <em>roster</em> (id, class, first / last frame and time,
@@ -3355,9 +3256,8 @@ set_output("out 3", {"fps": 20000})</pre>
         re-pose needed), <em>Live</em> (people and vehicles on the floor with their &sigma;, cross-camera handovers), <em>Zones &amp; rules</em>
         (metric zones and near-miss, each decision with &plusmn;) and <em>Share</em> (a read-only live link whose floor plan shows the zones, live tracks and events, and the site file). The site frame is stored
         beside the scan as <code>&lt;scan&gt;.site.json</code>. Rendering, pose, floor projection and tracking run in the IW runtime engine;
-        the full guide is <a href="planttwin.html" target="_blank">Plant Twin - User Guide</a>.
+        the full guide is <a href="planttwin.html" target="_blank">Plant Twin guide</a>.
     </p>
-    <p>Video: the studio's <strong>Video</strong> button plays its tutorial and opens its demos.</p>
     <p>
         <strong>Plant Twin nodes.</strong> <strong>Splat Pose</strong> (<code>cv.splat_pose</code>) poses a live camera against the scan's render
         with a 6&times;6 covariance. <strong>Floor Project</strong> (<code>cv.floor_project</code>) turns detections into floor positions in metres
@@ -3372,9 +3272,8 @@ set_output("out 3", {"fps": 20000})</pre>
         <strong>Studios &gt; Additional studios &gt; Thermal Studio</strong> reads radiometric files directly with IW's own readers: FLIR radiometric JPG, SEQ and CSQ
         (CSQ frames are JPEG-LS; IW decodes them itself). Six steps: <em>Source</em>, <em>Emissivity</em>, <em>Register IR&harr;visible</em>,
         <em>Analyse</em>, <em>Lock-in</em> and <em>Report</em>. Frames, region numbers and the fps chip come from the IW runtime engine;
-        the full guide is <a href="thermalstudio.html" target="_blank">Thermal Studio - User Guide</a>.
+        the full guide is <a href="thermalstudio.html" target="_blank">Thermal Studio guide</a>.
     </p>
-    <p>Video: the studio's <strong>Video</strong> button plays its tutorial and opens its demos.</p>
     <p>
         <strong>Thermal (radiometric) nodes.</strong> <strong>Thermal Reader</strong> gives the raw 16-bit frame and the temperature in &deg;C as
         32-bit float, never an 8-bit picture. <strong>Radiometric Temperature</strong> applies the object parameters (emissivity, reflected
@@ -3532,8 +3431,8 @@ set_output("out 3", {"fps": 20000})</pre>
         <li><b>Mac with Apple silicon</b> (M1 or newer). Intel Macs are not supported.</li>
     </ul>
     <p>
-        It needs at least 12 GB of free disk space. An NVIDIA GPU with enough memory for your models is strongly recommended on Windows and
-        Linux PCs, and a multicore processor makes everything run smoother.
+        It needs at least 12 GB of free disk space. On Windows and Linux PCs an NVIDIA GPU with enough memory for your models is strongly recommended,
+        and more processor cores help.
     </p>
     <p>
         Without an NVIDIA GPU, use the <b>Standard</b> build (Windows and Linux PC): it is a smaller download and runs on any PC, but with no GPU
@@ -3624,7 +3523,7 @@ set_output("out 3", {"fps": 20000})</pre>
             .iws-foot .iws-btn.primary { border-color: #2a62c9; box-shadow: inset 0 0 0 1px #2a62c9; }
             .iws-cap { font-size: 13.5px; color: #ddd; margin: 8px 2px 0; max-width: 440px; min-height: 3em; }
         </style>
-        <p><b>Option A - Setup (recommended).</b> Pick your case:</p>
+        <p><b>Option A: Setup (recommended).</b> Pick your case:</p>
         <div class="iws" id="iwsGuide">
             <div class="iws-tabs" role="tablist">
                 <button type="button" class="iws-tab on" role="tab" data-tab="usb">From the USB stick</button>
@@ -3634,8 +3533,8 @@ set_output("out 3", {"fps": 20000})</pre>
             </div>
             <div class="iws-layer iws-sums">
                 <p class="iws-sum on" data-panel="usb">Double-click <b>"Install InfiniWorkflow"</b> on the stick and click <b>Yes</b>. Everything is on the stick (every studio, AI Studio, the dashboards and the latest patch), so there is nothing to choose.</p>
-                <p class="iws-sum" data-panel="web">Download <b>InfiniWorkflow_Setup.exe</b> from the <a target="_blank" href="https://github.com/photrondev/iw_packages/releases/tag/installer">installer release page</a>, run it and click <b>Yes</b> (it needs administrator rights and installs to C:\Program Files\InfiniWorkflow). Setup is for Windows only (OSX, Linux and Jetson: by hand, below). It downloads the full installer for you in parts under 2 GB
-                (about 3.2 GB in all; with its Python packages, PyTorch included, expect about 6 GB of downloads and 12 GB on disk), checks each part and resumes a stopped download when you run it again (if the parts or the full installer zip from the same page are already in the same folder, for example on a USB stick, it uses those and needs no internet). Studios, models and demo clips download inside InfiniWorkflow the first time you use them. Setup picks the build for the PC: the CUDA build when it finds an NVIDIA GPU, otherwise the standard build (no GPU acceleration, a smaller download); the Build page lets you switch. Setup then asks, in order: the build (CUDA or Standard), the licence agreement, the install folder and whether to get the latest patch (recommended); it then installs and applies the patch, and puts the shortcuts on the desktop and in the Start menu.</p>
+                <p class="iws-sum" data-panel="web">Download <b>InfiniWorkflow_Setup.exe</b> from the <a target="_blank" href="https://github.com/photrondev/iw_packages/releases/tag/installer">installer release page</a>, run it and click <b>Yes</b> (it needs administrator rights and installs to C:\Program Files\InfiniWorkflow). Setup is for Windows only (macOS, Linux and Jetson: the one command below). It downloads the full installer in parts under 2 GB
+                (about 3.2 GB in all; with the Python packages, PyTorch included, expect about 6 GB of downloads and 12 GB on disk). It checks each part, and running it again resumes a stopped download. If the parts or the full installer zip are already in the same folder (on a USB stick, for example), it uses those and needs no internet. Studios, models and demo clips download inside InfiniWorkflow the first time you use them. Setup picks the build: CUDA when it finds an NVIDIA GPU, otherwise Standard (no GPU acceleration, a smaller download). It then asks for the build (you can change its choice), the licence agreement, the install folder and whether to get the latest patch (recommended). It installs, applies the patch, and puts the shortcuts on the desktop and in the Start menu.</p>
                 <p class="iws-sum" data-panel="modify">Open the InfiniWorkflow folder in the Start Menu and pick <b>Get the latest patch</b> or <b>Add packages</b> (also Modify in Windows Settings under Apps).</p>
                 <p class="iws-sum" data-panel="uninstall">Open the InfiniWorkflow folder in the Start Menu and pick <b>Uninstall InfiniWorkflow</b> (or remove it in Windows Settings under Apps).</p>
             </div>
@@ -3684,13 +3583,13 @@ set_output("out 3", {"fps": 20000})</pre>
         <p class="iws-small">If Windows says "Windows protected your PC" when InfiniWorkflow_Setup.exe is run directly, click More info, then Run anyway; "Install InfiniWorkflow" avoids this message.<br>
             IT departments can run setup silently from an administrator command prompt: InfiniWorkflow_Setup.exe /S [/MODE=patch|packages|reinstall] [/GROUPS=studios,models] [/PATCH=1] [/CUDA|/NONCUDA] [/DLDIR=folder for the downloaded parts, default Downloads] [/D=C:\Folder]. Setup lets the Users group modify the install folder, so on-demand downloads and patches need no administrator prompt later.</p>
 
-        <p><b>Option B - by hand.</b> Unzip the installer zip to a folder you can write to, such as C:\InfiniWorkflow (not Program Files), then double-click
+        <p><b>Option B: by hand.</b> Unzip the installer zip to a folder you can write to, such as C:\InfiniWorkflow (not Program Files), then double-click
             <b>install.bat</b> in it and allow administrator rights (used only for the firewall rules). The Python packages take about 30 minutes and need internet.
             Start INFINIWORKFLOW from the desktop shortcut or <b>INFINIWORKFLOW.bat</b>.</p>
 
         <div style="background-color: #2d2d2d; padding: 15px; border-left: 5px solid #ffcc00; border-radius: 4px; color: #e0e0e0; margin: 20px 0;">
-            <strong style="color: #ffcc00;">⚠️ System Requirement:</strong>
-            Please ensure your NVIDIA graphics driver is updated to at least <strong>version 576.88</strong>.
+            <strong style="color: #ffcc00;">Requirement:</strong>
+            the NVIDIA graphics driver must be <strong>version 576.88</strong> or newer.
         </div>
     </section>
 
@@ -3753,27 +3652,25 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
 
     <h3 id="FirewallAccess">Firewall Access (Windows only)</h3>
     <p>
-        If you installed with <code>InfiniWorkflow_Setup.exe</code> (Option A above), setup has already added firewall rules for INFINIWORKFLOW's Python on
-        all networks, so the dialog below should not appear. The steps below are for installs by hand, or when your anti-virus software controls the firewall.
+        <code>InfiniWorkflow_Setup.exe</code> (Option A above) adds the firewall rules for IW's Python on all networks, so you should not need this.
+        It is for installs by hand, or when anti-virus software controls the firewall.
     </p>
     <p>
-        When you install INFINIWORKFLOW and run it the first time, you may see a Windows dialog that requests "Do you want to allow public and private networks to access the app?" for Python
-        - you must allow access. If this dialog does not pop up and INFINWORKFLOW does not show images in the viewer then you have to manually grant access to
-        allow INFINIWORKFLOW's Python installation to have access to public and private networks as follows:
-        <ul>
-            <li>Open Settings: Click the Start button and select "Settings".</li>
-            <li>Navigate to Network & Internet: Select "Network & Internet" from the left-hand menu.</li>
-            <li>Access Windows Security: Click on "Windows Security".</li>
-            <li>Go to Firewall & Network Protection: Choose "Firewall & network protection".</li>
-            <li>Allow an App through Firewall: Select "Allow an app through firewall".</li>
-            <li>Select the App: Select the python.exe file from the INFINIWORKFLOW installation and check the boxes next to "Public".</li>
-        </ul>
-        After you have completed this you will see the following:<br />
-        <img src="https://photrondev.github.io/iw_packages/assets/ui_windows_firewall.jpg" />
-
+        On the first start, Windows may ask "Do you want to allow public and private networks to access the app?" for Python: allow access.
+        If the question does not appear and the viewer shows no images, allow IW's Python through the firewall by hand:
     </p>
+    <ul>
+        <li>Open <b>Settings</b> from the Start menu.</li>
+        <li>Choose <b>Network &amp; Internet</b>.</li>
+        <li>Click <b>Windows Security</b>.</li>
+        <li>Choose <b>Firewall &amp; network protection</b>.</li>
+        <li>Choose <b>Allow an app through firewall</b>.</li>
+        <li>Select the <code>python.exe</code> in the IW install folder and tick <b>Public</b> (and <b>Private</b>).</li>
+    </ul>
+    <p>The result looks like this:</p>
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_windows_firewall.jpg" />
     <p>
-        <b style="color:orange;">If your Firewall is controlled by your anti-virus software then you will need to allow access of INFINIWORKFLOW's python.exe using the anti-virus software.</b>
+        <b>If your anti-virus software controls the firewall, allow IW's python.exe in the anti-virus software instead.</b>
     </p>
 
     <h3 id="ServerBat">Making this PC a server: INFINIWORKFLOW_SERVER.bat</h3>
@@ -3798,48 +3695,34 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
 
     <h3 id="AutoRestartService">Running as an Auto-Restart Service</h3>
     <p>
-        For an unattended <a href="/network_manager.html#DistributionProcessing">Network Manager</a> peer or any other headless render server, you generally want
-        INFINIWORKFLOW to come back on its own after a crash, an uncaught exception, or someone closing the console window - not sit down until
-        an admin notices. <code>scripts/iw_watchdog.py</code> is a small, cross-platform supervisor for exactly that: it starts INFINIWORKFLOW,
-        waits for it to exit, and restarts it, with a crash-loop guard (a rolling restart-rate limit plus a minimum-uptime check) so a broken
-        config can't tight-loop the machine instead of just backing off and trying again. It never gives up permanently - "keep restarting it" is
-        the whole point.
+        An unattended <a href="/network_manager.html#DistributionProcessing">Network Manager</a> peer or render server should come back by itself after a crash
+        or after someone closes its window. <code>scripts/iw_watchdog.py</code> does this on every OS: it starts IW, waits for it to exit and starts it again.
+        A crash-loop guard stops a broken setup from restarting non-stop: after 5 restarts in 300 seconds it waits 60 seconds, and any exit within 10 seconds of
+        starting counts as a crash. It never gives up for good.
     </p>
     <p>
-        The watchdog does not itself register as a systemd unit, a launchd job, or a Windows service - it is a plain long-running script. Each
-        platform's own service manager is used only to keep the watchdog alive at boot (it rarely crashes; it is a small restart loop), while the
-        watchdog is what actually supervises INFINIWORKFLOW and restarts it, with the same behavior on every OS instead of three different native
-        "restart on failure" mechanisms.
+        The watchdog is a plain script, not a service. Each OS's own service manager only keeps the watchdog running from boot; the watchdog restarts IW.
     </p>
-    <p>Run it manually to check it works before installing it as a service:</p>
+    <p>Run it by hand first to check that it works:</p>
 <pre>python iw_watchdog.py --dir "C:\InfiniWorkflow" --extra-args "-nobrowser -port 5000"</pre>
     <p>
-        <code>--dir</code> is the INFINIWORKFLOW install root (the folder containing <code>app/</code>, and on Windows the bundled
-        <code>python.exe</code>) - it defaults to the current directory, so pass it explicitly for a service that won't start with a known working
-        directory. <code>--extra-args</code> forwards its value to <code>app.py</code> as a single shell-quoted string (<code>-nobrowser</code> is
-        added automatically if not already present). Restart-loop tuning defaults to 5 restarts per 300-second window before a 60-second backoff,
-        and any exit faster than 10 seconds is always treated as a crash-loop tick regardless of the rolling window; all of these, plus
-        <code>--python</code> (override the interpreter) and <code>--log</code> (defaults to <code>&lt;dir&gt;/logs/iw_watchdog.log</code>, shared
-        by both the watchdog's own restart events and INFINIWORKFLOW's stdout/stderr), are documented in <code>python iw_watchdog.py --help</code>.
+        <code>--dir</code> is the IW install folder (the one with <code>app/</code>, and on Windows <code>python.exe</code>). It defaults to the current folder,
+        so always give it for a service. <code>--extra-args</code> passes its value to <code>app.py</code> as one string; <code>-nobrowser</code> is added if missing.
+        <code>--python</code> picks another interpreter and <code>--log</code> another log file (default <code>&lt;dir&gt;/logs/iw_watchdog.log</code>, which holds the
+        watchdog's restarts and IW's own output). <code>--max-restarts-per-window</code>, <code>--window-seconds</code>, <code>--backoff-seconds</code> and
+        <code>--min-uptime-seconds</code> change the crash-loop guard; <code>python iw_watchdog.py --help</code> lists them all.
     </p>
     <p>
-        For the <a href="/network_manager.html#DistributionProcessing">Network Manager</a> peer case specifically, <code>--extra-args</code> is where the
-        <code>-distributed-listen</code>/<code>-distributed-token</code> flags actually go, alongside whatever other startup flags you'd normally
-        pass to <code>app.py</code>:
+        For a Network Manager peer, put the listen flags in <code>--extra-args</code>:
     </p>
 <pre>python iw_watchdog.py --dir "C:\InfiniWorkflow" --extra-args "-nobrowser -distributed-listen -distributed-token my-shared-secret"</pre>
     <p>
-        See <a href="#Args">Command line arguments</a> for the full reference - <code>-distributed-listen</code> opts this instance in to
-        accepting jobs on the control channel (port 5099), and <code>-distributed-token</code> is the shared secret both the orchestrator and this
-        listening instance must agree on; without it, this instance refuses all incoming jobs regardless of <code>-distributed-listen</code>. Any
-        other flag documented there (<code>-resolution</code>, <code>-port</code>, etc.) can be added to the same <code>--extra-args</code> string.
+        <code>-distributed-listen</code> makes this IW accept jobs on port 5099. <code>-distributed-token</code> is the shared secret that the sending IW must also use;
+        without it, all jobs are refused. Other flags from <a href="#Args">Command line arguments</a> (<code>-resolution</code>, <code>-port</code> and so on) go in the same string.
     </p>
     <p>
-        On a clean stop (Ctrl+C, or a service manager's own stop signal) the watchdog exits without restarting. On POSIX, that stop signal is
-        forwarded to INFINIWORKFLOW as SIGTERM - exactly what <code>app.py</code>'s own signal handler is registered for, so a clean stop also runs
-        the same distributed-renderer cleanup a normal exit does. On Windows, <code>TerminateProcess</code> cannot deliver a clean signal to
-        another process, so a stop there is abrupt by necessity; INFINIWORKFLOW's own startup sweep (<code>sweep_stale_local_renderers()</code>)
-        cleans up anything that abrupt stop left behind the next time it starts.
+        On a clean stop (Ctrl+C, or the service manager's stop) the watchdog exits without restarting IW. On Linux and macOS it passes the stop to IW as SIGTERM,
+        so IW shuts down cleanly. On Windows the stop is abrupt; IW cleans up what was left the next time it starts.
     </p>
 
     <h4>systemd (Linux)</h4>
@@ -3887,17 +3770,15 @@ sudo systemctl enable --now infiniworkflow-watchdog</pre>
 
     <h4>Windows (NSSM)</h4>
     <p>
-        Windows has no built-in way to run a plain script as a service, so use <a target="_blank" href="https://nssm.cc/">NSSM</a> (the Non-Sucking
-        Service Manager) as a thin wrapper:
+        Windows cannot run a plain script as a service by itself, so wrap it with <a target="_blank" href="https://nssm.cc/">NSSM</a>:
     </p>
 <pre>nssm install InfiniWorkflowWatchdog "C:\InfiniWorkflow\python.exe" "C:\InfiniWorkflow\scripts\iw_watchdog.py --dir C:\InfiniWorkflow"
 nssm set InfiniWorkflowWatchdog AppDirectory "C:\InfiniWorkflow"
 nssm set InfiniWorkflowWatchdog Start SERVICE_AUTO_START
 nssm start InfiniWorkflowWatchdog</pre>
     <p>
-        A Scheduled Task ("Run whether user is logged on or not", triggered "At startup") is a lighter-weight alternative to NSSM if you'd rather
-        not install a third-party tool - it won't restart the watchdog itself if it dies, but the watchdog process itself is small and stable
-        enough that this is rarely a practical concern.
+        Without a third-party tool, use a Scheduled Task ("Run whether user is logged on or not", trigger "At startup"). It does not restart the
+        watchdog if the watchdog itself stops, but that rarely happens.
     </p>
 
 
@@ -3983,9 +3864,9 @@ nssm start InfiniWorkflowWatchdog</pre>
         <strong>File &gt; Export Package</strong> scans the current workflow and lists what it found in three groups:
     </p>
     <ul>
-        <li><strong>Workflow</strong> - the workflow itself, saved as <code>demos/&lt;name&gt;.json</code>, plus its thumbnail if it has one</li>
-        <li><strong>Extensions</strong> - every extension node in the workflow, with its implementation files (<code>.py</code>, <code>.plugin</code>, <code>.glsl</code>, <code>.pickle</code>, <code>.group</code>)</li>
-        <li><strong>Assets</strong> - every file, folder or image sequence referenced by a node, including models a node uses by default</li>
+        <li><strong>Workflow</strong>: the workflow itself, saved as <code>demos/&lt;name&gt;.json</code>, plus its thumbnail if it has one</li>
+        <li><strong>Extensions</strong>: every extension node in the workflow, with its implementation files (<code>.py</code>, <code>.plugin</code>, <code>.glsl</code>, <code>.pickle</code>, <code>.group</code>)</li>
+        <li><strong>Assets</strong>: every file, folder or image sequence referenced by a node, including models a node uses by default</li>
     </ul>
     <p>
         Everything is selected by default. Untick an item to leave it out, or use the checkbox on a group header to select or clear the whole group
@@ -3993,7 +3874,7 @@ nssm start InfiniWorkflowWatchdog</pre>
         size of the package. Click a group header to collapse it.
     </p>
     <p>
-        Files that are outside the <code>assets</code> folder - for example <code>D:\videos\clip.mp4</code>, or a path relative to the workflow -
+        Files outside the <code>assets</code> folder (for example <code>D:\videos\clip.mp4</code>, or a path relative to the workflow)
         would not exist on another machine. They are marked <em>copied into assets</em>: the package stores them under
         <code>assets/imported/&lt;name&gt;/</code> and the packaged workflow is rewritten to point there. The workflow you have open is not changed.
     </p>
@@ -4020,7 +3901,7 @@ nssm start InfiniWorkflowWatchdog</pre>
         <strong>Load Workflow</strong> opens it.
     </p>
     <p>
-        Some packages update the application itself - they contain <code>photron_engine</code>, the <code>app</code>, <code>external</code> or
+        Some packages update the application itself: they contain <code>photron_engine</code>, the <code>app</code>, <code>external</code> or
         <code>backend</code> folders, a <code>requirements.txt</code>, or replace a native <code>.plugin</code> that is already loaded. These cannot be
         installed while INFINIWORKFLOW is running. Import Package tells you so and shows the command to run instead: exit INFINIWORKFLOW, open a
         command prompt in the installation folder and run
@@ -4032,9 +3913,7 @@ nssm start InfiniWorkflowWatchdog</pre>
 
     <h3 id="UserAuthentication">User Authentication</h3>
     <p>
-        To ensure security, INFINIWORKFLOW provides the ability to check User Authentication before users may access the application.
-        This is not enabled by default, but can be enabled easily by your administrator by running the following python script
-        to create a INFINIWORKFLOW superuser:
+        IW can ask users to sign in. This is off by default. To turn it on, an administrator creates an IW superuser with this script:
     </p>
 <pre>
         cd /path/to/INFINIWORKFLOW/app
@@ -4042,24 +3921,21 @@ nssm start InfiniWorkflowWatchdog</pre>
         ..\python.exe create_superuser_script.py           # Windows
     </pre>
     <p>
-        With a superuser created, User Authentication is enabled. Now, when starting INFINIWORKFLOW, users will reach the login page (as seen below)
-        and have to enter their login information to continue to INFINIWORKFLOW.
+        Once a superuser exists, IW starts on a sign-in page:
     </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_user_login_page.jpg" width="30%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_user_login_page.jpg" />
     <p>
-        When a user is finished using Infiniworkflow, they may click "Yes" or "Save and Exit" to exit the application, or they may click "Logout",
-        which saves the current workflow and logs out of the session, returning back to the login screen.
+        The exit button then offers <b>Exit</b>, <b>Save and Exit</b>, <b>Cancel</b> and <b>Logout</b>. Logout saves the workflow, ends the session and goes back to the sign-in page.
     </p>
     <p>
-        As an Admin, you will have extended permissions that regular users won't, which includes making and removing users and groups. To access these controls,
-        click on the Admin link and enter your admin username and password to continue. You will then reach a page like this, with all of the Admin controls available.
+        Administrators can add and remove users and groups: click the <b>Admin</b> link and sign in with the admin name and password to reach the admin page:
     </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_user_admin_page.jpg" width="40%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_user_admin_page.jpg" />
 
     <h3 id="Args">Command line arguments</h3>
 
     <p>
-        You can start INFINIWORKFLOW from the command line with any of the arguments below. The launchers pass them on, so the easiest way is
+        IW takes the command line arguments below. The launchers pass them on, so the easiest way is
         <code>INFINIWORKFLOW.bat -port 5002</code> in the install folder on Windows, or <code>~/infiniworkflow/INFINIWORKFLOW.sh -port 5002</code> on
         Linux, Jetson and macOS. To run the app directly, change to the <code>app</code> folder of the install and run IW's own Python
         (Windows: <code>..\python.exe app.pyc</code>; Linux, Jetson and macOS: <code>../venv/bin/python app.pyc</code>):
@@ -4112,49 +3988,49 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <tr>
             <td>-url</td>
-            <td>url the server will start on, if not specified starts on localhost</td>
+            <td>The address the server listens on (default: this PC only)</td>
             <td>127.0.0.1</td>
             <td><pre>python app.py -url 192.168.5.52</pre></td>
         </tr>
 
         <tr>
             <td>-device</td>
-            <td>allows you to set the default GPU device used</td>
+            <td>The default GPU, by number</td>
             <td>0</td>
             <td><pre>..\python.exe app.pyc -device 1</pre></td>
         </tr>
 
         <tr>
             <td>-cuda</td>
-            <td>enable or disable cuda<br><i>system</i> will test system again to determine if cuda is available<br><i>auto</i> will use prior system check<br>options: [auto|on|off|system]</td>
+            <td>Turns CUDA on or off: <i>on</i>, <i>off</i>, <i>auto</i> (use the result of the last system check) or <i>system</i> (check again whether CUDA is available)</td>
             <td>auto</td>
             <td><pre>..\python.exe app.pyc -cuda off</pre></td>
         </tr>
 
         <tr>
             <td>-batch</td>
-            <td>batch mode will not show UI</td>
+            <td>Runs the workflow without a UI</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -batch</pre></td>
         </tr>
 
         <tr>
             <td>-final</td>
-            <td>if in batch mode you can set the final node that you wish to execute before you exit. Either pass in node name or node uuid</td>
+            <td>In batch mode, the node (name or uuid) after which IW exits</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -final R2Score</pre></td>
         </tr>
 
         <tr>
             <td>-override</td>
-            <td>a json string that allows you to override attributes in the workflow you pass</td>
+            <td>A JSON string that overrides parameter values in the workflow given</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -batch -final Multiply -override "{'Set Int.value' : '5', 'Set Int1.value' : '11' }" ..\demos\Python\Batch\batch.json</pre></td>
         </tr>
 
         <tr>
             <td>-help</td>
-            <td>shows a help message</td>
+            <td>Prints the list of arguments</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -help</pre></td>
         </tr>
@@ -4168,21 +4044,21 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <tr>
             <td>-nobrowser</td>
-            <td>does not automatically open a browser</td>
+            <td>Opens no window or browser</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -nobrowser</pre></td>
         </tr>
 
         <tr>
             <td>-path</td>
-            <td>establishes paths that can be used as a prefix</td>
+            <td>Defines named folders to use as path prefixes</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -path "captures=D:\Captures;media=C:\media"</pre></td>
         </tr>
 
         <tr>
             <td>-source</td>
-            <td>creates a workflow with a movie reader with this media</td>
+            <td>Starts with a workflow that reads this movie</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -path "media=C:\media_folder" -source media:movie.mp4</pre></td>
         </tr>
@@ -4196,70 +4072,70 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <tr>
             <td>-label</td>
-            <td>Allows labelling of workflows for training</td>
+            <td>Turns on labelling of workflows for training</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -label</pre></td>
         </tr>
 
         <tr>
             <td>-fps</td>
-            <td>Set python rendering fps</td>
+            <td>The frame rate of Python nodes</td>
             <td>60</td>
             <td><pre>..\python.exe app.pyc -fps 100</pre></td>
         </tr>
 
         <tr>
             <td>-mcp</td>
-            <td>Starts MCP server. See <a href="#mcp">MCP Server</a></td>
+            <td>Starts the MCP server. See <a href="#mcp">MCP Server</a></td>
             <td></td>
             <td><pre>..\python.exe app.pyc -mcp</pre></td>
         </tr>
 
         <tr>
             <td>-label_variations</td>
-            <td>Runs batch variation preprocessing for the specified directory (e.g., assets folder).</td>
+            <td>Preprocesses the label variations in this folder, in batch</td>
             <td></td>
             <td><pre>..\python.exe app.py -batch -label_variations ..\assets\my_dataset</pre></td>
         </tr>
 
         <tr>
             <td>-movie</td>
-            <td>Filter variation subdirectories under the .variations folder when running -label_variations. If specified, only folders starting with the given name/prefix (e.g., "bighole" matching "bighole - Copy", "bighole - Variation #1") are searched, cleaned, and processed.</td>
+            <td>With -label_variations: only the variation folders whose name starts with this text (for example "bighole" matches "bighole - Copy" and "bighole - Variation #1")</td>
             <td></td>
             <td><pre>..\python.exe app.py -batch -label_variations ..\assets\my_dataset -movie bighole</pre></td>
         </tr>
 
         <tr>
             <td>-devices</td>
-            <td>(Used with run_batch_preprocess.py) Number of devices (e.g. GPUs) to distribute batches over. If set to 2, it creates 2x more batches, passing -device 0 to the first half and -device 1 to the second half.</td>
+            <td>For run_batch_preprocess.py: the number of GPUs to spread the batches over. With 2, the first half runs with -device 0 and the second half with -device 1</td>
             <td>1</td>
             <td><pre>..\python.exe run_batch_preprocess.py -label_variations ..\assets\my_dataset -devices 2</pre></td>
         </tr>
 
         <tr>
             <td>-clean</td>
-            <td>Force full recomputation of variations when used with -label_variations by deleting existing completion cookies and images first. Supports -movie filtering.</td>
+            <td>With -label_variations: deletes the finished markers and images first, so every variation is computed again. Works with -movie</td>
             <td></td>
             <td><pre>..\python.exe app.py -batch -clean -label_variations ..\assets\my_dataset</pre></td>
         </tr>
 
         <tr>
             <td>-resolution</td>
-            <td>Sets the initial viewer resolution, as WIDTHxHEIGHT</td>
+            <td>The viewer resolution at start, as WIDTHxHEIGHT</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -resolution 1920x1080</pre></td>
         </tr>
 
         <tr>
             <td>-multi-instance</td>
-            <td>Does not ask to close an INFINIWORKFLOW that is already running (Windows asks when a second IW starts on port 5000 with a window); for tests or a second IW on the same port on purpose</td>
+            <td>Does not offer to close an IW that is already running (Windows asks when a second IW starts on port 5000 with a window). For tests, or a second IW on the same port on purpose</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -multi-instance</pre></td>
         </tr>
 
         <tr>
             <td>-clean_batch</td>
-            <td>With -label_variations: deletes the completion cookies and preprocessed images, then exits</td>
+            <td>With -label_variations: deletes the finished markers and preprocessed images, then exits</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -batch -label_variations ..\assets\my_dataset -clean_batch</pre></td>
         </tr>
@@ -4273,56 +4149,56 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <tr id="DistributedListenArg">
             <td>-distributed-listen</td>
-            <td>Accept Network Manager jobs pushed from another INFINIWORKFLOW instance on the control channel (port 5099) and run them here - opt-in, requires <code>-distributed-token</code> to actually accept anything</td>
+            <td>Accepts Network Manager jobs from other IWs on port 5099 and runs them here. Needs <code>-distributed-token</code> as well</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -distributed-listen -distributed-token my-shared-secret</pre></td>
         </tr>
 
         <tr>
             <td>-distributed-token</td>
-            <td>Shared secret required on both ends of a Network Manager job dispatch (the orchestrator sending it and the <code>-distributed-listen</code> instance receiving it) - without it, a <code>-distributed-listen</code> instance refuses all incoming jobs and an orchestrator refuses to send to a remote target</td>
+            <td>The shared secret both sides of a Network Manager job need: the IW that sends it and the <code>-distributed-listen</code> IW that runs it. Without it the listener refuses every job and the sender refuses to send</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -distributed-token my-shared-secret</pre></td>
         </tr>
 
         <tr>
             <td>-clip_uuid</td>
-            <td>(Batch mode, internal - Render to Clip remote dispatch) uuid of the <code>cv.video_writer</code> node to bound-export. Not intended to be set by hand - the orchestrating instance passes this automatically when dispatching a clip render to a remote peer.</td>
+            <td>Internal (Render to Clip on a remote peer): the uuid of the <code>cv.video_writer</code> node to export. The sending IW sets it; do not set it by hand</td>
             <td></td>
             <td></td>
         </tr>
 
         <tr>
             <td>-clip_start</td>
-            <td>(Batch mode, internal) First frame of the <code>-clip_uuid</code> bounded export</td>
+            <td>Internal: the first frame of the <code>-clip_uuid</code> export</td>
             <td></td>
             <td></td>
         </tr>
 
         <tr>
             <td>-clip_end</td>
-            <td>(Batch mode, internal) Last frame of the <code>-clip_uuid</code> bounded export</td>
+            <td>Internal: the last frame of the <code>-clip_uuid</code> export</td>
             <td></td>
             <td></td>
         </tr>
 
         <tr>
             <td>-clip_result</td>
-            <td>(Batch mode, internal) Path to write the clip render result JSON to before exiting</td>
+            <td>Internal: where to write the clip render's result JSON before exiting</td>
             <td></td>
             <td></td>
         </tr>
 
         <tr>
             <td>-edition</td>
-            <td>Starts that edition for this run, whatever the licence or <code>edition.json</code> says - see <a href="#Editions">Editions</a></td>
+            <td>Starts that edition for this run, whatever the licence or <code>edition.json</code> says. See <a href="#Editions">Editions</a></td>
             <td></td>
             <td><pre>..\python.exe app.pyc -edition motion</pre></td>
         </tr>
 
         <tr>
             <td>-editions</td>
-            <td>Opens the Editions picker: a tile per edition; the one clicked opens (the <b>INFINIWORKFLOW_EDITIONS.bat</b> shortcut)</td>
+            <td>Opens the Editions picker, a tile per edition; click one to open it (the <b>INFINIWORKFLOW_EDITIONS.bat</b> shortcut)</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -editions</pre></td>
         </tr>
@@ -4364,9 +4240,9 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <tr>
             <td>workflow</td>
-            <td>The final argument is the workflow json file</td>
+            <td>The last argument: the workflow JSON file to open</td>
             <td></td>
-            <td><pre>..\python.exe app.pyc  ..\demos\Untitled\Untitiled.json"</pre></td>
+            <td><pre>..\python.exe app.pyc ..\demos\Untitled\Untitled.json</pre></td>
         </tr>
     </table>
 
@@ -4374,11 +4250,11 @@ nssm start InfiniWorkflowWatchdog</pre>
     <h4 id="EnvVars">Environment variables</h4>
     <table class="table">
         <tr><th>Variable</th><th>Description</th></tr>
-        <tr><td>IW_POLL_MODE=1</td><td>Every node thread waits until an input publishes a new frame or a parameter changes, then runs at once
-            (event-driven wake; a node with no inputs, such as a reader, camera or timer, keeps its own pace). <code>IW_POLL_MODE=1</code> goes back to the
-            earlier timed poll without a rebuild, for comparing or if a workflow behaves differently. Set it before starting IW, e.g.
+        <tr><td>IW_POLL_MODE=1</td><td>By default every node thread waits until an input has a new frame or a parameter changes, then runs at once
+            (a node with no inputs, such as a reader, camera or timer, keeps its own pace). <code>IW_POLL_MODE=1</code> goes back to the
+            older timed poll, to compare, or if a workflow behaves differently. Set it before starting IW, e.g.
             <code>set IW_POLL_MODE=1</code>, then start <b>INFINIWORKFLOW.bat</b> from the same command prompt.</td></tr>
-        <tr><td>IW_FASTCAM_SIM=N</td><td>Starts N simulated FASTCAM cameras for tests and demos - see <a href="#FASTCAM_Studio">Photron Camera Control</a>.</td></tr>
+        <tr><td>IW_FASTCAM_SIM=N</td><td>Starts N simulated FASTCAM cameras for tests and demos. See <a href="#FASTCAM_Studio">Photron Camera Control</a>.</td></tr>
     </table>
 
     <div id="KnownIssues" style="height:100px"> </div>
@@ -4396,8 +4272,8 @@ nssm start InfiniWorkflowWatchdog</pre>
             <li>If INFINIWORKFLOW opens a browser other than Google Chrome, <a target="_blank" href="https://support.google.com/chrome/answer/95417?hl=en&co=GENIE.Platform%3DDesktop#zippy=%2Cwindows">set your default browser to Google Chrome</a>.</li>
             <br>
             <li>
-                If your display resolution is small and the scale setting is high, the UI will not look right: in the Display Settings reduce the scale
-                to 125% or lower, or increase the display resolution.
+                With a small display resolution and a high scale setting the UI does not fit: in Display Settings set the scale
+                to 125% or lower, or raise the display resolution.
             </li>
             <br>
             <li id="BrowserGpu">
@@ -4436,6 +4312,7 @@ nssm start InfiniWorkflowWatchdog</pre>
         <tr><td><b>Camera Edition</b></td><td>FASTCAM and INFINICAM users, labs, universities (free, no licence)</td>
             <td>A home with <a href="#FASTCAM_Studio">Photron Camera Control</a> (find, set up, record and download FASTCAM cameras, one or a grid of many),
                 <a href="#INFINICAM_Studio">INFINICAM Studio</a> (guided set-up for the UC1 over USB and the GB2 over GigE, live view, settings, Record and playback)
+                the <a href="#Streaming_Camera_Studio">Streaming Camera Studio</a> (webcams and GenTL cameras: live view, settings, 8 / 16-bit recording)
                 and the workflow editor with every node. No AI, Performance, Studios or Analytics menus, and no Motion Studio.</td>
             <td><code>INFINIWORKFLOW_CAMERA_EDITION.bat</code></td><td><a href="https://youtu.be/Fx9ofsmiVOc" target="_blank" rel="noopener">INFINICAM Studio</a>,
                 <a href="https://youtu.be/WsWuoOd-kd4" target="_blank" rel="noopener">Photron Camera Control</a></td></tr>
@@ -4650,7 +4527,7 @@ nssm start InfiniWorkflowWatchdog</pre>
     </table>
 
     <p><b>Edition shortcuts</b> (demos, kiosks, tests): <code>app.py -edition &lt;camera|<wbr>dynamics|<wbr>motion|<wbr>showcase|<wbr>ai|<wbr>cad|<wbr>inspection|<wbr>flow|<wbr>twin|<wbr>sports|<wbr>volumetric|<wbr>road|<wbr>broadcast|<wbr>tomography|<wbr>plasma|<wbr>materials|<wbr>thermal|<wbr>infinimath|<wbr>crash|<wbr>impact|<wbr>lifescience|<wbr>cardiac|<wbr>astronomy|<wbr>education&gt;</code>
-        - each edition's <code>.bat</code> does this - or an <code>edition.json</code> next to the app (<code>{"edition": "showcase"}</code>) starts that
+        (each edition's <code>.bat</code> does this), or an <code>edition.json</code> next to the app (<code>{"edition": "showcase"}</code>) starts that
         edition whatever the licence (the retired <code>knowledge</code> edition opens the Showcase Edition). What each edition hides and refuses is
         listed in <code>app/editions/&lt;name&gt;.json</code>.
         The edition's tutorial is also on its home screen (<i class="bi bi-youtube"></i> Tutorial) and in the Help menu's tutorial videos, under Editions.</p>
@@ -4759,7 +4636,7 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <div style="border: 1px solid #333; padding: 15px; border-radius: 10px; background-color: #1e1e1e; display: flex; flex-direction: column;">
             <h3 style="margin-top: 0; color: #bb86fc;">01. Hardware Prep</h3>
-            <p>Ensure lens and tripod are mounted, then connect the INFINICAM via high-quality USB 3.1 Type-C cable.</p>
+            <p>Mount the lens and the tripod, then connect the INFINICAM with a good USB 3.1 Type-C cable (UC1) or an Ethernet cable (GB2).</p>
         </div>
 
         <div style="border: 1px solid #333; padding: 15px; border-radius: 10px; background-color: #1e1e1e; display: flex; flex-direction: column;">
@@ -4818,8 +4695,8 @@ nssm start InfiniWorkflowWatchdog</pre>
         <div style="border: 1px solid #333; padding: 15px; border-radius: 10px; background-color: #1e1e1e; display: flex; flex-direction: column;">
             <h3 id="Infinicam" style="margin-top: 0; color: #f1c40f;">12. Advanced Details</h3>
             <img src="https://photrondev.github.io/iw_packages/assets/infinicam_save_nodes.jpg" width="100%" />
-            <p>Check the full documentation for deep dives into <b>detection parameters</b> and <b>data saving</b> configurations.</p>
-            <a href="#Infinicam" style="color: #3498db; text-decoration: none; font-weight: bold;">View Infinicam Section &rarr;</a>
+            <p>Recording with pre-roll and post-roll, the save formats and the 3-camera Trio node are described in the INFINICAM section.</p>
+            <a href="#HighSpeedCameras" style="color: #3498db; text-decoration: none; font-weight: bold;">View Infinicam Section &rarr;</a>
         </div>
 
     </div>

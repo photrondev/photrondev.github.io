@@ -5,6 +5,7 @@
     .navbar-fixed-top .navbar-collapse { max-height: 80vh; overflow-y: auto; }
     #node-doc-nav-search { width: 100% !important; }
     img, video, canvas, svg, iframe { max-width: 100% !important; }
+    img[width$="%"] { width: 100% !important; height: auto !important; }
     iframe { height: auto !important; aspect-ratio: 16 / 9; }
     table { display: block; max-width: 100%; overflow-x: auto; }
     pre { max-width: 100%; overflow-x: auto; }

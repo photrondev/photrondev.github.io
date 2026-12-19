@@ -1614,29 +1614,29 @@
 
     <p><strong>Breadcrumb Navigation:</strong></p>
     <p>
-        The path bar below the header allows you to jump back to any parent directory by clicking on the folder names.
+        The path bar under the header shows where you are. Click a folder name to go back to it.
         <br><em>Example:</em> <code>$ / demos / Verticals</code>
     </p>
     <ul>
-        <li><strong>$ (Root):</strong> Clicking this returns you to the top-level directory.</li>
-        <li><strong>/:</strong> Denotes hierarchy levels between folders.</li>
-        <li><strong>Folder Segments (e.g., demos):</strong> Clicking any segment navigates you back to that specific directory, regardless of depth.</li>
+        <li><strong>$ (Root):</strong> goes to the top folder.</li>
+        <li><strong>/:</strong> separates the folder levels.</li>
+        <li><strong>Folder names (for example demos):</strong> go to that folder.</li>
     </ul>
 
     <p><strong>Custom Path Mapping:</strong></p>
     <p>
-        You can define additional directory paths as prefixes using the <code>-path</code> argument when launching the application.
+        To add your own folders, start IW with the <code>-path</code> argument.
         <br><em>Example:</em> <code>INFINIWORKFLOW.bat -path "captures=D:\Captures;media=C:\media"</code> (see <a href="/manual.html#Args">Command line arguments</a>). Each name then appears in the root folder dropdown.
     </p>
 
     <h3>2. View Modes & Searching</h3>
     <p>
-        Customize your browsing experience using the icons in the top-right toolbar:
+        The buttons at the top right change the view:
     </p>
     <ul>
-        <li><strong>Icon View <i class="bi bi-card-text"></i>:</strong> Displays files with visual thumbnails. Ideal for workflows and image assets.</li>
-        <li><strong>List View <i class="bi bi-list"></i>:</strong> Displays a detailed table including modification dates and file types.</li>
-        <li><strong>Search Bar</strong> (<em>Enter filter...</em>)<strong>:</strong> Type in the filter bar to dynamically hide files that do not match your query. Click the backspace icon <i class="bi bi-backspace-fill"></i> to clear your filter.</li>
+        <li><strong>Icon View <i class="bi bi-card-text"></i>:</strong> files as thumbnails. Best for workflows and images.</li>
+        <li><strong>List View <i class="bi bi-list"></i>:</strong> a table with the modified date and file type.</li>
+        <li><strong>Search Bar</strong> (<em>Enter filter...</em>)<strong>:</strong> type to hide the files that do not match. The <i class="bi bi-backspace-fill"></i> button clears the filter.</li>
     </ul>
 
     <h3>3. Workflow Preview</h3>
@@ -1652,8 +1652,7 @@
 
     <h3>4. Loading and Saving</h3>
     <p>
-        The Browser is used by <b>File &gt; Load Workflow</b> and <b>File &gt; Save Workflow</b>, by <b>Help &gt; Live Tutorials</b> (fixed to the tutorials folder), and by any node input that takes a file. When loading, the system validates your hardware
-        against the workflow requirements. To share a workflow together with its extensions and asset files, use
+        The Browser is used by <b>File &gt; Load Workflow</b> and <b>File &gt; Save Workflow</b>, by <b>Help &gt; Live Tutorials</b> (fixed to the tutorials folder), and by any node input that takes a file. When you load a workflow, IW checks this PC against the workflow's requirements. To share a workflow together with its extensions and asset files, use
         <a href="/manual.html#PackageImportExport">Export Package</a> instead.
     </p>
     <blockquote>
@@ -1667,67 +1666,62 @@
 
     <h3 id="Customize">Customize Node</h3>
     <p>
-        Hide or show the inputs and outputs for a selected node. This feature allows you to simplify the workflow to focus on the most relevant inputs and outputs.
-        The Customize menu is also a concise way of seeing all descriptions for each input/output in one place.
-        The following cutomizations are available in each node:
+        <b>Customize...</b> hides or shows the inputs and outputs of the selected node, so the flowgraph and the editor show only the ones you use.
+        It also lists the description of every input and output in one place. For each node you can:
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_flowgraph.gif" />
-            <div class="gesture-card-caption">Change the inputs/outputs that show up in the flowgraph</div>
+            <div class="gesture-card-caption">Choose the inputs and outputs shown in the flowgraph</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_editor.gif" />
-            <div class="gesture-card-caption">Change the inputs/outputs that show up in the editor menu</div>
+            <div class="gesture-card-caption">Choose the inputs and outputs shown in the Parameter Editor</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_rename.gif" />
-            <div class="gesture-card-caption">Rename the inputs/outputs</div>
+            <div class="gesture-card-caption">Rename inputs and outputs</div>
         </li>
     </ul>
 
     <h3 id="Grouping">Grouping</h3>
     <p>
-        Grouping lets you take a set of connected nodes and combine them into a single compound group node.
-        Grouping reduces the visual complexity of your flowgraph, and you can go further and export a group node
-        as a fully-fledged tool of its own.
+        Grouping turns a set of connected nodes into one group node. This keeps a large flowgraph readable, and a group can be exported as a tool of its own.
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_group_nodes.gif" />
-            <div class="gesture-card-caption">Select a set of nodes and press g (or the Group menu option) to group them</div>
+            <div class="gesture-card-caption">Select the nodes and press <kbd>g</kbd> (or <b>Group</b> in the menu) to group them</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_move_group_node.gif" />
-            <div class="gesture-card-caption">Click a group node to select it and move it around like a regular node</div>
+            <div class="gesture-card-caption">Click a group node to select it, and drag it like any node</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_hide_child_group_node.gif" />
-            <div class="gesture-card-caption">Click the resize icon (top-left) to hide/show the child nodes</div>
+            <div class="gesture-card-caption">The resize button (top left) hides or shows the nodes inside</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_edit_group_node.gif" />
-            <div class="gesture-card-caption">With children hidden, a group looks/behaves like a regular node - double click to view an output, or edit to see every child's parameters</div>
+            <div class="gesture-card-caption">With the nodes inside hidden, a group works like one node: double-click to view an output, or edit it to see the parameters of every node inside</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_ungroup_node.gif" />
-            <div class="gesture-card-caption">Press u to ungroup, revealing the original nodes again</div>
+            <div class="gesture-card-caption">Press <kbd>u</kbd> to ungroup and get the original nodes back</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_export_group_node.jpg" />
-            <div class="gesture-card-caption">"Export Group..." saves a group permanently as a new tool - name, description, url, tags, icon, and category</div>
+            <div class="gesture-card-caption"><b>Export Group...</b> saves the group as a new tool, with a name, description, URL, tags, icon and category</div>
         </li>
     </ul>
     <p>
-        See also the section on <a href="#Customize">Customize Nodes</a> which in combination with Grouping allows you
-        to create customized group nodes.
+        Use <a href="#Customize">Customize Node</a> on a group to choose which of its inputs and outputs it shows.
     </p>
 
     <h3 id="ProfileMenuFunc">Profile</h3>
     <p>
-        Profile is available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu, or press <kbd>P</kbd> with the flowgraph focused (not while typing into a node). It measures each node's execution performance and briefly shows an
-        FPS speed-dial badge on every active node, fading out automatically after a few seconds. The arc length shows the FPS; the colour shows where the node's output
-        lives - green for GPU memory, amber for system memory, grey until that is known. It has no effect on performance when not in use.
+        Profile is available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu, or press <kbd>P</kbd> with the flowgraph focused (not while typing into a node). It measures how fast each node runs and shows a dial on every active node for a few seconds. The arc shows the frames per second; the colour shows where the node's output
+        is kept: green for GPU memory, amber for system memory, grey while unknown. Profile costs nothing when it is not running.
     </p>
     <p>
         While Profile is running the edges show what flows through them. Each edge leaving a measured node gets a small label at its midpoint listing, one per line,
@@ -1739,53 +1733,45 @@
 
     <h3 id="Synchronize">Synchronize</h3>
     <p>
-        Synchronize is available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu when the selected node has 2 or more connected inputs (moved here
-        from the node's right-click context menu, and renamed from "Balance Inputs"). Every node runs on its own free-running thread, so two branches feeding the
-        same node can drift out of sync - one branch might be 3 nodes deep and slower to update than a branch feeding straight from the camera. This opens the
-        <b>Synchronize</b> dialog:
+        Synchronize is available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu when the selected node has 2 or more connected inputs (it was "Balance Inputs" in the node's right-click menu). Every node runs on its own thread, so two branches that feed the
+        same node can drift apart: a branch 3 nodes deep updates later than a branch straight from the camera. Synchronize opens a dialog:
     </p>
     <ul>
-        <li>Click <b>Measure</b> to run a measurement pass (1-15 seconds, extending automatically until every branch has produced at least one
-            frame). For each connected input, it compares how many times that branch's immediate upstream node rendered during the window - which
-            gives each branch's average update period - against the slowest branch, and reports the gap as a real <i>delay (ms)</i> in a table
-            (branch, port, delay in ms).</li>
-        <li>Click <b>Apply</b> to automatically insert a <code>cv.delay_balance</code> node inline on every branch that's ahead of the slowest one,
-            each configured to hold its input back by the measured number of milliseconds - bringing all the branches back in sync with the slowest one.</li>
-        <li>The dialog re-measures automatically after applying, so you can confirm the branches are now balanced, or re-run it later if you edit
-            the graph and the timing drifts again.</li>
+        <li><b>Measure</b> watches the branches for 1 to 15 seconds (longer until every branch has sent at least one frame). It compares each branch's update
+            rate with the slowest branch and lists the difference as a <i>delay (ms)</i> per branch and port.</li>
+        <li><b>Apply</b> inserts a <code>cv.delay_balance</code> node on every branch that is ahead of the slowest one. Each holds its input back by the measured
+            delay, so all branches line up with the slowest.</li>
+        <li>After Apply the dialog measures again, so you can check the result. Run it again if you change the graph later.</li>
     </ul>
     <p>
-        The inserted <code>cv.delay_balance</code> nodes are ordinary nodes - you can select one afterward and hand-tune its <code>delay_ms</code>
-        parameter in the Parameter Editor if needed. It's a time-based sample-and-hold (holds one frame, only refreshing it once real wall-clock
-        time has actually elapsed), not a frame-count buffer, since a branch's own update count isn't a reliable stand-in for elapsed time. This
-        compensation only makes sense while the graph is genuinely free-running live/interactive, so it is automatically bypassed (acts as a
-        pass-through) during export and other batch/composite rendering, and during Stabilization frame tracking.
+        The inserted <code>cv.delay_balance</code> nodes are ordinary nodes: you can change their <code>delay_ms</code> in the Parameter Editor.
+        Each holds one frame and refreshes it only after the set time has passed (a delay in time, not in frames).
+        The delay applies only while the graph runs live; during export, batch rendering and Stabilization tracking the node passes frames straight through.
     </p>
 
     <h3 id="ThreadControl">Thread Control</h3>
     <p>
-        Merge Threads and Split Threads are available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu (moved here from the node's right-click
-        context menu). By default each C++ node is executed in a different CPU thread for automatic pipeline acceleration, however, there may be circumstances
-        where you want to finely control the order of stream processing:
+        Merge Threads and Split Threads are available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu (they used to be in the node's right-click menu). By default every C++ node runs in its own CPU thread, so the nodes work in parallel.
+        These two items change that when you need control over the order:
     </p>
     <ul>
-        <li><i class="bi bi-cpu"></i> <b>Merge Threads:</b> for the selected nodes, merges them to run in the same CPU thread group.</li>
-        <li><i class="bi bi-cpu-fill"></i> <b>Split Threads:</b> for the selected nodes, splits them to run on different CPU threads.</li>
+        <li><i class="bi bi-cpu"></i> <b>Merge Threads:</b> runs the selected nodes in one CPU thread.</li>
+        <li><i class="bi bi-cpu-fill"></i> <b>Split Threads:</b> runs each selected node in its own CPU thread again.</li>
     </ul>
 
     <h3 id="Hyperparameters">Hyperparameters</h3>
     <p>
-        You can set the hyperparameters using the node context menu and selecting <a href="/flowgraph.html#MLNodeNodeMenuFuncs">'Hyperparameters'</a>.
-        This brings up a dialog that allows you to select each input parameter and also set the range of values you want to have as part
-        of the <a href="#GridSearch">Grid Search</a>. The dialog also includes the documentation for the model including the values expected for each hyperparameter argument.
+        Right-click an ML model node and choose <a href="/flowgraph.html#MLNodeNodeMenuFuncs">Hyperparameters...</a>.
+        The dialog lists the model's parameters: pick the ones to vary and the range of values for each, for the <a href="#GridSearch">Grid Search</a>.
+        It also shows the model's documentation, with the values each parameter accepts.
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_hyperparams.gif" />
 
     <h3 id="GridSearch">Grid Search</h3>
     <p>
-        Once you have created a ML model using the <a href="/manual.html#MLSection">ML Tools</a> and you have refined your <a href="#Hyperparameters">'Hyperparameters'</a> then you can start a
-        Grid Search on a metric node you wish to maximize or minimize such as the "R2 Score" ML tool.
-        Select the metric node and then bring up the context menu and select <a href="/flowgraph.html#MLNodeNodeMenuFuncs">'Grid Search...'</a>.
+        With a model built from the <a href="/manual.html#MLSection">ML tools</a> and its <a href="#Hyperparameters">Hyperparameters</a> set, a Grid Search tries every combination
+        and keeps the one that gives the best value on a metric node, such as <b>R2 Score</b>.
+        Right-click the metric node and choose <a href="/flowgraph.html#MLNodeNodeMenuFuncs">Grid Search...</a>.
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
@@ -1794,20 +1780,19 @@
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_progress.gif" />
-            <div class="gesture-card-caption">Grid Search runs in a separate process - watch progress with <b>Windows &gt; Show Grid Search</b>, with color indicators for the best/worst combination so far</div>
+            <div class="gesture-card-caption">The search runs in a separate process. <b>Windows &gt; Show Grid Search</b> shows the progress, with colours for the best and worst combinations so far</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_optimize.gif" />
-            <div class="gesture-card-caption">Once complete, click "Select" on a result row to apply that combination's hyperparameters to your model</div>
+            <div class="gesture-card-caption">When it ends, <b>Select</b> on a row applies that combination to your model</div>
         </li>
     </ul>
 
 
     <p>
-        You can also click on the Import link to load the assets created during the Grid Search. Each ML model tool allows you to save the model to a file, by default models will not be saved but it is recommended whenever you have complex models
-        that take time to execute. A common practice when doing a Grid Search is to connect the "Is Batch" tool to the "save" input parameter of the model - this will
-        always be true when a Grid Search is being done in the background batch process - thus, all the models will be saved during the Grid Search process.
-        The import will then allow you to copy the model into your workflow folder:
+        The <b>Import</b> link loads the files the Grid Search made. A model node saves its model only when its <b>save</b> input is on, which is worth doing for models
+        that take long to train. A common set-up is to connect an <b>Is Batch</b> node to <b>save</b>: it is true only in the background process of a Grid Search,
+        so every model it trains is saved. Import then copies the model you pick into your workflow folder:
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_import.gif" />
 
@@ -1815,161 +1800,131 @@
 
     <h3 id="CreateMacro">Create Model Macro</h3>
     <p>
-        When building models using the Torch nodes, the neural networks can get large with multiple nodes to generate
-        the entire neural network. You can create a macro to create a tool that replaces all the nodes with a new tool which can be further used in
-        the future and promotes sharing of models. To create a macro, select the node in your flowgraph that is a "Sequential" Torch Tool, then show the context menu for the node and select <a href="/flowgraph.html#MLNodeNodeMenuFuncs">'Create Model Macro...'</a>.
-        The dialog allows you to name and set optional notes that will be associated with this new tool.
+        A neural network built from Torch nodes can take many nodes. A model macro replaces them with one new tool that you can reuse and share.
+        Right-click the <b>Sequential</b> node and choose <a href="/flowgraph.html#MLNodeNodeMenuFuncs">Create Model Macro...</a>, then give the tool a name and, if you like, notes.
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_create_macro.gif" />
 
 
     <h3 id="PyTorchTutorial">PyTorch Deep Learning</h3>
 
-    <p>PyTorch is an open source machine learning framework that is excellent in performing Deep Learning.</p>
+    <p>The PyTorch nodes build, train and test neural networks inside a workflow. The easiest start is the <a href="#DeepLearningWizard">Deep Learning Wizard</a>, which builds the whole training workflow for you; the sections after it explain the nodes it uses.</p>
 
-    <h4>Tensor Manipulation & Conversion</h4>
+    <h4>Tensor Manipulation &amp; Conversion</h4>
 
-    <p>You can find the properties of a tensor by using nodes such as Size, Dimension, Mean, Sum, Standard Deviation, and more. Further, you can combine two or more tensors together via either basic arithmetic (add, subtract, multiply, divide, etc.) or concatenation (concatenate, horizontal stack, vertical stack, etc.).</p>
+    <p>Nodes such as Size, Dimension, Mean, Sum and Standard Deviation give the properties of a tensor. Tensors combine by arithmetic (add, subtract, multiply, divide and others) or by concatenation (concatenate, horizontal stack, vertical stack and others).</p>
 
-    <p>Additionally, you can convert tensors to and from DataFrames, NumpyArrays, and Images.</p>
+    <p>Tensors convert to and from DataFrames, NumPy arrays and images.</p>
 
     <h4>Tensor Default Types</h4>
 
     <img src="https://photrondev.github.io/iw_packages/assets/ui_torch_default_type.jpg" />
 
-    <p>In PyTorch, a tensor can be one of many data types. In Infiniworkflow, all tensors are of data type torch.float32 by default (as this is the standard default within PyTorch as well). However, if you wish to change the data type of a tensor, simply drag in a Set Default Type node into the workflow and select one of 4 data types: torch.float32, torch.float64, torch.float16, and torch.bfloat16. This will change the data type of ALL tensors within the workflow. Note that this node doesn’t need to be connected to any other node to work; simply having it somewhere within the workflow is enough.</p>
+    <p>All tensors are <code>torch.float32</code> by default, as in PyTorch. To change this, add a <b>Set Default Type</b> node anywhere in the workflow and pick <code>torch.float32</code>, <code>torch.float64</code>, <code>torch.float16</code> or <code>torch.bfloat16</code>. It changes the type of every tensor in the workflow, and it does not need to be connected to anything.</p>
 
     <h4 id="DeepLearningWizard">Deep Learning Wizard</h4>
 
-    <p>Building a training graph by hand means wiring a model stack, an optimizer, a loss function, a dataset loader and a train node in the right order. The <b>Deep Learning Wizard</b>, on the <i>AI</i> menu, asks four questions instead &mdash; what you are training, where the data is, what the model looks like, and how long to train &mdash; and then lays out the whole workflow for you.</p>
+    <p>A training graph needs a model, an optimizer, a loss function, a dataset loader and a train node, wired in the right order. The <b>Deep Learning Wizard</b> on the <i>AI</i> menu asks four questions instead (what you are training, where the data is, what the model looks like and how long to train) and then builds the workflow.</p>
 
     <p>It builds eight kinds of training:</p>
 
     <ul>
-        <li><b>Regression</b> &mdash; predict numbers from a table.</li>
-        <li><b>Classification</b> &mdash; predict one class per image.</li>
-        <li><b>Segmentation</b> &mdash; predict a class for every pixel.</li>
-        <li><b>Detection</b> &mdash; find objects and draw boxes around them.</li>
-        <li><b>Anomaly</b> &mdash; learn what normal looks like, then score how far each sample departs from it.</li>
-        <li><b>Restoration</b> &mdash; denoise images or increase their resolution.</li>
-        <li><b>Similarity</b> &mdash; embed images so that alike things sit close together.</li>
-        <li><b>Generative</b> &mdash; train a generator to make new images from noise.</li>
+        <li><b>Regression</b>: predict numbers from a table.</li>
+        <li><b>Classification</b>: predict one class per image.</li>
+        <li><b>Segmentation</b>: predict a class for every pixel.</li>
+        <li><b>Detection</b>: find objects and draw boxes around them.</li>
+        <li><b>Anomaly</b>: learn what normal looks like, then score how far each sample is from it.</li>
+        <li><b>Restoration</b>: remove noise from images or raise their resolution.</li>
+        <li><b>Similarity</b>: embed images so that similar things are close together.</li>
+        <li><b>Generative</b>: train a generator that makes new images from noise.</li>
     </ul>
 
-    <p>Each kind offers only the datasets that suit it. Classification, anomaly, restoration and similarity can use any of the labelled image sets; segmentation needs per-pixel masks; detection needs boxes. Most of these sets download themselves the first time the workflow runs, and the wizard shows the size of the download beside each one, so nothing is fetched without warning. A progress bar and a working Abort appear on the loader node while it downloads.</p>
+    <p>Each kind offers only the datasets that suit it. Classification, anomaly, restoration and similarity can use any of the labelled image sets; segmentation needs per-pixel masks; detection needs boxes. Most sets download the first time the workflow runs, and the wizard shows each download's size beside it. While it downloads, the loader node shows a progress bar and an Abort button.</p>
 
-    <p>By default the wizard also adds the matching <i>Test</i> node and a second loader pointed at the held-back split, so one workflow both trains the model and scores it. Untick <i>Also score the trained model</i> on the last page if you only want the training half.</p>
+    <p>By default the wizard also adds the matching <i>Test</i> node and a second loader on the held-back split, so one workflow trains the model and scores it. Untick <i>Also score the trained model</i> on the last page if you only want the training part.</p>
 
     <h4>Neural Networks</h4>
-    <p>Neural Networks in Infiniworkflow can be Trained, Tested, and finally exported to a custom AI Inference node or exported to ONNX. The following sections will break down how to create a neural network, along with bringing in custom datasets and creating your own Inference Macros based on the neural nets you create.</p>
+    <p>A neural network in IW can be trained, tested, and then turned into an inference node of its own or exported to ONNX. The sections below build a network by hand, bring in your own datasets and make an inference tool from the trained model.</p>
 
-    <h4>Neural Networks: Regression, Classification, & Segmentation</h4>
+    <h4>Neural Networks: Regression, Classification, &amp; Segmentation</h4>
 
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_torch_regression.jpg" width="40%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_torch_regression.jpg" />
 
-    <p>The steps for creating a Neural Network, whether that be for Regression, Classification, or Segmentation, are more or less the same. The following section will describe in detail how to create a Neural Network for Regression, but most all steps can be copied for Classification or Segmentation. Exceptions and differences to note for creating Classification or Segmentation Neural Networks will be detailed at the end of this section.</p>
+    <p>Regression, classification and segmentation networks are built the same way. The steps below use regression; the differences for classification and segmentation follow at the end.</p>
 
-    <p>To begin regression training (or any kind of training for that matter), we need 4 key inputs: a Neural Network Model, an Optimizer function, a Loss/Criterion Function, and the Data that the model will train on. </p>
+    <p><b>Regression Train</b> needs four things: a model, an optimizer, a loss function and the training data.</p>
 
-    <p>The Sequential node performs two actions behind the scenes. Firstly, it combines all machine learning modules that are provided as inputs (including nodes such as Linear, ReLU, Conv2D, MaxPooling2D, LogSoftmax, etc.) into a PyTorch Sequential container; to adjust the amount of input modules the Sequential node takes in, select the Sequential node and use the <b>+</b> / <b>&minus;</b> buttons that appear below it (see <a href="/flowgraph.html#DynamicPorts">Adding and Removing Ports</a>). Then, the Sequential node takes the Sequential Container and creates a neural network model out of it, with a base class of torch.nn.Module. The output of the Sequential node will thus be the “model” input of the Regression Train node.</p>
+    <p><b>The model.</b> The <b>Sequential</b> node takes layer nodes as inputs (Linear, ReLU, Conv2D, MaxPooling2D, LogSoftmax and others) and makes them one PyTorch model (a <code>torch.nn.Module</code>). To change how many layers it takes, select it and use the <b>+</b> / <b>&minus;</b> buttons under it (see <a href="/flowgraph.html#DynamicPorts">Adding and Removing Ports</a>). Connect its output to the <b>model</b> input of Regression Train.</p>
 
-    <p>Several optimizer functions are included in InfiniWorkflow. Most are intuitive (simply set the Neural Network Model as an input, set the Learning Rate and Weight Decay as needed, then set the output of the Optimizer node as an input to Regression Train), but the Per Parameter Optimizer is easy to misunderstand. The Per Parameter Optimizer node only works in tandem with another Optimizer node (such as Adam Optimizer), so make sure to connect the output of Per Parameter Optimizer as an input to the standard Optimizer node.</p>
+    <p><b>The optimizer.</b> Most optimizer nodes take the model, a learning rate and a weight decay, and their output (a <code>torch.optim</code>) goes to the <b>optimizer</b> input of Regression Train. <b>Per Parameter Optimizer</b> is different: it sets its own weight for chosen parameter groups of the model, and its output goes into a standard optimizer such as <b>Adam Optimizer</b>, not into Regression Train. For several groups, use one Per Parameter Optimizer per group and add inputs to the standard optimizer for them. Groups not named in any Per Parameter Optimizer use the standard optimizer's settings.</p>
 
-    <p>Using the Per Parameter Optimizer, specify the individual penalization weights you wish to set for specific parameter groups from your model; note that, if you wanted, you could set an individual penalization weight for each of your model’s parameter groups, but you would need to have a Per Parameter Optimizer node for each of these weights (additionally, you would need to Add Inputs to your standard Optimizer like an Adam Optimizer, and then feed each of your Per Parameter Optimizer nodes into your standard Optimizer). Any parameter groups that are not explicitly specified in any Per Parameter Optimizer nodes will take on the weights specified by the standard Optimizer node.</p>
+    <p><b>The loss function.</b> Connect one of the loss nodes to the <b>loss function</b> input.</p>
 
-    <p>The output of the standard Optimizers is a torch.optim. Connect this as an input to the Regression Train node.</p>
+    <p><b>The data.</b> Regression needs clean, numeric data. Send it through <b>Train Test Split</b> and connect the training part to <b>training dataset</b>.</p>
 
-    <p> </p>
+    <p><b>Training.</b> Edit Regression Train and press its <b>trigger</b>. <b>Windows &gt; Render Status</b> shows the progress, and its <b>Abort</b> button stops the training. To keep the trained model, turn on <b>save state dict</b> and set the file in <b>save state dict file</b>.</p>
 
-    <p>Several loss functions are included in InfiniWorkflow. Simply connect the one you would like to use as input to Regression Train.</p>
+    <p><b>Testing.</b> Either put a <b>Regression Test</b> node in the same workflow, or load the saved model with <b>Load Torch Model</b> (press its trigger to load the file). With Load Torch Model, training and testing can be in different workflows, but the testing workflow needs the same model: build it again, or make a <a href="#CreateMacro">model macro</a> from the Sequential node in the training workflow and use that.</p>
 
-    <p>In order to perform Regression, you need clean, numerical data. Assuming that your data is viable, set it as the input to the Train Test Split node. This will allow you to split data into Training data and Testing data. Set the Training data as an input to the Regression Train node.</p>
-
-    <p>Edit the Regression Train node and hit the Trigger button to initiate training. You can see the status of the training in real-time with <b>Windows &gt; Render Status</b> on the App Menu. If at any point you want to stop training, simply hit the Abort button within the Render Status Console. If you would like to save the output model once training is complete, click the “save state dict” box to enable saving, and specify where on your local machine you would like the output to be saved to.</p>
-
-    <p>With training complete, you can now begin testing your data, which you can do in 2 main ways. The first way is to have a Regression Test node in the same workflow as your Training, and connect the nodes appropriately. The second way is to use a Load Torch Model node, which you can only do if you saved the training output model to your local machine. Note that if you do want to use the Load Torch Model, you need to hit the Trigger in order to bring the data in from your local machine into Infiniworkflow. Furthermore, if you use this method you can have your training and testing in different workflows entirely. However, you would need to either recreate your model entirely (i.e. the Sequential node and all modules that feed into it in your Training workflow), or alternatively create a Macro on the Sequential node in the Training workflow such that the Macro can then be instantly brought into your Testing workflow (and any other workflow you want).</p>
-
-    <p>Your training and testing is now complete. The same steps can be repeated for performing Classification or Segmentation, with the biggest exception being the way that the datasets for Classification or Segmentation will appear in Infiniworkflow. An example from the CIFAR10 Dataset can be seen below. View and edit the node and set the “train” input to either Train, Test, or Validate (if Validate is an option).</p>
+    <p><b>Classification and segmentation</b> follow the same steps; the main difference is the dataset. Below is the CIFAR10 dataset node: edit it and set <b>train</b> to Train, Test or Validate (where offered).</p>
 
     <img src="https://photrondev.github.io/iw_packages/assets/ui_cifar_dataset_gif.gif" />
 
-    <p>Below is an example of a training workflow for a Convolutional Neural Network that performs Classification on the MNIST Dataset. Note the similarities between this and the Regression example seen above, with the principal exception being the number of layers that are fed into the Sequential node.</p>
+    <p>Below is a training workflow for a convolutional network that classifies the MNIST dataset. It matches the regression example except for the layers that feed the Sequential node.</p>
 
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_cifar_workflow.jpg" width="40%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_cifar_workflow.jpg" />
 
-    <p>If you wish to create a Convolutional Neural Network (like the one depicted above) but do not want to immediately attempt creating the neural net from scratch, you can use the Convolutional Neural Net node instead to rapidly prototype your desired neural net.</p>
+    <p>To try a convolutional network without building it layer by layer, use the <b>Convolutional Neural Net</b> node.</p>
 
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_cnn_node.jpg" width="30%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_cnn_node.jpg" />
 
-    <p>The first three inputs relate to information on the input image data that this CNN will be trained on. The fourth input is how many classes the CNN will be trained to identify. All CNNs are composed of various convolution cycles followed by various fully connected layers. Since this node is meant for rapid prototyping, what is within each of these layers is already set. Each convolution layer is composed of a Convolution 2D, ReLU, and Max Pooling 2D node; each fully connected layer is composed of a Linear and ReLU node, apart from the last fully connected layer, which only has a Linear node. A Flatten node separates the convolution layers from the fully connected layers. Specifications for kernel size can be set in the convolution kernel size and pooling kernel size inputs. The final input is a boolean of whether the CNN ends with a LogSoftmax node at the end. Once again, this node is meant for primitive prototyping, and therefore is not fully robust; each fully connected layer only halves the number of filters until it gets to the desired number of classes the dataset identifies.</p>
+    <p>Its first three inputs describe the input images and the fourth is the number of classes. The layers are fixed: each convolution layer is a Convolution 2D, a ReLU and a Max Pooling 2D; a Flatten follows; each fully connected layer is a Linear and a ReLU, except the last, which is a Linear only. The convolution kernel size and pooling kernel size inputs set the kernels, and the last input adds a LogSoftmax at the end. Each fully connected layer halves the number of features until it reaches the number of classes. The node is for quick trials, not for a final model.</p>
 
     <h4>Datasets In INFINIWORKFLOW</h4>
 
-    <p>A few common datasets are already implemented in Infiniworkflow for classification and segmentation. These include CIFAR10, MNIST, FashionMNIST, and Cityscapes.</p>
+    <p>CIFAR10, MNIST, FashionMNIST and Cityscapes have their own dataset nodes, for classification and segmentation.</p>
 
-    <p>Bringing in custom datasets can be done in one of two ways. The first is via the Generic Dataset node; simply specify the naming convention of your inputs and outputs (X and Y), list all the classes, set the directory of where the dataset is coming from on your local machine, and set a colormap if one exists (for the purpose of segmentation).</p>
+    <p>For your own data, use the <b>Generic Dataset</b> node: give the file name patterns of the inputs and outputs (X and Y), list the classes, set the folder, and set a colour map for segmentation if you have one.</p>
 
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_generic_dataset_node.jpg" width="30%" />
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_generic_dataset_node.jpg" />
 
-    <p>The second (and probably more useful) approach is to create a plugin for your desired dataset. Refer to the <a href="/plugin_sdk.html#CustomizingTools">Customizing Tools</a> section on how to do so.</p>
+    <p>You can also write a plugin for your dataset; see <a href="/plugin_sdk.html#CustomizingTools">Customizing Tools</a>.</p>
 
     <h4>Create AI Inference Tools Using Your ML Models</h4>
 
-    <p>Once a model has been trained, users can then take their model and immediately begin using them within Infiniworkflow as a custom node for AI Inference. These nodes are called Inference Tools. (Alternatively, after a model is trained, the model and its weights can be exported to ONNX, a popular machine learning framework, using the Export to ONNX node.)</p>
+    <p>A trained model can become a node of its own, an <b>Inference Tool</b>, that runs the model on new data. (The <b>Export to ONNX</b> node exports the model and its weights to ONNX instead.)</p>
 
-    <p>To create an Inference Tool, simply right-click and select “Create Inference Tool...” after your model has been trained. NOTE: The “Create Inference Tool” option will only appear under a Training Node (i.e. any node that is capable of training a model) after the model has been trained, not before.</p>
+    <p>After training, right-click the train node and choose <b>Create Inference Tool...</b>. The item appears only on a node that trains a model, and only once it has been trained.</p>
 
-    <p>Fill in the name of your Tool and any notes associated with it, and hit “Ok”. A prompt should inform you that “New tool has been added”, one which you can find in the toolbox alongside your other nodes. This node will now be able to perform AI Inference using the machine learning model you created and trained.</p>
+    <p>Enter a name and any notes and press <b>Ok</b>. IW shows "New tool has been added", and the new tool is in the Toolbox with the other nodes.</p>
 
     <img src="https://photrondev.github.io/iw_packages/assets/ui_create_inference_tool.gif" />
 
 
     <h3 id="YOLOX">YOLOX</h3>
 
-    <p>YOLOX is a version of the computer vision object detection model YOLO (You Only Look Once) that is better for fine-tuning.</p>
-
-    <h4>YOLOX Train</h4>
-
-    <p>Training a pretrained YOLOX model on custom data requires a dataset as well as some hyperparameters. <a target="_blank" href="https://github.com/Megvii-BaseDetection/YOLOX/blob/main/docs/train_custom_data.md">YOLOX Train Custom Data</a></p>
-
-    <p>The image dataset must be in COCO or VOC format and labeled using Labelme or CVAT. The YOLOX Train node takes in the COCO/VOC dataset directory, train annotation/labels JSON, and validation annotation/labels JSON.</p>
-
-    <p>The hyperparameters include image size (416x416 for YOLOX light models, 640x640 for standard YOLOX models), the number of unique classes in the dataset, and the filepath to the checkpoint or pretrained PyTorch (.pth) model.</p>
-
-    <p>The experiment (exp) file contains all the other hyperparameters that can be adjusted, with args exposing a select few for ease of use.</p>
-
-    <p>The name and output directory determine the name of the fine-tuned model (.onnx) and the output directory where the log data is written to, as seen below:</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_yolox_output_files.png" width="40%" />
-
-    <p>The YOLOX Train node outputs a model that is trained on the input dataset, so it can classify things outside of the 80 COCO classes that it is originally trained on, like manholes.</p>
+    <p>YOLOX is a member of the YOLO (You Only Look Once) family of object detectors. IW runs YOLOX models; it has no YOLOX training node. To train your own detector, use <a href="/aistudio.html#FineTuning">AI Studio</a> or the Detection kind in the <a href="#DeepLearningWizard">Deep Learning Wizard</a>. A YOLOX model trained elsewhere (see <a target="_blank" href="https://github.com/Megvii-BaseDetection/YOLOX/blob/main/docs/train_custom_data.md">YOLOX Train Custom Data</a>) runs in IW once exported to ONNX.</p>
 
     <h4>Tensorboard Visualization</h4>
 
-    <p>Tensorboard is a web-based visualization tool for tracking machine learning training and validation errors.</p>
+    <p>TensorBoard shows the training and validation curves of a training run in a web page. The <b>Tensorboard Visualization</b> node takes the <b>output directory</b> of a training run and a <b>port</b>.</p>
 
-    <p>It simply takes in the output directory of an ML training process and a localhost port to be hosted on.</p>
+    <p>With port 6006, press the node's trigger and open <code>localhost:6006</code> in a browser. The graphs update while the model trains:</p>
 
-    <p>If port is 6006, then triggering the node and opening localhost:6006 will show graphs like these updating live as the model trains:</p>
-
-    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start;">
-        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val1.png" style="flex:1 1 300px; max-width:400px;" />
-        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val2.png" style="flex:1 1 300px; max-width:400px;" />
+    <div>
+        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val1.png" />
+        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val2.png" />
     </div>
 
     <h4>YOLOX Inference</h4>
 
-    <p>ONNXRuntime is a high-performance engine tool for ONNX models.</p>
+    <p>IW has two nodes for YOLOX models: <b>YOLOX Inference</b> and <b>Onnx Runtime YOLOX</b> (ONNX Runtime is an inference engine for ONNX models; IW also has other ONNX Runtime nodes, such as Onnx Runtime Classification).</p>
 
-    <p>INFINIWORKFLOW has general ONNX Runtime nodes (for example Onnx Runtime Classification) as well as an <b>Onnx Runtime YOLOX</b> node.</p>
+    <p>Onnx Runtime YOLOX takes the <b>model</b> (.onnx), the <b>classes</b> when they are not the standard COCO classes, and the input <b>size</b> (416x416 for the light YOLOX models, 640x640 for the standard ones).</p>
 
-    <p>The YOLOX Train node outputs an .onnx model, so the Onnx Runtime YOLOX node can run it.</p>
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_yolox_manhole.png" />
 
-    <p>The relevant inputs for running inference on YOLOX are the model input, the list of class labels if they are not the standard COCO classes, and the input size (416x416 for YOLOX light models, 640x640 for standard YOLOX models).</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_yolox_manhole.png" width="40%" />
-
-    <p>The Onnx Runtime YOLOX node outputs a preview of the detected objects as well as an output matrix.</p>
+    <p>It outputs the detections as a matrix (<b>out</b>) and a <b>preview</b> image with the detected objects drawn on it.</p>
 
 
     <script>
