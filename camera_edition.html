@@ -26,9 +26,9 @@
 <body>
 <div class="wrap">
     <h1><i class="bi bi-camera"></i> Camera Edition</h1>
-    <p class="lede">The free edition for Photron high-speed cameras: Photron Camera Control for FASTCAM cameras and INFINICAM Studio for INFINICAM cameras,
-        on one home with the workflow editor and every node.</p>
-    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#fastcam">FASTCAM</a><a href="#infinicam">INFINICAM</a><a href="#details">More</a></nav>
+    <p class="lede">The free edition for cameras: Photron Camera Control for FASTCAM cameras, INFINICAM Studio for INFINICAM cameras and the
+        Streaming Camera Studio for webcams and GenTL machine-vision cameras, on one home with the workflow editor and every node.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#fastcam">FASTCAM</a><a href="#infinicam">INFINICAM</a><a href="#streamcam">Streaming cameras</a><a href="#details">More</a></nav>
 
     <h2 id="for">1. What it is for</h2>
     <p>For FASTCAM and INFINICAM users, labs and universities: find, set up, view, record and download Photron cameras, then use the takes in a workflow
@@ -56,10 +56,11 @@
     <ul>
         <li><b>Photron Camera Control</b>: FASTCAM cameras, one or a grid of many: live view, settings, Rec ready and Trigger, the camera's memory and downloads.</li>
         <li><b>INFINICAM Studio</b>: INFINICAM UC1 (USB) and GB2 (GigE) cameras: a set-up wizard, live view, every setting, presets, recording and playback, up to four cameras.</li>
+        <li><b>Streaming Camera Studio</b>: webcams and GenTL cameras (CoaXPress, GigE Vision, USB3 Vision): live view, settings, recording every frame in 8 or 16 bits, playback, up to four cameras.</li>
         <li><b>Workflow editor</b>: the editor with every node; the <b>Home</b> button in its toolbar comes back here.</li>
     </ul>
     <p>Each studio's <b>Home</b> button comes back to this page. The top row has <b>Settings</b> (Editions and licence, Check for updates, Packages, Remote browser, User guide),
-        <b>User guide</b> (this page), <b>Tutorial</b>, the language (<b>EN | 日本語</b>) and <b>Exit</b>. Without a camera, both studios show a <b>Demo camera</b>.
+        <b>User guide</b> (this page), <b>Tutorial</b>, the language (<b>EN | 日本語</b>) and <b>Exit</b>. Without a camera, every studio shows a <b>Demo camera</b>.
         Left out: the AI, Performance, Studios and Analytics menus, and Motion Studio.</p>
 
     <h2 id="fastcam">5. FASTCAM: Photron Camera Control</h2>
@@ -94,10 +95,23 @@
         <li>Problems: <a href="infinicam.html#Troubleshooting">Troubleshooting</a>.</li>
     </ol>
 
-    <h2 id="details">7. More</h2>
+    <h2 id="streamcam">7. Webcams and GenTL cameras: Streaming Camera Studio</h2>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_04_camera_home.jpg" alt="The Camera Edition home: Photron Camera Control, INFINICAM Studio, Streaming Camera Studio and the Workflow editor." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Camera Edition home: Photron Camera Control, INFINICAM Studio, Streaming Camera Studio and the Workflow editor.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_01_cameras.jpg" alt="Streaming Camera Studio with three cameras at once: the Demo camera, a GenTL camera and a webcam, with the settings and takes on the right." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Streaming Camera Studio with three cameras at once: the Demo camera, a GenTL camera and a webcam, with the settings and takes on the right.</figcaption></figure>
+    <p>Every step is in the <a href="streamcam_guide.html">Streaming Camera Studio guide</a>. In short:</p>
+    <ol>
+        <li>Pick a camera in the <b>Cameras</b> list (<a href="streamcam_guide.html#cameras">webcams, GenTL cameras</a>); no camera: <a href="streamcam_guide.html#demo">the Demo camera</a>.</li>
+        <li><a href="streamcam_guide.html#setup">Set it up</a>: resolution, frame rate, format, exposure, gain (GenTL: region, pixel format, trigger).</li>
+        <li><a href="streamcam_guide.html#record">Record</a> in 8 bits (MJPG .avi) or 16 bits lossless (.iwraw), then <a href="streamcam_guide.html#takes">play the takes</a>.</li>
+        <li>Up to 4 cameras at once: <b>+ Add camera</b> (<a href="streamcam_guide.html#multi">Several cameras</a>).</li>
+        <li><b>Open as workflow</b> to use the cameras in the editor.</li>
+    </ol>
+
+    <h2 id="details">8. More</h2>
     <ul>
         <li><a href="fastcam_guide.html">Photron Camera Control guide</a> and <a href="manual.html#FASTCAM_Studio">Photron Camera Control (FASTCAM)</a> in the manual.</li>
         <li><a href="infinicam.html">INFINICAM guide</a>, <a href="manual.html#INFINICAM_Setup">INFINICAM Quick Start Guide</a> and <a href="manual.html#INFINICAM_Studio">INFINICAM Studio</a> in the manual.</li>
+        <li><a href="streamcam_guide.html">Streaming Camera Studio guide</a> and <a href="manual.html#Streaming_Camera_Studio">Streaming Camera Studio</a> in the manual.</li>
         <li><a href="manual.html#Editions">All editions</a> in the manual.</li>
     </ul>
 

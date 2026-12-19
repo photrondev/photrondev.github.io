@@ -1350,6 +1350,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="/fastcam_guide.html">FASTCAM ガイド</a></li>
+                            <li><a href="#Streaming_Camera_Studio">ストリーミングカメラスタジオ（ウェブカメラ、GenTL）</a></li>
+                            <li><a href="/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -2189,6 +2191,15 @@
     <h3>実機のカメラでは未検証の項目</h3>
     <p>上記の機能はすべて、デモカメラで構築およびテストしています（Photron 自身の仮想カメラは SDK でサポートされていません）。今後ハードウェアで確認が必要な項目：10GbE の転送速度とメモリの読み出し速度、マルチカメラの同期と IRIG ロック、FAST Drive と SD カード、レンズと I/O ポート、<i>他のプログラムで使用中</i>の検出。</p>
 
+    <h2 id="Streaming_Camera_Studio">ストリーミングカメラスタジオ（Streaming Camera Studio：ウェブカメラ、GenTL カメラ）</h2>
+
+    <p><b>ストリーミングカメラスタジオ</b>は、ウェブカメラと GenTL マシンビジョンカメラ（CoaXPress、GigE Vision、USB3 Vision。カメラまたはフレームグラバーのドライバーに付属する GenTL プロデューサーを使います）をライブで表示し、設定し、送られてくる全フレームを撮影します。ライセンスは不要です。無料の <a href="camera_edition.html">Camera エディション</a>のホームの 3 番目のタイルにあり、<b>スタジオ &gt; 追加スタジオ</b>（カメラ）からも開けます。<code>app.py -streamcam</code> で直接開くこともできます。カメラは通常の <b>cv.webcam</b> ノードと <b>cv.gentl_camera</b> ノードであり、カメラの処理はすべて IW ランタイムエンジンで実行されます。手順ごとのヘルプは<a href="streamcam_guide.html" target="_blank" rel="noopener"><i class="bi bi-webcam"></i> ストリーミングカメラスタジオ ガイド</a>（英語、スタジオのガイドボタン）にあります。</p>
+    <ul>
+        <li><b>カメラ：</b>Windows が認識するすべてのウェブカメラと、すべての GenTL カメラ（プロデューサーは <code>assets/gentl</code> または <code>GENICAM_GENTL64_PATH</code>）。カメラが接続されていないときは<b>デモカメラ</b>（インストールに含まれるクリップをカメラのように再生）を使います。<b>+ カメラを追加</b>で最大 4 台を同時に開け、それぞれが専用のライブタイルに表示されます。</li>
+        <li><b>設定</b>はカメラが報告する値と照合され、カメラが受け付けた値が表示されます。ウェブカメラ：解像度、フレームレート、フォーマット、露光、ゲイン、フォーカス、ホワイトバランス（自動あり）。GenTL：幅、高さ、オフセット、ピクセルフォーマット、フレームレート、露光、ゲイン、トリガー。</li>
+        <li><b>撮影</b>：全フレームを 8 ビットの MJPG 動画、または 16 ビット ロスレスの <code>.iwraw</code> テイク（10/12/16 ビットの値とベイヤー配列をそのまま保存）として記録します。各フレームのカメラ側フレーム番号と時刻も記録するので、欠落したフレームが数えられます。複数のカメラを選択すると一緒に撮影します（グループ。ハードウェア同期ではありません）。テイクは IW のプレーヤーやライブカメラの横のタイルで再生でき、MP4 へのエクスポートやワークフローで開くこともできます。</li>
+    </ul>
+
     <h2 id="HighSpeedCameras">Photron ハイスピードカメラ</h2>
 
     <p>INFINICAM UC1（USB）と INFINICAM GB2（GigE）は、USB 3.1（UC1）またはギガビットイーサネット（GB2）経由で、120 万画素の画像データを 1,000fps で PC のメモリに取り込んで転送できるハイスピードストリーミングカメラです。INFINIWORKFLOW は、数多くの機能に加えて、INFINICAM を使用してその映像を保存するためのプラットフォームとして設計されています。INFINICAM 関連のノードとほかの多くのノードとの間にはいくつかの違いがあるため、INFINICAM を使用する場合は、このセクションを読むのが、INFINIWORKFLOW でカメラを使ってできることを理解する一番の近道です。</p>
@@ -2817,7 +2828,7 @@ set_output("out 3", {"fps": 20000})</pre>
 
 
     <h2 id="StudiosSection">スタジオ</h2>
-    <p>スタジオは、1つの種類の作業のためのガイド付き画面で、IW のワークフローの上に構築されています。エディションのホームまたはアプリメニューから開きます：<b>スタジオ</b>メニューには Motion Studio、Sim Studio、INFINICAM Studio、Photron カメラコントロール、Broadcast Studio があり、最後の項目の<b>追加スタジオ…</b>では、すべてのスタジオのタイル（3D CAD、Thermal、SPC &amp; Quality、プラントツイン、Splat、Volumetric、Sports Coach Pro、トモグラフィーなど）を検索できるダイアログが開きます。AI 関連のスタジオ（AI Detection Studio、ビデオセグメンテーションスタジオ、Anomaly Studio、Object Tracking Studio）は <b>Artificial Intelligence</b>（AI）メニューにあります。以下の各スタジオには専用の詳しいガイドがあります。このセクションでは概要と、その背後にあるノードを説明します。</p>
+    <p>スタジオは、1つの種類の作業のためのガイド付き画面で、IW のワークフローの上に構築されています。エディションのホームまたはアプリメニューから開きます：<b>スタジオ</b>メニューには Motion Studio、Sim Studio、INFINICAM Studio、Photron カメラコントロール、Broadcast Studio があり、最後の項目の<b>追加スタジオ…</b>では、すべてのスタジオのタイル（ウェブカメラと GenTL カメラ用の<a href="#Streaming_Camera_Studio">ストリーミングカメラスタジオ</a>、3D CAD、Thermal、SPC &amp; Quality、プラントツイン、Splat、Volumetric、Sports Coach Pro、トモグラフィーなど）を検索できるダイアログが開きます。AI 関連のスタジオ（AI Detection Studio、ビデオセグメンテーションスタジオ、Anomaly Studio、Object Tracking Studio）は <b>Artificial Intelligence</b>（AI）メニューにあります。以下の各スタジオには専用の詳しいガイドがあります。このセクションでは概要と、その背後にあるノードを説明します。</p>
 
     <h3 id="SplatStudio">デジタルツインスタジオ（Splat Studio）</h3>
     <p>周囲を歩いて撮影した動画を、デジタルツイン用の 3D スプラットシーンに変換します。<b>動画付きの詳細ガイド：</b><a href="/splatstudio.html">Splat Studio ガイド</a>。</p>
@@ -3701,7 +3712,7 @@ nssm start InfiniWorkflowWatchdog</pre>
             <td>ワークフローエディター、すべてのノード、すべてのスタジオ。</td><td><code>INFINIWORKFLOW.bat</code></td>
             <td><a href="https://youtu.be/i9Ww1nbEvBM" target="_blank" rel="noopener">INFINIWORKFLOW 2027</a></td></tr>
         <tr><td><b>Camera エディション</b></td><td>FASTCAM と INFINICAM のユーザー、研究室、大学（無料、ライセンス不要）</td>
-            <td><a href="#FASTCAM_Studio">Photron カメラコントロール</a>（FASTCAM カメラの検出、設定、撮影、ダウンロード。1 台でも、多数をグリッド表示でも可）、<a href="#INFINICAM_Studio">INFINICAM Studio</a>（USB 接続の UC1 と GigE 接続の GB2 のガイド付きセットアップ、ライブビュー、設定、撮影と再生）、すべてのノードを使えるワークフローエディターを備えたホーム。AI、パフォーマンス、スタジオ、アナリティクスの各メニューと Motion Studio はありません。</td>
+            <td><a href="#FASTCAM_Studio">Photron カメラコントロール</a>（FASTCAM カメラの検出、設定、撮影、ダウンロード。1 台でも、多数をグリッド表示でも可）、<a href="#INFINICAM_Studio">INFINICAM Studio</a>（USB 接続の UC1 と GigE 接続の GB2 のガイド付きセットアップ、ライブビュー、設定、撮影と再生）、<a href="#Streaming_Camera_Studio">ストリーミングカメラスタジオ</a>（ウェブカメラと GenTL カメラ：ライブビュー、設定、8 / 16 ビット撮影）、すべてのノードを使えるワークフローエディターを備えたホーム。AI、パフォーマンス、スタジオ、アナリティクスの各メニューと Motion Studio はありません。</td>
             <td><code>INFINIWORKFLOW_CAMERA_EDITION.bat</code></td><td><a href="https://youtu.be/Fx9ofsmiVOc" target="_blank" rel="noopener">INFINICAM Studio</a>、<a href="https://youtu.be/WsWuoOd-kd4" target="_blank" rel="noopener">Photron カメラコントロール</a></td></tr>
         <tr><td><b>Simulation エディション</b></td><td>試験・シミュレーションのエンジニア</td>
             <td>Sim Studio と Motion Studio を備えたホーム画面。Sim Studio はシミュレーションしたテイクを Motion Studio に渡します。エディターは表示されません。</td>
