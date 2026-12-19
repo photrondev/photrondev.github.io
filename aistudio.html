@@ -1,857 +1,544 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>AI Studios — User Guide</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Studio - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
 <style>
-        :root {
-            --bg: #0e1116;
-            --card: #161a20;
-            --text: #e6e9ec;
-            --muted: #98a3ad;
-            --line: #2a2f37;
-            --accent: #4fa3e3;
-            --accent2: rgba(79,163,227,0.14);
-            --good: #3ecf8e;
-            --warn: #e0a53e;
-            --shadow: 0 2px 14px rgba(0, 0, 0, .4);
-        }
-
-        * { box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 180px;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        }
-
-        a { color: var(--accent); }
-
-        header {
-            background: #17212b;
-            color: #fff;
-            padding: 52px max(24px, calc((100% - 1200px) / 2));
-        }
-
-        header h1 {
-            font-size: 38px;
-            margin: 0 0 8px;
-            letter-spacing: -.4px;
-        }
-
-        header p {
-            max-width: 900px;
-            color: #d4dde5;
-            margin: 6px 0;
-        }
-
-        .wrap {
-            max-width: 1200px;
-            margin: auto;
-            padding: 30px 24px 80px;
-        }
-
-        nav {
-            position: sticky;
-            top: 12px;
-            z-index: 10;
-            background: rgba(22,26,32,.95);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 18px 22px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
-        }
-
-        nav strong {
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        nav a {
-            color: var(--accent);
-            text-decoration: none;
-            margin-right: 18px;
-            display: inline-block;
-        }
-
-        nav a:hover { text-decoration: underline; }
-
-        section,
-        .tool-section {
-            scroll-margin-top: 180px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 30px;
-            margin: 0 0 28px;
-            box-shadow: var(--shadow);
-        }
-
-        section h2 {
-            font-size: 28px;
-            margin: 0 0 14px;
-            color: var(--text);
-            line-height: 1.25;
-        }
-
-        section h3 {
-            font-size: 21px;
-            margin-top: 28px;
-            margin-bottom: 10px;
-            color: #c9d3db;
-            line-height: 1.35;
-        }
-
-        section h4 {
-            font-size: 18px;
-            margin-top: 22px;
-            margin-bottom: 6px;
-        }
-
-        p { margin: 10px 0 16px; }
-
-        ul, ol { padding-left: 25px; }
-
-        li { margin: 7px 0; }
-
-        .viewer-help-list { margin-top: 8px; }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 18px 0 22px;
-            background: transparent;
-            font-size: .95em;
-        }
-
-        th, td {
-            border: 1px solid var(--line);
-            padding: 11px 13px;
-            vertical-align: top;
-            text-align: left;
-        }
-
-        th {
-            background: rgba(255,255,255,0.06);
-            color: var(--text);
-            font-weight: 650;
-        }
-
-        tbody tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
-
-        code, kbd {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: .9em;
-        }
-
-        code {
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 5px;
-            padding: 2px 5px;
-        }
-
-        kbd {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.25);
-            border-bottom-width: 2px;
-            border-radius: 4px;
-            padding: 1px 6px;
-            color: var(--text);
-        }
-
-        .callout,
-        .labels-summary-box,
-        .background-tracking-box,
-        .preprocessing-variations-box,
-        .batch-processing-box,
-        .settings-setup-dialog-box,
-        .offline-training-section,
-        .usage-tips {
-            padding: 16px 18px;
-            border-radius: 8px;
-            background: var(--accent2);
-            border-left: 4px solid var(--accent);
-            margin: 18px 0;
-            color: var(--text);
-        }
-
-        .callout.tip,
-        .usage-tips {
-            background: rgba(62,207,142,0.12);
-            border-left-color: var(--good);
-        }
-
-        .callout.warning {
-            background: rgba(224,165,62,0.12);
-            border-left-color: var(--warn);
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin: 18px 0;
-        }
-
-        .feature {
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            padding: 17px;
-            background: rgba(255,255,255,0.03);
-        }
-
-        .feature h4 { margin-top: 0; }
-
-        .small {
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .screenshot {
-            border: 2px dashed #3a4048;
-            padding: 24px;
-            text-align: center;
-            color: #8a94a0;
-            border-radius: 8px;
-            background: #12161c;
-        }
-
-        .tool-section > h2::after {
-            content: "";
-            display: block;
-            width: 48px;
-            height: 3px;
-            background: var(--accent);
-            border-radius: 3px;
-            margin-top: 10px;
-        }
-
-        .ai-label-icon, .ai-nav-icon {
-            color: var(--accent);
-            margin-right: 4px;
-        }
-
-        @media (max-width: 700px) {
-            header h1 { font-size: 30px; }
-            section { padding: 20px; }
-            .wrap { padding: 20px 12px 60px; }
-            nav { position: static; }
-            table { font-size: .9em; }
-            th, td { padding: 9px; }
-        }
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1f2a3a; --line2: #2a3342; --txt: #e6e9ef; --muted: #8b95a5; --dim: #64748b; --acc: #3987e5; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: #93c5fd; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 44px 0 8px; color: #6da7ec; border-top: 1px solid var(--line); padding-top: 22px; }
+    h3 { font-size: 17px; margin: 24px 0 6px; } h4 { font-size: 15px; margin: 18px 0 4px; color: #cbd5e1; }
+    [id] { scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 80ch; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    nav a.uc { border-color: #166534; color: #86efac; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    kbd { background: #1a2230; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    ol li, ul li { margin: 4px 0; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid #1e40af; border-radius: 10px; padding: 10px 14px; color: #bfdbfe; margin: 12px 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0 14px; }
+    table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t tr[id]:target td { background: #10233d; }
+    .scroll { overflow-x: auto; }
+    figure { margin: 14px 0 22px; }
+    figure img { max-width: 100%; border: 1px solid #2a2f3a; border-radius: 8px; display: block; }
+    figcaption { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; }
+    .flow span { background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+    .flow i.bi-arrow-right { color: var(--dim); }
+    .uc-box { background: #0d1410; border: 1px solid #14532d; border-radius: 12px; padding: 4px 16px 8px; margin: 14px 0; }
+    .vid { margin: 12px 0 20px; }
+    .vid iframe { max-width: 100%; border: 1px solid #2a2f3a; border-radius: 8px; }
 </style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body>
-
     <!-- TRANSLATION  -->
+<div class="wrap">
 
-    <header><h1>AI Studios</h1><p>User guide for the AI Labeling, Video Segmentation, Video Splitting, and Fine Tuning Studios in INFINIWORKFLOW.</p></header><div class="wrap">
-        <nav><strong>Contents</strong><a href="#AiLabeler">AI Labeling Studio</a><a href="#VideoStudio">Video Segmentation Studio</a><a href="#RegionMask">Region Mask</a><a href="#SplittingStudio">Video Splitting Studio</a><a href="#FineTuning">Fine Tuning Studio</a></nav><section id="overview">
-            <h2>1. AI Studios Overview</h2><p>
-                INFINIWORKFLOW provides four tightly integrated studios for dataset creation and machine learning preparation: the <strong>AI Labeling Studio</strong> and <strong>Video Segmentation Studio</strong> for building datasets, the <strong>Video Splitting Studio</strong> for breaking up long or high-speed sequences, and the <strong>Fine Tuning Studio</strong> for training models on the result.
-            </p><div class="callout tip"><b>What are the AI Studios?</b><br />Use the studios as a connected workflow: label and prepare data, split long sequences when needed, and fine-tune models from the resulting dataset.</div>
-            <div class="callout"><b>Missing packages:</b> If the AI Studio packages are not installed, opening the studio installs them straight away and a slim bar shows the progress; the studio stays usable. An install that needs a restart (PyTorch / CUDA) or would change installed packages asks first. <strong>Restart now</strong> closes INFINIWORKFLOW, installs the packages and starts it again; <strong>Later</strong> finishes the install at the next start.</div>
-            <p class="small">MCP clients can run the same chain in one call (<code>run_ai_studio_pipeline</code>: split, extract, SAM2 tracking, variations, training) or train an already labeled folder (<code>run_ai_studio_finetune</code>). See <a href="mcp.html">MCP</a>.</p>
-        </section><section class="tool-section" id="AiLabeler">
-            <h2>2. AI Labeling Studio</h2>
+    <h1><i class="bi bi-bookmark"></i> AI Studio</h1>
+    <p class="lede">Teach IW to find your own objects. Label images or video frames, let SAM and SAM 2 do most of the drawing, train a detector or a segmentation model on this PC, and run it in a workflow. This guide is the complete how-to reference. For a short overview of the edition that packages these studios, see the <a href="ai_studio_edition.html">AI Studio Edition</a> page.</p>
+    <nav><a href="#overview">Overview</a><a href="#start">Opening</a><a class="uc" href="#uc-segment">Use case: segment a video</a><a class="uc" href="#uc-detect">Use case: detector</a><a class="uc" href="#uc-split">Use case: long clip</a><a class="uc" href="#uc-variations">Use case: more data</a><a class="uc" href="#uc-deploy">Use case: run the model</a><a href="#AiLabeler">AI Labeling Studio</a><a href="#Tracking">Tracking</a><a href="#VideoStudio">Video Segmentation Studio</a><a href="#RegionMask">Region Mask</a><a href="#SplittingStudio">Video Splitting Studio</a><a href="#Variations">Variations</a><a href="#BatchPreprocess">Batch Preprocess</a><a href="#FineTuning">Fine Tuning</a><a href="#AiPrompt">AI from a prompt</a><a href="#Reference">Reference</a><a href="#Troubleshooting">Troubleshooting</a><a href="#Videos">Videos</a><a href="#Related">Related pages</a></nav>
 
-            <p>
-                The AI Labeling Studio is a specialized annotation environment for compiling high-quality ML dataset corpora. It combines an interactive vector/raster edit canvas, sequential frame propagation, and automated checkpoint management for pixel-accurate labeling.
-            </p>
-            <h3><i class="bi bi-bookmark"></i> Task Types Supported</h3>
-            <ul class="viewer-help-list">
-                <li>
-                    <strong>Detection:</strong> Draw rectangular bounding boxes around targets of interest to train regression-based localization models (e.g., YOLOv8).
-                </li>
-                <li>
-                    <strong>Instance Segmentation:</strong> Manage individual multi-class object instances with automated outline tracking and custom labeling.
-                </li>
-                <li>
-                    <strong>Image Segmentation:</strong> Pixel-level annotations (semantic/binary masks) for isolating fluid boundaries, fractures, or complex shapes.
-                </li>
-            </ul>
-            <h3><i class="bi bi-pencil-square"></i> Labeling, Tracking, &amp; Navigation</h3>
-            <p>Annotate frames by clicking the <strong>Edit</strong> <i class="bi bi-pencil"></i> button on an extracted frame directory. Once in the viewer, select your active class, use a path tool (such as <strong>Add Rectangle</strong> or polygon points), and click and drag to define your shape. Switch classes as needed, and save your progress.</p>
-            <table class="table table-bordered table-sm">
-                <colgroup>
-                    <col />
-                    <col />
-                    <col />
-                    <col />
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th>Icon</th>
-                        <th>Action</th>
-                        <th>Type</th>
-                        <th>Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <a class="bi bi-floppy-fill ai-label-icon" id="path-save"></a>
-                        </td>
-                        <td><strong>Save Labels</strong></td>
-                        <td>All</td>
-                        <td>Saves the current frame's annotation state to local storage and the active SQLite cache (Hotkey: <kbd>s</kbd>).</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <a class="bi bi-caret-left-fill ai-label-icon" id="path-previous"></a>
-                            <a class="bi bi-caret-right-fill ai-label-icon" id="path-next"></a>
-                        </td>
-                        <td><strong>Timeline Navigation</strong></td>
-                        <td>All</td>
-                        <td>Cycles forward or backward through the extracted image frames (Hotkeys: <kbd>a</kbd> for previous, <kbd>d</kbd> for next).</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <a class="bi bi-calculator ai-label-icon" id="path-calc"></a>
-                        </td>
-                        <td><strong>Calculator Jumper</strong></td>
-                        <td>All</td>
-                        <td>Opens a numeric keypad overlay - enter a specific 6-digit frame index (e.g. <code>000045</code>) to jump straight to that position on the timeline, without repeatedly clicking next/previous.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <a class="bi bi-chat-dots-fill ai-nav-icon" id="path-sam-prompt"></a>
-                        </td>
-                        <td><strong>AI Smart Segment</strong></td>
-                        <td>Detection / Segment</td>
-                        <td>Uses Segment Anything Model (SAM) prompt grids to automatically generate multi-object boundaries from single point clicks.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-arrow-right"></i></td>
-                        <td><strong>Sequential Propagation</strong></td>
-                        <td>Image Segment</td>
-                        <td>Uses Segment Anything 2 (SAM2) tracking to propagate segmentations forward and backward, automatically labeling the keyframes between manual annotations.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-eye"></i></td>
-                        <td><strong>Spot Check Preview</strong></td>
-                        <td>Image Segment</td>
-                        <td>A fast playback slider for reviewing segment blending and overlay consistency across frames.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-pencil"></i></td>
-                        <td><strong>Vectorization</strong></td>
-                        <td>Image Segment</td>
-                        <td>Deletes an automated outline segment to trigger vectorization, converting the rasterized mask into editable Bezier anchor nodes.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-exclamation-triangle"></i></td>
-                        <td><strong>Manual Overrides</strong></td>
-                        <td>Image Segment</td>
-                        <td>Modifying a frame already marked "AUTO" elevates it to "MANUAL", invalidating adjacent automatically tracked regions to avoid spatial drift.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-trash"></i></td>
-                        <td><strong>Checkpoint Rollbacks</strong></td>
-                        <td>All</td>
-                        <td>Cleans, prunes, or deletes prior automated frame segments and manual tags, or restores a previous workspace checkpoint.</td>
-                    </tr>
-                </tbody>
-            </table>
-            <!-- NEW: LIVE LABELS SUMMARY & REPORT -->
-            <div class="labels-summary-box">
-                <h4><i class="bi bi-file-earmark-bar-graph"></i> Live Labels Summary &amp; Report Verification</h4>
-                <p>
-                    To keep your dataset's annotation status fully visible, the AI Labeling Studio adds a live, auto-updating <strong>Summary &amp; Report column</strong> to the results list (right panel):
-                </p>
-                <ul>
-                    <li>
-                        <strong>Interactive Class Summary:</strong> Each frame row shows a live summary of the labels/classes drawn on that frame (e.g., <code>Apple, Banana</code>), so you don't need to open a frame to see what's already annotated.
-                    </li>
-                    <li>
-                        <strong>Auto-Segmentation Badge:</strong> Frames tracked automatically via SAM2 propagation display a distinct <code>AUTO</code> badge, marking them as machine-generated candidates pending review.
-                    </li>
-                    <li>
-                        <strong>Error Reporting &amp; Validation:</strong> If a frame's labels point to classes that no longer exist or are out of bounds, the summary column shows a prominent <span><i class="bi bi-exclamation-triangle-fill"></i> INVALID</span> warning badge, so faulty data can't slip into training.
-                    </li>
-                </ul>
-                <p class="small" style="font-style:italic;">Example: the Summary &amp; Report column - a normal frame, an automatically tracked one, and one flagged invalid</p>
-                <div style="pointer-events:none; user-select:none; background:#15151b; border:1px solid #2b2b35; border-radius:8px; overflow:hidden; max-width:520px; font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:0.85rem;">
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:9px 16px; border-bottom:1px solid #232329;">
-                        <span style="color:#e6e9ec;">frame_00183.jpg</span>
-                        <span style="color:#98a3ad;">Apple, Banana</span>
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:9px 16px; border-bottom:1px solid #232329;">
-                        <span style="color:#e6e9ec;">frame_00184.jpg</span>
-                        <span style="display:flex; align-items:center; gap:8px;"><span style="color:#98a3ad;">Apple, Banana</span><span style="background:rgba(79,163,227,0.18); color:#7fb8e8; font-size:0.7rem; font-weight:700; padding:2px 7px; border-radius:10px;">AUTO</span></span>
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:9px 16px;">
-                        <span style="color:#e6e9ec;">frame_00185.jpg</span>
-                        <span style="display:flex; align-items:center; gap:6px; color:#ff6b6b; font-size:0.78rem; font-weight:700;"><i class="bi bi-exclamation-triangle-fill"></i>INVALID</span>
-                    </div>
-                </div>
-            </div>
-            <h3><i class="bi bi-gear-wide-connected"></i> Dataset Fine-Tuning &amp; Weights Compilation</h3>
-            <p>After compiling labeled sequences, use the <strong>Fine Tuning</strong> controls to compile native models (e.g. YOLO, UNet) based on your custom annotations.</p>
-            <ul class="viewer-help-list">
-                <li><strong>Model &amp; Training Specs:</strong> Define neural architecture backbone size, evaluation/training split ratios, learning rate, and epochs count.</li>
-                <li><strong>Multi-Video Compilation:</strong> Click the Fine-Tune button to invoke a project-wide <strong>Fine-Tune Videos selection dialog</strong>. This tool shows all videos inside your folder, with thumbnails and their variations, and remembers your checked videos in cookies.</li>
-                <li><strong>Real-time Status Log:</strong> Stream console progress, epoch completion, active validation splits loss curves, and background training loops directly inside the interface.</li>
-                <li><strong>Inference Node Generation:</strong> Training adds an inference tool named after the export name to the node catalog, pre-configured with your trained model, ready to drop into a workflow.</li>
-            </ul>
-        </section><section class="tool-section" id="VideoStudio">
-            <h2>3. Video Segmentation Studio</h2>
+    <h2 id="overview">1. Overview</h2>
+    <p>AI Studio is a set of studios that take you from raw pictures to a trained model:</p>
+    <table class="t">
+        <tr><th>Part</th><th>What it is for</th></tr>
+        <tr><td><a href="#AiLabeler"><b>AI Labeling Studio</b></a></td><td>Draw labels on images or frames: boxes for detection, outlines for segmentation. AI helpers draw them for you from a word or a click. It also holds the <b>Fine Tuning</b> panel.</td></tr>
+        <tr><td><a href="#VideoStudio"><b>Video Segmentation Studio</b></a></td><td>Your project's movies as tiles. Turn a movie into frames, open the frames for labeling, track labels through the movie with SAM 2, make extra training data and train a segmentation model on several movies at once.</td></tr>
+        <tr><td><a href="#SplittingStudio"><b>Video Splitting Studio</b></a></td><td>Opens by itself for a movie longer than 1024 frames. Keep only the part you need and cut it into short movies.</td></tr>
+        <tr><td><a href="#Variations"><b>Variations</b></a> and <a href="#BatchPreprocess"><b>Batch Preprocess</b></a></td><td>Make more training data from the frames you labeled: copies with other brightness, blur, contrast and so on, labels included.</td></tr>
+        <tr><td><a href="#FineTuning"><b>Fine Tuning</b></a></td><td>Train YOLO (detection or instance segmentation) or U-Net (segmentation) on your labels, in IW or as a separate job, and get a ready-to-use inference node.</td></tr>
+    </table>
+    <p>The way through, from data to a model in a workflow:</p>
+    <div class="flow"><span><i class="bi bi-film"></i> Images or a movie</span><i class="bi bi-arrow-right"></i><span>Split (long movies)</span><i class="bi bi-arrow-right"></i><span>Frames</span><i class="bi bi-arrow-right"></i><span>Labels (draw, AI Smart Find, AI Point Segment)</span><i class="bi bi-arrow-right"></i><span>Track with SAM 2</span><i class="bi bi-arrow-right"></i><span>Variations</span><i class="bi bi-arrow-right"></i><span>Fine Tuning</span><i class="bi bi-arrow-right"></i><span>Inference node in a workflow</span></div>
+    <p>Which studio to start from:</p>
+    <ul>
+        <li>You have <b>movies</b> and want a <b>pixel mask</b> of objects or regions (parts, a liquid, a crack): Video Segmentation Studio. See <a href="#uc-segment">Use case: segment objects in a video</a>, the main walkthrough of this guide.</li>
+        <li>You have <b>photos or a folder of images</b> and want <b>boxes</b> around objects: AI Labeling Studio, <b>Detection (YOLO)</b>. See <a href="#uc-detect">Use case: train a detector</a>.</li>
+        <li>You want the <b>outline</b> of each object in photos (instance segmentation): AI Labeling Studio, <b>Instance Segmentation (YOLO)</b>; the steps are those of the detector with outline tools.</li>
+    </ul>
+    <p>Close relatives, each with its own guide: <a href="cadstudio.html">3D CAD Studio</a> makes training images from a CAD model, <a href="anomalystudio.html">Anomaly Studio</a> trains on good parts only (no labels), and <a href="trackingstudio.html">Tracking Studio</a> tracks and counts objects with identities.</p>
 
-            <p>
-                The Video Segmentation Studio is the central control room for managing raw media sources, converting video into discrete frames, and preparing frame sequences. Extraction and preprocessing run asynchronously in the background, so large jobs don't block the interface.
-            </p>
-            <h3><i class="bi bi-layout-text-window-reverse"></i> Workspace Organization</h3>
-            <p>Your video corpus is managed inside an interactive spreadsheet overview, providing clear indicators for thumbnail preview, sequence filename, and lifecycle actions:</p>
-            <ul class="viewer-help-list">
-                <li><strong>Thumbnail Zoom:</strong> Hover the mouse cursor over any video thumbnail in the left column to reveal a floating, full-size preview of the video frame.</li>
-                <li><strong>Filename Paths:</strong> Displays file sequences or active folders within the current project repository.</li>
-                <li><strong>Lifecycle Action Dashboard:</strong> A set of quick-action control buttons corresponding to the video's current state.</li>
-            </ul>
-            <p class="small" style="font-style:italic;">Example: the video corpus table - a raw file awaiting processing, a processed sequence, and one of its preprocessed variations, each with its own set of actions</p>
-            <div style="pointer-events:none; user-select:none; background:#15151b; border:1px solid #2b2b35; border-radius:8px; overflow:hidden; max-width:100%; font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:0.85rem;">
-                <div style="display:grid; grid-template-columns:90px 1fr auto; gap:0; background:#1c1c24; border-bottom:1px solid #2b2b35; padding:10px 16px; font-weight:600; color:#98a3ad; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.03em;">
-                    <span>Thumbnail</span><span>Sequence</span><span>Actions</span>
-                </div>
-                <div style="display:grid; grid-template-columns:90px 1fr auto; align-items:center; gap:0; padding:10px 16px; border-bottom:1px solid #232329;">
-                    <div style="width:64px; height:36px; background:#0e1116; border-radius:4px; border:1px solid #2b2b35;"></div>
-                    <div><div style="color:#e6e9ec; font-weight:600;">warehouse_cam_04.mp4</div><div style="color:#718096; font-size:0.78rem;">Raw file - not yet processed</div></div>
-                    <div style="display:flex; gap:10px; color:#98a3ad; font-size:1rem;"><i class="bi bi-play-circle" style="color:#4fa3e3;" title="Process Video"></i><i class="bi bi-type-italic" title="Rename"></i><i class="bi bi-trash" title="Delete"></i></div>
-                </div>
-                <div style="display:grid; grid-template-columns:90px 1fr auto; align-items:center; gap:0; padding:10px 16px; border-bottom:1px solid #232329;">
-                    <div style="width:64px; height:36px; background:#0e1116; border-radius:4px; border:1px solid #2b2b35;"></div>
-                    <div><div style="color:#e6e9ec; font-weight:600;">conveyor_belt_02</div><div style="color:#3ecf8e; font-size:0.78rem;">Processed - 1,840 frames</div></div>
-                    <div style="display:flex; gap:10px; color:#98a3ad; font-size:1rem;"><i class="bi bi-folder-symlink" style="color:#4fa3e3;" title="Open Workspace"></i><i class="bi bi-arrow-clockwise" title="Re-Extract / Refresh"></i><i class="bi bi-layers" title="Create Variation"></i><i class="bi bi-infinity" title="Apply Preprocessing Workflow"></i><i class="bi bi-trash" title="Delete"></i></div>
-                </div>
-                <div style="display:grid; grid-template-columns:90px 1fr auto; align-items:center; gap:0; padding:10px 16px;">
-                    <div style="width:64px; height:36px; background:#0e1116; border-radius:4px; border:1px solid #4fa3e3;"></div>
-                    <div><div style="color:#e6e9ec; font-weight:600;">conveyor_belt_02 - Copy (blur variation)</div><div style="color:#718096; font-size:0.78rem;">Preprocessed variation - 1,840 frames</div></div>
-                    <div style="display:flex; gap:10px; color:#98a3ad; font-size:1rem;"><i class="bi bi-folder-symlink" style="color:#4fa3e3;" title="Open Workspace"></i><i class="bi bi-arrow-clockwise" title="Re-Extract / Refresh"></i><i class="bi bi-trash" title="Delete"></i></div>
-                </div>
-            </div>
-            <h3><i class="bi bi-tools"></i> Video Actions and Workflow Icons</h3>
-            <p>Each video entry displays a set of actions depending on whether it's a raw file, a processed sequence, or a preprocessed variation. The tile buttons are dimmed until you hover over or select the tile; the Play, Rename and Delete icons appear on hover:</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Icon</th>
-                        <th>Action</th>
-                        <th>Function &amp; Backend Flow</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><i class="bi bi-folder-symlink"></i></td>
-                        <td><strong>Open Workspace</strong></td>
-                        <td>Opens the frame-by-frame canvas editor for an already processed video directory.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-play-circle"></i></td>
-                        <td><strong>Process Video</strong></td>
-                        <td>Launches frame extraction for a raw video file. Videos longer than 1024 frames redirect automatically to the <strong>Video Splitting Studio</strong> to define target boundaries first.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-arrow-clockwise"></i></td>
-                        <td><strong>Re-Extract / Refresh</strong></td>
-                        <td>Clears the previous frames and re-runs extraction - useful when the source file changes or extraction parameters are adjusted.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-layers"></i></td>
-                        <td><strong>Create Variation (Option B)</strong></td>
-                        <td>Creates a lightweight copy of the entry, carrying over its annotations. If a copy already exists, you're prompted to <strong>Regenerate Variations</strong> instead, which resets and overwrites the existing folder rather than cluttering the directory with duplicates.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-infinity"></i></td>
-                        <td><strong>Apply Preprocessing Workflow</strong></td>
-                        <td>Opens the variations setup interface to configure image preprocessing nodes that synthetically expand your dataset's variance.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-play-fill"></i></td>
-                        <td><strong>Play</strong></td>
-                        <td>Hover a movie tile and click the play button on its thumbnail (or double-click the thumbnail) to play the movie full-screen in the viewer at its own frame rate. Close the viewer to return to the studio. Photron <code>.mraw</code>/<code>.mdat</code> movies play through their <code>.cihx</code>/<code>.cih</code> header, which must sit next to the movie (not available on macOS).</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-pencil"></i></td>
-                        <td><strong>Rename</strong></td>
-                        <td>Hover a movie tile and click the pencil next to its name. The movie file (and its <code>.cihx</code>/<code>.cih</code> header), its frames folder, all of its copies and variations, their label files, and the processed movie list are renamed together. Names already in use (ignoring case), invalid characters, and names containing " - " are refused. Copies and variations are renamed with their movie, not on their own.</td>
-                    </tr>
-                    <tr>
-                        <td><i class="bi bi-trash"></i></td>
-                        <td><strong>Delete</strong></td>
-                        <td>Hover a movie tile and click the trash at its top-right corner. Removes the movie's extracted frames, labels, copies and variations and its entry in the processed movie list. Tick <strong>Also delete the movie file from disk</strong> to remove the movie itself too; otherwise it stays and shows as unprocessed.</td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="background-tracking-box">
-                <h4><i class="bi bi-shield-check"></i> Rename &amp; Delete Safety</h4>
-                <ul class="viewer-help-list">
-                    <li><strong>Runs to completion:</strong> A progress bar is shown and the operation cannot be cancelled part-way. If a rename fails, every change is undone; if the app stops mid-way, the operation is finished (delete) or undone (rename) the next time the project is opened.</li>
-                    <li><strong>Not while busy:</strong> Rename and delete are refused while tracking or any other studio job is running, or while the movie is open in the viewer.</li>
-                    <li><strong>Where deleted items go:</strong> On Windows they go to the Recycle Bin and on Linux to the Trash, so they can be restored. On macOS, or when an item is too large for the Recycle Bin, deletion is permanent and you must type the movie name to confirm.</li>
-                    <li><strong>Not updated:</strong> Workflows outside the project that point at the movie file by path (for example a saved demo workflow) keep the old path.</li>
-                </ul>
-            </div>
-            <!-- SAM2 Background Box -->
-            <div class="background-tracking-box">
-                <h4><i class="bi bi-cpu-fill"></i> Background Frame Tracking (SAM2)</h4>
-                <p>
-                    To keep labeling pipelines interactive, long-sequence frame propagation using SAM2 can be offloaded to a background thread directly from the annotation editor:
-                </p>
-                <ul>
-                    <li>
-                        <strong>Run in Background:</strong> Click the "Run in Background" button inside the tracking modal to close the editor and resume other workflow actions.
-                    </li>
-                    <li>
-                        <strong>Live Progress Banner:</strong> A tracking banner appears at the top of the Video Segmentation Studio, showing a spinning gear, the sequence name, and a real-time progress bar with completion percentage.
-                    </li>
-                    <li>
-                        <strong>Concurrent Operations:</strong> While background propagation runs, you can create variations, delete sequences, or perform metadata changes on other videos.
-                    </li>
-                </ul>
-            </div>
-            <!-- NEW: DATASET PREPROCESSING, HEADING CONTROLS, & SEQUENTIAL DUPLICATION BOX -->
-            <div class="preprocessing-variations-box">
-                <h4><i class="bi bi-layers-half"></i> Dataset Preprocessing &amp; Sequential Duplication</h4>
-                <p>
-                    To expand your annotations synthetically, the <strong>Variations Panel</strong> offers single-click duplication and bulk propagation across the workspace:
-                </p>
-                <ul>
-                    <li>
-                        <strong>Header-Level Controls:</strong> The <em>"Generate"</em> and <em>"Back to Video Segmentation Studio"</em> buttons sit in the header of the variations window, keeping the working area unobstructed.
-                    </li>
-                    <li>
-                        <strong>Delete All Except Copy:</strong> Clicking <em>"Delete All Variations"</em> removes all augmented variations while keeping the primary <code>- Copy</code> directory intact on disk, letting you reset your augmentation pipeline without losing your annotations.
-                    </li>
-                    <li>
-                        <strong>Sequential Duplication to ALL:</strong> The <em>"Duplicate Variations to All"</em> action copies the selected source video's configured variations sequentially across <strong>every other processed/labeled video</strong> in the active workspace.
-                    </li>
-                    <li>
-                        <strong>Silent Fail-Over Guard:</strong> The duplication queue handles errors gracefully - unlabeled videos, empty mask states, or missing directories are skipped automatically, so the bulk queue completes without stopping on errors.
-                    </li>
-                    <li>
-                        <strong>Dual-Progress Visualizer:</strong> A progress overlay appears during bulk duplication, showing the current task (e.g., <code>Task 2 of 5</code>) and completion percentage in real time.
-                    </li>
-                </ul>
-            </div>
-            <!-- BATCH PROCESSING BOX -->
-            <div class="batch-processing-box">
-                <h4><i class="bi bi-collection-play-fill"></i> Batch Processing &amp; Automated Queue Management</h4>
-                <p>
-                    To fast-track pipelines involving large video libraries, the Video Segmentation Studio integrates <strong>Batch Processing</strong>:
-                </p>
-                <ul>
-                    <li>
-                        <strong>Wipe &amp; Clean Rebuild:</strong> Toggle <em>"Clean preprocessed data"</em> to clear previously completed cookies and cache state, so the parallel processor reconstructs every target frame and augmented variation from scratch instead of trusting a stale cache.
-                    </li>
-                    <li>
-                        <strong>Workload Parallelization:</strong> Set <em>"Number of parallel batches"</em> to control how many independent background Python processes are spawned, splitting the dataset across them to keep multiple processing pipelines busy.
-                    </li>
-                    <li>
-                        <strong>Hardware Telemetry:</strong> The read-only <em>"Number of devices (GPUs)"</em> field shows how many graphics processing units are available on the host machine.
-                    </li>
-                    <li>
-                        <strong>Chained Training Execution:</strong> Checking <em>"Automatically start training after data expansion"</em> chains the pipeline into an automated feedback loop, triggering model fine-tuning with the configured hyperparameters as soon as data expansion completes.
-                    </li>
-                    <li>
-                        <strong>Graceful GUI Exit &amp; Dedicated Terminal Spawn:</strong> Clicking <strong>"Do you want to EXIT and start Batch Preprocessing?"</strong> serializes the configuration, closes the local web server GUI, and spawns a dedicated, high-priority terminal window to run the processing workload. The browser window is then redirected to Photron's home page.
-                    </li>
-                    <li>
-                        <strong>Distribute This Job:</strong> Check <em>"Distribute this job"</em> to hand the generated batch script to another machine on the network instead of exiting - INFINIWORKFLOW stays open and your local GPU is freed for other work. Checking the box looks up known peers (discovered the same way as <a href="manual.html#DistributionProcessing">Network Manager</a>'s peer list); if none are found the checkbox disables itself with an explanation. Only real remote peers are offered - running the job on "this machine" wouldn't free anything, since it would still compete with INFINIWORKFLOW for the same GPU. The button label switches away from any "EXIT" wording the moment the box is checked, and no window closes - the job runs on the remote peer while you keep working.
-                    </li>
-                </ul>
-                <p class="small" style="font-style:italic;">Example: the Batch Preprocessing dialog, configured for a four-way parallel run with distribution enabled</p>
-                <div style="pointer-events:none; user-select:none; background:#15151b; border:1px solid #2b2b35; border-radius:8px; padding:16px 20px; max-width:640px; font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:0.9rem;">
-                    <div style="color:#e6e9ec; font-weight:600; font-size:1.05rem; margin-bottom:14px;"><i class="bi bi-collection-play-fill" style="color:#4fa3e3; margin-right:6px;"></i>Batch Preprocessing</div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #232329;">
-                        <span style="color:#c9d3db;">Clean preprocessed data</span>
-                        <input type="checkbox" style="width:18px; height:18px; accent-color:#4fa3e3;">
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #232329;">
-                        <span style="color:#c9d3db;">Number of parallel batches</span>
-                        <input value="4" style="width:60px; background:#1c1c1c; color:#ddd; border:1px solid #3a3a3a; border-radius:4px; padding:4px 8px; text-align:center;">
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #232329;">
-                        <span style="color:#c9d3db;">Number of devices (GPUs)</span>
-                        <span style="color:#718096;">2 detected</span>
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #232329;">
-                        <span style="color:#c9d3db;">Automatically start training after data expansion</span>
-                        <input type="checkbox" checked style="width:18px; height:18px; accent-color:#4fa3e3;">
-                    </div>
-                    <div style="display:flex; align-items:center; gap:12px; background:rgba(79,163,227,0.08); padding:14px 18px; border-radius:8px; border:1px solid rgba(79,163,227,0.45); margin-top:12px;">
-                        <input type="checkbox" checked style="width:22px; height:22px; accent-color:#4fa3e3;">
-                        <div style="flex:1;">
-                            <label style="color:#edf2f7; font-size:1.0rem; font-weight:500; margin:0;"><i class="bi bi-hdd-network" style="margin-right:6px; color:#4fa3e3;"></i>Distribute this job to a remote peer</label>
-                            <span style="display:block; font-size:0.8rem; color:#718096; margin-top:4px;">Generates batch.py, then runs it on the picked peer instead - INFINIWORKFLOW stays open instead of exiting.</span>
-                        </div>
-                        <select style="background:#1c1c1c; color:#ddd; border:1px solid #3a3a3a; border-radius:4px; padding:6px 8px; min-width:170px; font-size:0.85rem;"><option>GPU-WORKSTATION (192.168.1.42)</option></select>
-                    </div>
-                    <div style="display:flex; justify-content:flex-end; margin-top:16px;">
-                        <button style="font-weight:bold; border:1px solid #3f3f4d; background-color:#2b2b35; color:#edf2f7; font-size:1.0rem; padding:8px 20px; border-radius:8px;"><i class="bi bi-hdd-network"></i> Send to GPU-WORKSTATION</button>
-                    </div>
-                </div>
-            </div>
-            <!-- NEW: SETUP DIALOG & DISCORD INTEGRATION BOX -->
-            <div class="settings-setup-dialog-box">
-                <h4><i class="bi bi-gear-fill"></i> Video Studio Setup &amp; Discord Integration</h4>
-                <p>
-                    To customize frame handling and receive remote alerts during long batch runs, the <strong>Video Studio Settings</strong> modal provides the following options:
-                </p>
-                <ul>
-                    <li>
-                        <strong>Interactive Setup Dialog:</strong> Accessible via the gear icon (<i class="bi bi-gear-fill"></i>) in the Video Segmentation Studio control bar. Adjust settings on the fly and they're saved persistently.
-                    </li>
-                    <li>
-                        <strong>Frame Deduplication Control:</strong> Set a threshold (range: <code>0 - 1000</code>, default: <code>1</code>) to filter out redundant, static, or identical frames during video processing, reducing annotation workload by eliminating duplicate image sequences.
-                    </li>
-                    <li>
-                        <strong>Discord Notifications Integration:</strong> Toggle <em>"Enable Discord Notifications"</em> and supply a <strong>Discord Webhook URL</strong>. The backend monitors background batch preprocessing progress and training metrics, periodically posting plain-text status updates (and, for some events, the relevant log/output files) to your Discord channel via the webhook.
-                    </li>
-                    <li>
-                        <strong>Export in Subfolder:</strong> When checked, fine-tuned models export to the project's root folder under the export name instead of <code>assets/</code>&lt;export name&gt; - useful when you want trained weights kept alongside the project rather than under the shared assets tree.
-                    </li>
-                    <li>
-                        <strong>Persistent Cookie-State Retention:</strong> All settings (deduplication threshold, Discord toggles, webhook URL, and the export-subfolder choice) are saved in cookies, so your preferences persist across page reloads and future sessions.
-                    </li>
-                </ul>
-            </div>
-            <div class="settings-setup-dialog-box" id="RegionMask">
-                <h4><i class="bi bi-bounding-box-circles"></i> Region Mask</h4>
-                <p>
-                    Black out part of every frame that the model should ignore, for example the torch above a weld seam.
-                    Tutorial: <a href="https://youtu.be/Fbh7afS1YaM" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Region Mask</a>.
-                </p>
-                <ul>
-                    <li><strong>Draw:</strong> click <em>Process</em> (or <em>Reprocess</em>) on a movie, then <strong>Mask&hellip;</strong>. Draw on the first frame:
-                        a <strong>Straight line</strong> or freehand stroke with a <strong>Width</strong>, or a rectangle or ellipse. Add as many as you need.</li>
-                    <li><strong>Save</strong>, then <strong>Reprocess</strong>: every frame gets the mask.</li>
-                    <li><strong>Change:</strong> <strong>New mask&hellip;</strong> starts again from an empty frame; <strong>Clear</strong> removes the mask.</li>
-                    <li>A U-Net trained from the folder, and apps made from it with the Code Generator, use the same mask automatically.</li>
-                </ul>
-            </div>
-        </section><section class="tool-section" id="SplittingStudio">
-            <h2>4. Video Splitting Studio</h2>
+    <h2 id="start">2. Opening AI Studio</h2>
+    <ul>
+        <li><b>AI Studio Edition:</b> the home has the tiles <b>AI Studio</b> and <b>Video Segmentation Studio</b>, plus <b>Test a model</b> and the <b>Workflow editor</b>. If you closed IW while Video Segmentation Studio was open, it opens there again at the next start.</li>
+        <li><b>Full IW:</b> <b>AI Detection Studio</b> opens AI Labeling Studio, and <b>Video Segmentation Studio</b> opens the video studio (both in the <b>Artificial Intelligence</b> menu, the stars icon on the toolbar; Video Segmentation Studio is also a toolbar button of its own).</li>
+        <li>If a workflow is open, IW first asks <i>Terminate current workflow &amp; proceed to AI Labeling?</i> The studios load their own workflow, so save yours first.</li>
+        <li>While Video Segmentation Studio starts, a splash screen shows <i>LOADING NEURAL MODEL PIPELINES...</i>; the first start takes longest.</li>
+    </ul>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_01_edition_home.jpg" alt="The AI Studio Edition home: the prompt bar, a tile for each studio, Test a model and the workflow editor."><figcaption>The AI Studio Edition home: the prompt bar, a tile for each studio, Test a model and the workflow editor.</figcaption></figure>
+    <p><b>AI Studio</b> (or <b>AI Detection Studio</b>) first asks <b>Select Labeling Type</b>:</p>
+    <table class="t">
+        <tr><th>Type</th><th>You draw</th><th>It trains</th><th>Use it for</th></tr>
+        <tr><td><b>Detection (YOLO)</b></td><td>Rectangles</td><td>YOLOv8 detection</td><td>Finding and counting objects; a box around each one.</td></tr>
+        <tr><td><b>Instance Segmentation (YOLO)</b></td><td>Outlines (shape, freehand, lasso, ellipse, rectangle)</td><td>YOLOv8 instance segmentation</td><td>The exact outline of each object, one by one.</td></tr>
+        <tr><td><b>Detection Darknet (YOLO)</b></td><td>Rectangles</td><td>YOLOv7 (Darknet)</td><td>When you need a YOLOv7 Darknet model. The batch size is fixed at 64.</td></tr>
+    </table>
+    <p>Video Segmentation Studio always works in <b>segmentation</b> mode: you paint regions, and it trains a <b>U-Net</b> that gives a mask for each label.</p>
+    <div class="note"><b>Missing packages.</b> The studios need the <b>Labeling &amp; fine-tuning</b> package (about 2 GB: PyTorch, Ultralytics, SAM models). If it is not installed, the studio still opens and a slim bar installs it with a progress bar. An install that needs a restart (PyTorch or CUDA) or would change installed packages asks first: <b>Restart now</b> closes IW, installs and starts it again; <b>Later</b> finishes at the next start.</div>
 
-            <p>
-                The <strong>Video Splitting Studio</strong> is a dedicated interface for managing long or high-speed video sequences. Because annotating thousands of frames linearly is impractical, the Splitter lets you clip precise frame spans and compile them into shorter, manageable chunks.
-            </p>
-            <h3><i class="bi bi-lightning-charge"></i> Automated Redirection</h3>
-            <p>
-                You don't need to launch the Splitter manually. Inside the Video Segmentation Studio, clicking <strong>Process</strong> <i class="bi bi-play-circle"></i> on any raw video file with <strong>more than 1024 frames</strong> automatically opens the full-screen Video Splitting Studio interface. (The Splitter's own default output chunk size, 240 frames, is a separate, independently adjustable setting - see Custom Chunking Size below.)
-            </p>
-            <h3><i class="bi bi-sliders"></i> Features and Interactive Scrubber Controls</h3>
-            <ul class="viewer-help-list">
-                <li>
-                    <i class="bi bi-camera-reels-fill"></i> <strong>Real-time Frame Scrubber:</strong> Drag the timeline range slider to scrub through frames instantly. The viewer shows real-time frame index badges and the original resolution.
-                </li>
-                <li>
-                    <i class="bi bi-scissors"></i> <strong>START &amp; END Boundary Pins:</strong> Click <strong>Set Start Boundary</strong> or <strong>Set End Boundary</strong> to drop green (START) and red (END) marker pins on the scrubber track. Only frames inside this boundary are processed.
-                </li>
-                <li>
-                    <i class="bi bi-hdd-stack-fill"></i> <strong>Custom Chunking Size:</strong> Specify the maximum frames per output sequence part (default: 240 frames). The splitter calculates how many chunk sequences will be compiled.
-                </li>
-                <li>
-                    <i class="bi bi-skip-forward-fill"></i> <strong>Temporal Frame Skipping:</strong> Apply a frame step/skip ratio (e.g., sample 1 frame every 5 frames) to downsample high-speed clips temporally, reducing redundant data while preserving key kinematics.
-                </li>
-                <li>
-                    <i class="bi bi-bar-chart-line-fill"></i> <strong>Live Estimation Breakdown:</strong> As you adjust boundaries, chunk size, or skip ratio, a live dashboard recalculates the total frame span, sampling rate, and exact frame count to extract, and lists the resulting output filenames (e.g. <code>clip_1_split.mp4</code>, <code>clip_2_split.mp4</code>).
-                </li>
-                <li>
-                    <i class="bi bi-hourglass-split"></i> <strong>High-Performance Extraction:</strong> Click <strong>Proceed Split</strong> to run the split. The overlay tracks background extraction, and each resulting sequence appears as its own entry in the main Video Segmentation Studio table once complete.
-                </li>
-            </ul>
-        </section><section class="tool-section" id="FineTuning">
-            <h2>5. Fine Tuning</h2>
-
-            <p>
-                <strong>Fine Tuning</strong> provides a web-native interface to train, validate, and optimize models (such as YOLO) directly on your custom-labeled datasets. Rather than exporting your data and writing boilerplate training scripts, you can start training in one click, monitor metrics in real time, and deploy the resulting weights immediately within your workspace.
-            </p>
-            <h3><i class="bi bi-database-check"></i> 1. Dataset Preparation &amp; Rules</h3>
-            <p>
-                Before starting training, make sure your annotated dataset meets the system's requirements. Training is gated by the following validation checks:
-            </p>
-            <ul class="viewer-help-list">
-                <li>
-                    <i class="bi bi-check-circle-fill"></i> <strong>Data Finalization:</strong> All bounding boxes, polygons, and segment masks must be saved and finalized. The system reads the SQLite caches to compile the raw training matrix.
-                </li>
-                <li>
-                    <i class="bi bi-exclamation-triangle-fill"></i> <strong>Validation Check Rules:</strong> Training cannot begin if no frames have been annotated. If the labeled frame count is zero, the system shows a validation error and blocks execution, avoiding wasted compute.
-                </li>
-                <li>
-                    <i class="bi bi-folder-symlink-fill"></i> <strong>Automatic Class Mapping:</strong> Custom classes defined during label creation are numbered and mapped automatically (e.g., <code>class_0: cell</code>, <code>class_1: nucleus</code>) to generate a compatible YAML configuration.
-                </li>
-            </ul>
-            <h3><i class="bi bi-sliders2-vertical"></i> 2. Hyperparameter Configuration</h3>
-            <p>
-                Before clicking <strong>Train Now</strong>, the panel exposes the following fields (each is remembered between sessions, so you only need to set them once per project):
-            </p>
-            <ul class="viewer-help-list">
-                <li>
-                    <i class="bi bi-cpu"></i> <strong>Base Model:</strong> <code>Nano</code>, <code>Small</code>, <code>Medium</code> (default), <code>Large</code> or <code>X-Large</code>.
-                </li>
-                <li>
-                    <i class="bi bi-tag"></i> <strong>Export Name:</strong> The name the compiled weights and inference node are saved under.
-                </li>
-                <li>
-                    <i class="bi bi-percent"></i> <strong>Train Split %:</strong> The percentage of frames used for training, from <code>10</code> to <code>90</code> (default <code>80</code>) - the remainder is held out for validation, so you can monitor for overfitting.
-                </li>
-                <li>
-                    <i class="bi bi-arrow-repeat"></i> <strong>Epochs:</strong> The number of passes the model makes over your dataset (default <code>50</code>). There's no enforced maximum - more epochs generally means more training time and a higher risk of overfitting a small dataset.
-                </li>
-                <li>
-                    <i class="bi bi-diagram-3"></i> <strong>Optimizer:</strong> <code>auto</code>, <code>SGD</code>, <code>Adam</code>, or <code>AdamW</code>. <code>auto</code> lets the training framework pick based on your dataset and model.
-                </li>
-                <li>
-                    <i class="bi bi-aspect-ratio"></i> <strong>Image Size:</strong> The input resolution frames are resized to for training (default <code>640</code>). This is independent of the 1024px resolution the labeling editor's SAM-based tracking uses - see the Performance tip below.
-                </li>
-            </ul>
-            <p>
-                <strong>Train Now</strong> trains inside the app, <strong>CHECKPOINT</strong> <i class="bi bi-trash"></i> deletes the prior checkpoint so the next run starts from scratch, and <strong>Batch Train</strong> <i class="bi bi-terminal"></i> opens the batch setup (section 4). If a model with the same export name exists, you're asked before it is overwritten.
-            </p>
-            <h3><i class="bi bi-collection-play"></i> 3. Initiating Training &amp; Multi-Video Selection</h3>
-            <p>
-                For a model to generalize well, it should train on a variety of clips. The Fine Tuning Studio makes it easy to compile a multi-video dataset:
-            </p>
-            <ul class="viewer-help-list">
-                <li>
-                    <i class="bi bi-ui-checks"></i> <strong>Project-Wide Multi-Video Dialog:</strong> Clicking the training initiation trigger opens a dedicated workspace-wide sequence selection dialog. You can select exactly which labeled clips are included in the compilation run.
-                </li>
-                <li>
-                    <i class="bi bi-images"></i> <strong>Visual Thumbnail Grid:</strong> The selection dialog lists each source video with a thumbnail and its number of variations. A toggle per row includes or leaves out that video's copies and variations; <strong>Select All</strong> / <strong>Deselect All</strong> set every row.
-                </li>
-                <li>
-                    <i class="bi bi-cookie"></i> <strong>State Retention via Browser Cookies:</strong> Your dataset selection preferences, model configurations, and target selections are serialized in secure browser cookie states. Refreshing the dashboard or reopening the studio retains your exact working choices, eliminating repetitive setup.
-                </li>
-            </ul>
-            <h3><i class="bi bi-terminal"></i> 4. Batch Training &amp; Standalone Execution</h3>
-            <p>
-                Click <strong>Batch Train</strong> to start a project-wide, multi-sequence training run; the selection dialog turns into a standalone training setup panel:
-            </p>
-            <ul class="viewer-help-list">
-                <li>
-                    <i class="bi bi-terminal-fill"></i> <strong>Standalone Mode Indicator:</strong> The dialog displays a terminal icon (<i class="bi bi-terminal"></i>) in the header, indicating that training will run as a standalone background process.
-                </li>
-                <li>
-                    <i class="bi bi-sliders2-vertical"></i> <strong>Carried-Over Hyperparameters:</strong> The batch dialog doesn't re-expose Train Split %, Epochs, Optimizer, or Image Size - it reuses whatever you last set (and saved) in the single-video training panel, described above.
-                </li>
-                <li>
-                    <i class="bi bi-arrow-repeat"></i> <strong>Epoch Stages:</strong> Splits the total epoch count into resumable stages (<code>1</code> to <code>100</code>) - if a batch run crashes or is interrupted partway through, it resumes from the last completed stage instead of restarting training from scratch.
-                </li>
-                <li>
-                    <i class="bi bi-trash-fill"></i> <strong>Delete Prior Training Checkpoint:</strong> A checkbox in the dialog footer, <em>"Delete prior training checkpoint,"</em> clears any saved weights from previous runs so the model trains from a clean initial state.
-                </li>
-                <li>
-                    <i class="bi bi-box-arrow-right"></i> <strong>Graceful Shutdown &amp; Standalone Launch:</strong> The primary trigger button, styled in high-visibility crimson - <strong>"Do you want to EXIT and start training?"</strong> - closes INFINIWORKFLOW (freeing 100% of host VRAM and CPU for training) and launches a dedicated standalone console window to run the job.
-                </li>
-                <li>
-                    <i class="bi bi-hdd-network"></i> <strong>Distribute This Job:</strong> Check <em>"Distribute this job"</em> to send the training run to a discovered remote peer instead of exiting - INFINIWORKFLOW keeps running, and the crimson button's wording changes away from "EXIT" as soon as the box is checked. The checkbox only lists real network peers (never this machine, since a local distribute wouldn't free any VRAM) and disables itself if none are found.
-                </li>
-                <li>
-                    <i class="bi bi-check-circle"></i> <strong>When a Distributed Job Ends:</strong> A <strong>Training finished</strong> window opens wherever you are in the app, with the job's plots, tables and model files. <strong>Copy</strong> brings the results from the peer into this project.
-                </li>
-            </ul>
-            <p class="small" style="font-style:italic;">Example: the Batch Training dialog - epoch staging, the standalone/distribute options, and the launch button</p>
-            <div style="pointer-events:none; user-select:none; background:#15151b; border:1px solid #2b2b35; border-radius:8px; padding:16px 20px; max-width:640px; font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:0.9rem;">
-                <div style="display:flex; align-items:center; justify-content:space-between; color:#e6e9ec; font-weight:600; font-size:1.05rem; margin-bottom:14px;">
-                    <span><i class="bi bi-collection-play" style="color:#4fa3e3; margin-right:6px;"></i>Batch Training</span>
-                    <i class="bi bi-terminal" style="color:#98a3ad; font-size:1rem;" title="Standalone mode"></i>
-                </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #232329;">
-                    <span style="color:#c9d3db;">Epoch Stages (split epochs into stages)</span>
-                    <input value="1" style="width:60px; background:#1c1c1c; color:#ddd; border:1px solid #3a3a3a; border-radius:4px; padding:4px 8px; text-align:center;">
-                </div>
-                <div style="display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #232329;">
-                    <input type="checkbox" style="width:18px; height:18px; accent-color:#e05252;">
-                    <span style="color:#e0a0a0;">Delete prior training checkpoint</span>
-                </div>
-                <div id="ft-distribute-item" style="display:flex; align-items:center; gap:10px; background:rgba(79,163,227,0.08); border:1px solid rgba(79,163,227,0.4); border-radius:6px; padding:10px 12px; margin-top:12px;">
-                    <input type="checkbox" checked disabled style="width:20px; height:20px; accent-color:#4fa3e3;">
-                    <label style="color:#7fb8e8; font-size:1.0rem; font-weight:600; margin:0; flex:1;"><i class="bi bi-hdd-network" style="margin-right:4px;"></i>Distribute this job</label>
-                    <select style="background:#1c1c1c; color:#ddd; border:1px solid #3a3a3a; border-radius:4px; padding:5px 8px; font-size:0.85rem;"><option>GPU-WORKSTATION (192.168.1.42)</option></select>
-                </div>
-                <div style="display:flex; justify-content:flex-end; margin-top:16px;">
-                    <button id="train-ft-btn" style="font-weight:bold; border:1px solid #6cb8f0; background-color:#4fa3e3; color:#081420; font-size:1.1rem; padding:8px 20px; border-radius:8px; box-shadow:0 0 10px rgba(79,163,227,0.45);"><i class="bi bi-hdd-network"></i> Generate batch.py &amp; Distribute</button>
-                </div>
-            </div>
-            <h3><i class="bi bi-graph-up-arrow"></i> 5. Real-Time Training Monitoring</h3>
-            <p>
-                Once you trigger the run, the dashboard switches to a live telemetry and performance view:
-            </p>
-            <ul class="viewer-help-list">
-                <li>
-                    <i class="bi bi-terminal-fill"></i> <strong>Live Log Streaming:</strong> Watch the stdout logs directly inside the manual pane or fine-tuning logs widget. The system streams actual PyTorch training steps, batch processing speeds, and background GPU telemetry.
-                </li>
-                <li>
-                    <i class="bi bi-speedometer2"></i> <strong>Interactive Progress Indicators:</strong> Real-time progress bars show overall completion percentage, current epoch index, and estimated remaining time (ETA).
-                </li>
-                <li>
-                    <i class="bi bi-activity"></i> <strong>Dynamic Loss Curve Evaluations:</strong> A live-updating telemetry chart plots training loss, validation loss, mean Average Precision (mAP50, mAP50-95), and recall across epochs, helping you visually pinpoint overfitting or convergence plateaus instantly.
-                </li>
-            </ul>
-            <p class="small" style="font-style:italic;">Example: the live training monitor - progress, current metrics, and the streaming log</p>
-            <div style="pointer-events:none; user-select:none; background:#15151b; border:1px solid #2b2b35; border-radius:8px; padding:16px 20px; max-width:640px; font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:0.85rem;">
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-                    <span style="color:#e6e9ec; font-weight:600;">Epoch 84 / 150</span>
-                    <span style="color:#3ecf8e;">ETA 6m 12s</span>
-                </div>
-                <div style="background:#0e1116; border-radius:6px; height:8px; overflow:hidden; margin-bottom:14px;">
-                    <div style="background:#4fa3e3; height:100%; width:56%;"></div>
-                </div>
-                <div style="display:flex; gap:18px; margin-bottom:14px; font-size:0.8rem; color:#98a3ad; flex-wrap:wrap;">
-                    <span>train_loss <b style="color:#e6e9ec;">0.412</b></span>
-                    <span>val_loss <b style="color:#e6e9ec;">0.487</b></span>
-                    <span>mAP50 <b style="color:#3ecf8e;">0.911</b></span>
-                    <span>mAP50-95 <b style="color:#3ecf8e;">0.734</b></span>
-                </div>
-                <div style="background:#0e1116; border:1px solid #232329; border-radius:6px; padding:10px 12px; color:#98a3ad; font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; line-height:1.6;">
-                    Epoch 82/150: loss=0.431 val_loss=0.502 mAP50=0.903<br />
-                    Epoch 83/150: loss=0.418 val_loss=0.493 mAP50=0.908<br />
-                    <span style="color:#e6e9ec;">Epoch 84/150: loss=0.412 val_loss=0.487 mAP50=0.911</span>
-                </div>
-            </div>
-            <h3><i class="bi bi-cloud-arrow-up-fill"></i> 6. Deployment and Canvas Integration</h3>
-            <p>
-                When training concludes, your optimized model is packaged and made available for immediate production:
-            </p>
-            <ul class="viewer-help-list">
-                <li>
-                    <i class="bi bi-box-seam-fill"></i> <strong>Weight Compilation:</strong> The pipeline extracts the highest-scoring parameters (<code>best.pt</code>) along with evaluation metrics tables.
-                </li>
-                <li>
-                    <i class="bi bi-diagram-3-fill"></i> <strong>Inference Tool:</strong> An inference tool named after the export name is added to the node catalog automatically, pointing at your trained model. Drop it into any workflow.
-                </li>
-                <li>
-                    <i class="bi bi-play-btn-fill"></i> <strong>Immediate Inference Loop:</strong> Connect raw video streams or high-speed frames into this custom Canvas node to run inference using your personalized model parameters immediately, completing the automated feedback loop.
-                </li>
-            </ul>
-            <div class="usage-tips">
-                <h4><i class="bi bi-magic"></i> AI Tracking &amp; Mechanics Tips</h4>
-                <ul>
-                    <li><strong>Drift Prevention:</strong> Always verify your path after manually overriding a keyframe, as the system clears dependent "AUTO" segments to maintain sequence integrity.</li>
-                    <li><strong>Performance:</strong> Images are processed at 1024px using the FastSAM-s model for the best balance between speed and precision.</li>
-                    <li><strong>Dataset Integrity:</strong> All AI-assisted labels must be finalized or vectorized before the final training export, so the ML model trains on high-quality ground truth.</li>
-                </ul>
-            </div><div class="offline-training-section">
-                <h4><i class="bi bi-code-slash"></i> Offline &amp; Custom Training</h4>
-                <p>
-                    Need to run training on a dedicated GPU cluster or your own local machine? The platform provides full transparency and exportability:
-                </p>
-                <ul>
-                    <li><strong>Training Script Export:</strong> Once you start a fine-tuning job, open the <strong>Code</strong> output of the Fine Tuning node in the workflow.</li>
-                    <li><strong>Downloadable Assets:</strong> Download the complete training script and your finalized dataset package directly from the interface.</li>
-                    <li><strong>Run Anywhere:</strong> Run the exported script in any environment that supports the framework, so you can use your own hardware for heavy training workloads instead of being limited to this machine.</li>
-                </ul>
-            </div>
-        </section>
+    <h2 id="uc-segment">3. Use case: segment objects in a video and train a segmentation model</h2>
+    <p>Goal: a model that paints every pixel of every circuit board on a conveyor, so a workflow can find, count and measure them on a live line. You label a few frames (mostly with one AI click), SAM 2 labels the rest of the movie, and a U-Net learns from all of them. The movie is <code>conveyor_line.mp4</code> from the Anomaly Studio package: blue boards on a dark belt, 600 frames.</p>
+    <div class="uc-box">
+    <h3 id="seg-project">Step 1. Make a project</h3>
+    <ol>
+        <li>Click <b>Video Segmentation Studio</b> (edition home tile, or the Artificial Intelligence menu). The first time, a folder browser opens; later the last project opens directly. If you close IW while the studio is open, it opens again at the next start.</li>
+        <li>Click <b>New Project</b>, type a name (<i>boards</i>) and click <b>Create</b>. The project is a folder under assets.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_02_new_project.jpg" alt="New Project: the name becomes a folder under assets."><figcaption>New Project: the name becomes a folder under assets.</figcaption></figure>
+    <h3 id="seg-import">Step 2. Add the movie</h3>
+    <ol>
+        <li>Click <b>Import Media</b> and pick the movie. It is copied into the project and gets a tile. (Movies you copy into the project folder yourself show up too.)</li>
+        <li>Hover the tile: the buttons light up. Click the thumbnail's play button, or double-click it, to watch the movie first.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_03_video_studio.jpg" alt="Video Segmentation Studio with one movie: Process Frames from Video, AI Labeling Studio... (off until processed) and Create Variation on the tile; the Variations panel on the right."><figcaption>Video Segmentation Studio with one movie: Process Frames from Video, AI Labeling Studio... (off until processed) and Create Variation on the tile; the Variations panel on the right.</figcaption></figure>
+    <h3 id="seg-process">Step 3. Turn the movie into frames</h3>
+    <ol>
+        <li>Click <b>Process Frames from Video</b> (play icon) on the tile.</li>
+        <li><b>Process Movies</b> opens. Leave <b>Temporal Differential</b> off: we label how the boards look, not how they move. Use <b>Mask...</b> only if something in view must be ignored (see <a href="#RegionMask">Region Mask</a>).</li>
+        <li>Click <b>Process</b>. <i>Extracting Movie Frames</i> shows a progress bar; <b>Cancel</b> stops it. When it is done the tile's button turns into a circular arrow (reprocess) and <b>AI Labeling Studio...</b> is on.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_04_process_dialog.jpg" alt="Process Movies: Temporal Differential, the region mask row, Process and Cancel."><figcaption>Process Movies: Temporal Differential, the region mask row, Process and Cancel.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_05_extracting.jpg" alt="Extracting Movie Frames: one picture file per frame, with a progress bar and Cancel."><figcaption>Extracting Movie Frames: one picture file per frame, with a progress bar and Cancel.</figcaption></figure>
+    <h3 id="seg-labels">Step 4. Open the frames and name the label</h3>
+    <ol>
+        <li>Click <b>AI Labeling Studio...</b> on the tile. The frames open in AI Labeling Studio; the movie name is shown next to <b>Label</b>, and <b>Video Segmentation Studio...</b> at the top left goes back to the tiles.</li>
+        <li>In <b>Setup</b> click <b>Add</b>, then double-click <i>Label 1</i> and type <i>board</i>. Pick a colour if you like. Add one label per kind of thing to segment (up to 10); everything else is background.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_06_seg_frames.jpg" alt="The movie's frames in AI Labeling Studio: the label on the left, the frames with their Summary on the right, Track and Spot Check above them, and Fine Tuning at the bottom."><figcaption>The movie's frames in AI Labeling Studio: the label on the left, the frames with their Summary on the right, Track and Spot Check above them, and Fine Tuning at the bottom.</figcaption></figure>
+    <h3 id="seg-prompt">Step 5. Mark the objects on one frame</h3>
+    <p>Pick a frame where the boards are in view and click <b>Edit</b> on its row. In the viewer, <b>Go to Frame</b> (calculator icon) opens the <b>Set Frame</b> keypad: type the frame number and click <b>Confirm</b>. Then let the AI draw:</p>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_07_go_to_frame.jpg" alt="Set Frame: type a frame number to jump there. C clears, the arrow deletes one digit."><figcaption>Set Frame: type a frame number to jump there. C clears, the arrow deletes one digit.</figcaption></figure>
+    <ul>
+        <li><b>AI Smart Segment</b> (speech bubble): type <i>circuit board</i>, set <b>Max number of detections</b> to the number of boards you see, click <b>Segment</b>. Every board it finds gets an outline. It works best when the objects stand out from the background; if it misses one or merges two, delete that outline and use Point Segment.</li>
+        <li><b>AI Point Segment</b> (target): a large window opens on the frame. Left-click on one board: SAM 2 shows its outline in blue after each click (<i>AI is segmenting...</i>; the first click takes a few seconds while the model loads). Add clicks on parts it missed, <b>Clear Points</b> to start again, then click <b>Segment</b>. Repeat for each object. Best for objects the text prompt does not find.</li>
+        <li>Or draw by hand with <b>Insert Shape</b>, <b>Insert Freehand</b> or <b>Insert Lasso</b>. Paint with <b>Background</b> to erase.</li>
+    </ul>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_08_smart_segment.jpg" alt="AI Smart Segment: describe the objects and how many there are."><figcaption>AI Smart Segment: describe the objects and how many there are.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_09_point_segment.jpg" alt="AI Point Segment: click the object; SAM 2 outlines it. Gamma, Bright and Contrast only help you see."><figcaption>AI Point Segment: click the object; SAM 2 outlines it. Gamma, Bright and Contrast only help you see.</figcaption></figure>
+    <p>Check the outlines (drag a point to fix one, <kbd>Del</kbd> removes a selected shape) and press <kbd>s</kbd> (or click the save button in the label bar). IW asks <i>Labels saved successfully. Would you like to proceed to the next image?</i>: <b>Yes</b> opens the next frame, <b>No</b> stays. The frame is now a <b>manual keyframe</b>; its Summary shows <i>board</i>.</p>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_10_keyframe_saved.jpg" alt="A labeled keyframe: each board filled with the label colour. Blend sets how strongly the labels cover the picture."><figcaption>A labeled keyframe: each board filled with the label colour. Blend sets how strongly the labels cover the picture.</figcaption></figure>
+    <h3 id="seg-track">Step 6. Propagate through the movie</h3>
+    <ol>
+        <li>Close the viewer and click <b>Track</b>. SAM 2 carries the masks forward, frame by frame, to the end of the movie.</li>
+        <li>The <b>Video Tracking</b> window shows each frame as it is done. <b>Cancel Tracking</b> stops it. <b>Run in Background</b> closes it so you can keep working; a banner at the top then shows <i>Propagating Tracking for folder ...</i> with the percentage and <b>Cancel Tracking</b>.</li>
+        <li>Frames labeled by tracking show <b>AUTO</b> in the Summary.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_11_tracking.jpg" alt="Video Tracking: SAM 2 propagates the masks from the keyframe; the preview shows the newest frame, with Cancel Tracking and Run in Background."><figcaption>Video Tracking: SAM 2 propagates the masks from the keyframe; the preview shows the newest frame, with Cancel Tracking and Run in Background.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_12_tracking_background.jpg" alt="Tracking in the background: the banner shows the folder, the percentage and Cancel Tracking."><figcaption>Tracking in the background: the banner shows the folder, the percentage and Cancel Tracking.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_13_auto_frames.jpg" alt="After tracking: frame 300 is the manual keyframe (board), the frames after it are AUTO. The orange button on an AUTO row is Convert to vector."><figcaption>After tracking: frame 300 is the manual keyframe (board), the frames after it are AUTO. The orange button on an AUTO row is Convert to vector.</figcaption></figure>
+    <h3 id="seg-check">Step 7. Check and correct</h3>
+    <ol>
+        <li>Click <b>Spot Check</b>: the frames play in the viewer with their masks. Look for frames where a mask slid off a board or a new board came in without a mask.</li>
+        <li>Open such a frame (<b>Go to Frame</b> or Edit on its row), fix it, and save. It becomes a manual keyframe; the AUTO frames between it and the neighbouring manual keyframes are cleared.</li>
+        <li>Click <b>Track</b> again to fill them from your fixes. Objects that enter later need a keyframe where they are in view.</li>
+        <li>To edit an AUTO mask point by point, click <b>Convert to vector</b> on its row first.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_14_spot_check.jpg" alt="Spot Check: every frame with its mask, played in the viewer."><figcaption>Spot Check: every frame with its mask, played in the viewer.</figcaption></figure>
+    <h3 id="seg-outputs">Step 8. The masks</h3>
+    <p>The masks are PNG files next to the frames: <code>.labels/segmentation</code> for manual keyframes, <code>.labels/auto</code> for everything tracked, <code>.labels/preview</code> for the frames with masks drawn on them (see <a href="#VideoStudio">Where things are kept</a>). <b>Report</b> in the studio counts frames, manual and automatic labels per movie; <b>Archive</b> zips frames and masks to move them to another PC.</p>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_15_report.jpg" alt="Movie Segmentation Report: for each movie whether it is processed, its frames, manual labels, automatic labels, variations and variation progress, with Download CSV."><figcaption>Movie Segmentation Report: for each movie whether it is processed, its frames, manual labels, automatic labels, variations and variation progress, with Download CSV.</figcaption></figure>
+    <h3 id="seg-train">Step 9. Train the segmentation model</h3>
+    <ol>
+        <li>In <b>Fine Tuning</b> pick the <b>Base Model</b> (<b>Small</b> trains fastest, <b>Large</b> is the most accurate), check the <b>Export Name</b> (the model and its node get this name), and set <b>Epochs</b> and <b>Image Size</b>.</li>
+        <li>Click <b>Train Now</b>. The <b>Fine Tuning</b> list shows every movie of the project with a preview: tick the movies to train on. The toggle on a row adds or leaves out that movie's copies and variations. <b>Select All</b> / <b>Deselect All</b> set every row.</li>
+        <li>Click <b>Train</b>. If a model with that name exists, IW asks before replacing it.</li>
+        <li>IW says <i>Fine tuning process initialized.</i> (in the AI Studio Edition it takes you back to the home page). Click <b>Ok</b> to watch the log: each line shows the epoch, the batch and the loss. <b>Abort</b> stops training, <b>Clear</b> empties the log, <b>Ok</b> hides it while training goes on.</li>
+        <li>When training ends IW says <i>New tool has been added.</i></li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_16_finetune_panel.jpg" alt="The Fine Tuning panel in a video project: Base Model, Export Name, Train Split %, Epochs, Optimizer, Image Size, Train Now, CHECKPOINT and Batch Train."><figcaption>The Fine Tuning panel in a video project: Base Model, Export Name, Train Split %, Epochs, Optimizer, Image Size, Train Now, CHECKPOINT and Batch Train.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_17_finetune_videos.jpg" alt="Choose the movies (and their variations) to train on. The choice is remembered."><figcaption>Choose the movies (and their variations) to train on. The choice is remembered.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_18_unet_training.jpg" alt="U-Net Fine Tuning log: epoch, batch and loss for each step. Abort stops training."><figcaption>U-Net Fine Tuning log: epoch, batch and loss for each step. Abort stops training.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_19_training_done.jpg" alt="Training finished: the new node is in the catalog."><figcaption>Training finished: the new node is in the catalog.</figcaption></figure>
+    <p>When training ends, the model is saved as ONNX under the export name (<code>model_output/unet_model.onnx</code>, with the loss curves in <code>.results</code>), and a node with that name is added to the node catalog.</p>
+    <h3 id="seg-use">Step 10. Use the model in a workflow</h3>
+    <p>Open the workflow editor, add a <b>Movie Reader</b> (or a camera), and connect the new node after it. Double-click the node to choose which output the viewer shows (<b>mask</b>, <b>preview</b>, <b>echo</b>, <b>classes</b>); its panel holds the model file, <b>filter</b>, <b>confidence</b>, <b>blend</b> and the region <b>Mask</b>. It outputs the mask of each label for every frame; add nodes after it to count, measure or blank out what it found. The project's region mask is applied by the node itself. See <a href="#uc-deploy">Use case: run the trained model</a> for <b>Test a model</b>, which builds this workflow for you.</p>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_20_seg_workflow.jpg" alt="The trained boards node after a Movie Reader, on frames it was not trained on. The preview output paints each board green; the node's settings are on the right."><figcaption>The trained boards node after a Movie Reader, on frames it was not trained on. The preview output paints each board green; the node's settings are on the right.</figcaption></figure>
     </div>
+
+    <h2 id="uc-detect">4. Use case: train a detector on your images</h2>
+    <p>Goal: a model that puts a box around every car and every person. The pictures are frames from the <code>city.mp4</code> clip that comes with IW.</p>
+    <div class="uc-box">
+    <ol>
+        <li>Put the images (PNG, JPG, BMP, TIFF) in one folder under assets. Click <b>AI Studio</b> and choose <b>Detection (YOLO)</b>; pick the folder and click <b>Import</b>. Each image is a row with <b>Edit</b> and <b>Delete</b>.</li>
+        <li>In <b>Setup</b>, <b>Add</b> a label, double-click <i>Label 1</i> and type <i>car</i>; add <i>person</i> the same way.</li>
+        <li>Click <b>Edit</b> on an image. Choose a label in the bar under the picture, then either drag boxes with <b>Insert Rectangle</b> (<kbd>r</kbd>) or click <b>AI Smart Find</b>, type <i>car</i>, set <b>Max number of detections</b> and click <b>Find</b>. Fix or delete wrong boxes, press <kbd>s</kbd>, then <kbd>d</kbd> for the next image.</li>
+        <li>When enough images are labeled (their Summary lists the labels), set <b>Base Model</b>, <b>Export Name</b> and <b>Epochs</b> in Fine Tuning and click <b>Train Now</b>.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_21_labeling_type.jpg" alt="Select Labeling Type: each type trains a different kind of model."><figcaption>Select Labeling Type: each type trains a different kind of model.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_22_detect_setup.jpg" alt="A detection project: the label car in Setup, the images in Label, and Fine Tuning at the bottom."><figcaption>A detection project: the label car in Setup, the images in Label, and Fine Tuning at the bottom.</figcaption></figure>
+    <p>The viewer, its tools and training work as in the segmentation walkthrough above; boxes replace outlines. AI Smart Find is the box version of AI Smart Segment.</p>
+    </div>
+
+    <h2 id="uc-split">5. Use case: a long or high-speed clip</h2>
+    <p>Labeling thousands of near-identical frames wastes time. When you process a movie longer than 1024 frames, the <b>Video Splitting Studio</b> opens instead:</p>
+    <div class="uc-box">
+    <ol>
+        <li>Drag the scrubber to find the part you need. Click <b>Set Start Boundary</b> and <b>Set End Boundary</b> (or click <b>Start Frame</b> / <b>End Frame</b> and type the number).</li>
+        <li>Set <b>Chunk Size</b> (frames per output movie, default 240) and <b>Frame Skip</b> (1 keeps every frame, 5 keeps one frame in five).</li>
+        <li>Check <b>Frames to Extract</b>, <b>Estimated Parts</b> and the <b>Output Sequences</b> list.</li>
+        <li>Click <b>Split</b>. Each part becomes a movie tile of its own; process and label the parts like any short movie.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_23_splitter.jpg" alt="Video Splitting Studio on a 1200-frame movie: the range, Chunk Size 240, Frame Skip 1, and the five movies it will write."><figcaption>Video Splitting Studio on a 1200-frame movie: the range, Chunk Size 240, Frame Skip 1, and the five movies it will write.</figcaption></figure>
+    </div>
+
+    <h2 id="uc-variations">6. Use case: more training data from the same labels</h2>
+    <p>A model trained under one lighting fails when the light changes. Variations make copies of a labeled movie with other image settings and keep the masks.</p>
+    <div class="uc-box">
+    <ol>
+        <li>Label (and track) a movie first.</li>
+        <li>Click <b>Create Variation</b> on its tile. Select the tile: the copy is listed in the <b>Variations</b> panel on the right.</li>
+        <li>Click <b>Edit Preprocess Workflow</b> (infinity icon) on the copy. The workflow editor opens on the movie's frames: add image nodes (for example a brightness or blur node), then click <b>Apply</b>.</li>
+        <li><b>Configure Parameter Variations</b> lists those nodes. Click <b>Configure</b> on a node: <i>Configure Parameters</i> lists its inputs. Tick an input, type the values to try, comma separated (for example <code>0.6, 1.4</code>), and click <b>Save</b>. Click <b>Generate</b> (top right): one variation per value, named <i>... - Copy - Variation 1</i>, <i>2</i> and so on.</li>
+        <li>Click <b>Process</b> in the Variations panel to render them (finished ones are skipped). <i>Processing All Variations</i> shows the progress, with <b>Cancel</b>. A green check marks a rendered variation.</li>
+        <li>When you train, leave the movie's variations toggle on in the Fine Tuning list.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_24_variations_panel.jpg" alt="The Variations panel of the selected movie: Process, Delete and Duplicate, and each copy with what it changes."><figcaption>The Variations panel of the selected movie: Process, Delete and Duplicate, and each copy with what it changes.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_25_preprocess_editor.jpg" alt="Edit Preprocess Workflow: the image changes as a small workflow, with Apply and Cancel at the top."><figcaption>Edit Preprocess Workflow: the image changes as a small workflow, with Apply and Cancel at the top.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_26_configure_variations.jpg" alt="Configure Parameters for the Brightness node: the input brightness gets the values 0.6 and 1.4."><figcaption>Configure Parameters for the Brightness node: the input brightness gets the values 0.6 and 1.4.</figcaption></figure>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_27_variations_processing.jpg" alt="Processing All Variations: each variation's frames are rendered and its masks copied."><figcaption>Processing All Variations: each variation's frames are rendered and its masks copied.</figcaption></figure>
+    <p><b>Duplicate</b> copies the same variation setup to every other movie of the project, so you set it up once.</p>
+    </div>
+
+    <h2 id="uc-deploy">7. Use case: run the trained model</h2>
+    <div class="uc-box">
+    <p>Training writes the model (ONNX) and adds an <b>inference node</b> named after the export name to the node catalog. Three ways to use it:</p>
+    <ol>
+        <li><b>Test a model</b> (AI Studio Edition home): pick the model. IW writes a small workflow (<code>assets/ai_tests/Test &lt;model&gt;.json</code>) with a reader on a movie or image from the model's project and the model after it, and opens it in the editor. A fresh install also offers <b>Sample: YOLO cars and people</b>, a model that comes with IW.</li>
+        <li><b>Any workflow:</b> find the node by its name in the node catalog and connect a Movie Reader, Image Reader or camera to it.</li>
+        <li><b>An app:</b> the Code Generator turns the workflow into an app. A U-Net model and its region mask are kept in the app's settings file (<b>File &gt; Export App Settings...</b>), so one app can serve several lines, each with its own model and mask. See the <a href="manual.html">manual</a>.</li>
+    </ol>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_28_test_model_pick.jpg" alt="Test a model: your trained models, newest first, and the sample model."><figcaption>Test a model: your trained models, newest first, and the sample model.</figcaption></figure>
+    <p>From a fine-tuning node in the editor, the node menu's <b>Create Inference Tool...</b> makes such a node by hand, and <b>Create Model Macro...</b> saves the trained model as a macro with a name and notes.</p>
+    </div>
+
+    <h2 id="AiLabeler">8. AI Labeling Studio</h2>
+    <p>The window where labels are made. It opens full screen with three areas: <b>Setup</b> (the labels), <b>Label</b> (the images or frames) and <b>Fine Tuning</b> (training).</p>
+    <h3 id="AiLabelerTop">Top bar</h3>
+    <table class="t">
+        <tr><th>Control</th><th>What it does</th></tr>
+        <tr><td><b>Import...</b></td><td>Opens a folder of images (PNG, JPG, JPEG, BMP, TIF, TIFF). In segmentation mode a folder with movies opens Video Segmentation Studio instead. The last folder is remembered.</td></tr>
+        <tr><td><b>Video Segmentation Studio...</b></td><td>Shown instead of Import... when a movie's frames are open: back to the movie tiles.</td></tr>
+        <tr><td><b>Open User Guide</b> (book)</td><td>Opens this guide.</td></tr>
+        <tr><td><b>Close</b> / <b>Exit</b> (x)</td><td>Leaves the studio (<b>Exit</b> in an edition, where it ends the session). With a movie's frames open, IW asks <b>Back</b> (to the movie tiles), <b>Exit</b>/<b>Close</b> or <b>Cancel</b>.</td></tr>
+    </table>
+    <h3 id="Setup">Setup: the labels</h3>
+    <ul>
+        <li><b>Add</b> adds a label (<i>Label 1</i>, <i>Label 2</i> ...) with the next colour. Up to 10 labels.</li>
+        <li>Click the name to rename it. Names must be unique and not empty (<i>Invalid Name</i> otherwise).</li>
+        <li>Click the colour swatch to change the colour used to draw it.</li>
+        <li><b>Clear</b> removes all labels (after a confirm).</li>
+        <li>The trash on a row (<b>Delete Label</b>) removes that label. In a segmentation project it is removed from the whole project: its pixels become background in every mask of every movie, copy and variation; its paths are removed from every labeled frame (also the one open now; unsaved edits are kept); the labels after it move up one; and the next training starts from scratch instead of from weights that knew the old label.</li>
+        <li>Labels are saved with the folder at once, so the next time you open it they are there.</li>
+    </ul>
+    <h3 id="FrameList">Label: the image or frame list</h3>
+    <table class="t">
+        <tr><th>Column</th><th>What it shows or does</th></tr>
+        <tr><td><b>Icon</b></td><td>A thumbnail. Click it to open the image for labeling.</td></tr>
+        <tr><td><b>Edit</b> (pencil)</td><td>Opens the image in the viewer with the labeling tools. You need at least one label in Setup first.</td></tr>
+        <tr><td><b>Name</b></td><td>The file name. Movie frames are numbered <code>000000.jpg</code>, <code>000001.jpg</code> ...</td></tr>
+        <tr><td><b>Summary</b></td><td>The labels drawn on the image (<i>car, person</i>). <b>AUTO</b>: labeled by SAM 2 tracking, not yet checked. <b>INVALID</b> (red): a label on it no longer exists; fix it before training.</td></tr>
+        <tr><td><b>Delete</b></td><td>Trash: deletes this image's labels (after a confirm). On an AUTO frame the button is <b>Convert to vector</b> instead: it turns the tracked mask into editable paths, so you can correct it by hand.</td></tr>
+    </table>
+    <p>Above the list, in segmentation mode: <b>Track</b>, <b>Spot Check</b>, <b>Import</b>, <b>AUTO</b> and <b>ALL</b> (see <a href="#Tracking">Tracking</a>). The name of the open movie is shown next to <b>Label</b>.</p>
+
+    <h3 id="ViewerTools">Labeling in the viewer</h3>
+    <p>Clicking Edit opens the image in IW's viewer, full screen, with the labeling bar under it and the drawing tools on the side.</p>
+    <table class="t">
+        <tr><th>Control</th><th>What it does</th></tr>
+        <tr><td><b>Label bar</b></td><td>One button per label. Click one to draw that label; the next shapes get its colour. In segmentation mode there is also <b>Background</b>: paint with it to erase.</td></tr>
+        <tr><td><b>Blend</b></td><td>0 to 100: how strongly the labels are drawn over the picture.</td></tr>
+        <tr id="path-save"><td><b>Save</b> (<kbd>s</kbd>)</td><td>Saves this image's labels, then offers to go to the next image.</td></tr>
+        <tr id="path-previous"><td><b>Previous</b> (<kbd>a</kbd>)</td><td>The image before this one in the list. Zoom and pan are kept.</td></tr>
+        <tr id="path-calc"><td><b>Go to Frame</b> (calculator)</td><td>A keypad (<b>Set Frame</b>, with the first and last frame numbers): type a frame number and <b>Confirm</b> to jump straight there. <b>C</b> clears, the arrow deletes a digit.</td></tr>
+        <tr id="path-next"><td><b>Next</b> (<kbd>d</kbd>)</td><td>The next image. The frame name is shown between Previous and Next.</td></tr>
+        <tr id="path-sam-prompt"><td><b>AI Smart Find</b> (detection) / <b>AI Smart Segment</b> (instance and segmentation), speech bubble</td><td>Type what to look for (<i>apple, car, cell</i>) and <b>Max number of detections</b>, then <b>Find</b> or <b>Segment</b>. FastSAM finds matching objects and adds a box or an outline for each one, on the label chosen in the bar. <b>Cancel</b> stops it.</td></tr>
+        <tr id="path-sam-point"><td><b>AI Point Segment</b> (target)</td><td>Shows the image in a large window; left-click one or more points on the object, then <b>Segment</b>. SAM 2 outlines it and adds the outline as a shape. <b>Clear Points</b> starts over. <b>Gamma</b>, <b>Bright</b>, <b>Contrast</b> and <b>Reset</b> change only how the image is shown, to help you see dark or bright objects.</td></tr>
+    </table>
+    <p>The drawing tools (which ones are on depends on the labeling type):</p>
+    <table class="t">
+        <tr><th>Tool</th><th>Key</th><th>Detection</th><th>Instance</th><th>Segmentation</th></tr>
+        <tr><td><b>Insert Rectangle</b></td><td><kbd>r</kbd></td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><td><b>Insert Ellipse</b></td><td><kbd>e</kbd></td><td></td><td>yes</td><td>yes</td></tr>
+        <tr><td><b>Insert Shape</b> (click points, a polygon)</td><td><kbd>m</kbd></td><td></td><td>yes</td><td>yes</td></tr>
+        <tr><td><b>Insert Freehand</b> (draw with the mouse)</td><td><kbd>f</kbd></td><td></td><td>yes</td><td>yes</td></tr>
+        <tr><td><b>Insert Lasso</b></td><td><kbd>l</kbd></td><td></td><td>yes</td><td>yes</td></tr>
+        <tr><td><b>Insert Point</b>, <b>Convert to Bezier</b>, <b>Convert to Point</b></td><td><kbd>p</kbd></td><td></td><td></td><td>yes</td></tr>
+        <tr><td><b>AI Smart Find / Segment</b>, <b>AI Point Segment</b></td><td></td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><td><b>Delete Selected</b></td><td><kbd>Del</kbd></td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><td><b>Undo</b>, <b>Redo</b></td><td></td><td>yes</td><td>yes</td><td>yes</td></tr>
+    </table>
+    <p>Drag a point or an edge to adjust a shape. Click a shape to select it, then <kbd>Del</kbd> to remove it. While labeling, the viewer's More Tools, Keystone and Stabilize are off, so the labels line up with the original pixels.</p>
+
+    <h2 id="Tracking">9. Tracking with SAM 2</h2>
+    <p>In a movie's frames (segmentation mode), you label a few keyframes and SAM 2 labels the frames in between and after them.</p>
+    <table class="t">
+        <tr><th>Button</th><th>What it does</th></tr>
+        <tr><td><b>Track</b></td><td>Propagates your labeled frames forward through the rest of the movie. The <b>Video Tracking</b> window shows the progress and each finished frame. <b>Cancel Tracking</b> stops it; <b>Run in Background</b> closes the window and lets tracking go on while you work (only one tracking at a time; starting another or a training asks to cancel the running one).</td></tr>
+        <tr><td><b>Spot Check</b></td><td>Plays the whole sequence with the masks in the viewer, to check for drift quickly. Close the viewer to return.</td></tr>
+        <tr><td><b>Import</b></td><td>Imports masks you made elsewhere: pick a folder (<b>Select Source Directory</b>) and its images are copied in as manual keyframes.</td></tr>
+        <tr><td><b>AUTO</b> (trash)</td><td>Deletes every AUTO frame, keeps your manual ones. Use it before tracking again after a big correction.</td></tr>
+        <tr><td><b>ALL</b> (trash)</td><td>Deletes all tracking keyframes, manual and AUTO.</td></tr>
+    </table>
+    <ul>
+        <li>Editing and saving an AUTO frame makes it a manual keyframe. AUTO frames next to it that depend on it are cleared, so the old tracking does not drift into your fix. Track again to fill them.</li>
+        <li><b>Convert to vector</b> on an AUTO row turns its mask into editable paths.</li>
+        <li>While tracking runs in the background, a banner at the top of Video Segmentation Studio and the movie's tile show the progress, and you can still create variations, delete or rename other movies.</li>
+    </ul>
+
+    <h2 id="VideoStudio">10. Video Segmentation Studio</h2>
+    <p>The home of a video project: every movie of the project folder as a tile, what has been done to it, and the tools that act on all of them. Long jobs (extraction, variations, tracking) run in the background with a progress window, so the studio stays usable.</p>
+    <h3>Where things are kept</h3>
+    <p>A project is a folder under assets. Everything the studio makes is stored next to the movies, so a project can be zipped (<b>Archive</b>) and opened on another PC:</p>
+    <table class="t">
+        <tr><th>Path in the project folder</th><th>What it holds</th></tr>
+        <tr><td><code>&lt;movie&gt;.mp4</code> (and other movies)</td><td>The movies, one tile each.</td></tr>
+        <tr><td><code>.videos/&lt;movie&gt;/000000.jpg ...</code></td><td>The extracted frames of a movie.</td></tr>
+        <tr><td><code>.videos/&lt;movie&gt;/.labels/segmentation/</code></td><td>The masks you made or saved by hand (PNG, one per frame).</td></tr>
+        <tr><td><code>.videos/&lt;movie&gt;/.labels/auto/</code></td><td>The masks SAM 2 tracking made, plus a copy of every manual one.</td></tr>
+        <tr><td><code>.videos/&lt;movie&gt;/.labels/preview/</code></td><td>The frames with the masks drawn over them, used by Spot Check.</td></tr>
+        <tr><td><code>.variations/&lt;movie&gt; - Copy ...</code></td><td>Copies and variations, each with its frames and labels.</td></tr>
+        <tr><td><code>.videos/region_mask.json</code></td><td>The project's region mask.</td></tr>
+        <tr><td><code>&lt;export name&gt;/model_output/</code>, <code>.results/</code></td><td>The trained model (ONNX) and its training curves (with <b>Export in Subfolder</b> on).</td></tr>
+    </table>
+    <h3>Header buttons</h3>
+    <table class="t">
+        <tr><th>Button</th><th>What it does</th></tr>
+        <tr><td><b>New Project</b></td><td>Asks for a name and creates the project folder under assets. Invalid folder characters are refused.</td></tr>
+        <tr><td><b>Open Project</b></td><td>Lists the project folders; <b>Search projects...</b> filters them. Select one and click <b>Open</b>.</td></tr>
+        <tr><td><b>Import Media</b></td><td>Copies a movie file into the project (<i>Importing Media File</i>). Photron <code>.mraw</code> comes with its <code>.cihx</code>/<code>.cih</code> header.</td></tr>
+        <tr><td><b>Report</b></td><td><b>Movie Segmentation Report</b>: one row per movie with <b>Processed</b>, <b>Frames</b>, <b>Manual Labels</b>, <b>Auto Labels</b>, <b>Variations</b> and <b>Variation Progress</b>. <b>Download CSV</b> saves it as <code>movie_dataset_summary.csv</code>. Use it to see what is left to do before training.</td></tr>
+        <tr><td><b>Settings</b></td><td><b>Video Studio Settings</b>, see <a href="#StudioSettings">below</a>.</td></tr>
+        <tr><td><b>Batch Preprocess</b></td><td>Renders all variations (and can train after) as a separate job; see <a href="#BatchPreprocess">Batch Preprocess</a>.</td></tr>
+        <tr><td><b>Archive</b></td><td><b>Archive Video Package</b>: tick processed movies (<b>Select All</b>, <b>Include Variations</b>) and click <b>Archive</b>. A zip with their frames and labels goes to your Downloads folder. Use it to back up a project or move it to another PC.</td></tr>
+        <tr><td><b>Extract</b></td><td>Opens a zip made by Archive. <b>Extract - Unpack Movie Segments</b> lists its movies as <b>New</b> or <b>Overwriting Existing</b> (orange); tick the ones to restore and click <b>Extract</b>. If the zip holds a trained custom AI tool instead, <b>Configure Custom AI Tool Patch</b> asks for a <b>Tool Title</b>, a <b>Unique Identifier Prefix</b> and an <b>Assets Folder &amp; Unique Name</b> (all pre-filled with a name plus today's date), then <b>Integrate Tool</b> adds the tool to the node catalog.</td></tr>
+    </table>
+    <h3 id="Tiles">Movie tiles</h3>
+    <p>The tile buttons are dimmed until you hover over or select the tile. Hover the thumbnail to see it larger.</p>
+    <table class="t">
+        <tr><th>Button</th><th>What it does</th></tr>
+        <tr><td><b>Process Frames from Video</b> (play)</td><td>Extracts the movie's frames. A movie over 1024 frames opens the <a href="#SplittingStudio">Video Splitting Studio</a> first. On a processed movie the icon is a circular arrow: <b>Reprocess Video?</b> extracts the frames again and overwrites them (for example after changing the mask or deduplication).</td></tr>
+        <tr><td><b>AI Labeling Studio...</b> (folder arrow)</td><td>Opens the movie's frames in <a href="#AiLabeler">AI Labeling Studio</a>. Off until the movie is processed.</td></tr>
+        <tr><td><b>Create Variation</b> (layers)</td><td>Makes a copy of the movie's frames with its labels, ready for a preprocessing workflow (see <a href="#Variations">Variations</a>). If copies exist, IW asks <b>Regenerate Variations</b>: <b>Yes</b> deletes and rebuilds them instead of making more copies.</td></tr>
+        <tr><td><b>Play</b> (on the thumbnail, or double-click it)</td><td>Plays the movie full screen in the viewer at its own frame rate. Close the viewer to come back. Photron <code>.mraw</code>/<code>.mdat</code> need their <code>.cihx</code>/<code>.cih</code> next to them (not on macOS).</td></tr>
+        <tr><td><b>Rename movie</b> (pencil by the name)</td><td>Renames the movie file and header, its frames folder, every copy and variation, their label files and the processed list together. Names already used (ignoring case), invalid characters and names containing " - " are refused. Copies and variations are renamed with their movie only.</td></tr>
+        <tr><td><b>Delete movie</b> (trash, top right)</td><td>Deletes the movie's frames, labels, copies, variations and its processed entry. Tick <b>Also delete the movie file from disk</b> to delete the movie too; otherwise it stays and shows as unprocessed.</td></tr>
+    </table>
+    <ul>
+        <li>Rename and delete run to the end with a progress bar and cannot be stopped half way. A failed rename is undone. If IW stops in the middle, the next time the project opens it is finished (delete) or undone (rename): <i>Recovering an interrupted operation</i>.</li>
+        <li>They are refused while tracking or another studio job runs, or while the movie is open in the viewer.</li>
+        <li>Deleted items go to the Recycle Bin (Windows) or Trash (Linux). On macOS, or for an item too large for the Recycle Bin, deletion is permanent and you type the movie name to confirm.</li>
+        <li>Workflows outside the project that use the movie by path keep the old path.</li>
+    </ul>
+    <h3 id="Process">Process Movies</h3>
+    <ul>
+        <li><b>Process</b> extracts this movie; <b>Process All</b> (shown when other movies are unprocessed) does them one after the other, skipping movies that need splitting.</li>
+        <li><b>Temporal Differential</b>: stores the change from one frame to the next instead of the plain frame. Use it when what you label is motion (a moving front, a spray) rather than an object's look. The choice is remembered.</li>
+        <li>The mask row (<b>Mask: off</b>, <b>Mask...</b>, <b>Clear</b>) sets the <a href="#RegionMask">region mask</a>.</li>
+        <li>Near-identical frames are dropped as set by <b>Frame Deduplication</b> in Settings.</li>
+    </ul>
+    <h3 id="StudioSettings">Video Studio Settings</h3>
+    <table class="t">
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td><b>Frame Deduplication</b></td><td>0 to 1000, default 1. Drops identical or nearly identical frames when movies are processed, so you do not label the same picture twice. Higher drops more.</td></tr>
+        <tr><td><b>Export in Subfolder</b></td><td>On (default): trained models go to <code>assets/&lt;project&gt;/&lt;export name&gt;</code>, next to the project. Off: <code>assets/&lt;export name&gt;</code>.</td></tr>
+        <tr><td><b>Enable Discord Notifications</b> and <b>Discord Webhook URL</b></td><td>Posts the progress of batch preprocessing and batch training to a Discord channel, so you can follow a long run from your phone.</td></tr>
+    </table>
+    <p><b>Save Settings</b> keeps them for the next sessions; <b>Cancel</b> discards changes.</p>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_29_settings.jpg" alt="Video Studio Settings: frame deduplication, export in subfolder and Discord notifications."><figcaption>Video Studio Settings: frame deduplication, export in subfolder and Discord notifications.</figcaption></figure>
+
+    <h2 id="RegionMask">11. Region Mask</h2>
+    <p>Black out a part of every frame that the model should ignore, for example a fixture or a tool that is always in view. The mask belongs to the project folder.</p>
+    <ol>
+        <li>Click <b>Process</b> (or the reprocess arrow) on a movie, then <b>Mask...</b>.</li>
+        <li>Draw on the first frame: a <b>Straight line</b> (drag) or a freehand stroke with a <b>Width</b> (2, 4, 8 or 16 px, or type up to 200 px), a rectangle or an ellipse. Add as many as you need.</li>
+        <li><b>Save</b> returns to the Process dialog, which now says <i>Mask: on (black, every frame)</i>. Process (or reprocess) the movie: every frame gets the mask.</li>
+    </ol>
+    <ul>
+        <li><b>New mask...</b> starts again from an empty frame; <b>Clear</b> removes the mask.</li>
+        <li>A U-Net trained from the folder, and apps made from it with the Code Generator, apply the same mask by themselves. On the U-Net node, the <b>Mask</b> input opens the same drawing tools in a Mask bar (<b>Straight line</b>, <b>Width</b>, <b>Done</b>).</li>
+        <li>A movie over 1024 frames goes to the splitter on its first Process; the mask is asked for when you process one of its parts.</li>
+    </ul>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_30_region_mask.jpg" alt="The region mask editor on the first frame: two rectangles cover the rails above and below the belt. Save keeps the mask, the red X cancels."><figcaption>The region mask editor on the first frame: two rectangles cover the rails above and below the belt. Save keeps the mask, the red X cancels.</figcaption></figure>
+
+    <h2 id="SplittingStudio">12. Video Splitting Studio</h2>
+    <p>Opens by itself when you process a movie with more than 1024 frames. It writes shorter movies from the part you choose.</p>
+    <table class="t">
+        <tr><th>Control</th><th>What it does</th></tr>
+        <tr><td>Scrubber and frame view</td><td>Drag to see any frame; the frame number and the original size are shown. The green <b>START</b> and red <b>END</b> pins mark the range.</td></tr>
+        <tr><td><b>Set Start Boundary</b> / <b>Set End Boundary</b></td><td>Put the start or end pin at the frame shown.</td></tr>
+        <tr><td><b>Start Frame</b> / <b>End Frame</b></td><td>Click to type a number on the keypad.</td></tr>
+        <tr><td><b>Chunk Size</b></td><td>Frames per output movie (default 240).</td></tr>
+        <tr><td><b>Frame Skip</b></td><td>Keep one frame in N (1 keeps all). Use it on high-speed footage where frames next to each other look the same.</td></tr>
+        <tr><td><b>Total Chosen Span</b>, <b>Skipped Frame Step</b>, <b>Frames to Extract</b>, <b>Estimated Parts</b></td><td>Update as you change the settings.</td></tr>
+        <tr><td><b>Output Sequences</b></td><td>The movies it will write, one per part.</td></tr>
+        <tr><td><b>Split</b> / <b>Cancel</b></td><td>Split writes the parts in the background; each appears as its own tile. Cancel closes without splitting.</td></tr>
+    </table>
+
+    <h2 id="Variations">13. Variations</h2>
+    <p>Variations multiply your labeled data with image changes, so the model copes with other lighting, focus or noise. The labels are copied, not redrawn.</p>
+    <h3>The Variations panel</h3>
+    <p>Select a movie tile; the panel on the right lists its copies and variations (<i>Select a source video tile to view its variations</i> before that). Each item shows what it changes and a green check when it is rendered.</p>
+    <table class="t">
+        <tr><th>Button</th><th>What it does</th></tr>
+        <tr><td><b>Process</b></td><td>Renders every variation of the selected movie that is not done yet.</td></tr>
+        <tr><td><b>Delete</b></td><td>Deletes every copy and variation of the selected movie (after a confirm, with a progress window you can cancel). The movie's own frames and labels stay.</td></tr>
+        <tr><td><b>Duplicate</b></td><td>Copies this movie's variation setup to every other processed movie of the project, one after the other. A window shows <b>Overall Progress</b> (<i>Task 2 of 5</i>) and <b>Active Task Progress</b>. Movies without labels or frames are skipped.</td></tr>
+        <tr><td><b>Edit Preprocess Workflow</b> (infinity, on a copy)</td><td>Opens the workflow editor on the copy's frames with an <b>Apply</b>/<b>Cancel</b> bar. Build the image changes with normal nodes and click <b>Apply</b>.</td></tr>
+    </table>
+    <h3>Configure Parameter Variations</h3>
+    <p>After Apply, this table lists the nodes you added. <b>Configure</b> on a node lists its number inputs: tick one and type values separated by commas (<i>Comma-separated values to evaluate as variations</i>). <b>Generate</b> creates one variation per value (and per combination when you vary several inputs). <b>Video Segmentation Studio</b> goes back without generating. Nodes with no number inputs show <i>No numeric inputs</i>.</p>
+    <p>A copy renamed with the pencil keeps its prefix: <b>Rename Variation (Suffix Only)</b>.</p>
+
+    <h2 id="BatchPreprocess">14. Batch Preprocess</h2>
+    <p>For large projects, render all variations, and optionally train, as a separate job that does not share the GPU with IW's window.</p>
+    <table class="t">
+        <tr><th>Option</th><th>What it does</th></tr>
+        <tr><td><b>Clean preprocessed data</b></td><td>Forgets what was done and renders every variation again from scratch.</td></tr>
+        <tr><td><b>Number of parallel batches</b></td><td>How many processes split the work.</td></tr>
+        <tr><td><b>Automatically start training after data expansion</b></td><td>Starts fine-tuning with the Fine Tuning panel's settings as soon as the variations are done.</td></tr>
+        <tr><td><b>Epoch Stages</b></td><td>Splits training into parts that each save a checkpoint, so a crashed run resumes from the last part.</td></tr>
+        <tr><td><b>Experimental Staged Training</b> and <b>Data Stages</b></td><td>Splits the data into stages to save disk space. Off (1 stage) by default.</td></tr>
+        <tr><td><b>Number of devices (GPUs)</b></td><td>The GPUs found on this PC (read only).</td></tr>
+        <tr><td><b>Distribute this job to a remote peer</b></td><td>Generates the job script (<code>batch.py</code>) and runs it on another IW PC found on the network (the same peers as <a href="network_manager.html">Network Manager</a>), so IW stays open here. The box turns itself off when no peer is found. The button becomes <b>Generate batch.py &amp; Distribute</b>.</td></tr>
+        <tr><td><b>Do you want to EXIT and start Batch Preprocessing?</b></td><td>Saves the setup, <b>closes IW</b> and runs the job in its own terminal window. Start IW again when it is done.</td></tr>
+    </table>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_31_batch_preprocess.jpg" alt="Batch Preprocess: clean, parallel batches, train after, epoch stages, GPUs and distribute."><figcaption>Batch Preprocess: clean, parallel batches, train after, epoch stages, GPUs and distribute.</figcaption></figure>
+
+    <h2 id="FineTuning">15. Fine Tuning</h2>
+    <p>The <b>Fine Tuning</b> panel at the bottom of AI Labeling Studio trains a model on the labels of the open folder or project. It starts from a model that already knows general shapes, so a few hundred labeled frames are often enough.</p>
+    <h3 id="ft-settings">Settings</h3>
+    <table class="t">
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td><b>Base Model</b></td><td>The model size: <b>Nano</b>, <b>Small</b>, <b>Medium</b> (default), <b>Large</b>, <b>X-Large</b> for YOLO; <b>Small</b>, <b>Medium</b>, <b>Large</b> for U-Net. Bigger is more accurate but slower to train and to run.</td></tr>
+        <tr><td><b>Export Name</b></td><td>The name of the model folder and of the inference node. Filled in from the folder name (without <code>_dataset</code>). It cannot be empty.</td></tr>
+        <tr><td><b>Train Split %</b></td><td>10 to 90, default 80: the share of labeled frames used for training. The rest checks the model on frames it did not learn from, which shows overfitting.</td></tr>
+        <tr><td><b>Epochs</b></td><td>Passes over the data, default 50. More takes longer; too many on a small dataset overfits.</td></tr>
+        <tr><td><b>Optimizer</b></td><td><b>auto</b>, <b>SGD</b>, <b>Adam</b> or <b>AdamW</b>. Leave <b>auto</b> unless you have a reason.</td></tr>
+        <tr><td><b>Image Size</b></td><td>The size frames are scaled to for training, default 640. Larger keeps small details and needs more GPU memory.</td></tr>
+    </table>
+    <p>The settings are remembered per labeling type and export name.</p>
+    <h3 id="ft-buttons">Buttons</h3>
+    <table class="t">
+        <tr><th>Button</th><th>What it does</th></tr>
+        <tr><td><b>Train Now</b> (In application Training)</td><td>Trains inside IW. In a video project it first opens the movie list (below). If a model with the export name exists, <b>Model Overwrite Confirmation</b> asks first. Training cannot run while tracking runs; IW offers to cancel the tracking.</td></tr>
+        <tr><td><b>CHECKPOINT</b> (trash)</td><td><i>Delete prior checkpoint (train from scratch)</i>. Without it, training goes on from the last run's weights, which is faster when you only added frames.</td></tr>
+        <tr><td><b>Batch Train</b></td><td>Trains as a separate job, see <a href="#ft-batch">Batch Train</a>.</td></tr>
+    </table>
+    <h3 id="train-ft-btn">The movie list (video projects)</h3>
+    <p>In a video project, Train Now and Batch Train first show <b>Fine Tuning</b>: one row per movie with <b>Select</b>, a <b>Preview</b>, the <b>Source Video</b> name and its <b>Variations</b> (a toggle that includes the movie's copies and variations, or <i>No variations</i>). <b>Select All</b> and <b>Deselect All</b> set every row; the choice is remembered. <b>Train</b> starts training on the ticked movies. Unlabeled frames are left out.</p>
+    <h3 id="ft-batch">Batch Train</h3>
+    <p>For long runs: training as its own process uses all of the GPU and keeps going if IW is closed. The movie list then has extra options:</p>
+    <table class="t">
+        <tr><th>Option</th><th>What it does</th></tr>
+        <tr><td><b>Delete prior training checkpoint</b></td><td>Start from scratch instead of the last run's weights.</td></tr>
+        <tr><td><b>Epoch Stages</b> (1 to 100)</td><td>Splits the epochs into stages that each save a checkpoint. A run that crashes resumes from the last finished stage.</td></tr>
+        <tr id="ft-distribute-item"><td><b>Distribute this job</b></td><td>Sends the training to another IW PC on the network instead (only real peers are offered, never this PC). IW stays open here and shows <i>Job dispatched to &lt;peer&gt;</i>. Off, with a reason, when no peer is found.</td></tr>
+        <tr><td><b>Do you want to EXIT and start training?</b></td><td>Closes IW and trains in a terminal window of its own, freeing all GPU memory. Start IW again when it is done; the model and its node are there.</td></tr>
+    </table>
+    <p>Batch Train uses the Train Split %, Epochs, Optimizer and Image Size set in the panel. With Discord notifications on (<a href="#StudioSettings">Settings</a>), the progress is posted to your channel.</p>
+    <figure><img loading="lazy" src="https://photrondev.github.io/iw_packages/assets/manual/aistudio_32_batch_train.jpg" alt="Batch Train: Delete prior training checkpoint, Epoch Stages and Distribute this job, and the button that closes IW and starts training."><figcaption>Batch Train: Delete prior training checkpoint, Epoch Stages and Distribute this job, and the button that closes IW and starts training.</figcaption></figure>
+    <h3 id="ft-progress">While it trains</h3>
+    <p>In the AI Studio Edition, IW goes back to the home page and says <i>Fine tuning process initialized.</i> <b>Ok</b> opens the log console: one line per step with the epoch, the batch and the loss. <b>Abort</b> stops training, <b>Clear</b> empties the log, <b>Ok</b> hides it while training goes on. When training ends IW says <i>New tool has been added.</i></p>
+    <p>Elsewhere, <b>Training Model</b> shows a progress ring, the current step and the live log. <b>Cancel</b> asks <i>Abort Render?</i> and stops training. In the full IW editor the panel closes instead and the progress shows in the render status. Only one training at a time.</p>
+    <h3 id="ft-results">What training makes</h3>
+    <table class="t">
+        <tr><th>Type</th><th>Model file</th><th>Also</th></tr>
+        <tr><td>Detection, Instance Segmentation (YOLOv8)</td><td><code>&lt;export&gt;/model_output/&lt;name&gt;.onnx</code></td><td>Curves, confusion matrix and <code>results.csv</code> in <code>.results</code>; checkpoint <code>best.pt</code></td></tr>
+        <tr><td>Detection Darknet (YOLOv7)</td><td><code>&lt;export&gt;/model_output/</code></td><td>Curves in <code>.results</code></td></tr>
+        <tr><td>Segmentation (U-Net)</td><td><code>&lt;export&gt;/model_output/unet_model.onnx</code></td><td><code>results.csv</code>, <code>results.png</code> in <code>.results</code>; checkpoint <code>model_weights.pth</code> in the project</td></tr>
+    </table>
+    <p>Every type also adds an inference node named after the export name to the node catalog. U-Net training starts from encoder weights that come with the package, so it needs no internet. To train on another machine, the fine-tuning node's <b>Code</b> output holds the training script.</p>
+
+    <h2 id="AiPrompt">16. AI from a prompt</h2>
+    <p>On the AI Studio Edition home, the prompt bar asks <i>What do you want to teach IW?</i> (for example <i>find cracks in these photos</i>). The AI assistant finds the footage, processes the movie into frames, labels, tracks and trains, and tells you what is ready and what you should check. While it works, a progress card shows the stage, a bar and a thumbnail:</p>
+    <ul>
+        <li>If it needs a starting point, the card shows a frame: <i>Click the object to segment - click again to add points, Clear to start over</i>, then confirm.</li>
+        <li>After tracking it asks: <b>Finish (skip training)</b> or <b>Start Fine-Tuning</b>, then <b>Yes, Start Training</b> or <b>Cancel</b>.</li>
+        <li><b>Cancel Pipeline</b> stops it.</li>
+    </ul>
+    <p>The same chain is available to AI clients through IW's MCP server (see <a href="mcp.html">MCP</a>):</p>
+    <table class="t">
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>run_ai_studio_pipeline</code></td><td>One call for a movie: split (over 1024 frames), extract, seed a keyframe (points, or <code>auto</code> with a text <code>prompt</code>), SAM 2 tracking, optional variations, optional training. <code>stop_after</code> = extract, seed, track, variations or train. Returns a pipeline id at once.</td></tr>
+        <tr><td><code>get_ai_studio_pipeline_status</code>, <code>cancel_ai_studio_pipeline</code></td><td>Follow or stop a pipeline.</td></tr>
+        <tr><td><code>run_ai_studio_finetune</code></td><td>Train on an already labeled frames folder.</td></tr>
+        <tr><td><code>get_ai_studio_pipeline_result</code></td><td>The metrics and ONNX of a finished training, read from disk.</td></tr>
+    </table>
+    <p>Only one AI Studio pipeline runs at a time.</p>
+
+    <h2 id="Reference">17. Reference</h2>
+    <h3 id="Shortcuts">Keyboard shortcuts while labeling</h3>
+    <table class="t">
+        <tr><th>Key</th><th>Action</th></tr>
+        <tr><td><kbd>s</kbd></td><td>Save the labels of this image</td></tr>
+        <tr><td><kbd>a</kbd> / <kbd>d</kbd></td><td>Previous / next image</td></tr>
+        <tr><td><kbd>r</kbd>, <kbd>e</kbd>, <kbd>m</kbd>, <kbd>f</kbd>, <kbd>l</kbd>, <kbd>p</kbd></td><td>Rectangle, ellipse, shape, freehand, lasso, point (press again to stop the tool)</td></tr>
+        <tr><td><kbd>Del</kbd></td><td>Delete the selected shape or points</td></tr>
+    </table>
+    <h3 id="Formats">Files and formats</h3>
+    <table class="t">
+        <tr><th>What</th><th>Formats</th></tr>
+        <tr><td>Images (AI Labeling Studio)</td><td>PNG, JPG, JPEG, BMP, TIF, TIFF</td></tr>
+        <tr><td>Movies (Video Segmentation Studio)</td><td>MP4, AVI, MOV, MKV, WMV, WEBM, Photron MRAW (with CIHX/CIH), INFINICAM MDAT</td></tr>
+        <tr><td>Frames</td><td>JPG, numbered <code>000000.jpg</code> ...</td></tr>
+        <tr><td>Masks</td><td>PNG per frame in <code>.labels/segmentation</code>, <code>.labels/auto</code>, <code>.labels/preview</code></td></tr>
+        <tr><td>Models</td><td>ONNX, run by IW's inference nodes</td></tr>
+        <tr><td>Archive</td><td>ZIP in your Downloads folder</td></tr>
+    </table>
+    <h3 id="Limits">Limits</h3>
+    <ul>
+        <li>Up to 10 labels per folder or project.</li>
+        <li>A movie over 1024 frames is split before processing.</li>
+        <li>One tracking, one training and one AI Studio pipeline at a time.</li>
+        <li>Training needs an NVIDIA GPU for reasonable speed.</li>
+    </ul>
+
+    <h2 id="Troubleshooting">18. Troubleshooting</h2>
+    <table class="t">
+        <tr><th>You see</th><th>Do this</th></tr>
+        <tr><td><i>Add at least one label in SETUP before labeling images.</i></td><td>Click <b>Add</b> in Setup first.</td></tr>
+        <tr><td><i>Export Name cannot be empty.</i></td><td>Type a name in Fine Tuning.</td></tr>
+        <tr><td><b>INVALID</b> in the Summary</td><td>A label on that frame was deleted or the label list changed. Open the frame and relabel it, or delete its labels.</td></tr>
+        <tr><td>AI Labeling Studio... is greyed out on a tile</td><td>Process the movie first.</td></tr>
+        <tr><td>Tracking drifts off the object</td><td>Fix the first bad frame, save, click <b>AUTO</b> (trash) if needed, and <b>Track</b> again. Add a keyframe where a new object enters.</td></tr>
+        <tr><td><i>Tracking In Progress</i> when training</td><td>Wait for tracking, or let IW cancel it.</td></tr>
+        <tr><td>AI Smart Find finds nothing or the wrong thing</td><td>Use a plainer word, raise Max number of detections, or use <b>AI Point Segment</b> and click the object.</td></tr>
+        <tr><td><i>Failed to get image from viewer</i> (AI Point Segment)</td><td>Open a frame with Edit first.</td></tr>
+        <tr><td>Rename or delete refused</td><td>Wait until tracking or a studio job ends, and close the movie in the viewer.</td></tr>
+        <tr><td>Training is slow or runs out of GPU memory</td><td>Use a smaller Base Model or Image Size, or Batch Train so IW's window does not share the GPU.</td></tr>
+        <tr><td>The studio shows a package bar</td><td>Let it install <b>Labeling &amp; fine-tuning</b>; restart when asked.</td></tr>
+    </table>
+
+    <h2 id="Videos">19. Videos</h2>
+    <div class="vid">
+        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/heiJ9RfPdIQ" title="AI Studio Edition" allowfullscreen></iframe>
+        <p>The AI Studio Edition tutorial: process a video, label, track with SAM 2 and train.</p>
+    </div>
+
+    <h2 id="Related">20. Related pages</h2>
+    <ul>
+        <li><a href="ai_studio_edition.html">AI Studio Edition</a>: what the edition is and its home screen.</li>
+        <li><a href="cadstudio.html">3D CAD Studio</a>: training images and masks made from a CAD model.</li>
+        <li><a href="anomalystudio.html">Anomaly Studio</a>: train on good parts only.</li>
+        <li><a href="trackingstudio.html">Tracking Studio</a>: track and count objects with identities.</li>
+        <li><a href="clips.html">Clips</a>: your footage library in every edition.</li>
+        <li><a href="tools.html">Tools</a>: the node catalog, including the inference nodes.</li>
+        <li><a href="mcp.html">MCP</a>: the AI Studio tools for AI clients.</li>
+        <li><a href="manual.html">Manual</a>: the workflow editor, the viewer and the Code Generator.</li>
+    </ul>
+</div>
 </body>
 </html>

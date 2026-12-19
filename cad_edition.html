@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD Edition - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+    .vid { margin: 16px 0; } .vid p { margin: 4px 0 0; color: #8b95a5; font-size: 13px; }
+    iframe { max-width: 100%; border: 0; border-radius: 10px; }
+    kbd { background: #161c26; border: 1px solid #222a36; border-radius: 4px; padding: 0 5px; font-size: 13px; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-box"></i> CAD Edition</h1>
+    <p class="lede">A CAD model becomes synthetic renders and masks, then a trained model and its inference node: no photos to take and nothing to label.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>CAD Edition is for engineers who have a 3D model of their product. The model becomes realistic synthetic pictures with exact masks, then a trained model
+        and its inference node: no photos to take and nothing to label. It finds the part pixel by pixel, measures depth on it, or gives the 6D pose of every part.</p>
+    <p>It needs the <b>AI &amp; Vision</b> licence (which also opens the AI Studio Edition), the full INFINIWORKFLOW licence, or the 90-day trial.
+        It needs a CUDA GPU.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>Open <b>InfiniWorkflow Editions</b> and click <b>CAD Edition</b>. An install made for this edition also has its own desktop shortcut, <b>CAD Edition</b>.
+        Or run <code>INFINIWORKFLOW_CAD_EDITION.bat</code>, or <code>app.py -edition cad</code>. On the first start IW offers to install the CAD Studio packages.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <div class="vid">
+        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/HC8bk04cSx4" title="CAD Edition" allowfullscreen></iframe>
+        <p>The CAD Edition tutorial: from a CAD model to a trained model.</p>
+    </div>
+
+    <h2 id="home">4. The home</h2>
+    <p>The prompt bar asks <i>What do you want to make?</i> (for example <i>synthetic images of this bracket with scratches</i>). The AI assistant loads the
+        CAD model you name, checks the renders, trains and makes the node, then tells you what to review. Under the prompt are <b>Studios</b>, <b>Clips</b> and <b>Ask</b>.</p>
+    <table>
+        <tr><th>Tile</th><th>What it does</th><th>Guide</th></tr>
+        <tr><td><b>3D CAD Studio</b></td><td>A CAD model becomes synthetic renders and masks, then a trained model and its inference node.</td><td><a href="/cadstudio.html">3D CAD Studio (manual)</a></td></tr>
+        <tr><td><b>AI Studio</b></td><td>Label images, fine-tune YOLO detection or instance segmentation, and run the model.</td><td><a href="aistudio.html">AI Studio guide</a></td></tr>
+        <tr><td><b>Anomaly Studio</b></td><td>Train on good parts only, then find anything that looks different.</td><td><a href="/anomalystudio.html">Anomaly Studio (manual)</a></td></tr>
+        <tr><td><b>Test a model</b></td><td>Run a trained model on video and see the results.</td><td><a href="manual.html#Edition_Home">Edition homes (manual)</a></td></tr>
+        <tr><td><b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="manual.html#Editor">Workflow editor (manual)</a></td></tr>
+    </table>
+    <p>Sim Studio is not part of this edition.</p>
+
+    <h2 id="use">5. Step by step: from a CAD model to a node</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_01_home.jpg" alt="The CAD Edition home: 3D CAD Studio, AI Studio, Anomaly Studio, Test a model and the workflow editor." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The CAD Edition home: 3D CAD Studio, AI Studio, Anomaly Studio, Test a model and the workflow editor.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_02_cad_studio.jpg" alt="Click 3D CAD Studio: pick a model on the left, then Load; the goal (Segmentation, Depth, 6D Pose) is in the Train step." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Click 3D CAD Studio: pick a model on the left, then Load; the goal (Segmentation, Depth, 6D Pose) is in the Train step.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_03_assembly_loaded.jpg" alt="A gearbox assembly loaded (CAD look): its parts are grouped by material, each listed under Classes." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">A gearbox assembly loaded (CAD look): its parts are grouped by material, each listed under Classes.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_04_realistic.jpg" alt="The Realistic look: the assembly path traced on the GPU under workshop light, as the training renders will look." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Realistic look: the assembly path traced on the GPU under workshop light, as the training renders will look.</figcaption></figure>
+    <ol>
+        <li>Click <b>3D CAD Studio</b>. Choose the goal: segmentation, depth or 6D pose (it can also be changed in the Train step).</li>
+        <li>Load the model (glTF / GLB, OBJ, STL, PLY, 3MF, or STEP / IGES). Tick several files for an assembly. Drag to orbit, wheel to zoom, click a part to select it.</li>
+        <li>In <b>Classes</b>, name the classes and give them their parts. One class is enough to find a whole object.</li>
+        <li>Give a movie or image folder from your own camera as backgrounds, set how much colour and light <b>Vary</b>, and press <b>Show 8 training samples</b> to check.</li>
+        <li>Train: <b>Quick</b>, <b>Standard</b> or <b>Best</b>, on <b>This machine</b> or a network peer. Progress and the loss chart show in the studio.</li>
+        <li>In the result, <b>Create node</b> adds the model to the toolbox; <b>Test detection on new footage</b> renders a clip in a room the model never saw
+            and runs the new node on it. The <b>Test a model</b> tile on the home does the same on your own video.</li>
+    </ol>
+    <p>Every setting of each step is in <a href="/cadstudio.html">3D CAD Studio</a>. To fine-tune on real footage as well, use the
+        <a href="aistudio.html">AI Studio</a> tile.</p>
+
+<h2 id="details">7. Details</h2>
+    <h3>The CAD Edition row of the editions table</h3>
+    <p>3D CAD Studio: a CAD model becomes synthetic renders and masks, then a trained model and its inference node. AI Studio, Anomaly Studio, <b>Test a model</b> (the
+        models CAD Studio trained) and the workflow editor with this edition's nodes. The editor has no Analytics, Performance, Studios or AI menus.</p>
+
+</div>
+</body>
+</html>

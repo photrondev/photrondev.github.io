@@ -254,6 +254,7 @@
         }
         .mockdlg-canvas-control.selected { border-color: #4fa3e3; box-shadow: 0 0 0 1px #4fa3e3; }
     </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body>
 
@@ -295,6 +296,7 @@
 
             <div class="feature-grid">
                 <div class="feature"><h4>Sample App</h4><p>Creates a complete application with a configurable user interface. This is the option to use when you want to design the application's controls, views, features, appearance, and build behavior.</p></div>
+                <div class="feature"><h4>Dashboards</h4><p>Turns the workflow's dashboard, sheet, alerts and report into a Windows app with no Python. Shown only when the workflow has one of them.</p></div>
                 <div class="feature"><h4>OFX Plugin</h4><p>Creates an OpenFX plugin suitable for hosts such as Resolve and Nuke.</p></div>
                 <div class="feature"><h4>PFV4 Plugin</h4><p>Creates a Photron PFV4 plugin for camera frame buffers.</p></div>
                 <div class="feature"><h4>MATLAB Ext</h4><p>Creates a MEX extension that can be called from MATLAB.</p></div>
@@ -329,13 +331,13 @@
 
             <div class="mockdlg-caption">Example: the CodeGen setup screen</div>
             <div class="mockdlg-frame">
-                <div class="mockdlg-header"><i class="bi bi-code-slash"></i> CodeGen</div>
+                <div class="mockdlg-header"><i class="bi bi-code-slash"></i> Code Generator</div>
                 <div class="mockdlg-body">
                     <div class="mockdlg-field"><label>Application Name</label>
                         <input class="mockdlg-input" value="my_app" disabled>
                     </div>
-                    <div class="mockdlg-field"><label>Output Type</label>
-                        <select class="mockdlg-select" disabled><option>Sample App — C++</option></select>
+                    <div class="mockdlg-field"><label>Choose what you want to generate from this workflow</label>
+                        <select class="mockdlg-select" disabled><option>Sample App (C++) tile selected</option></select>
                     </div>
                     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
                         <div class="mockdlg-btn" style="background:#1e1e1e; color:#f3f4f6; border-color:#2b2b2b;">Cancel</div>
@@ -353,6 +355,15 @@
 
             <h3>Sample App — Python</h3>
             <p>Creates a Python sample application with a configurable GUI. Selecting this option takes you to the GUI Designer.</p>
+
+            <h3 id="dashboards-app">Dashboards</h3>
+            <p>Shown only when the workflow has a live part: a dashboard, a sheet, alerts (an events node with rules) or a scheduled report. It builds a standalone Windows app with no Python: the IW runtime engine runs the graph and the C++ live nodes, and the app shows IW's own dashboard and sheet pages in its window.</p>
+            <ul>
+                <li>The first <b>Proceed</b> opens a panel with the four parts, <b>Alerts</b>, <b>Dashboard</b>, <b>Sheet</b> and <b>Report</b>, each with what was found in this workflow. Only the parts that are present can be ticked. Add an <b>App title</b> (shortcuts and installer) and an optional <b>.ico</b> icon.</li>
+                <li>Python nodes are listed with what happens to each: replaced by its C++ twin (for example the alarm events and metrics logger nodes), sent by the app itself (Modbus TCP, MQTT, serial and webhook outputs such as Slack or Discord), or dropped, with what that stops. Some blocks need IW's Python and show a "not in this app" tile instead (Recall, history, parameter controls, captured stills, 3D splat views, clip analysis results).</li>
+                <li>A Dashboard or Sheet adds the window runtime (about 340 MB). Alerts or a Report alone run headless; a Report alone writes HTML + CSV, with the window runtime it prints a PDF.</li>
+                <li>After a successful build, IW offers <b>Build installer</b>: a per-user Windows installer (no admin rights) with Start Menu shortcuts, an uninstaller and your title and icon. It contains only what the ticked parts need.</li>
+            </ul>
 
             <h3>OFX Plugin</h3>
             <p>Creates a C++ OpenFX plugin. This is intended for OpenFX-compatible hosts such as Resolve and Nuke.</p>
@@ -438,7 +449,15 @@
             <p><b>Back</b> returns to the CodeGen selection screen without proceeding with the current designer configuration.</p>
 
             <h3>Proceed</h3>
-            <p><b>Proceed</b> accepts the current GUI configuration and starts generation.</p>
+            <p><b>Proceed</b> accepts the current GUI configuration and starts generation. The configuration is kept in the open workflow; save the workflow to write it to the file.</p>
+
+            <h3>When the workflow changes</h3>
+            <p>Each control and view belongs to a node and one of its inputs or outputs. If a node was deleted and added again, or replaced by one of the same type, the GUI Designer finds the new node and reconnects its controls by itself.</p>
+            <p>When the match is not clear (several nodes fit, or a plugin's input was renamed or removed), <b>Reconnect controls</b> lists what lost its place. For each one choose where to connect it, <b>Keep, not connected</b>, or <b>Remove</b>. Nothing is removed unless you choose it.</p>
+
+            <h3>Export GUI Setup and Import GUI Setup</h3>
+            <p><b>Export GUI Setup</b> saves the whole setup (canvas, tabs, views, features, style and build options) to a <code>.json</code> file. Use it as a backup, or to use the same setup in another workflow.</p>
+            <p><b>Import GUI Setup</b> loads that file, or takes the setup out of another workflow file, and connects it to the nodes of the open workflow in the same way. Click <b>Proceed</b> to keep the imported setup; <b>Cancel</b> leaves the saved one as it was.</p>
         </section>
 
         <section id="canvas">
@@ -601,7 +620,8 @@
                 <tr><td><b>Load / Save</b></td><td>Provides load/save of settings functionality.</td></tr>
                 <tr><td><b>Reset All</b></td><td>Provides reset all of settings functionality.</td></tr>
                 <tr><td><b>Telemetry</b></td><td>Provides telemetry display functionality.</td></tr>
-                <tr><td><b>Spawn</b></td><td>Provides the Multi-View menu, letting the running application launch and tile extra copies of itself ("followers") alongside the original ("master").</td></tr>
+                <tr><td><b>User Manual</b></td><td>Adds the app's user guide (<code>user_guide.html</code>, see Customizing Your App and Installer Branding) to its menu.</td></tr>
+                <tr><td><b>Multi-View</b></td><td>Provides the Multi-View menu, letting the running application launch and tile extra copies of itself ("followers") alongside the original ("master").</td></tr>
             </table>
 
             <h3>Available and Enabled</h3>
@@ -1058,13 +1078,13 @@ Tracking Progress = Processando o Rastreamento
 
         <h3>6. View Selector & Exporting</h3>
         <ul>
-            <li><strong>Stream Selection:</strong> A dropdown combo box allows users to switch the active viewport feed between different nodes, such as raw webcams, "Weld Analysis" preview images, or metric data matrices.</li>
+            <li><strong>Stream Selection:</strong> A dropdown combo box allows users to switch the active viewport feed between different nodes, such as raw webcams, "Defect Analysis" preview images, or metric data matrices.</li>
             <li><strong>Export:</strong> The "Export..." menu item opens a dialog to frame-accurately capture one or more output ports of any node in the workflow at once - image ports as <code>.mp4</code>/<code>.avi</code> video, numeric/matrix ports as <code>.csv</code>. Users pick the node, choose which of its ports to capture (each with its own filename and, for video, codec), set a frame range, and are prompted for a destination folder when export starts (with a single confirmation if any file there would be overwritten). Not available in a spawned Multi-View window.</li>
         </ul>
 
         <h3>7. Telemetry & Data Inspection</h3>
         <ul>
-            <li><strong>Live Graphs:</strong> A "LiveTelemetry" panel automatically plots numerical output streams (like a "Weld Analysis" area metric) on a real-time line graph, complete with tooltip readouts and Min/Max bounds tracking.</li>
+            <li><strong>Live Graphs:</strong> A "LiveTelemetry" panel automatically plots numerical output streams (like a "Defect Analysis" area metric) on a real-time line graph, complete with tooltip readouts and Min/Max bounds tracking.</li>
             <li><strong>Pixel Probe:</strong> Hovering the mouse over the viewer provides a real-time text readout of the cursor's relative X/Y coordinates, calculated real-world physical coordinates, and specific color values (e.g., Grayscale, RGB, or RGBA).</li>
             <li><strong>Matrix Tables:</strong> If the selected view is a data matrix rather than an image, the viewer dynamically renders an interactive, scrollable data table with sortable columns.</li>
         </ul>
@@ -1076,7 +1096,7 @@ Tracking Progress = Processando o Rastreamento
         </ul>
 
         <h3>9. Multi-View (Spawn)</h3>
-        <p>Enabling the "Spawn" feature lets the running application launch up to three extra copies of itself ("followers") and tile them alongside the original window ("master") - useful for showing several views of the same live data side by side.</p>
+        <p>Enabling the <b>Multi-View</b> feature (Spawn) lets the running application launch up to three extra copies of itself ("followers") and tile them alongside the original window ("master") - useful for showing several views of the same live data side by side.</p>
         <ul>
             <li><strong>Launching a group:</strong> The Windows &gt; Multi-View menu offers quick layouts ("2x1", "2x2") that spawn followers one at a time and tile master + followers to fill the screen, plus a "Terminate Spawns" command that closes every follower at once.</li>
             <li><strong>Master's timeline switches to Embedded:</strong> The moment the group goes from solo to tiled, the master's own Timeline Position is forced to "Embedded" (a Top/Bottom bar just wastes space once the window has shrunk to a tile) and its previous position is remembered. Closing every follower - one at a time or via "Terminate Spawns" - restores it automatically.</li>
@@ -1099,7 +1119,7 @@ Tracking Progress = Processando o Rastreamento
             <li><strong>Export App Settings:</strong> File &gt; Export App Settings... writes a settings file for the app generated from the open workflow, in the language it was last generated in (else you choose C++ or Python): <code>&lt;folder&gt;/&lt;name&gt;/&lt;name&gt;.ini</code>. Load it in the app with File &gt; Load Settings... . Values the app was generated with are written as the app itself saves them (for example <code>${assets}/...</code>). To export another line's settings, select its node on the canvas first (a node of the same type that is not wired into the app, for example a second U-Net with its own model and mask): its values are written under the app node's keys, and a file it uses that differs from the app's (for example its .onnx model) is copied next to the .ini and written as a bare file name, which the app reads from the .ini's folder. Inputs marked <code>"codegenHidden": true</code> in the catalog (the U-Net model and mask) are kept in the settings file and sent to the engine, but never shown in the app or offered in the GUI Designer. In the same dialog, Settings from: Choose package zip... takes the values from a package (for example an exported trained U-Net) instead: nothing is imported, the package node's model and mask go into the .ini and its model file is copied next to it.</li>
             <li><strong>Reset to Factory:</strong> File &gt; Reset to Factory... (after a confirmation) returns every control and all Preferences to the generated defaults and clears the viewer, so no frame from the old settings stays on screen.</li>
             <li><strong>Movie name:</strong> When the main source is a movie file, the menu bar shows the name of the file playing.</li>
-            <li><strong>Preferences &gt; Performance (C++):</strong> <b>CUDA zero-copy chaining</b> (on by default: frames stay on the GPU between CUDA nodes) and <b>Hardware accelerated video decode</b> (off by default: decodes on the GPU; unsupported formats fall back to software). Changes apply after a restart. The page is hidden on a PC without a CUDA device; File &gt; Preferences... is in the menu when the Spawn feature is enabled.</li>
+            <li><strong>Preferences &gt; Performance (C++):</strong> <b>CUDA zero-copy chaining</b> (on by default: frames stay on the GPU between CUDA nodes) and <b>Hardware accelerated video decode</b> (off by default: decodes on the GPU; unsupported formats fall back to software). Changes apply after a restart. The page is hidden on a PC without a CUDA device; File &gt; Preferences... is in the menu when the Multi-View (Spawn) feature is enabled.</li>
         </ul>
 
         <h3>11. Logging</h3>
@@ -1137,13 +1157,13 @@ app.setupWorkflow(); // Hydrates pipeline handles, configurations, and topology
 
 LIVE PARAMETER MODIFICATION:
 Modifies parameter values type-safely via Port Enums mapped dynamically:
-app.updateNodeVal(NodeID::AI_WELDING, AI_WeldingInputs::MODEL, std::string("..."));
+app.updateNodeVal(NodeID::AI_SEGMENTATION, AI_SegmentationInputs::MODEL, std::string("..."));
 
 LIVE VIEWER API:
 Registers a live callback to view output of a node's port
-app.addImageLive(NodeID::AI_WELDING, 2, "live_ai_welding_2", on_ai_welding_2_callback);
-app.addMatrixLive(NodeID::WELD_ANALYSIS, 0, "live_weld_analysis_0", on_weld_analysis_0_callback);
-app.addNumericLive(NodeID::WELD_ANALYSIS, 2, "live_weld_analysis_2", on_weld_analysis_2_numeric_callback);
+app.addImageLive(NodeID::AI_SEGMENTATION, 2, "live_ai_segmentation_2", on_ai_segmentation_2_callback);
+app.addMatrixLive(NodeID::DEFECT_ANALYSIS, 0, "live_defect_analysis_0", on_defect_analysis_0_callback);
+app.addNumericLive(NodeID::DEFECT_ANALYSIS, 2, "live_defect_analysis_2", on_defect_analysis_2_numeric_callback);
 </code></pre>
 
         <h3>C++ Example</h3>
@@ -1155,13 +1175,13 @@ app.addNumericLive(NodeID::WELD_ANALYSIS, 2, "live_weld_analysis_2", on_weld_ana
 
 // Define a global lock and frame buffer
 std::mutex g_data_mutex;
-cv::Mat g_ai_welding_2_frame;
+cv::Mat g_ai_segmentation_2_frame;
 
 // Define the live image callback
-void on_ai_welding_2_callback(const cv::Mat& frame) {
+void on_ai_segmentation_2_callback(const cv::Mat& frame) {
     std::lock_guard&lt;std::mutex&gt; lock(g_data_mutex);
     if (!frame.empty()) {
-        frame.copyTo(g_ai_welding_2_frame);
+        frame.copyTo(g_ai_segmentation_2_frame);
     }
 }
 
@@ -1178,10 +1198,10 @@ int main() {
     app.setupWorkflow(); 
     
     // 3. Connect Live View Listeners
-    app.addImageLive(NodeID::AI_WELDING, 2, "live_ai_welding_2", on_ai_welding_2_callback);
+    app.addImageLive(NodeID::AI_SEGMENTATION, 2, "live_ai_segmentation_2", on_ai_segmentation_2_callback);
     
     // 4. Update active node attributes type-safely via generated Port Enums
-    app.updateNodeVal(NodeID::AI_WELDING, AI_WeldingInputs::MODEL, std::string("path/to/model.onnx"));
+    app.updateNodeVal(NodeID::AI_SEGMENTATION, AI_SegmentationInputs::MODEL, std::string("path/to/model.onnx"));
     
     // Main UI or execution loop would continue here...
     return 0;

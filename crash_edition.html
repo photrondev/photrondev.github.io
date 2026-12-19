@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash &amp; Safety Edition - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-car-front-fill"></i> Crash &amp; Safety Edition</h1>
+    <p class="lede">Crash tests and airbags from high-speed footage, and simulated tests checked against the truth.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>For crash and safety labs: dummy and head kinematics with injury criteria (HIC, BrIC) from the test films, airbag shape, volume and inflation rate,
+        and simulated crash sled and airbag tests whose exact truth is known. The edition has no studio of its own: it uses Motion Studio's <b>crash</b>
+        (with Crash 6DoF and the sensor overlay) and <b>airbag</b> applications, Sim Studio's crash sled and airbag deployment templates, two airbag dashboards,
+        the camera studios and the workflow editor with this edition's nodes.</p>
+    <p>Licence: <b>Materials, Safety &amp; Aerospace</b> or <b>Motion, Simulation &amp; 3D</b>. A full licence and the 90-day trial include it. Not free.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>This edition has no desktop shortcut of its own. Start it from the <b>InfiniWorkflow Editions</b> desktop shortcut (pick its tile), with
+        <code>INFINIWORKFLOW_CRASH_EDITION.bat</code> in the install folder, or with <code>app.py -edition crash</code>.</p>
+    <p>The edition opens on its home. <b>Settings</b> (bottom left) has Editions and licence, Check for updates, Packages, <b>Remote browser</b> and the User guide;
+        <b>Tutorial</b> (top) plays the edition's video; <b>Exit</b> (bottom right) asks first, then closes INFINIWORKFLOW. Started from the Editions shortcut, an
+        <b>Editions</b> button beside <b>Settings</b> goes back to the edition tiles.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <figure style="margin:10px 0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/4YWElBJUI_4" title="Crash &amp; Safety Edition tutorial" allowfullscreen style="max-width:100%;border:0;border-radius:10px"></iframe><figcaption style="color:#8b95a5;font-size:13px">Crash &amp; Safety Edition tutorial.</figcaption></figure>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/-ITpy7_jP9w" title="Crash Analysis Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Crash Analysis Studio</b>: dummy and head kinematics, injury criteria (the Crash tile's video)</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/G1H3wXp_Dck" title="Airbag Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Airbag Studio</b>: shape, volume and inflation rate (the Airbag tile's video)</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Pr6jQqp-GqA" title="Simulation templates: the airbag all the way" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Simulation templates: the airbag all the way</b>: an airbag template from the prompt to Motion Studio (3:58)</figcaption></figure>
+    </div>
+
+    <h2 id="home">4. The home</h2>
+    <p>The prompt bar asks <i>What do you want to measure? e.g. the dummy's head kinematics, or how fast the airbag fills</i>; <b>Go</b> hands it to the AI assistant,
+        which opens Motion Studio on the right application and sets it up. Under it are <b>Studios</b>, <b>Clips</b> and <b>Ask</b>.</p>
+    <ul>
+        <li><b>Crash Analysis Studio</b>: dummy and head kinematics, injury criteria. Opens Motion Studio's crash application (<a href="motionstudio.html#apps">Crash Analysis Studio</a>).</li>
+        <li><b>Airbag Studio</b>: shape, volume and inflation rate. Opens Motion Studio's airbag application (<a href="motionstudio.html#apps">Airbag</a>, under More applications).</li>
+        <li><b>Crash sled (simulated)</b>: Sim Studio's crash sled template: a belted occupant on a sled pulse: head peak g, HIC15, excursion and neck angle, with the truth known (<a href="/simstudio.html">Sim Studio</a>).</li>
+        <li><b>Airbag deployment (simulated)</b>: Sim Studio's driver airbag inflating from the wheel, filmed by high-speed cameras: volume, timing and front speed, with exact 3D truth.</li>
+        <li><b>Driver airbag dashboard</b> and <b>Passenger airbag dashboard</b>: AI outlines the airbag and measures its shape frame by frame, on a live dashboard
+            (a demo workflow opens with its dashboard; see <a href="live_boards.html#dashboards">Dashboards</a>).</li>
+        <li><b>Camera Studio</b>: calibrate the cameras and check what each one covers (<a href="/camerastudio.html">Camera Studio</a>).</li>
+        <li><b>INFINICAM Studio</b>: record synced INFINICAM takes straight to disk (<a href="infinicam.html">INFINICAM Studio guide</a>).</li>
+        <li><b>Photron Camera Control</b>: record FASTCAM takes: Rec ready, trigger and memory download per camera (<a href="fastcam_guide.html">Photron Camera Control guide</a>).</li>
+        <li><b>Workflow editor</b>: build and run workflows with this edition's nodes only (<a href="manual.html#Flowgraph">Flowgraph</a>).</li>
+        <li><b>Clips</b>: the clip library shared with Knowledge Studio and Showcase: import, thumbnails, play, tags. Right after an import IW asks for the clip's
+            <a href="showcase_edition.html#size">real-world size</a> (<b>Auto measure</b>, <b>Ruler</b>, <b>Rectangle on the floor or a surface</b>, <b>Later</b> or <b>Pixels are fine</b>).
+            Each card has <b>Ask AI</b>: the clip's name goes on the prompt bar, so the request works on exactly that clip. See <a href="knowledge_studio.html#myclips">My clips</a>.</li>
+        <li><b>Ask</b>: questions about the clips in plain words, about one clip or <b>All clips</b>; each answer cites the frames it comes from. See <a href="knowledge_studio.html#ask">Ask</a>.</li>
+    </ul>
+
+    <h2 id="use">5. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_01_home.jpg" alt="The Crash &amp; Safety home: Crash Analysis and Airbag Studio, the simulated sled and airbag, the airbag dashboards and the camera tools." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Crash &amp; Safety home: Crash Analysis and Airbag Studio, the simulated sled and airbag, the airbag dashboards and the camera tools.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_02_crash_studio.jpg" alt="Crash Analysis Studio opens on Source: import a crash film into My clips or open one; then Points, Track and Results." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Crash Analysis Studio opens on Source: import a crash film into My clips or open one; then Points, Track and Results.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_03_crash_sled_template.jpg" alt="Crash sled (simulated): Sim Studio opens on the template's form; change the values, Run known answer, then create the simulation." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Crash sled (simulated): Sim Studio opens on the template's form; change the values, Run known answer, then create the simulation.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_04_airbag_dashboard.jpg" alt="The Driver airbag dashboard: AI outlines the airbag in every frame; time to full inflation, bag area and its speed, with the events." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Driver airbag dashboard: AI outlines the airbag in every frame; time to full inflation, bag area and its speed, with the events.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_05_crash_points.jpg" alt="Crash Analysis Studio, Points: the Frontal template's bodies (Head, Chest, Vehicle reference) with points on their quadrant targets, the capture rate and the scale (a synthetic sled clip made for this manual)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Crash Analysis Studio, Points: the Frontal template's bodies (Head, Chest, Vehicle reference) with points on their quadrant targets, the capture rate and the scale (a synthetic sled clip made for this manual).</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_06_crash_results.jpg" alt="Crash Analysis Studio, Results after Track: head peak acceleration, excursion and rotation relative to the sled, the sled's peak deceleration, each with its ± and the template's CFC filter; the charts show acceleration, excursion, rotation and the head path." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Crash Analysis Studio, Results after Track: head peak acceleration, excursion and rotation relative to the sled, the sled's peak deceleration, each with its ± and the template's CFC filter; the charts show acceleration, excursion, rotation and the head path.</figcaption></figure>
+    <h3>A real crash film</h3>
+    <ol>
+        <li>Import the film in <b>Clips</b> and give it its real-world size, or open it in Motion Studio's Source step.</li>
+        <li>Open <b>Crash Analysis Studio</b>. On the Points step pick a crash template (<b>Frontal</b>, <b>Side impact</b>, <b>Pedestrian headform</b> or <b>Drop tower</b>):
+            each body (Head, Chest, Pelvis, Vehicle reference ...) gets its SAE J211 filter class and a hint where to place its points.</li>
+        <li>Put 4-6 points of the <b>Vehicle reference</b> on rigid structure on both sides of the dummy, so the on-board camera's shake is taken out. Track.</li>
+        <li>Read the Results: each body's position, rotation, acceleration and HIC with &plusmn;. <b>Sensor...</b> compares an accelerometer CSV with the video;
+            the 6DoF card gives single-camera 6DoF and BrIC with a lens calibration.</li>
+    </ol>
+    <p>All settings: <a href="motionstudio.html#apps">Crash Analysis Studio</a>, <a href="motionstudio.html#sensors">Sensors and Events</a>, <a href="motionstudio.html#multicam-6dof">Rigid body (6DoF)</a>.</p>
+    <h3>A simulated sled or airbag</h3>
+    <ol>
+        <li>Open <b>Crash sled (simulated)</b> or <b>Airbag deployment (simulated)</b>: Sim Studio opens on the template's form. Change the values, <i>Run known answer</i>, then <i>Create simulation</i>.</li>
+        <li>Render and press <i>Open in Motion Studio</i>: the take opens in the crash or airbag application with its targets placed. Track; the
+            <a href="motionstudio.html#vs-sim">vs simulation</a> card scores every result against the truth.</li>
+    </ol>
+    <p>While the AI works, the <b>AI assistant</b> panel (bottom right) shows your request, each IW tool it calls and its answer; <b>Stop</b> ends the work at once.
+        The clock button beside <b>Go</b> lists <b>Recent AI conversations</b> (also after a restart); a finished panel ends with a <b>Refine</b> box that goes on in the same conversation.</p>
+
+<h2 id="details">7. Details</h2>
+    <p>Its home opens Motion Studio's <b>Crash Analysis Studio</b> (dummy and head kinematics, injury criteria, Crash 6DoF, sensor overlay) and <b>Airbag Studio</b> (shape, volume and
+        inflation rate), Sim Studio's crash sled and airbag deployment templates (the truth known), two airbag dashboards (driver and passenger: AI outlines the airbag, its shape is
+        measured frame by frame), Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes. In Motion Studio only the crash, airbag
+        and Custom applications are offered, and in Sim Studio only these two templates. Sports Coach Pro is not part of this edition.</p>
+
+</div>
+</body>
+</html>

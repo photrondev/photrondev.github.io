@@ -29,6 +29,7 @@
     .rail span { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #2a3846; border-radius: 8px; padding: 2px 10px; font-size: 13px; color: #cbd5e1; }
     .rail b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--acc); color: #04201d; font-size: 11px; }
 </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body><div class="wrap">
 <h1><i class="bi bi-people"></i> Object Tracking Studio</h1>
@@ -50,7 +51,7 @@ with HOTA, IDF1 and MOTA &plusmn; &sigma;. <b>Deploy</b> puts the graph into the
 <h2 id="detector">2 &middot; Detector</h2>
 <table class="t"><tr><th>Choice</th><th>Use</th></tr>
 <tr><td>Detections file</td><td>The clip's <code>&lt;name&gt;.det.txt</code> (for MOT17 the public Faster R-CNN detections). Every preset sees the same boxes, so a comparison measures the tracker alone and lines up with published &ldquo;same detections&rdquo; results.</td></tr>
-<tr><td>YOLOX (IW runtime engine)</td><td>Apache-2.0 detector for clips without a detections file; people only, CUDA with the global FP16 switch. <b>Detect this frame</b> checks the score threshold before a run.</td></tr></table>
+<tr><td>YOLOX (IW runtime engine)</td><td>Apache-2.0 detector for clips without a detections file; people only, CUDA with the global FP16 switch. <b>Min confidence</b> sets the score threshold; <b>Detect this frame</b> checks it on the current frame before a run. Low-confidence boxes still feed ByteTrack's second stage.</td></tr></table>
 <div class="note">YOLOv5/8/10 are AGPL and YOLOv7/9 GPL: fine for evaluation, not for a shipped app.</div>
 
 <h2 id="tracker">3 &middot; Tracker</h2>
@@ -61,7 +62,8 @@ with HOTA, IDF1 and MOTA &plusmn; &sigma;. <b>Deploy</b> puts the graph into the
 <tr><td>BoT-SORT</td><td>Box-size Kalman (x, y, w, h) and camera-motion compensation for pans and shake.</td></tr>
 <tr><td>BoT-SORT + re-ID</td><td>Appearance re-identification and re-linking after seconds-long gaps. Needs a re-ID model (.onnx).</td></tr></table>
 <p>The numbers under the presets (high confidence, IoU threshold, max age, probation, re-link window, appearance threshold) override the preset.
-<b>Run the tracker</b> processes the clip frame by frame on the IW runtime engine and shows progress; <b>Stop</b> ends it early.
+<b>Class agnostic (one ID across a class flip)</b> keeps one ID when the detector changes a box's class. BoT-SORT + re-ID asks for its <b>re-ID model</b> path.
+<b>Run the tracker</b> processes the clip frame by frame on the IW runtime engine and shows progress (<b>Run again</b> after a run); <b>Stop</b> ends it early.
 The head chip shows the tracker core time per frame (drawing excluded) and the whole graph's frames per second.</p>
 <p>The <b>roster</b> lists every ID with its first and last seen time, hits and re-links; click a row to jump to the frame where that ID started. Hover a box on the frame for its roster line. &#8634; marks an ID that was re-linked after a gap.</p>
 

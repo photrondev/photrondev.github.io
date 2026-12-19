@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biological Sciences Edition - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-virus"></i> Biological Sciences Edition</h1>
+    <p class="lede">Cells, neurons, cilia, blood flow and animals from microscopes and high-speed cameras, every result checked against the truth. Research use, not diagnosis.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>For biology and life science labs: cells, neurons, cilia, blood flow and animals, from microscopes and high-speed cameras. Every app in Biology Studio is a
+        simulated recording with exact truth, so you see how close each measurement comes; Motion Studio measures your own clips. <b>Research use, not diagnosis.</b></p>
+    <p>Licence: <b>Life Sciences</b> (the same licence opens the <a href="cardiac_edition.html">Cardiac &amp; Excitable Tissue Edition</a>). A full licence and the 90-day trial
+        include it. It is not a free edition.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>Use the <b>InfiniWorkflow Editions</b> desktop shortcut and pick the <b>Biological Sciences Edition</b> tile, or run <code>INFINIWORKFLOW_LIFESCIENCE_EDITION.bat</code>,
+        or <code>app.py -edition lifescience</code>. The window is titled <i>INFINIWORKFLOW - Biological Sciences Edition</i>. <b>Exit</b> on the home asks before it closes IW.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <p><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/fa2Z7Ndbw08" title="Biological Sciences Edition" allowfullscreen></iframe><br>
+        The Biological Sciences Edition tutorial: the home, Biology Studio's six apps and Motion Studio on your own clips (also the <b>Tutorial</b> button in Biology Studio).</p>
+
+    <h2 id="home">4. The home</h2>
+    <p>The home has the same layout in every edition: the title, a prompt bar (<i>What do you want to measure? e.g. how fast these cilia beat, or the paths of the cells in this recording</i>), then the tabs <b>Studios</b> | <b>Clips</b> | <b>Ask</b>.
+        <b>Studios</b> shows the tiles below (<b>View</b>: <b>Grid</b> or <b>List</b>); <b>Clips</b> is your clip library and <b>Ask</b> asks about your clips in plain words
+        (see <a href="showcase_edition.html#import">Importing a clip</a> and <a href="showcase_edition.html#ask">Asking about your clips</a>). The <b>Tutorial</b> button plays the edition's video.</p>
+    <table>
+        <tr><th>Tile</th><th>What it does</th><th>More</th></tr>
+        <tr><td><i class="bi bi-virus"></i> <b>Biology Studio</b></td><td>Microscopy, cell tracking, neurons, cilia, blood flow and animal behaviour</td><td><a href="#bio_steps">guide</a></td></tr>
+        <tr><td><i class="bi bi-soundwave"></i> <b>Vocal folds & periodic motion</b></td><td>Kymogram, f0, open quotient, left / right asymmetry</td><td><a href="motionstudio.html#apps">guide</a>; Motion Studio, on your own clips</td></tr>
+        <tr><td><i class="bi bi-arrows-move"></i> <b>Flow & PIV</b></td><td>Velocity fields, vorticity, mean and RMS of seeded flows</td><td><a href="motionstudio.html#piv">guide</a>; Motion Studio, on your own clips</td></tr>
+        <tr><td><i class="bi bi-droplet-half"></i> <b>Blood smear dashboard</b></td><td>Red cells found and counted field by field, on a live dashboard.</td><td>opens the demo workflow and its live dashboard</td></tr>
+        <tr><td><i class="bi bi-record-circle"></i> <b>Red cells in a capillary</b></td><td>The flow of red cells through a capillary measured frame by frame, on a live dashboard.</td><td>opens the demo workflow and its live dashboard</td></tr>
+        <tr><td><i class="bi bi-water"></i> <b>Zebrafish blood flow</b></td><td>The blood flow in a zebrafish measured frame by frame, on a live dashboard.</td><td>opens the demo workflow and its live dashboard</td></tr>
+        <tr><td><i class="bi bi-funnel"></i> <b>Cell sorter dashboard</b></td><td>Sorts and jams at a cell sorter's junction caught and counted, on a live dashboard.</td><td>opens the demo workflow and its live dashboard</td></tr>
+        <tr><td><i class="bi bi-bug"></i> <b>Insect flight dashboard</b></td><td>A midge followed in flight: its speed, heading and turns, on a live dashboard.</td><td>opens the demo workflow and its live dashboard</td></tr>
+        <tr><td><i class="bi bi-person-bounding-box"></i> <b>Brain imaging</b></td><td>Brain MRI in slices and 3D, with its tissues and their volumes. Research use, not diagnosis.</td><td><a href="/tomographystudio.html">guide</a></td></tr>
+        <tr><td><i class="bi bi-camera"></i> <b>Camera Studio</b></td><td>Calibrate the cameras and check what each one covers.</td><td><a href="/camerastudio.html">guide</a></td></tr>
+        <tr><td><i class="bi bi-camera-reels"></i> <b>INFINICAM Studio</b></td><td>Record synced INFINICAM takes straight to disk.</td><td><a href="infinicam.html">guide</a></td></tr>
+        <tr><td><i class="bi bi-camera-video"></i> <b>Photron Camera Control</b></td><td>Record FASTCAM takes: Rec ready, trigger and memory download per camera.</td><td><a href="fastcam_guide.html">guide</a></td></tr>
+        <tr><td><i class="bi bi-diagram-3"></i> <b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="manual.html#Editor">guide</a></td></tr>
+    </table>
+    <p>Camera Studio, INFINICAM Studio and Photron Camera Control are shared studios: see <a href="/camerastudio.html">Camera Studio</a>, the <a href="infinicam.html">INFINICAM guide</a> and the <a href="fastcam_guide.html">Photron Camera Control guide</a>. The workflow editor shows only this edition's nodes, with no menus into other studios.</p>
+
+    <h2 id="use">5. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_01_home.jpg" alt="The Biological Sciences home: the prompt bar and a tile for each studio." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Biological Sciences home: the prompt bar and a tile for each studio.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_02_studio_start.jpg" alt="Biology Studio opens on Start: What do you want to measure?, one card per app." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Biology Studio opens on Start: What do you want to measure?, one card per app.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_03_cell_tracking.jpg" alt="Cell tracking after Measure: moving, dividing cells found and followed, their paths, speed and divisions beside the exact truth." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Cell tracking after Measure: moving, dividing cells found and followed, their paths, speed and divisions beside the exact truth.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_04_animal_behaviour.jpg" alt="Animal behaviour (Behaviour tab): fish larvae followed without losing who is who, with distance, swim bouts and time at the edge." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Animal behaviour (Behaviour tab): fish larvae followed without losing who is who, with distance, swim bouts and time at the edge.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_05_insect_dashboard.jpg" alt="The Insect flight dashboard tile: the demo recording's live dashboard, the insect followed frame by frame, with its events." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Insect flight dashboard tile: the demo recording's live dashboard, the insect followed frame by frame, with its events.</figcaption></figure>
+    <h3 id="bio_steps">Biology Studio</h3>
+    <ol>
+        <li>Open <b>Biology Studio</b> from its tile on the home (or Studios &gt; Additional studios &gt; <b>Biology Studio</b> in the full INFINIWORKFLOW). It opens on <b>Start</b>:
+            <i>What do you want to measure?</i>, one card per app, each marked <i>simulated, exact truth</i>.</li>
+        <li>Click a card, or a tab in the header (<b>Microscopy</b>, <b>Cells</b>, <b>Neurons</b>, <b>Cilia</b>, <b>Blood flow</b>, <b>Behaviour</b>). The app shows the side panel (what is measured and how, and the settings of the recording),
+            the <b>Camera</b> picture and the <b>Result</b>.</li>
+        <li>Change the recording in the side panel (sliders and buttons, listed per app below), then press <b>Measure</b>. The IW runtime engine simulates the recording
+            and measures it from its pictures, the way a real one is measured.</li>
+        <li>Read the <b>Result</b>: each number beside its exact truth, so you see how close it came; charts show the truth dashed (<i>Simulated data with exact truth.</i>).</li>
+        <li><b>Play</b> and the slider under <b>Camera</b> move through the recording.</li>
+        <li>For your own recordings, use the <b>On your own footage</b> cards on Start: <b>Vocal folds and periodic motion</b> (kymograph), <b>Flow &amp; PIV</b> and <b>Track points</b> open Motion Studio on your clips.</li>
+        <li><b>Tutorial</b> in the header plays the video; <b>Home</b> goes back to the edition home.</li>
+    </ol>
+    <table>
+        <tr><th>App (tab)</th><th>What it measures</th><th>Settings in the side panel</th></tr>
+        <tr><td><b>Super-resolution microscopy</b> (Microscopy)</td><td>Glowing molecules that blink on and off, each located far more finely than the lens can see, beside the blurred and the deconvolved picture.</td><td><b>Filaments apart</b> (40, 60, 120, 250 nm), <b>Photons a blink</b>, <b>Glowing at once</b> (Few, Some, Many), <b>Frames</b> (1000, 3000, 6000)</td></tr>
+        <tr><td><b>Cell tracking</b> (Cells)</td><td>Moving, dividing cells found and followed: paths, speed, divisions and how far they spread.</td><td><b>Cells</b>, <b>Speed (&micro;m/min)</b>, <b>Camera noise</b></td></tr>
+        <tr><td><b>Neural imaging</b> (Neurons)</td><td>Calcium imaging of a moving brain: motion removed, neurons found, and the times of their spikes.</td><td><b>Brighter a spike</b>, <b>Spikes a second</b>, <b>Brain motion</b> (None, 1.5 px, 4 px), <b>Light</b></td></tr>
+        <tr><td><b>Cilia beat frequency</b> (Cilia)</td><td>How fast cilia beat at every point of a surface, and the wave that runs across them.</td><td><b>Beats a second</b>, <b>Wave length (&micro;m)</b>, <b>Frame rate</b>, <b>Frames</b>, <b>Camera noise</b></td></tr>
+        <tr><td><b>Blood flow by laser speckle</b> (Blood flow)</td><td>A map of flow and the heart rate, from the blur of the speckle.</td><td><b>Flow (&times;)</b>, <b>Exposure</b> (2, 5, 15 ms), <b>Window (px)</b>, <b>Heartbeats a second</b></td></tr>
+        <tr><td><b>Animal behaviour</b> (Behaviour)</td><td>Fish larvae in a dish followed without losing who is who: distance, swim bouts and time at the edge.</td><td><b>Animals</b>, <b>Swimming speed</b> (Slow, Normal, Fast), <b>Camera noise</b></td></tr>
+    </table>
+    <h3>Motion Studio apps in this edition</h3>
+    <p><b>Vocal folds &amp; periodic motion</b> opens the kymograph (kymogram, f0, open quotient, left / right asymmetry, see <a href="motionstudio.html#apps">applications</a>) and <b>Flow &amp; PIV</b> the velocity fields of seeded or cell-laden flow (<a href="motionstudio.html#piv">PIV</a>), both on your own clips. Motion Studio is shared by several editions; how to use it is in the <a href="motionstudio.html">Motion Studio guide</a>.</p>
+    <h3>The live dashboards</h3>
+    <p>The <b>Blood smear dashboard</b>, <b>Red cells in a capillary</b>, <b>Zebrafish blood flow</b>, <b>Cell sorter dashboard</b> and <b>Insect flight dashboard</b> tiles each
+        open a demo workflow with its recording and show its live dashboard: the cells counted, the flow measured or the insect followed, frame by frame.</p>
+    <h3>Brain imaging</h3>
+    <p>The <b>Brain imaging</b> tile opens Tomography Studio, shared with other editions, on its brain app only: brain MRI in slices and 3D, with its tissues and their volumes.
+        Research use, not diagnosis. See <a href="/tomographystudio.html">Brain imaging</a> in the manual.</p>
+    <h3>Asking for a measurement by prompt</h3>
+    <ol>
+        <li>Type what you want in the prompt bar on the home and press the green <b>Go</b> (an empty prompt says <i>Type what you want first.</i>).</li>
+        <li>The AI assistant opens Motion Studio, finds the clip in your library, picks the application that measures what you asked and sets it up.
+            The AI panel shows each step live; <b>Stop</b> ends it at once.</li>
+        <li>When it is done, type a follow-up in the panel's <b>Refine</b> box. The clock button lists <b>Recent AI conversations</b>, also after a restart.</li>
+    </ol>
+    <p>The AI acts only through IW's own tools; it needs an AI assistant chosen in Settings. See <a href="showcase_edition.html#aipanel">The AI assistant panel</a>.</p>
+
+<h2 id="details">7. Details</h2>
+    <p>How each app simulates and measures its recording, and its known limits.</p>
+    <h3 id="Bio_Edition">Biological Sciences Edition</h3>
+    <p>Licence <b>Life Sciences</b> (<code>-edition lifescience</code>, <code>INFINIWORKFLOW_LIFESCIENCE_EDITION.bat</code>). Its home opens
+        <a href="#Bio_Studio">Biology Studio</a>, Motion Studio's vocal folds and periodic motion (kymograph) and Flow &amp; PIV applications (see <a href="manual.html#MotionStudio">Motion
+        Studio</a>), five live dashboards (blood smear, red cells in a capillary, zebrafish blood flow, cell sorter, insect flight), Tomography Studio's brain app, Camera Studio,
+        INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes. Research use, not diagnosis. A full licence and the 90-day trial include it. Tutorial: <a href="https://youtu.be/fa2Z7Ndbw08" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Biological Sciences Edition</a>.</p>
+
+    <h3 id="Bio_Studio">Biology Studio</h3>
+    <p>Studios &gt; Additional studios &gt; <b>Biology Studio</b> (the Biology group), or the Biological Sciences Edition home. Six apps, one tab each. Every app is a simulated
+        recording with exact truth, measured from its pictures the way the real one is, by the IW runtime engine; change the recording in the side panel, press <b>Measure</b>, and
+        the result shows how close it came. Charts show the truth dashed. <b>Play</b> and the slider move through the video. The Start screen's <b>On your own footage</b> row opens
+        Motion Studio's kymograph, PIV and point tracking.</p>
+    <h4 id="Bio_Micro">App: Super-resolution microscopy</h4>
+    <p>Fluorescent molecules on filaments blink; a camera (100 nm pixels, a lens of about 250 nm) films 1000 to 6000 frames. Each bright spot is fitted with a Gaussian by maximum
+        likelihood (photon noise); a spot that does not fit one molecule is left out. The located points make a picture far finer than the lens, beside all frames added (the lens
+        alone) and its Richardson-Lucy deconvolution. <b>Each molecule located to</b> is compared with the limit the light allows (the Cram&eacute;r-Rao bound). More molecules
+        <b>glowing at once</b> overlap, and most are then left out. The two straight filaments' distance is fitted from the located points.</p>
+    <h4 id="Bio_Cells">App: Cell tracking</h4>
+    <p>Nuclei that migrate, touch and divide (0.65 &micro;m pixels, a frame every 2 minutes). They are found by shape (distance from the mask's edge, so two that touch are two), and
+        matched from frame to frame all at once; a lost one waits five frames. A division is a new, smaller nucleus beside a track that has become smaller too. The tracking score is
+        MOTA: misses, false ones and swaps against all true cells. Very fast cells make divisions hard to tell: most are then missed, and the result says so.</p>
+    <h4 id="Bio_Neural">App: Neural imaging</h4>
+    <p>Calcium imaging at 30 frames a second for 40 s, with brain motion, a glowing background (neuropil) and photon noise. Every frame is aligned to a template to a fraction of a
+        pixel; pixels that brighten together with their neighbours are grown into neurons; each trace has the background around it subtracted and is scaled to a running baseline
+        (&Delta;F/F); spikes are the jumps a non-negative deconvolution finds (the dye's decay known). Spikes within 100 ms count as one. With little light many spikes are missed.</p>
+    <h4 id="Bio_Cilia">App: Cilia beat frequency</h4>
+    <p>A ciliated surface in patches, each beating at its own frequency, with a wave across it. Every pixel's spectrum (3 &times; 3 pixels added) gives its beat frequency, its peak
+        placed between the recording's own steps; pixels without a clear peak do not beat. The phase's change between neighbouring pixels of a patch gives the wave's length and
+        direction.</p>
+    <h4 id="Bio_Speckle">App: Blood flow by laser speckle</h4>
+    <p>Laser speckle over tissue, three vessels and a strip of paper. The contrast (&sigma; / mean) in a small window falls as moving blood blurs the speckle during the exposure; the
+        model for moving scatterers turns it into a flow in 1/ms (the inverse of the speckle's correlation time), calibrated on the still paper. A window sees the flow averaged over
+        its width, so narrow vessels read low. The flow in the largest vessel over time gives the heart rate. Speckle flow is relative: it is not a speed in mm/s.</p>
+    <h4 id="Bio_Behave">App: Animal behaviour</h4>
+    <p>One to twelve fish larvae in a 35 mm dish at 100 frames a second. The background is taken from the film, dark blobs are animals, a blob of two is split by where each was
+        heading, and all are matched from frame to frame at once. Distance, swim bouts and the time near the wall are measured from the paths; the truth is measured the same way.
+        Many fast animals in one dish can swap identities.</p>
+
+</div>
+</body>
+</html>

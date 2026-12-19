@@ -49,6 +49,7 @@
         .small { font-size: 14px; color: var(--muted) }
         @media(max-width:700px) { header h1 { font-size: 30px } section { padding: 20px } .wrap { padding: 20px 12px } nav { position: static } }
     </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body>
     <header>
@@ -261,6 +262,7 @@
                 <tr><td>Text</td><td>Notes and headings.</td></tr>
                 <tr><td>Parameter</td><td>A slider, number or dropdown that sets a node input.</td></tr>
                 <tr><td>Recall answer</td><td>A question to a Recall library, answered with citation chips; or a number for "how many" questions. See <a href="#recall">Recall answers</a>.</td></tr>
+                <tr><td>Clip analysis</td><td>The result of a high-speed clip analysis node (motion, strain, crack or blast): one full-width block with a button per view, a time slider over every frame, readouts, graphs, 3D, <b>Save video</b> and <b>Report</b>. See <a href="clip_analysis.html#block">High-speed clip analysis</a>.</td></tr>
             </table>
             <h3 id="dash-build">Building a dashboard</h3>
             <ul>
@@ -272,7 +274,7 @@
             </ul>
             <figure><img src="images/live_boards/dash_suggest.jpg" alt="Suggest a dashboard"><figcaption>Suggest a dashboard: proposals with reasons, the layout preview, and the data sheet option.</figcaption></figure>
             <figure><img src="images/live_boards/dash_describe.jpg" alt="Describe it for dashboards"><figcaption>Describe it: the agent's steps, then a preview of the draft dashboard.</figcaption></figure>
-            <div class="callout warning"><b>Describe it</b> uses the Claude CLI through IW's agent connection. Without it, IW builds the draft by rules, steered by the words in your sentence.</div>
+            <div class="callout warning"><b>Describe it</b> uses the AI assistant chosen in <b>Settings &gt; AI assistant</b> (Claude, ChatGPT, Copilot or Gemini), through its own command-line tool on this PC. Without it, IW builds the draft by rules, steered by the words in your sentence.</div>
             <h3>Live video, thumbnails and stills</h3>
             <p>A picture block can be <b>live video</b> (best for one hero camera) or a <b>thumbnail</b> refreshed every few seconds (lighter; the default). The <b>camera button</b> on a live video pins the current frame as a still that keeps its time; blocks like "worst frame" pick their frame from the logged results automatically.</p>
             <h3>Wall screen, share and PDF</h3>
@@ -335,7 +337,7 @@
                 <figcaption>The Site Safety Recall demo: the live people count and entry camera next to Recall blocks answering from the site safety procedure, and a count from the indexed CCTV footage.</figcaption></figure>
             <h3>Recall block (dashboards)</h3>
             <ul>
-                <li>In <b>Edit &gt; Add block</b>, choose the <b>Recall</b> data source (or the <b>Recall answer</b> type), then a library, a question and what to show: <b>Answer</b> (written by Claude, with citations), <b>Sources</b> (the best passages, no LLM) or <b>Number</b> (for "how many" questions answered from footage rows).</li>
+                <li>In <b>Edit &gt; Add block</b>, choose the <b>Recall</b> data source (or the <b>Recall answer</b> type), then a library, a question and what to show: <b>Answer</b> (written by your AI assistant, with citations), <b>Sources</b> (the best passages, no LLM) or <b>Number</b> (for "how many" questions answered from footage rows).</li>
                 <li>The block shows the answer with numbered <b>citation chips</b>, <b>Updated</b> time, a <b>refresh</b> button and an <b>Ask a follow-up</b> box. Clicking a chip opens the cited section, PDF page or movie moment in a side panel; <b>Open in Knowledge Studio</b> opens it there.</li>
                 <li>Answers are <b>cached</b> per library and question: polling every second never re-runs the model. An answer is asked again when the library changes, when you press refresh, or after the block's interval (10 minutes by default). Meanwhile the block keeps its last answer and shows a small <b>updating...</b> note.</li>
             </ul>
@@ -349,7 +351,7 @@
             <h3>Sheets: =RECALL</h3>
             <p><code>=RECALL("library", "question"[, "answer" | "sources" | "count"])</code> returns the answer text, or a number in <code>"count"</code> mode, so it can feed other formulas, e.g. <code>=RECALL("site_safety", "How many people were in the entry area at the busiest moment?", "count")/8</code>. It is in the <b>fx</b> picker under <b>Recall</b>. The cell shows <code>#N/A</code> until the first answer arrives (wrap it in <code>IFERROR</code> to show something else).</p>
             <figure><img src="images/live_boards/recall_sheet.jpg" alt="=RECALL in a sheet"><figcaption>=RECALL cells next to a live value: the procedure's limit, the busiest moment in the footage, and checks computed from them.</figcaption></figure>
-            <div class="callout warning">Written answers and Ask this dashboard use the Claude CLI through IW's agent connection. Without it, blocks show the best matching passage (flagged as such) and Ask this dashboard lists the matching data and passages. Frames are never sent to the model.</div>
+            <div class="callout warning">Written answers and Ask this dashboard use the AI assistant chosen in <b>Settings &gt; AI assistant</b> (Claude, ChatGPT, Copilot or Gemini), through its own command-line tool. Without it, blocks show the best matching passage (flagged as such) and Ask this dashboard lists the matching data and passages. Frames are never sent to the model.</div>
         </section>
 
         <section id="data">

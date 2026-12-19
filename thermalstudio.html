@@ -29,6 +29,7 @@
     .rail span { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #2a3342; border-radius: 8px; padding: 2px 10px; font-size: 13px; color: #cbd5e1; }
     .rail b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--acc); color: #2a1305; font-size: 11px; }
 </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body><div class="wrap">
 <h1><i class="bi bi-thermometer-sun"></i> Thermal Studio</h1>
@@ -37,12 +38,12 @@ with IW's own readers, applies the object parameters (emissivity, reflected temp
 &plusmn; on every number and the term that dominates it. Frames, region numbers and the frames-per-second chip come from the IW runtime engine;
 <b>Deploy</b> puts the same graph into the workflow so the numbers repeat on every live frame.</p>
 <p>Video: the studio's <strong>Video</strong> button plays its tutorial and opens its demos. A demo reopens the studio on its file and regions; a live demo plays the graph in the viewer instead, and opening the studio afterwards picks up the same file and regions.</p>
-<p>Open it from <b>Studios &gt; Thermal Studio</b>. The studio pauses playback, hides the toolbox and closes the editor; closing it restores them.</p>
+<p>Open it from <b>Studios &gt; Additional studios &gt; Thermal Studio</b>. The studio pauses playback, hides the toolbox and closes the editor; closing it restores them.</p>
 <div class="rail"><span><b>1</b>Source</span><span><b>2</b>Emissivity</span><span><b>3</b>Register IR&harr;visible</span><span><b>4</b>Analyse</span><span><b>5</b>Lock-in</span><span><b>6</b>Report</span></div>
 <nav><a href="#source">Source</a><a href="#emissivity">Emissivity</a><a href="#register">Register</a><a href="#analyse">Analyse</a><a href="#lockin">Lock-in</a><a href="#report">Report &amp; deploy</a><a href="#budget">The &plusmn; budget</a><a href="#nodes">Nodes</a><a href="#proof">Proof</a><a href="#keys">Keys</a></nav>
 
 <h2 id="source">1 &middot; Source</h2>
-<p>Pick a file from the list (radiometric files found in the assets folder) or type its path and press <b>Open</b>.</p>
+<p>Pick a file from the list (radiometric files found in the assets folder) or type its path and press <b>Open</b>. The real ULB-VT street scenes (<code>thermal_ulbvt_test.seq</code>) are fetched from the public IW release the first time the studio opens without them.</p>
 <table class="t"><tr><th>Format</th><th>What IW reads</th></tr>
 <tr><td>FLIR radiometric JPG</td><td>The APP1 &ldquo;FLIR&rdquo; segments: the raw 16-bit frame (raw or PNG-packed), the camera's Planck constants (R1, B, F, O, R2), the object parameters stored in the file, and the visible picture.</td></tr>
 <tr><td>FLIR SEQ</td><td>One FFF record set per frame, indexed on open and memory-mapped, so a long file never sits in memory.</td></tr>
@@ -71,7 +72,7 @@ with IW's own readers, applies the object parameters (emissivity, reflected temp
 <li>The budget table shows the selected region's peak terms, largest first.</li></ul>
 
 <h2 id="lockin">5 &middot; Lock-in</h2>
-<p>For a periodically heated part: set the frame rate and the reference frequency and press <b>Compute</b>. Every pixel is fitted with an offset plus sine and cosine at the reference frequency over whole cycles, at full resolution, giving the amplitude and phase maps and their &sigma;<sub>A</sub> and &sigma;<sub>&phi;</sub> from the fit residual. At least two whole cycles are needed; otherwise the step says how many frames it needs. Deployed, the IW runtime engine node <b>Lock-in Thermography</b> does the same frame by frame; <b>Pulse Thermography</b> gives TSR and PPT maps.</p>
+<p>For a periodically heated part: set the frame rate and the reference frequency and press <b>Compute amplitude and phase</b>. Every pixel is fitted with an offset plus sine and cosine at the reference frequency over whole cycles, at full resolution, giving the amplitude and phase maps and their &sigma;<sub>A</sub> and &sigma;<sub>&phi;</sub> from the fit residual. At least two whole cycles are needed; otherwise the step says how many frames it needs. <b>Make the synthetic lock-in sequence</b> writes the labelled lock-in plate (two buried defects, exact amplitude and phase) to try it on. Deployed, the IW runtime engine node <b>Lock-in Thermography</b> does the same frame by frame; <b>Pulse Thermography</b> gives TSR and PPT maps.</p>
 
 <h2 id="report">6 &middot; Report and deploy</h2>
 <ul><li><b>Make the report</b> writes one HTML page into <code>${assets}/thermal_reports/</code>: the file, the object parameters, every region with &plusmn; and its dominant term, the onset, the isotherm and the budget. It supports a cell abuse test write-up (UL 9540A / UN 38.3 style); it is not a certificate.</li>

@@ -306,6 +306,7 @@
         .api code { font-size: 14px; }
         code { font-family: Consolas,"Courier New",monospace; }
     </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body>
 
@@ -334,7 +335,7 @@
                 <pre id="code-1">set PYTHONPATH=C:\path\to\infini-workflow\app</pre>
                 <button class="copy-btn" data-target="code-1">Copy</button>
             </div>
-            <p>Instead of <code>PYTHONPATH</code> you can put a <code>.pth</code> file with the <code>app</code> path in your Python's <code>site-packages</code>, or keep the four-line <code>try: import iw_app</code> block that <code>security_app.py</code> starts with. A minimal app:</p>
+            <p>On Linux, Jetson or macOS: <code>export PYTHONPATH=/path/to/infini-workflow/app</code>. Instead of <code>PYTHONPATH</code> you can put a <code>.pth</code> file with the <code>app</code> path in your Python's <code>site-packages</code>, or keep the four-line <code>try: import iw_app</code> block that <code>security_app.py</code> starts with. A minimal app:</p>
             <div class="code-block">
                 <pre id="code-2">from iw_app import App, Detect, EVENT_COLUMNS, blocks, notify, rtsp, todo
 
@@ -365,7 +366,7 @@ python acme_gate.py preview
 python acme_gate.py apply --fresh</pre>
                 <button class="copy-btn" data-target="code-3">Copy</button>
             </div>
-            <div class="callout tip">The reference app is <code>app/app_sdk/examples/security_app.py</code> (walkthrough below). In IW, <b>Analytics &gt; App Spec &gt; Open Python example</b> loads it into the App panel's Python tab.</div>
+            <div class="callout tip">The reference app is <code>app/app_sdk/examples/security_app.py</code> (walkthrough below). In IW, open <b>Analytics &gt; Solution Studio</b> (the App panel); on a workflow with no app yet, <b>Open Python example</b> loads it into the Python tab.</div>
         </section>
         <section id="how-it-fits">
             <h2>2. How it fits</h2>
@@ -374,7 +375,7 @@ python acme_gate.py apply --fresh</pre>
                 <thead><tr><th>Piece</th><th>Relation</th></tr></thead>
                 <tbody>
                     <tr><td><code>JSON app spec</code></td><td>The compiled artifact. <code>python my_app.py spec</code> prints it; <code>iw_app.codegen.spec_to_python(spec)</code> turns any spec back into a readable script (typed calls where they rebuild the value exactly).</td></tr>
-                    <tr><td><code>App panel</code></td><td>Analytics &gt; App Spec. A spec with a Python source gets a <b>Python</b> tab: the editable source, built as you type in a separate process, problems at script lines. JSON and Script become read-only compiled views. JSON-only apps look as before.</td></tr>
+                    <tr><td><code>App panel</code></td><td>Analytics &gt; Solution Studio. A spec with a Python source gets a <b>Python</b> tab: the editable source, built as you type in a separate process, problems at script lines. JSON and Script become read-only compiled views. JSON-only apps look as before.</td></tr>
                     <tr><td><code>MCP / LLM</code></td><td><code>app_python_schema</code> (this API, for the model), <code>app_from_python(source, mode, store)</code> (build + validate, errors / todos at lines), <code>app_to_python(spec)</code>, <code>app_examples(name, form="python")</code>. The follow-up questions and todos work as for JSON specs. See the <a href="mcp.html#live-boards">MCP page</a> for the board tools the compiled spec calls.</td></tr>
                     <tr><td><code>Node plugin SDK</code></td><td><code>sdk/plugin_api.py</code> builds one <b>node</b> (C++ / Python) that runs on every frame. <code>iw_app</code> is one level above: it builds a whole <b>app</b> from existing nodes and boards, and runs only rules later.</td></tr>
                 </tbody>
@@ -454,9 +455,10 @@ python acme_gate.py apply --fresh</pre>
                     <tr><td><code>blocks.alert_feed(at=, filters=)</code></td><td>Events with Acknowledge / Assign / Escalate / Dismiss and the evidence clip.</td></tr>
                     <tr><td><code>blocks.per_camera_matrix(id, title, pivot) / blocks.alerts_by_hour(at=)</code></td><td>Alerts per camera by type; alerts per hour, stacked.</td></tr>
                     <tr><td><code>blocks.occupancy_heatmap(id, title, heat_node, fps=15, every=) / blocks.loitering_durations(at=, live=True) / blocks.health_strip(at=)</code></td><td>Heat map (live at <code>fps</code>, or a thumbnail every <code>every</code> s); loitering durations (with <code>live</code>, an ongoing event's bar grows while it lasts); camera health.</td></tr>
+                    <tr><td><code>blocks.cycle_trainings(node, at=, line=, image=) / blocks.guard_areas(node, at=, line=, image=)</code></td><td>Line jobs: the <b>Good runs</b> panel of a cycle check node (record a good run, select the area, sensitivity, saved runs) and the <b>Guard area</b> panel of a guard zone node (draw or auto area, pause, sensitivity, saved areas). <code>line</code> is the line name kept with each saved run or area.</td></tr>
                     <tr><td><code>blocks.matrix(id, title, blocks.store(..., agg=&quot;count&quot;, group_by=[rows, cols]))</code></td><td>Counts of two categories with totals (<code>row_label</code>, <code>col_label</code>, <code>normalize=&quot;row&quot;</code>).</td></tr>
                     <tr><td><code>blocks.kpi / chart / table / image / video / block(id, type, ...)</code></td><td>Generic blocks. Bindings: <code>blocks.store(table, column=, agg=, since=, where=)</code>, <code>blocks.image_of(node, port)</code>, <code>blocks.matrix_of(node, port)</code>. <code>at=(x, y, w, h)</code> on the 12-column grid. Chart kinds: <code>line</code>, <code>bar</code>, <code>stacked</code>, <code>stack</code>, <code>band</code>, <code>path</code>, <code>rose</code>, <code>step</code>.</td></tr>
-                    <tr><td><code>app.document(name, title=) .h1() .p() .bullet() .ref(&quot;dashboard/block&quot;)</code></td><td>A live document with copies of dashboard blocks.</td></tr>
+                    <tr><td><code>app.document(name, title=) .h1() .h2() .p() .bullet() .ref(&quot;dashboard/block&quot;)</code></td><td>A live document with copies of dashboard blocks.</td></tr>
                     <tr><td><code>app.sheet(name, title=, tabs=, cells=, styles=, layout=, charts=)</code></td><td>A live sheet, given as its spec dict; cells may hold <code>image={node, port}</code>.</td></tr>
                 </tbody>
             </table>
@@ -511,6 +513,12 @@ python my_app.py apply    [--mode] [--url http://127.0.0.1:8000/sse] [--fresh | 
                 <button class="copy-btn" data-target="code-5">Copy</button>
             </div>
             <p><code>apply</code> calls IW's MCP <code>app_apply</code> tool, so the spec and its Python are stored with the workflow (which is what lets the rules run). <code>--direct</code> runs the compiled calls one by one over SSE and stores nothing.</p>
+            <h3>Job recipes</h3>
+            <p>The ready-made jobs behind <b>Analytics &gt; Start a job</b> (belt jam, blister check, cap check, cycle check, fill level, gloss check, guard zone, label check, read it) are iw_app recipes in <code>app/iw_app/recipes/</code>. Each names its slots (the questions it asks, with defaults, units and limits) and builds an iw_app App once they are filled; a missing value becomes a <code>todo()</code>.</p>
+            <div class="code-block"><pre>python -m iw_app.recipe list
+python -m iw_app.recipe form cap_check
+python -m iw_app.recipe build cap_check --slots slots.json --mode demo validate|spec|gap|preview|apply</pre></div>
+            <p><code>--strict</code> makes a missing required slot an error instead of a todo.</p>
         </section>
         <section id="walkthrough">
             <h2>6. Walkthrough: the security app</h2>

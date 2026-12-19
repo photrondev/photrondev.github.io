@@ -21,17 +21,18 @@
         nav a { color: var(--iw-accent); margin-right: 12px; } a { color: var(--iw-accent); }
         .note { border-left: 3px solid var(--iw-accent); padding: 6px 12px; background: var(--iw-panel); }
     </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body>
 <main>
     <h1>Photron Camera Control</h1>
     <p>Connect, set up, record and download Photron FASTCAM high-speed cameras, then open the recording in a workflow or in Motion Studio.
         No camera? Start with the <a href="#demo">Demo camera</a>. Tutorial: <a href="https://youtu.be/HogwdOyuFro" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Photron Camera Control</a>.</p>
-    <p class="note">Photron Camera Control needs no licence. The free <b>Photron Camera Control Edition</b> opens on it (<code>INFINIWORKFLOW_FASTCAM_EDITION.bat</code>, or its tile in the
+    <p class="note">Photron Camera Control needs no licence. It is a tile on the free <a href="camera_edition.html"><b>Camera Edition</b></a>'s home (<code>INFINIWORKFLOW_CAMERA_EDITION.bat</code>, or the Camera tile in the
         <code>INFINIWORKFLOW_EDITIONS.bat</code> picker) with the workflow editor and every node, but no AI, Performance, Studios or Analytics menus. In other editions it opens from the
         editor's Windows or Studios menu as a layer over the editor. The header's <b>Open as workflow</b> opens the camera in the editor, <b>Home</b> goes back to the editor
         (or the edition's home) without closing anything, and <b>Exit</b> closes INFINIWORKFLOW after a confirm.</p>
-    <nav><a href="#connect">Connect</a><a href="#setup">Set up</a><a href="#record">Record</a><a href="#memory">Memory &amp; takes</a><a href="#grid">Several cameras</a><a href="#advanced">Advanced</a><a href="#files">Files</a><a href="#demo">Demo camera</a><a href="#hardware">Real camera checks</a></nav>
+    <nav><a href="#connect">Connect</a><a href="#setup">Set up</a><a href="#record">Record</a><a href="#memory">Memory &amp; takes</a><a href="#grid">Several cameras</a><a href="#for">Record for another studio</a><a href="#advanced">Advanced</a><a href="#files">Files</a><a href="#demo">Demo camera</a></nav>
 
     <h2 id="connect">1. Connect</h2>
     <p>A FASTCAM talks to the PC on its own wired network (GigE or 10GbE). The studio searches every network adapter's subnet and the factory network <code>192.168.0.x</code>; a camera can take 30 seconds to answer after power on.</p>
@@ -57,34 +58,67 @@
     <ol>
         <li>Pick the <b>trigger mode</b>. Start keeps the frames after the trigger, End the frames before it, Centre half and half, Manual the number of frames after it you set; the Random modes record bursts.</li>
         <li>Press <b>Rec ready</b>. For modes that keep frames before the trigger, press <b>Endless</b>: the memory loops until the trigger.</li>
-        <li><b>Trigger</b> (or the camera's TRIG input). The badge goes Recording, then Memory.</li>
-        <li><b>Stop</b> returns to live; the recording stays in the camera's memory (its partition shows as saved).</li>
+        <li><b>Trigger</b> (or the camera's TRIG input). The badge goes Recording.</li>
+        <li>The camera records into its own memory and stops by itself when the buffer is full. The badge then shows Memory: the recording is in the camera, not on this PC yet.</li>
+        <li>Press <b>Save to IW</b>. It downloads the recording (every frame, MRAW + CIHX and an MP4 preview) to a take on this PC. The line under the timeline shows <i>Saving to IW</i> with the percentage, MB/s and the time left, then the status line says <i>Saved to IW</i> with the take's name. The take is in <a href="#memory">Memory &amp; takes</a>.</li>
     </ol>
-    <p>The timeline shows the frames and seconds before and after the trigger; the memory bar shows the partitions and the recording's size. With <b>After record: Download to IW</b>, the take downloads by itself when the camera finishes.</p>
+    <p><b>Stop</b> returns to live. Before the trigger it disarms the camera (nothing is recorded). After the recording it is not needed before saving: the recording stays in the camera's memory until the next Rec ready records over it.</p>
+    <p>The timeline shows the frames and seconds before and after the trigger; the memory bar shows the partitions and the recording's size. With <b>After record: Download to IW</b> (instead of <b>Stay in memory</b>), the take downloads by itself when the camera finishes.</p>
+    <h3>The hint line</h3>
+    <p>Under the timeline a line says the next step in words: what Rec ready, Trigger and Save to IW do, <i>Armed: waiting for the trigger</i>, <i>Recording into the camera's memory</i>, or <i>Recorded: it is in the camera's memory, not on this PC yet</i>. It also shows the <b>Buffer</b>: the record time in seconds and frames (per partition when there are several). <b>Change</b> opens the frame rate and trigger &amp; record groups of the panel, where the record time and partitions are set (not while the camera is armed or recording).</p>
+    <p class="note">Stopped while recording: the line says how many frames the camera kept (<i>Stopped early: N frames are in the camera's memory. Save to IW keeps them.</i>), or that it kept none. Then let the recording finish, or make the buffer shorter.</p>
+    <p>With <b>All cameras</b> ticked in the single view, Save to IW saves every open camera to one take. A camera with nothing recorded is left out; when no camera has a recording, Save to IW says <i>Nothing recorded yet</i>.</p>
 
     <h2 id="memory">4. Memory &amp; takes</h2>
     <h3>Memory player</h3>
     <p>Plays the camera's memory before you download: the slider scrubs (arrow keys step a frame, Space plays / pauses), <b>T</b> jumps to the trigger frame, <b>Set in</b> / <b>Set out</b> mark a range. Pick a partition on the left to play another recording.</p>
     <h3>Download</h3>
     <ul>
+        <li><b>Cameras</b>: <b>This camera</b>, or <b>Every camera that recorded</b> (with their number) when more than one holds a recording.</li>
         <li><b>Range</b>: all, in-out, or the trigger plus or minus N frames. <b>Every Nth frame</b> skips frames (the file says so).</li>
         <li><b>Formats</b>: MRAW + CIHX (lossless, PFV4's own format), a TIFF sequence, an MP4 preview. Bits: as recorded, 8 or 16.</li>
         <li><b>Parallel cameras</b>: how many cameras download at the same time. The queue shows progress and MB/s; Cancel removes the partial files.</li>
         <li>With IRIG on, each frame's IRIG time is saved next to the take (<code>CAM1_irig.csv</code>).</li>
     </ul>
     <h3>Takes</h3>
-    <p>Takes are kept in <code>assets/recordings/fastcam/&lt;take&gt;/</code>. <b>Play</b> shows the MP4 previews, <b>Open in a workflow</b> writes a Photron movie reader per camera with a viewer, <b>Motion Studio</b> opens the first camera's clip with the trigger frame as t0 (shown only when the licence includes Motion Studio: not in the free Camera Control Edition), <b>Folder</b> opens the folder.</p>
+    <p>Takes are kept in <code>assets/recordings/fastcam/&lt;take&gt;/</code>. <b>Play</b> shows every camera of the take in IW's own player (frames decoded by the IW runtime engine from the take's MRAW; first frame, previous, play / pause, next, seek and speed 0.25×, 0.5× or 1×; slow motion at 30 fps; it needs the take's MP4 preview), <b>Open in a workflow</b> writes a Photron movie reader per camera with a viewer, <b>Motion Studio</b> opens the first camera's clip with the trigger frame as t0 (shown only when the licence includes Motion Studio: not in the free Camera Control Edition), <b>Folder</b> opens the folder.</p>
 
     <h2 id="grid">5. Several cameras</h2>
-    <p><b>Grid</b> opens every camera found (or a saved <b>group</b>) side by side, any number, paged 2×2, 3×3 or 4×4.</p>
+    <p><b>Grid</b> opens every camera found (or a saved <b>group</b>) side by side, any number, paged 2×2, 3×3 or 4×4. <b>Save group</b> keeps the cameras as a group; <b>Single</b> goes back to one camera (the current one).</p>
+    <h3>Selecting cameras</h3>
     <ul>
-        <li>The <b>ALL</b> bar sends Rec ready, Trigger and Stop to every camera, downloads all of them into one take, and copies the frame rate, shutter, trigger mode and partitions from CAM 1 (resolution stays per camera).</li>
-        <li><b>Sync</b> method: Internal (each camera), Chain (the master's sync out drives every other camera, the slaves), External sync signal or Camera Hub / J-BOX (every camera a slave). <b>Check sync</b> lists cameras without a sync signal; a slave without one refuses Rec ready. <b>Master only</b> sends the software trigger to the master, the others follow its trigger out.</li>
-        <li><b>Time</b> turns IRIG on for every camera and counts the locked ones; <b>Health</b> shows the link and temperature of each.</li>
-        <li><b>All cameras</b> in the single view sends the record bar's commands to every camera of the grid.</li>
+        <li>All cameras are selected at first. Click a tile to select only that camera, <b>Ctrl</b>-click to add or remove one, <b>Shift</b>-click for a range, or <b>Select all</b>.</li>
+        <li>Selected tiles have a blue border. The <b>current</b> camera (yellow border) is the one the side panel shows and <b>Single</b> opens.</li>
     </ul>
+    <h3>Recording</h3>
+    <ul>
+        <li>The <b>ALL</b> bar acts on the selected cameras: <b>Rec ready</b>, <b>Trigger</b>, <b>Stop</b>, <b>Save all to IW</b> and <b>Copy settings from the current camera</b> (frame rate, shutter, trigger mode and partitions; resolution stays per camera).</li>
+        <li>A hint line under the bar says the next step: <i>1. Rec ready arms the selected cameras. 2. Trigger records into each camera's memory. 3. When the tiles show Memory, Save all to IW.</i></li>
+        <li><b>Rec ready</b> first checks the selected cameras. It refuses, naming them, when the trigger modes differ, when synced cameras have different frame rates, or while a download runs; a missing sync signal asks before arming. The cameras armed are the <b>Recording set</b>: Trigger, Stop and Save all to IW use it even if you select other cameras meanwhile.</li>
+        <li>After recording, each camera's frames, trigger frame and partition are listed; a camera whose frame count differs is flagged (<i>differs from the others</i>).</li>
+        <li><b>Stop</b> only goes back to live and disarms cameras waiting for the trigger. It is not needed before saving: a recording stays in the camera's memory.</li>
+        <li><b>Save all to IW</b> is available once a camera holds a recording. It downloads every recording camera's memory to one take on this PC; a camera with nothing recorded is left out.</li>
+    </ul>
+    <h3>Settings and sync</h3>
+    <ul>
+        <li><b>Common settings</b> change the very common settings of the selected cameras: frame rate, resolution, shutter, trigger mode and partitions. Each list offers the values every selected camera has; where the cameras differ it shows <b>mixed</b>. Only the fields you change are sent, and the panel then lists what was skipped or came out different on each camera. Everything else stays per camera: open it with <b>Single</b>.</li>
+        <li><b>Sync</b> method: <b>Internal (each camera)</b>, <b>Chain (master out)</b> (the master's sync out drives every other camera, the slaves), <b>External sync signal</b> or <b>Camera Hub / J-BOX</b> (every camera a slave). <b>Check sync</b> lists cameras without a sync signal; a slave without one refuses Rec ready. <b>Master only</b> sends the software trigger to the master, the others follow its trigger out. A software trigger to every camera is not simultaneous: for a wired start, trigger the master only.</li>
+        <li><b>Time</b> turns IRIG on for every camera and counts the locked ones; <b>Health</b> shows the link and temperature of each.</li>
+        <li><b>All cameras</b> in the single view sends the record bar's commands to every camera of the grid, and Save to IW saves all of them.</li>
+        <li>Cameras open one at a time: when the grid and the single view (or a restart) open cameras together, one waits for the other.</li>
+    </ul>
+    <h3>Recorded takes beside the live cameras</h3>
+    <p>The <b>Recorded takes</b> panel lists the saved takes. A camera's button (e.g. <b>CAM1</b>) shows that camera's recording in a tile of its own next to the live tiles; <b>Show all</b> shows every camera of the take. At most 4 recorded tiles are shown at a time. Recorded tiles are selected like live ones; one play bar (first frame, previous, play / pause, next, seek, speed 0.25×-1×) plays the selected recorded tiles together at 30 frames a second, so a fast take plays as slow motion. The tiles are not aligned at the trigger frame; a shorter take holds its last frame. × closes a recorded tile.</p>
 
-    <h2 id="advanced">6. Advanced</h2>
+    <h2 id="for">6. Record for another studio</h2>
+    <p>Volumetric Capture Studio's Capture step has <b>Record in Photron Camera Control</b>. It opens this studio with a bar at the top: <b>Recording for Volumetric Capture Studio</b> and <i>Record, then press Use in Volumetric Capture Studio on the take.</i></p>
+    <ol>
+        <li>Record and save as usual (Rec ready, Trigger, Save to IW).</li>
+        <li>In <b>Memory &amp; takes</b>, press <b>Use in Volumetric Capture Studio</b> on the finished take. Volumetric Capture Studio opens at its Capture step with the take imported.</li>
+        <li><b>Back to Volumetric Capture Studio</b> on the bar goes back without a take.</li>
+    </ol>
+
+    <h2 id="advanced">7. Advanced</h2>
     <table><tr><th>Tab</th><th>Contents</th></tr>
         <tr><td>Calibration</td><td>black level (shading) calibration: cover the lens, Calibrate, about 2 s; standard / fine; save the data. Needed after a rate, shutter or size change.</td></tr>
         <tr><td>LUT &amp; colour</td><td>display brightness / contrast (screen only), the camera LUT, colour temperature on colour models</td></tr>
@@ -97,7 +131,7 @@
     </table>
     <p><b>Apply to all cameras</b> sends a change to every camera of the grid.</p>
 
-    <h2 id="files">7. Files</h2>
+    <h2 id="files">8. Files</h2>
     <table><tr><th>File</th><th>What it is</th></tr>
         <tr><td><code>CAM1.mraw</code> + <code>CAM1.cihx</code></td><td>the frames (8 / 12 / 16 bit, PFV4 packing) and their header (rate, shutter, trigger, start frame, skip, device, comment). PFV4, PDCLIB and IW's Photron movie reader open them.</td></tr>
         <tr><td><code>CAM1_tiff/</code></td><td>one TIFF per frame (16 bit with the camera's bits low, or 8 bit)</td></tr>
@@ -106,7 +140,7 @@
         <tr><td><code>take.json</code></td><td>the take: cameras, serials, frames, rate, trigger, partition, files</td></tr>
     </table>
 
-    <h2 id="demo">8. Demo camera</h2>
+    <h2 id="demo">9. Demo camera</h2>
     <p class="note">With no camera attached, <b>Demo camera</b> opens a simulated FASTCAM whose picture the IW runtime engine draws: INFINICAM's demo fan, 4 blades turning at 50 rev/s.</p>
     <ul>
         <li><b>Live</b> runs in real time, so the fan spins at full speed (a blur at slow shutters).</li>
@@ -114,9 +148,6 @@
         <li>Recording, every trigger mode, the memory player, downloads, takes, the grid and the advanced settings all work the same way as on a camera.</li>
         <li>Several Demo cameras (for the grid): start IW with <code>IW_FASTCAM_SIM=N</code> for N simulated cameras.</li>
     </ul>
-
-    <h2 id="hardware">9. Real camera checks</h2>
-    <p>The studio was built and tested on the Demo camera (Photron's own virtual camera is not supported by the SDK). Still to verify on a real FASTCAM: the 10GbE transfer rate and memory read speed, multi-camera sync and IRIG lock, FAST Drive and SD card, lens and I/O ports, and the <b>In use by another program</b> detection.</p>
 </main>
 </body>
 </html>

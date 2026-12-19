@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Studio Edition - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+    .vid { margin: 16px 0; } .vid p { margin: 4px 0 0; color: #8b95a5; font-size: 13px; }
+    iframe { max-width: 100%; border: 0; border-radius: 10px; }
+    kbd { background: #161c26; border: 1px solid #222a36; border-radius: 4px; padding: 0 5px; font-size: 13px; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-bookmark"></i> AI Studio Edition</h1>
+    <p class="lede">Label your own footage, train a detector or a segmentation model, and run it: AI Studio and Video Segmentation Studio from one home.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>AI Studio Edition is for anyone who wants to teach IW to find their own objects: label your images or footage, train a detector or a segmentation
+        model, then run it on video. No workflow editor is needed to get there, but it is one tile away when you want it.</p>
+    <p>It needs the <b>AI &amp; Vision</b> licence (which also opens the CAD Edition), the full INFINIWORKFLOW licence, or the 90-day trial.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>Setup always makes a desktop and Start menu shortcut <b>AI Studio Edition</b>. It is also a tile in <b>InfiniWorkflow Editions</b>. Or run
+        <code>INFINIWORKFLOW_AI_STUDIO_EDITION.bat</code>, or <code>app.py -edition ai</code>. If you closed IW in Video Segmentation Studio, it opens there again at the next start.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <div class="vid">
+        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/heiJ9RfPdIQ" title="AI Studio Edition" allowfullscreen></iframe>
+        <p>The AI Studio Edition tutorial: process a video, label, track with SAM 2 and train.</p>
+    </div>
+
+    <h2 id="home">4. The home</h2>
+    <p>The prompt bar asks <i>What do you want to teach IW?</i> (for example <i>find cracks in these photos</i>). The AI assistant finds the footage,
+        processes it into frames, labels, trains, and tells you what is ready and what you should review. Under the prompt are <b>Studios</b>, <b>Clips</b> and <b>Ask</b>.</p>
+    <table>
+        <tr><th>Tile</th><th>What it does</th><th>Guide</th></tr>
+        <tr><td><b>AI Studio</b></td><td>Label images, fine-tune YOLO detection or instance segmentation, and run the model.</td><td><a href="aistudio.html#AiLabeler">AI Studio guide: AI Labeling Studio</a></td></tr>
+        <tr><td><b>Video Segmentation Studio</b></td><td>Split and process video, label and track objects with SAM 2, expand the data and fine-tune.</td><td><a href="aistudio.html#VideoStudio">AI Studio guide: Video Segmentation Studio</a></td></tr>
+        <tr><td><b>3D CAD Studio</b></td><td>A CAD model becomes synthetic renders and masks, then a trained model and its inference node.</td><td><a href="/cadstudio.html">3D CAD Studio (manual)</a></td></tr>
+        <tr><td><b>Anomaly Studio</b></td><td>Train on good parts only, then find anything that looks different.</td><td><a href="/anomalystudio.html">Anomaly Studio (manual)</a></td></tr>
+        <tr><td><b>Knowledge Studio</b></td><td>Ask your documents, footage and tables; every answer shows its sources.</td><td><a href="knowledge_studio.html">Knowledge Studio guide</a></td></tr>
+        <tr><td><b>Test a model</b></td><td>Run a trained model on video and see the results.</td><td><a href="manual.html#Edition_Home">Edition homes (manual)</a></td></tr>
+        <tr><td><b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="manual.html#Editor">Workflow editor (manual)</a></td></tr>
+    </table>
+
+    <h2 id="use">5. Step by step: from a video to a trained model</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_01_home.jpg" alt="The AI Studio Edition home: a tile for each studio, Test a model and the workflow editor." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The AI Studio Edition home: a tile for each studio, Test a model and the workflow editor.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_02_labeling_type.jpg" alt="AI Studio first asks the labeling type: Detection, Instance Segmentation or Detection Darknet (YOLO)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">AI Studio first asks the labeling type: Detection, Instance Segmentation or Detection Darknet (YOLO).</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_03_test_a_model.jpg" alt="Test a model: pick a trained model; a fresh install offers the Sample: YOLO cars and people." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Test a model: pick a trained model; a fresh install offers the Sample: YOLO cars and people.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_04_anomaly_studio.jpg" alt="Anomaly Studio from its tile: a sample set of good circuit boards loaded, ready to Vary and Train." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Anomaly Studio from its tile: a sample set of good circuit boards loaded, ready to Vary and Train.</figcaption></figure>
+    <ol>
+        <li>Click <b>Video Segmentation Studio</b>. Your videos are listed as tiles; a raw video shows <b>Process Video</b>, which extracts its frames.
+            A video longer than 1024 frames goes to the Video Splitting Studio first, where you choose the part to keep.
+            <a href="aistudio.html#VideoStudio">Details</a></li>
+        <li>Open the processed video (<b>Open Workspace</b>) and label: choose a class, draw a box or an outline, or click the object for SAM to outline it.
+            Save with <kbd>s</kbd>; <kbd>a</kbd> / <kbd>d</kbd> step through the frames. <a href="aistudio.html#AiLabeler">Details</a></li>
+        <li>Track: SAM 2 carries your labels to the other frames (marked AUTO). <b>Run in Background</b> lets you keep working while it runs.</li>
+        <li>Optional: <b>Create Variation</b> and <b>Apply Preprocessing Workflow</b> expand the data (blur, light and so on). To black out a part of every frame the
+            model should ignore, set a mask when you process the video. <a href="aistudio.html#RegionMask">Region mask</a></li>
+        <li>Fine-tune: pick the base model (Nano to X-Large), the epochs and the image size, choose the labelled videos, then <b>Train Now</b>.
+            Progress, the loss curves and the log show live. <a href="aistudio.html#FineTuning">Details</a></li>
+        <li>Click <b>Test a model</b> on the home: pick the trained model and IW opens a workflow that runs it on a video from its project. The tile also offers
+            a sample model (YOLO cars and people on a city video).</li>
+    </ol>
+    <p>For a product you have as a CAD model, <a href="/cadstudio.html">3D CAD Studio</a> makes the training images itself (see the
+        <a href="cad_edition.html">CAD Edition</a>). For surface defects with no labels at all, train on good parts only in <a href="/anomalystudio.html">Anomaly Studio</a>.</p>
+
+<h2 id="details">7. Details</h2>
+    <h3>The AI Studio Edition row of the editions table</h3>
+    <p>A home with AI Studio (labeling, SAM, fine-tuning YOLO detection or instance segmentation, inference) and Video Segmentation Studio
+        (split and process video, label and track with SAM 2, expand the data, fine-tune), 3D CAD Studio, Anomaly Studio, Knowledge Studio, <b>Test a model</b> and the
+        workflow editor with this edition's nodes. The editor has no Analytics, Performance or Studios menus.</p>
+    <p>Everything about the studios themselves is in the <a href="aistudio.html">AI Studio guide</a>.</p>
+
+</div>
+</body>
+</html>

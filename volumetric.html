@@ -1,0 +1,366 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Photron USA Inc. - All rights reserved. -->
+<!-- Volumetric Edition guide (edition home tile, Volumetric Capture Studio's Guide button, manual, editions.html): the workflow from rig and
+     target to calibration, capture, model fit, vibration and review renders. CSS diagrams only; strings in the UI language (data-tr). -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Volumetric Edition</title>
+    <link rel="stylesheet" href="/bootstrap/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/iw-tokens.css">
+    <link rel="stylesheet" href="/live/dashboard.css">
+    <script src="/iw_theme.js"></script>
+    <script src="/lang_switch.js"></script>
+    <style>
+        html, body { margin: 0; min-height: 100%; background: var(--iw-bg); }
+        .vg { display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
+        .vg .lv-dash-head { margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+        .vg .lv-dash-head > .vg-lang { margin-left: auto; }
+        .vg .lv-dash-head > .lv-btn { text-decoration: none; }
+        .vg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .vg-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .vg-wide { grid-column: span 2; }
+        .vg-card h2 { margin: 0; font-size: 17px; color: var(--iw-ink); display: flex; align-items: center; gap: 8px; }
+        .vg-card h2 .bi { color: var(--iw-accent); }
+        .vg-card h3 { margin: 6px 0 0; font-size: 14.5px; color: var(--iw-ink); }
+        .vg-card p, .vg-card li { margin: 0; font-size: 14px; line-height: 1.5; color: var(--iw-ink-2); }
+        .vg-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+        .vg-note { border-left: 3px solid var(--iw-accent); padding: 6px 12px; background: var(--iw-panel-2); }
+        /* the workflow as a strip of steps */
+        .vg-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+        .vg-step { flex: 1 1 120px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; border: 1px solid var(--iw-line-2);
+            border-radius: var(--iw-r); background: var(--iw-panel-2); text-align: center; color: var(--iw-ink); font-size: 13.5px; }
+        .vg-step .bi { font-size: 22px; color: var(--iw-accent); }
+        .vg-step b { font-family: var(--iw-f-num); color: var(--iw-accent); }
+        .vg-arrow { display: flex; align-items: center; color: var(--iw-ink-3); }
+        /* top view of the rig: cameras on a ring around the cuboid on its turntable */
+        .vg-rig { position: relative; width: 240px; height: 240px; margin: 6px auto; flex: none; }
+        .vg-ring { position: absolute; inset: 18px; border: 1px dashed var(--iw-line-3); border-radius: 50%; }
+        .vg-table { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%;
+            border: 1px solid var(--iw-line-2); background: var(--iw-sunken); }
+        .vg-cub { position: absolute; left: 50%; top: 50%; width: 84px; height: 50px; margin: -25px 0 0 -42px;
+            background: repeating-conic-gradient(var(--iw-ink-2) 0 25%, var(--iw-panel) 0 50%) 0 0 / 10px 10px; border: 2px solid var(--iw-ink); }
+        .vg-cub::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 30px; height: 22px; background: var(--iw-sunken);
+            border-left: 2px solid var(--iw-ink); border-top: 2px solid var(--iw-ink); }
+        .vg-cam { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; background: var(--iw-accent); color: var(--iw-accent-ink); font: 700 12px var(--iw-f-num); }
+        .vg-turn { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font-size: 12px; color: var(--iw-ink-3); }
+        .vg-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+        .vg-row > div { flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; }
+        /* coverage cells filling in, as on the Calibrate step */
+        .vg-cover { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; width: 100%; max-width: 300px; }
+        .vg-cover i { aspect-ratio: 1.2; border-radius: 1px; background: var(--iw-ok); }
+        .vg-cover i.y { background: var(--iw-warn); } .vg-cover i.r { background: var(--iw-out); }
+        .vg-src { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+        .vg-src > div { padding: 10px 12px; border: 1px solid var(--iw-line-2); border-radius: var(--iw-r); background: var(--iw-panel-2); display: flex; flex-direction: column; gap: 4px; }
+        .vg-src .bi { font-size: 20px; color: var(--iw-accent); }
+        .vg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .vg-chips span { padding: 3px 10px; border-radius: 12px; border: 1px solid var(--iw-line-2); background: var(--iw-panel-2); font-size: 13px; color: var(--iw-ink); }
+        /* a colour bar like the heat maps' */
+        .vg-bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #30123b, #4662d7, #36aaf9, #1ae4b6, #72fe5e, #c8ef34, #faba39, #f66b19, #ca2a04, #7a0403); }
+        .vg-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .vg-tiers > div { padding: 10px 12px; border: 1px solid var(--iw-line-2); border-radius: var(--iw-r); background: var(--iw-panel-2); display: flex; flex-direction: column; gap: 4px; }
+        .vg-ready { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .vg-ready td { padding: 5px 8px; border-bottom: 1px solid var(--iw-line); color: var(--iw-ink-2); }
+        .vg-ready td:last-child { font-family: var(--iw-f-num); color: var(--iw-ink); white-space: nowrap; }
+        .vg-foot { margin-top: 14px; font-size: 12.5px; color: var(--iw-ink-3); }
+        @media (max-width: 900px) { .vg-grid { grid-template-columns: 1fr; } .vg-wide { grid-column: auto; } .vg-src, .vg-tiers { grid-template-columns: 1fr; } .vg-arrow { display: none; } }
+      figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+    <div class="lv-dash theme-ocean vg">
+        <header class="lv-dash-head">
+            <div class="lv-dash-title">
+                <div class="lv-logo"><i class="bi bi-boxes"></i></div>
+                <div><h1 data-tr="Volumetric Edition">Volumetric Edition</h1>
+                    <p data-tr="Calibrate a multi-camera rig to the pixel, then see a part move, flex and vibrate in 3D.">Calibrate a multi-camera rig to the pixel, then see a part move, flex and vibrate in 3D.</p></div>
+            </div>
+            <span id="vg-lang" class="vg-lang"></span>
+            <a class="lv-btn primary" href="/volumetric_studio.html"><i class="bi bi-boxes"></i><span data-tr="Open Volumetric Capture Studio">Open Volumetric Capture Studio</span></a>
+            <a class="lv-btn" href="/manual.html#Volumetric_Capture_Studio" target="_blank" rel="noopener"><i class="bi bi-book"></i><span data-tr="Manual">Manual</span></a>
+        </header>
+
+        <main class="vg-grid">
+<section class="lv-block vg-card vg-wide" id="for">
+<h2><i class="bi bi-person-check"></i><span>1. What it is for</span></h2>
+<p>For vibration and deformation labs with several high-speed cameras around a part: calibrate the rig to the pixel, then see the part move, flex and vibrate in 3D,
+and compare with Ansys. Licence area <b>Motion, Simulation &amp; 3D</b>. It is not free: a full licence and the 90-day trial include it.</p>
+</section>
+<section class="lv-block vg-card vg-wide" id="start">
+<h2><i class="bi bi-play-circle"></i><span>2. Starting</span></h2>
+<p>Start IW from the <b>InfiniWorkflow Editions</b> desktop shortcut and pick the Volumetric tile, or run <code>INFINIWORKFLOW_VOLUMETRIC_EDITION.bat</code>,
+or <code>app.py -edition volumetric</code>. Its first start offers <b>Install everything this edition needs</b> (see Downloads below).</p>
+</section>
+<section class="lv-block vg-card vg-wide" id="videos">
+<h2><i class="bi bi-youtube"></i><span>3. Videos</span></h2>
+<p>The Volumetric Edition: calibration, capture, model fit and vibration.</p>
+<iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/6ulRG8z0J2Q" title="Volumetric Edition" allowfullscreen></iframe>
+</section>
+<section class="lv-block vg-card vg-wide" id="home">
+<h2><i class="bi bi-house"></i><span>4. The home</span></h2>
+<p>The home asks <i>What do you want to measure?</i> in its prompt bar (the AI assistant works through IW's tools, with <b>Stop</b>, <b>Refine</b> and
+<b>Recent AI conversations</b>; see <a href="manual.html#Edition_Home">Edition homes</a>). Its tiles:</p>
+<ul>
+<li><b>Volumetric Capture Studio</b>: Calibrate, capture, fit the CAD and see the part vibrate: heat maps on every camera's recording.</li>
+<li><b>Edition guide</b>: The workflow step by step: rig, target, calibration, capture, model fit, vibration and renders. (this page)</li>
+<li><b>Photron Camera Control</b>: Record FASTCAM takes: Rec ready, trigger and memory download per camera. (<a href="fastcam_guide.html">Photron Camera Control guide</a>)</li>
+<li><b>INFINICAM Studio</b>: Record synced INFINICAM takes straight to disk. (<a href="infinicam.html">INFINICAM guide</a>)</li>
+<li><b>Workflow editor</b>: Build and run workflows with this edition's nodes. (<a href="flowgraph.html#Flowgraph">Workflow editor</a>)</li>
+</ul>
+</section>
+<!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_01_home.jpg" alt="The Volumetric home: Volumetric Capture Studio, the edition guide, the camera studios to record takes, and the workflow editor." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Volumetric home: Volumetric Capture Studio, the edition guide, the camera studios to record takes, and the workflow editor.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_02_start.jpg" alt="Volumetric Capture Studio, Start: New measurement, Recalibrate rig or Open a take; your takes with their peak deflection, your rigs with their accuracy, and the demo library." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Volumetric Capture Studio, Start: New measurement, Recalibrate rig or Open a take; your takes with their peak deflection, your rigs with their accuracy, and the demo library.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_03_calibrate.jpg" alt="Calibrate on the simulated ChArUco cuboid turning on a turntable: six cameras detect the markers, the rig is solved per pixel in 3D, with coverage per camera and the reprojection, 3D consistency and scale bar error (Calibration ready, Excellent)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Calibrate on the simulated ChArUco cuboid turning on a turntable: six cameras detect the markers, the rig is solved per pixel in 3D, with coverage per camera and the reprojection, 3D consistency and scale bar error (Calibration ready, Excellent).</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_04_vibration.jpg" alt="Vibration on the demo arm drop take: displacement as a heat map on the part, the ring-down frequency and damping with their uncertainty, the check against the simulation's truth and the displacement hot spots." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Vibration on the demo arm drop take: displacement as a heat map on the part, the ring-down frequency and damping with their uncertainty, the check against the simulation's truth and the displacement hot spots.</figcaption></figure>
+
+            <section class="lv-block vg-card vg-wide">
+                <h2><i class="bi bi-signpost-split"></i><span>5. </span><span data-tr="The workflow">The workflow</span></h2>
+                <div class="vg-flow">
+                    <div class="vg-step"><i class="bi bi-camera-video"></i><span data-tr="Rig and target">Rig and target</span></div>
+                    <div class="vg-arrow"><i class="bi bi-chevron-right"></i></div>
+                    <div class="vg-step"><b>1</b><span data-tr="Calibrate">Calibrate</span></div>
+                    <div class="vg-arrow"><i class="bi bi-chevron-right"></i></div>
+                    <div class="vg-step"><b>2</b><span data-tr="Capture">Capture</span></div>
+                    <div class="vg-arrow"><i class="bi bi-chevron-right"></i></div>
+                    <div class="vg-step"><b>3</b><span data-tr="Model fit">Model fit</span></div>
+                    <div class="vg-arrow"><i class="bi bi-chevron-right"></i></div>
+                    <div class="vg-step"><b>4</b><span data-tr="Vibration">Vibration</span></div>
+                    <div class="vg-arrow"><i class="bi bi-chevron-right"></i></div>
+                    <div class="vg-step"><i class="bi bi-film"></i><span data-tr="Review movies">Review movies</span></div>
+                </div>
+                <p class="vg-note" data-tr="Record first, process offline: live view is for setup (aim, focus, exposure, target in view). Calibration, model fit and vibration run on a saved, synced take, so nothing is lost at 1,000+ fps.">Record first, process offline: live view is for setup (aim, focus, exposure, target in view). Calibration, model fit and vibration run on a saved, synced take, so nothing is lost at 1,000+ fps.</p>
+            </section>
+
+            <section class="lv-block vg-card vg-wide">
+                <h2><i class="bi bi-grid"></i><span data-tr="Start">Start</span></h2>
+                <p data-tr="The studio opens on Start: your takes and rigs, and the demo library beside them. Home in its header goes back to the edition&#x27;s home.">The studio opens on Start: your takes and rigs, and the demo library beside them. Home in its header goes back to the edition&#x27;s home.</p>
+                <ul>
+                    <li><b data-tr="New measurement">New measurement</b>: <span data-tr="Calibrate the rig, capture a take, fit the CAD, then see the part vibrate.">Calibrate the rig, capture a take, fit the CAD, then see the part vibrate.</span></li>
+                    <li><b data-tr="Recalibrate rig">Recalibrate rig</b>: <span data-tr="Turn the marker target: per-camera and per-pixel accuracy, live.">Turn the marker target: per-camera and per-pixel accuracy, live.</span></li>
+                    <li><b data-tr="Open a take">Open a take</b>: <span data-tr="Review a saved take: its model fit, vibration and review movies.">Review a saved take: its model fit, vibration and review movies.</span></li>
+                </ul>
+            </section>
+
+            <section class="lv-block vg-card vg-wide">
+                <h2><i class="bi bi-camera-video"></i><span data-tr="Cameras around the part, a big target in the middle">Cameras around the part, a big target in the middle</span></h2>
+                <div class="vg-row">
+                    <div class="vg-rig" aria-hidden="true">
+                        <div class="vg-ring"></div><div class="vg-table"></div><div class="vg-cub"></div>
+                        <div class="vg-cam" style="transform: translate(0, -104px)">A</div>
+                        <div class="vg-cam" style="transform: translate(90px, -52px)">B</div>
+                        <div class="vg-cam" style="transform: translate(90px, 52px)">C</div>
+                        <div class="vg-cam" style="transform: translate(0, 104px)">D</div>
+                        <div class="vg-cam" style="transform: translate(-90px, 52px)">E</div>
+                        <div class="vg-cam" style="transform: translate(-90px, -52px)">F</div>
+                    </div>
+                    <div>
+                        <p data-tr="Six or more INFINICAM or FASTCAM cameras in a ring around the working volume, each seeing the part from its own side. Fix the cameras and lenses before calibrating: any change afterwards needs a new calibration.">Six or more INFINICAM or FASTCAM cameras in a ring around the working volume, each seeing the part from its own side. Fix the cameras and lenses before calibrating: any change afterwards needs a new calibration.</p>
+                        <h3 data-tr="The target: a big concave ChArUco cuboid">The target: a big concave ChArUco cuboid</h3>
+                        <p data-tr="Flat panels, each a fine ChArUco board (a checkerboard whose white squares carry small ArUco markers with unique IDs), on a cuboid as large as the working volume allows, with unequal sides and a step or notch cut in. Faces at many depths that face each other pin down the lenses and distances better than a flat board or a simple cube.">Flat panels, each a fine ChArUco board (a checkerboard whose white squares carry small ArUco markers with unique IDs), on a cuboid as large as the working volume allows, with unequal sides and a step or notch cut in. Faces at many depths that face each other pin down the lenses and distances better than a flat board or a simple cube.</p>
+                        <p data-tr="No CAD needed: enter the printed layout (board size, square size, IDs per face). The solver finds each panel's pose, so the target can be glued roughly. Scale comes from the printed square size; a measured scale bar checks it.">No CAD needed: enter the printed layout (board size, square size, IDs per face). The solver finds each panel's pose, so the target can be glued roughly. Scale comes from the printed square size; a measured scale bar checks it.</p>
+                        <p class="vg-note" data-tr="Size the squares from the pixel scale: about 30 px per square, markers of at least 4 px per bit. Keep markers back from inner corners and light the target evenly.">Size the squares from the pixel scale: about 30 px per square, markers of at least 4 px per bit. Keep markers back from inner corners and light the target evenly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lv-block vg-card">
+                <h2><i class="bi bi-bullseye"></i><span data-tr="Live calibration: watch the system learn">Live calibration: watch the system learn</span></h2>
+                <p data-tr="Turn the target on a turntable (raise it once) in front of the rig, live or from a recorded clip. Every few frames the bundle adjustment re-solves, warm-started, and every element on screen is real solver state:">Turn the target on a turntable (raise it once) in front of the rig, live or from a recorded clip. Every few frames the bundle adjustment re-solves, warm-started, and every element on screen is real solver state:</p>
+                <ul>
+                    <li data-tr="Camera thumbnails: the frame's detected corners and the current solution's reprojected corners; the border goes red, yellow, green with the camera's px error.">Camera thumbnails: the frame's detected corners and the current solution's reprojected corners; the border goes red, yellow, green with the camera's px error.</li>
+                    <li data-tr="Coverage cells per camera fill as corners land on its sensor.">Coverage cells per camera fill as corners land on its sensor.</li>
+                    <li data-tr="The 3D rig: cameras glide to each new estimate, their uncertainty ellipsoids shrink, rays meet on the target.">The 3D rig: cameras glide to each new estimate, their uncertainty ellipsoids shrink, rays meet on the target.</li>
+                    <li data-tr="Convergence curves: reprojection px, 3D mm and scale bar %, with Good and Excellent bands.">Convergence curves: reprojection px, 3D mm and scale bar %, with Good and Excellent bands.</li>
+                    <li data-tr="Coaching from the gaps, e.g. a sensor region that needs views, or raise the target.">Coaching from the gaps, e.g. a sensor region that needs views, or raise the target.</li>
+                </ul>
+                <h3 data-tr="Wrapped object (CAD + marker map)">Wrapped object (CAD + marker map)</h3>
+                <p data-tr="The object itself is the target: its printed markers are mapped on the CAD, and every one is held on the CAD surface in the solve.">The object itself is the target: its printed markers are mapped on the CAD, and every one is held on the CAD surface in the solve.</p>
+                <div class="vg-cover" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="r"></i>
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i>
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i>
+                    <i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    <i class="r"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+            </section>
+
+            <section class="lv-block vg-card">
+                <h2><i class="bi bi-grid-3x3"></i><span data-tr="The per-pixel model">The per-pixel model</span></h2>
+                <p data-tr="First the parametric lens model per camera, then a smooth per-pixel correction (a regularised B-spline field of ray corrections) once a camera's sensor is covered enough. Triangulation uses the per-pixel model; the accuracy report gives px and mm per camera, parametric versus per-pixel, with residual maps before and after.">First the parametric lens model per camera, then a smooth per-pixel correction (a regularised B-spline field of ray corrections) once a camera's sensor is covered enough. Triangulation uses the per-pixel model; the accuracy report gives px and mm per camera, parametric versus per-pixel, with residual maps before and after.</p>
+                <table class="vg-ready">
+                    <tr><td data-tr="Reprojection per camera">Reprojection per camera</td><td>&le; 0.35 px</td></tr>
+                    <tr><td data-tr="Sensor coverage per camera">Sensor coverage per camera</td><td>&ge; 70 %</td></tr>
+                    <tr><td data-tr="3D error">3D error</td><td>&le; 0.5 mm</td></tr>
+                </table>
+                <p data-tr="Ready when every camera passes and the per-pixel stage is on. Save rig writes the rig, the accuracy report and the pixel maps.">Ready when every camera passes and the per-pixel stage is on. Save rig writes the rig, the accuracy report and the pixel maps.</p>
+            </section>
+
+            <section class="lv-block vg-card vg-wide">
+                <h2><i class="bi bi-record-circle"></i><span data-tr="Capture: three ways to a synced take">Capture: three ways to a synced take</span></h2>
+                <div class="vg-src">
+                    <div><i class="bi bi-camera-reels"></i><b>INFINICAM</b><span>Takes recorded in INFINICAM Studio (one camera, or a group of up to 4 started one after another, not hardware-synced), with the frames and dropped frames per camera.</span></div>
+                    <div><i class="bi bi-camera-video"></i><b>FASTCAM</b><span data-tr="Rec ready and trigger on the group, then memory download per camera (MRAW + CIHX) in Photron Camera Control.">Rec ready and trigger on the group, then memory download per camera (MRAW + CIHX) in Photron Camera Control.</span></div>
+                    <div><i class="bi bi-film"></i><b data-tr="Movies">Movies</b><span data-tr="MRAW / CIHX, INFINICAM takes, AVI / MP4 from any camera: one per camera or a folder, with the capture rate.">MRAW / CIHX, INFINICAM takes, AVI / MP4 from any camera: one per camera or a folder, with the capture rate.</span></div>
+                </div>
+                <p data-tr="Cameras are matched to the rig by serial, name or order. Sync by trigger frame or metadata, else by a visible event (an LED flash, an impact) found automatically, else an offset per camera; the residual offset per camera is shown.">Cameras are matched to the rig by serial, name or order. Sync by trigger frame or metadata, else by a visible event (an LED flash, an impact) found automatically, else an offset per camera; the residual offset per camera is shown.</p>
+            </section>
+
+            <section class="lv-block vg-card">
+                <h2><i class="bi bi-box"></i><span data-tr="Model fit: the part's CAD">Model fit: the part's CAD</span></h2>
+                <p data-tr="STEP (AP203 / 214 / 242) and IGES through the shared CAD import, or STL / OBJ. A coarse pose, then a robust fit to the triangulated markers; markers off the part (fixture, table) are reported apart. The 3D view shows the CAD with the markers coloured by deviation.">STEP (AP203 / 214 / 242) and IGES through the shared CAD import, or STL / OBJ. A coarse pose, then a robust fit to the triangulated markers; markers off the part (fixture, table) are reported apart. The 3D view shows the CAD with the markers coloured by deviation.</p>
+            </section>
+
+            <section class="lv-block vg-card">
+                <h2><i class="bi bi-activity"></i><span data-tr="Vibration: many views of the same motion">Vibration: many views of the same motion</span></h2>
+                <p data-tr="Markers are tracked and triangulated in every frame; the rigid motion of the whole part is removed, leaving the local displacement field; a rigid fit per surface patch gives local rotation and translation; frequency analysis gives the modes.">Markers are tracked and triangulated in every frame; the rigid motion of the whole part is removed, leaving the local displacement field; a rigid fit per surface patch gives local rotation and translation; frequency analysis gives the modes.</p>
+                <div class="vg-chips">
+                    <span data-tr="Distortion vs CAD">Distortion vs CAD</span><span data-tr="Displacement">Displacement</span><span data-tr="Local rotation">Local rotation</span>
+                    <span data-tr="Local translation">Local translation</span><span data-tr="Local 6D">Local 6D</span><span data-tr="Strain">Strain</span>
+                    <span data-tr="Velocity">Velocity</span><span data-tr="Acceleration">Acceleration</span><span data-tr="Mode shape">Mode shape</span>
+                    <span data-tr="Depth">Depth</span><span data-tr="Calibration residual">Calibration residual</span>
+                </div>
+                <h3 data-tr="Deflection">Deflection</h3>
+                <div class="vg-chips">
+                    <span data-tr="Heat map on the surface">Heat map on the surface</span><span data-tr="Sway (exaggerated)">Sway (exaggerated)</span><span data-tr="Arrows">Arrows</span>
+                </div>
+                <div class="vg-bar" aria-hidden="true"></div>
+            </section>
+
+            <section class="lv-block vg-card vg-wide">
+                <h2><i class="bi bi-film"></i><span data-tr="Fast preview and high-quality renders">Fast preview and high-quality renders</span></h2>
+                <div class="vg-tiers">
+                    <div><b data-tr="Fast preview">Fast preview</b><span data-tr="In real time on the recording: the deformed mesh projected into each camera's own video with the per-pixel model, opacity and exaggeration, synced play / scrub / slow motion, a probe on any point.">In real time on the recording: the deformed mesh projected into each camera's own video with the per-pixel model, opacity and exaggeration, synced play / scrub / slow motion, a probe on any point.</span></div>
+                    <div><b data-tr="High-quality render">High-quality render</b><span data-tr="A background job with progress and time left: one review movie per camera (its own recording with the heat map from its viewpoint) plus a grid of all cameras, with colour bar, labels and a time strip. The review player switches cameras at the same frame.">A background job with progress and time left: one review movie per camera (its own recording with the heat map from its viewpoint) plus a grid of all cameras, with colour bar, labels and a time strip. The review player switches cameras at the same frame.</span></div>
+                </div>
+            </section>
+
+            <section class="lv-block vg-card">
+                <h2><i class="bi bi-send"></i><span data-tr="Ansys">Ansys</span></h2>
+                <p data-tr="Send the take to Ansys (geometry, material, FE mesh, measured base motion, MAPDL and LS-DYNA input), then import the results to compare.">Send the take to Ansys (geometry, material, FE mesh, measured base motion, MAPDL and LS-DYNA input), then import the results to compare.</p>
+                <div class="vg-chips">
+                    <span data-tr="Modal">Modal</span><span data-tr="Harmonic">Harmonic</span><span data-tr="Transient">Transient</span><span data-tr="LS-DYNA impact">LS-DYNA impact</span>
+                </div>
+            </section>
+
+            <section class="lv-block vg-card">
+                <h2><i class="bi bi-cloud-arrow-down"></i><span data-tr="Downloads">Downloads</span></h2>
+                <p data-tr="On the edition&#x27;s first start, Install everything this edition needs adds the STEP / IGES import and the calibration and L-bracket demos (about 2 GB). The flexing-parts demo library (about 14 GB) and the 12-camera car demo (about 10 GB) are separate downloads in Settings &gt; Packages.">On the edition&#x27;s first start, Install everything this edition needs adds the STEP / IGES import and the calibration and L-bracket demos (about 2 GB). The flexing-parts demo library (about 14 GB) and the 12-camera car demo (about 10 GB) are separate downloads in Settings &gt; Packages.</p>
+            </section>
+
+            <section class="lv-block vg-card vg-wide">
+                <h2><i class="bi bi-collection-play"></i><span data-tr="Demo library">Demo library</span></h2>
+                <p data-tr="Simulated rigs with exact truth, so every result can be checked: six cameras around the concave cuboid and the marker cube on a turntable for calibration, and around flexing parts for vibration (L-bracket, plate, bonnet panel, fan blade, robot arm link) under a shaker sine, random floor vibration, a drop or a hammer tap; and a wrapped car on a four-post shaker seen by 12 cameras.">Simulated rigs with exact truth, so every result can be checked: six cameras around the concave cuboid and the marker cube on a turntable for calibration, and around flexing parts for vibration (L-bracket, plate, bonnet panel, fan blade, robot arm link) under a shaker sine, random floor vibration, a drop or a hammer tap; and a wrapped car on a four-post shaker seen by 12 cameras.</p>
+                <p data-tr="Installed demo clips appear on the studio's home, ready to calibrate or open.">Installed demo clips appear on the studio's home, ready to calibrate or open.</p>
+            </section>
+        <section class="lv-block vg-card vg-wide" id="new">
+<h2><i class="bi bi-stars"></i><span>6. What's new since 2026-11-01</span></h2>
+<ul>
+<li>2026-11-04: the Volumetric Edition is new: Volumetric Capture Studio (live per-pixel calibration, capture and sync, model fit, vibration fields, review movies), the Ansys link and the car and FE demos.</li>
+<li>2026-11-04: smooth deflection playback and a one-cycle render, a vertical deflection field, 6-camera car demos, an honest render time left; analysis no longer fails on markers seen by fewer than 2 cameras, and the studio opens much faster.</li>
+<li>2026-11-08: <b>Home</b> in the studio's header goes back to the edition home.</li>
+<li>2026-11-21: an AI assistant can run Volumetric Capture Studio by prompt.</li>
+<li>2026-11-22: the edition is offered on installed builds too.</li>
+<li>2026-12-01: <b>Record in Photron Camera Control</b> on the Capture step: record the take there, press <b>Use in ...</b> on it, and it comes back imported.</li>
+<li>2026-12-10 / 12-11: AI history (<b>Recent AI conversations</b>, <b>Edit</b>), a <b>Refine</b> box and <b>Stop</b> for every AI prompt.</li>
+</ul>
+</section>
+<section class="lv-block vg-card vg-wide" id="details">
+<h2><i class="bi bi-journal-text"></i><span>7. Details</span></h2>
+<h3 id="Volumetric_Home">Home</h3>
+    <p>The rig chip (name, cameras, resolution, calibration age), the saved takes and rigs, and the <b>demo library</b>: calibration clips of the
+        concave ChArUco cuboid and the marker cube on a turntable, and vibration takes of flexing parts (L-bracket on a shaker, plate, bonnet panel,
+        fan blade, robot arm link, a car on a four-post shaker when installed) with their excitation settings and modes. Every demo is a simulated
+        6-camera rig with exact truth.</p>
+
+    <h3 id="Volumetric_Calibrate">1 Calibrate</h3>
+    <ul>
+        <li><b>Target:</b> a big cuboid of flat panels (as large as the working volume allows, unequal sides, a step or notch cut in), each panel a fine
+            ChArUco board with unique marker IDs. No CAD is needed: you enter the printed layout; the solver finds each panel's pose. Scale comes from
+            the printed square size; a scale bar checks it.</li>
+        <li><b>Live solve:</b> turn the target (or play a recorded clip as if live); every few frames the bundle adjustment re-solves, warm-started.
+            Shown, all real solver state: a thumbnail per camera with the detected corners and the reprojected ones (border red / yellow / green, its
+            px error), coverage cells per camera, the 3D rig with uncertainty ellipsoids that shrink, the per-pixel correction field, convergence
+            curves (reprojection px, 3D mm, scale bar %) and coaching ("lower-left needs views", "raise the target").</li>
+        <li><b>Per-pixel model:</b> once a camera's sensor is covered enough, a smooth per-pixel correction joins the lens model. <b>Ready</b> when every
+            camera is at or below 0.35 px with 70 % coverage and 3D error at or below 0.5 mm. <b>Save rig</b> writes the .rig, the accuracy report and the pixel maps.</li>
+    </ul>
+
+    <h3 id="Volumetric_Capture">2 Capture</h3>
+    <p>Three sources, one take: <b>INFINICAM</b> takes recorded in INFINICAM Studio, <b>FASTCAM</b> takes downloaded in Photron Camera Control (Rec ready,
+        trigger and memory download stay there), or <b>movies</b> from any camera (one per camera, or a folder) with their capture rate. Cameras are
+        matched to the rig by serial, name or order; per camera the frames and dropped frames are listed; sync is by trigger / metadata or by a visible
+        event found automatically, with editable offsets and the residual offset per camera.</p>
+
+    <h3 id="Volumetric_Fit">3 Model fit</h3>
+    <p>Load the part's CAD (STEP / IGES, or STL / OBJ): a coarse pose, then a robust fit to the triangulated markers. Markers far from the surface
+        (fixture, table) are reported apart; a marker thickness can be entered. The 3D view shows the CAD with the markers coloured by deviation.</p>
+
+    <h3 id="Volumetric_Vibration">4 Vibration</h3>
+    <ul>
+        <li><b>Analysis:</b> markers in every frame of every camera, triangulated with the per-pixel model; the rigid motion of the whole part is removed,
+            leaving the local displacement field; a rigid fit per surface patch gives local rotation and translation; frequency analysis gives the
+            dominant frequencies and mode shapes.</li>
+        <li><b>Fields:</b> distortion vs CAD, displacement (magnitude, x, y, z), local rotation / translation, local 6D glyphs, depth, strain, velocity,
+            acceleration, mode shape per frequency, calibration residual and coverage. One colour map, range and unit control for all.</li>
+        <li><b>Fast preview:</b> the recording of one camera or a grid of all, with the deformed mesh projected on it (opacity, exaggeration up to
+            x10000), synced play / scrub / slow motion, a probe on any point (displacement, peak, dominant Hz, local 6D), hot spots and a time strip,
+            plus a 3D model view beside it.</li>
+        <li><b>High-quality render:</b> a background job (progress, time left) that writes one review movie per camera, plus a grid movie, with colour
+            bar, labels and time strip; the review player switches cameras at the same frame. Several renders per take. The <b>CSV</b> button writes
+            <code>&lt;take&gt;_vibration.csv</code>: the values per frame and per marker.</li>
+    </ul>
+
+    <h3 id="Ansys_Link">Ansys export and import (Volumetric Capture Studio and Sim Studio)</h3>
+    <p>Send a measurement or a simulation setup to Ansys for a high-quality solve, then bring the Ansys results back and compare them with IW.
+        IW writes the input files; it does not run Ansys (run them on a PC with an Ansys licence).</p>
+    <ul>
+        <li><b>Volumetric, 4 Vibration &gt; Ansys:</b> pick the material, damping and the FE mesh (<b>Mesh: automatic</b>: IW's own FE model of a demo
+            library part, else a voxel hex mesh of the CAD; or <b>IW FE model</b>, <b>Voxel hex mesh</b> (with its pitch), <b>Shell of the surface</b> for open panels with a thickness, <b>Geometry only</b> to mesh in
+            Workbench), tick the analyses (modal, harmonic at the measured frequencies with the measured base amplitude, transient with the measured
+            base acceleration, an LS-DYNA impact) and press <b>Send to Ansys</b>. The ZIP holds the geometry (your STEP passed through unchanged
+            and the STL IW measured on), <code>base_motion.csv</code>, ready-to-run MAPDL decks (<code>modal.inp</code>, <code>harmonic.inp</code>,
+            <code>transient.inp</code>), <code>main.k</code> for LS-DYNA, a Workbench snippet, IW's own FE modes of the same mesh and a README that
+            explains every file, the units and how to run them (<code>ansys -b -i modal.inp -o modal.out</code>, or Workbench: Mechanical APDL
+            system &gt; Add Input File).</li>
+        <li><b>Import results:</b> pick the files the decks write (<code>iw_modes.txt</code>, <code>iw_harmonic.txt</code>,
+            <code>iw_transient.txt</code>), Workbench text exports (<code>mode1_x.txt</code> ... plus <code>frequencies.txt</code>) or LS-DYNA
+            <code>nodout</code>. IW maps them onto its mesh (by node id, or by nearest node with the mapping error shown) and shows the measured vs
+            Ansys frequencies and MAC per mode, a MAC grid, the harmonic amplitude ratio, the transient difference, and Ansys vs IW's own FE of the
+            same mesh. <b>Show the difference map</b> switches the Vibration field to <b>FE comparison (measured − Ansys)</b>: the measured operating
+            shape amplitude minus the Ansys one, on the part and on every camera's video.</li>
+        <li><b>Sim Studio:</b> a template cell's panel has an <b>Ansys</b> section under the Setup values. Drop test, crash sled, airbag and golf ball
+            impact give an LS-DYNA keyword deck (units mm, ms, kg, kN); blade flutter, valve train and rotary rotor give MAPDL decks. The deck uses
+            the template's geometry, material and initial conditions (drop height as the impact speed, club speed, sled pulse, inflator flow).
+            Import results compares Ansys with IW's own values (impact / rebound speed, restitution, ball speed, head acceleration, first bending,
+            IW's FE modes). CFD templates (fuel spray, hydrogen flame, knock, paint bell) are not exported; the panel says why.</li>
+        <li>Materials marked <i>placeholder</i> in the README (product, fabric, golf ball, cushions) are handbook values: replace them with your own
+            data before trusting the numbers.</li>
+    </ul>
+
+    <h3 id="Volumetric_Edition">Volumetric Edition</h3>
+    <p>Licence <b>Motion, Simulation &amp; 3D</b> (<code>-edition volumetric</code>, <code>INFINIWORKFLOW_VOLUMETRIC_EDITION.bat</code>). Its home opens Volumetric
+        Capture Studio, the edition guide, Photron Camera Control and INFINICAM Studio (to record takes), and the workflow editor with this edition's
+        nodes. A full licence and the 90-day trial include it. Its first start offers <b>Install everything this edition needs</b>: the Volumetric
+        Capture Studio libraries (STEP / IGES import).</p>
+</section>
+</main>
+        <footer class="vg-foot"><span data-tr="Licence: volumetric. A full licence and the 90-day trial include it.">Licence: volumetric. A full licence and the 90-day trial include it.</span></footer>
+    </div>
+    <script>
+        // the page's strings in the UI language (localization.json through INFINICAM Studio's route, open in every edition)
+        (async () => {
+            const els = [...document.querySelectorAll("[data-tr]")];
+            try {
+                const r = await (await fetch("/infinicam_studio/", { method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ op: "strings", keys: els.map((e) => e.dataset.tr), locale: window.IWLang ? window.IWLang.current() : "" }) })).json();
+                if (window.IWLang) window.IWLang.mount(document.getElementById("vg-lang"));
+                els.forEach((e) => { const t = (r.strings || {})[e.dataset.tr]; if (t) e.textContent = t; });
+            } catch (e) { /* English stays */ }
+        })();
+    </script>
+</body>
+</html>

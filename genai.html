@@ -249,6 +249,7 @@
             align-items: center; justify-content: center; color: #ccc; font-size: 0.85em; flex-shrink: 0;
         }
     </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body>
 
@@ -285,9 +286,9 @@
 
         <section id="Opening">
             <h2>2. Opening the Chatbox</h2>
-            <p>Click the <i class="bi bi-lightbulb"></i> Generative AI icon in the application toolbar. The first time you use it on a machine, it asks which CLI command to run (defaults to <code>claude</code>) before opening the chat - after that, the same setting is available in the dialog's own "Command" field, alongside a "CLI" dropdown for choosing between Claude and ChatGPT. Both are shared, via the same cookie, with the <a href="mcp.html">MCP page</a>'s own "Launch an agent" command field.</p>
+            <p>Click the <i class="bi bi-lightbulb"></i> Generative AI icon in the application toolbar. The <strong>Chatbox</strong> window opens. The first time you use it on a machine, an <strong>AI Command</strong> dialog asks which CLI command to run (defaults to <code>claude</code>) before opening the chat. After that, the same setting is in the chatbox's own <strong>Command:</strong> field, next to the <strong>CLI:</strong> dropdown (Claude or ChatGPT (beta)). The command is shared, through the same cookie, with the <a href="mcp.html">MCP page</a>'s "Launch an agent" field; the CLI choice has its own cookie. The <i class="bi bi-info-circle"></i> button in the chatbox title bar opens the MCP page.</p>
             <p>The <i class="bi bi-mic-fill"></i> button next to Send dictates a prompt (speech recognition in the browser; Chrome or Edge).</p>
-            <div class="callout">The chatbox has its own CLI choice. The other AI prompts in IW (an edition's "What do you want to measure?", Knowledge Studio's Ask, ...) use the separate <b>AI assistant</b> setting instead: the <b>Answered by</b> picker beside each prompt, or Settings &gt; AI assistant - Claude, ChatGPT, Copilot or Gemini, one choice for all of them.</div>
+            <div class="callout">The chatbox has its own CLI choice. The other AI prompts in IW (an edition's "What do you want to measure?", Knowledge Studio's Ask, ...) use the separate <b>AI assistant</b> setting instead: the small <b>AI:</b> chip in each prompt bar opens Settings &gt; AI assistant - Claude, ChatGPT, Copilot or Gemini, one choice for all of them.</div>
 
             <div class="mockdlg-caption">Example: the Generative AI chatbox, mid-conversation</div>
             <div class="mockdlg-frame">
@@ -308,7 +309,7 @@
                     <div class="mockdlg-chat-area">
                         <div class="mockdlg-bubble user">
                             <div class="mockdlg-bubble-label">You</div>
-                            <div class="mockdlg-bubble-text">Distribute the AI Welding branch to my GPU server and show me the FPS after</div>
+                            <div class="mockdlg-bubble-text">Distribute the edge-detection branch to my GPU server and show me the FPS after</div>
                         </div>
                         <div class="mockdlg-bubble assistant">
                             <div class="mockdlg-bubble-label">Claude</div>
@@ -346,7 +347,7 @@
                 <tbody>
                     <tr>
                         <td><strong>Threads</strong></td>
-                        <td>The sidebar (toggled via <code>#history-toggle</code>) lists past conversations by title and last-updated time - click one to load its full transcript, or the <i class="bi bi-plus-lg"></i> icon to start a new one.</td>
+                        <td>The sidebar (shown or hidden with the <i class="bi bi-justify"></i> button at the top left) lists past conversations by title and last-updated time - click one to load its full transcript, or the <i class="bi bi-plus-lg"></i> icon to start a new one.</td>
                     </tr>
                     <tr>
                         <td><strong>Memory</strong></td>

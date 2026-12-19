@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anomaly Studio - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-shield-exclamation"></i> Anomaly Studio</h1>
+    <p class="lede">Learn what a good product looks like from good images only, then flag anything different with a heat map, and turn the model into an AI node.</p>
+    <nav><a href="#for">What it is for</a><a href="#open">Opening it</a><a href="#videos">Videos</a><a href="#steps">Step by step</a><a href="#mcp">MCP tools</a><a href="manual.html">User Guide</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>Anomaly Studio learns what a good product looks like from <b>good images only</b>, then flags anything different, with a heat map showing where.
+        No defect examples are needed to train, so it also finds defects nobody has seen before. The result is an AI node for your workflow.
+        It is the first two steps (Source and Anomaly) of <a href="inspectionstudio.html">Inspection Studio</a>, which adds measuring, reading, deciding and deploying.</p>
+    <p>It is in the full INFINIWORKFLOW and in these editions (the <b>Anomaly Studio</b> tile): <a href="ai_studio_edition.html">AI Studio Edition</a>, <a href="cad_edition.html">CAD Edition</a> and <a href="factory_automation_edition.html">Factory Automation Edition</a>.</p>
+
+    <h2 id="open">2. Opening it</h2>
+    <ul>
+        <li>From an edition home: the <b>Anomaly Studio</b> tile.</li>
+        <li>In the workflow editor: <b>AI &gt; Anomaly Studio</b>. (<b>Studios &gt; Additional studios &gt; Inspection Studio</b> opens the full Inspection Studio.)</li>
+        <li>The studio fills the window; the close button is at the top right, and <b>Esc</b> closes it.</li>
+        <li>Demos: the studio's <b>Video</b> button plays its tutorial and offers <i>PCB boards - heatmaps from good images</i> and <i>PCB boards - scores and threshold</i>.
+            Each opens on a model trained from good PCB images (no training). A demo replaces the open workflow.</li>
+    </ul>
+
+    <h2 id="videos">3. Videos</h2>
+    <h3>Anomaly Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/0MUlXVLpfkI" title="Anomaly Studio" allowfullscreen></iframe>
+
+    <h2 id="steps">4. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_01_good_images.jpg" alt="Source: Sample: pcb4 gives 320 good images and 60 known defects; the test clip is the conveyor line." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Source: Sample: pcb4 gives 320 good images and 60 known defects; the test clip is the conveyor line.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_02_training.jpg" alt="Train (Quick, on This machine): the progress bar, the loss curve and the log show live; Stop ends it." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Train (Quick, on This machine): the progress bar, the loss curve and the log show live; Stop ends it.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_03_scores.jpg" alt="When training is done: the Scores histogram of held-out good and defect images, and the threshold with defects caught and false rejects." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">When training is done: the Scores histogram of held-out good and defect images, and the threshold with defects caught and false rejects.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_04_heatmaps.jpg" alt="Heatmaps: each held-out image beside its heatmap, marked REJECT or OK with its score; All, Defects or Good." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Heatmaps: each held-out image beside its heatmap, marked REJECT or OK with its score; All, Defects or Good.</figcaption></figure>
+    <ol>
+        <li><b>Good images:</b> a folder of good parts from the line camera itself (same view, lighting and crop as the node will see).</li>
+        <li><b>Known defects and test clip (optional):</b> held-out defect images and a clip only measure how well it works; they are never
+        trained on.</li>
+        <li><b>Vary:</b> rotated, shifted, scaled and re-lit copies of the good images are added as extra good images (small ranges by
+        default), so a part that sits a little off is still good.</li>
+        <li><b>Train:</b> Quick, Standard or Best, on <b>This machine</b> or a Network Manager peer, as a one-shot job. A teacher network that
+        knows images and a student that learns only good parts; where they disagree, something is wrong. Exported as one ONNX model. Training needs a CUDA GPU and 8 or more good images.</li>
+        <li><b>Result:</b> a <b>Scores</b> histogram of the held-out good and defect images, a heatmap viewer (arrow keys; All / Defects /
+        Good) and the threshold: drag it to see how many defects are caught and how many good parts would be rejected (1.0 is the suggested
+        threshold). <b>Create node</b> adds the tool; <b>Test on the clip</b> builds the clip &rarr; the new node and plays it.</li>
+    </ol>
+    <h3>The Anomaly Detection node</h3>
+    <p>(<code>cv.anomaly_detection</code>, C++ on OpenCV DNN CUDA). Inputs: the <b>source</b> image, an optional <b>mask</b> (where the products are:
+        each blob is judged on its own), the <b>model</b> (<code>anomaly_model.onnx</code>) and the <b>threshold</b> (1.0 is the value Anomaly Studio
+        suggested; lower catches more). Outputs: <b>preview</b> (each product boxed OK / REJECT with its score, the heatmap over rejects and an
+        alarm banner), <b>score</b> (the highest product score), <b>pass</b>, <b>alarm</b>, <b>rejects</b> and <b>count</b> for the frame,
+        <b>heatmap</b> (1.0 = the threshold), <b>mask</b> (255 where the map reaches the threshold), the count-line tallies <b>passed</b>,
+        <b>passed rejected</b>, <b>last score</b> and <b>last OK</b>, and <b>products</b>, a matrix with one row per product:
+        <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, <code>score</code>, <code>pass</code> and <code>crossed</code>.
+        <b>product threshold</b> (above 0) finds products on a dark belt by itself (no mask needed); <b>count line</b> (0-1 of
+        the width, 0 = off) counts each product once as it passes, with <code>crossed</code> = 1 on that frame.</p>
+    <p>A trained model can also be used in <a href="inspectionstudio.html#decide">Inspection Studio's Decide step</a>, so one decision combines measurements and the AI's verdict.</p>
+    <p>The <b>anomaly_studio</b> package (<i>Anomaly Studio sample</i>; see <a href="manual.html#DownloadablePackages">Downloadable Packages</a>) has a sample set of circuit boards (VisA, CC BY 4.0), a trained model,
+        a conveyor-line clip, the <b>PCB Board Anomaly</b> tool and the <i>PCB line quality - control room</i> demo app (Analytics).</p>
+
+<h2 id="mcp">5. MCP tools</h2>
+    <p>Scripts and AI agents drive Anomaly Studio with these tools (see <a href="mcp.html#tools">the MCP page</a>):</p>
+    <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>anomaly_info()</code></td><td>Sample sets, sample clips, training jobs and trained models.</td></tr>
+        <tr><td><code>anomaly_scan(folder)</code></td><td>How many images a folder holds (training needs 8 or more good ones).</td></tr>
+        <tr><td><code>anomaly_train(name, good, defects, epochs, img_size, target)</code></td><td>Starts training on this PC or a Network Manager peer; poll <code>anomaly_status(name, offset)</code> (state and the log since <code>offset</code>; pass back its <code>next_offset</code>).</td></tr>
+        <tr><td><code>anomaly_cancel(name)</code></td><td>Cancels a running training job. E.g. <code>anomaly_cancel("caps")</code>.</td></tr>
+        <tr><td><code>anomaly_finish(name, reopen)</code></td><td>Publishes the model to <code>${assets}/anomaly_models/&lt;name&gt;</code>: held-out scores, threshold, heat-map sheet (file); <code>reopen=True</code> reads a trained one.</td></tr>
+        <tr><td><code>anomaly_make_node(name, threshold, title)</code></td><td>The model as a new AI node (a macro of the C++ Anomaly Detection node).</td></tr>
+    </table>
+
+</div>
+</body>
+</html>

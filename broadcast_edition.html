@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcast Edition - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+    .vid { margin: 16px 0; } .vid p { margin: 4px 0 0; color: #8b95a5; font-size: 13px; }
+    iframe { max-width: 100%; border: 0; border-radius: 10px; }
+    kbd { background: #161c26; border: 1px solid #222a36; border-radius: 4px; padding: 0 5px; font-size: 13px; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-broadcast"></i> Broadcast Edition</h1>
+    <p class="lede">Any number of live streams watched frame by frame, a program cut by hand or by the Gemma AI director, sent out and everything recorded.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#Broadcast_Studio">Broadcast Studio</a><a href="#Broadcast_Checks">Checks</a><a href="#Broadcast_Recording">Recording</a><a href="#Broadcast_Limits">Limits</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>Broadcast Edition is for live production: master control, outside broadcast and streaming teams. It watches any number of live SRT / RTP / UDP streams
+        frame by frame (block noise, freeze, black and signal loss), cuts a program from them by hand or with the Gemma AI director, sends the program out,
+        and records everything.</p>
+    <p>It needs the full INFINIWORKFLOW licence (or the 90-day trial), and gives full access to all of INFINIWORKFLOW: nothing is hidden. It needs a CUDA GPU
+        (NVDEC / NVENC).</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>Open <b>InfiniWorkflow Editions</b> and click <b>Broadcast Edition</b>. An install made for this edition also has its own desktop shortcut,
+        <b>Broadcast Edition</b>. Or run <code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code>, or <code>app.py -edition broadcast</code>.
+        Broadcast Studio also opens with <code>app.py -broadcast</code> and from <b>Studios &gt; Broadcast Studio</b> in the full IW editor.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <div class="vid">
+        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/F4zqx2S4BLI" title="Broadcast Edition" allowfullscreen></iframe>
+        <p>The Broadcast Edition tutorial: Live Director and Broadcast Anomaly.</p>
+    </div>
+
+    <h2 id="home">4. The home</h2>
+    <p>The prompt bar asks <i>What do you want to watch for?</i> (for example <i>alert me if camera 2 goes black for more than 2 seconds</i>). The AI assistant
+        changes the studio's workflow for you: a stream's address, the anomaly thresholds, another camera. Under the prompt are <b>Studios</b>, <b>Clips</b> and <b>Ask</b>.</p>
+    <table>
+        <tr><th>Tile</th><th>What it does</th><th>Demo</th></tr>
+        <tr><td><b>Live Director</b></td><td>Many cameras, one program: cut by hand or let the Gemma AI director cut; everything recorded.</td><td><b>Demo</b> plays it on sample streams, no camera needed</td></tr>
+        <tr><td><b>Broadcast Anomaly</b></td><td>One stream watched frame by frame: block noise, freeze, black and signal loss flagged, alerts and recording.</td><td><b>Demo</b> plays it on sample streams, no camera needed</td></tr>
+        <tr><td><b>Workflow editor</b></td><td>The full graph editor: build, edit and run workflows with every node.</td><td></td></tr>
+    </table>
+    <p>Both studio tiles open <a href="#Broadcast_Studio">Broadcast Studio</a> (Live Director in its multi-camera layout, Broadcast Anomaly in its single-channel layout).</p>
+
+    <h2 id="use">5. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_01_home.jpg" alt="The Broadcast Edition home: Live Director, Broadcast Anomaly and the workflow editor, each with a Demo." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Broadcast Edition home: Live Director, Broadcast Anomaly and the workflow editor, each with a Demo.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_02_anomaly_demo.jpg" alt="Broadcast Anomaly Demo: the live channel with its latency overlay, four meters, Bad frames timeline, Alerts and the bad-frame gallery." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Broadcast Anomaly Demo: the live channel with its latency overlay, four meters, Bad frames timeline, Alerts and the bad-frame gallery.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_03_bad_frame.jpg" alt="Click an alert: the bad frame with its kind, severity, frame and duration; step through the frames around it, then Acknowledge." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Click an alert: the bad frame with its kind, severity, frame and duration; step through the frames around it, then Acknowledge.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_04_live_director.jpg" alt="Live Director Demo: four inputs; click an input to cut to it (here Tracking, cut by manual); the Director panel sets the AI's rule." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Live Director Demo: four inputs; click an input to cut to it (here Tracking, cut by manual); the Director panel sets the AI's rule.</figcaption></figure>
+    <h3 id="try">Try it with no camera</h3>
+    <p>Click <b>Demo</b> under a tile, or <b>Demos</b> in the studio's header: sample streams play in a loop (on a fresh install, FFmpeg and the demo clips download first).</p>
+    <h3 id="watch">Watch one stream (Broadcast Anomaly)</h3>
+    <ol>
+        <li>Enter the stream address under <b>Input</b> and press <b>Apply</b>, for example <code>srt://:9001?mode=listener&amp;latency=80</code> (the encoder calls IW).</li>
+        <li>The overlay shows the receive-to-screen latency; four meters show luma, motion, blockiness and the link.</li>
+        <li>Set <b>Sensitivity</b> per check (block noise, freeze, black / flat, signal loss) with its slider: Low tolerates more, High flags faults sooner.</li>
+        <li>Optional AI check: while the picture is clean press <b>Learn this feed</b>, then tick <b>AI check</b>. Frames unlike the feed raise <i>Looks unusual</i>.</li>
+        <li>A fault raises an alert. Click it, or a mark on the <b>Bad frames</b> timeline, to see the bad frame and the frames around it; <b>Ack</b> or <b>Acknowledge all</b>.</li>
+        <li><b>Record</b> (or <kbd>R</kbd>) keeps every input as received.</li>
+    </ol>
+    <h3 id="direct">Cut a program (Live Director)</h3>
+    <ol>
+        <li><b>Add stream</b> for each camera (SRT listener or caller, RTP, UDP); up to 16 inputs.</li>
+        <li>Click an input to cut to it, Shift+click to preview it, then <b>CUT</b> or <b>MIX</b>. Keys: <kbd>1</kbd>-<kbd>9</kbd>, <kbd>0</kbd> cut; <kbd>Space</kbd> takes the preview.</li>
+        <li>For the AI director, tick the inputs Gemma may use (up to 6), write the <b>Rule</b> or pick one under <b>Prompts</b>, set <b>Minimum shot</b> and
+            <b>Pause after a manual cut</b>, choose <b>Manual</b>, <b>Director</b> or <b>Director + protect</b>, then <b>Apply</b>. Your own cuts always win.</li>
+        <li>Under <b>Program out</b>, send the program to the network, SRT or RTMP (YouTube, Twitch, Facebook).</li>
+        <li><b>Open workflow</b> shows the running graph in the editor.</li>
+    </ol>
+
+<h2 id="details">7. Broadcast Studio in full</h2>
+    <h3 id="Broadcast_Studio">Broadcast Studio</h3>
+
+    <p><b>Broadcast Studio</b> monitors live SRT / RTP streams frame by frame and, with several inputs, cuts a program from them - by hand,
+        with hotkeys, or with Gemma as the director. It opens from the <b>Broadcast Edition</b> home (licence <b>INFINIWORKFLOW (full)</b>:
+        Broadcast Studio plus all of INFINIWORKFLOW), from <code>app.py -broadcast</code>, or at <code>/broadcast_studio.html</code> in any edition
+        that has it, and from Studios &gt; Broadcast Studio in the editor. <b>Demos</b> in the header plays a Live Director or Broadcast Anomaly demo
+        with sample streams (no camera needed). Behind the page is a normal workflow (<b>Open workflow</b> goes straight to it in the editor; nothing
+        restarts), built from engine nodes:
+        <b>SRT Stream Reader</b> (<code>cv.srt_reader</code>), <b>Signal Anomaly</b> (<code>cuda.signal_anomaly</code>), <b>Program Switcher</b>
+        (<code>cuda.program_switcher</code>), <b>Program Out</b> (<code>cv.program_out</code>), <b>Rate Limit</b> (<code>cuda.rate_limit</code>) and,
+        for the director, <b>Gemma Vision</b>. The header switches between two layouts.</p>
+
+    <h4 id="Broadcast_Single">Single channel</h4>
+    <p>One stream, two nodes: the reader decodes on NVDEC and its picture goes straight to the page over the engine's tile stream (it never waits
+        for the analysis); the Signal Anomaly node analyses the same GPU frame on its own CUDA stream (under 1 ms at 1080p). Enter the stream URL under
+        <b>Input</b> and <b>Apply</b>: <code>srt://:9001?mode=listener&amp;latency=80</code> (an encoder calls IW), <code>srt://host:port</code> (IW calls),
+        <code>udp://@:port</code> / <code>rtp://@:port</code> (MPEG-TS) or raw H.264 / HEVC over RTP (<code>rtp://@:port?codec=h264</code> or
+        <code>?sdp=&lt;file&gt;</code>). The overlay shows the measured <i>receive &rarr; screen</i> latency and the anomaly time per frame; four meters
+        show luma, motion, blockiness and the link (bitrate, packet loss).</p>
+
+    <h4 id="Broadcast_Multi">Multi-camera</h4>
+    <p>Each input is the same two-node core; the Program Switcher and Program Out sit on top. Switching from Single channel only adds nodes, and
+        <b>Add stream</b> (SRT listener / caller, RTP, UDP) or the <i class="bi bi-x-lg"></i> on an input adds or removes one while the others keep
+        running (up to 16 inputs).</p>
+    <ul>
+        <li><b>Program</b> (red PGM tally): the on-air input, the cut that put it there, the measured <i>receive &rarr; screen</i> and
+            <i>&rarr; wire</i> latency, and a banner when the on-air input is in alarm.</li>
+        <li><b>Inputs</b>: one live thumbnail per input with its number (= hotkey), badges, four meters, the director letter (A-F) and a red (program)
+            or green (preview) border. Click = cut; Shift+click = preview; with <b>Click = preview (then Take)</b> every click previews.</li>
+        <li><b>CUT / MIX</b> take the preview to program (MIX over the chosen number of frames). The switcher renders only when the on-air input has
+            a new picture, so the program runs at that input's rate; a cut takes the target's newest frame at once.</li>
+        <li><b>Hotkeys</b>: <kbd>1</kbd>-<kbd>9</kbd>, <kbd>0</kbd> cut to input 1-10; <kbd>Shift</kbd>+number = preview; <kbd>Space</kbd> = Take (cut);
+            <kbd>M</kbd> = Take with a mix; <kbd>D</kbd> = director on / off; <kbd>Esc</kbd> = pause the director (Manual mode); <kbd>R</kbd> = Record;
+            <kbd>F</kbd> = full-screen program.</li>
+        <li><b>Cuts and alarms</b>: the last two minutes - cuts (white by hand, gold by the director, red by protect) above the alarms of every input.</li>
+        <li><b>Program out</b>: the program is encoded once on NVENC (ultra-low latency, no B-frames) into MPEG-TS. <b>Network out</b> takes <code>udp://host:port</code> or
+            <code>rtp://host:port</code> (multicast allowed); <b>SRT out</b> sends it as <b>Caller</b> or <b>Listener</b> with a <b>Latency</b> and an optional <b>Passphrase</b>
+            (AES-128, -192 or -256); <b>RTMP</b> sends it to YouTube, Twitch, Facebook or a <b>Custom</b> server with its <b>Stream key</b> (kept on this PC, encrypted,
+            never in the workflow file). <b>Program audio</b>: <b>Follow the cut</b> or <b>No audio</b>, with a <b>Fade</b>.</li>
+    </ul>
+
+    <h5>The director (Gemma)</h5>
+    <p>Tick the inputs Gemma may use (up to 6: its cameras A-F), write the <b>Rule</b> ("Follow the ball; prefer the wide shot on restarts"),
+        choose how often it is asked, the <b>Minimum shot</b> and the <b>Pause after a manual cut</b>, then <b>Apply</b>. Gemma sees each pooled input as
+        a ~448-px picture about once a second (Rate Limit), never the full-rate stream, and answers in about a second. The switcher - not Gemma - decides:</p>
+    <ul>
+        <li><b>Manual</b>: Gemma only advises (its decisions are listed as <i>off</i>).</li>
+        <li><b>Director</b>: its pick is cut unless the input is in alarm (<i>vetoed</i>), the shot on air is shorter than the minimum or you cut
+            by hand within the pause (<i>held</i>), or it is already on air (<i>kept</i>).</li>
+        <li><b>Director + protect</b>: also cuts away by itself from an on-air input that goes into alarm, to the first healthy pooled input.</li>
+        <li>Your cuts always win: a manual cut is never blocked, even into an input in alarm (protect then leaves it on air).</li>
+    </ul>
+    <p>When an input goes into alarm, a short note is added to Gemma's prompt ("Camera C is unavailable: frozen."). Every decision - taken, vetoed,
+        held - is listed under the Director group with Gemma's words and answer time. Gemma needs its one-time install; without it the studio works
+        by hand and with hotkeys.</p>
+    <p><b>Prompts</b> (under the Rule) lists six built-in prompts - <i>Follow the action</i>, <i>Follow the ball</i>, <i>Show who is speaking</i>,
+        <i>Mostly wide</i>, <i>Crowd reactions</i>, <i>Avoid bad pictures</i> - and the ones you saved, newest first. <b>Use</b> puts a prompt into
+        <b>Rule</b>; if the director is on, it is applied at once. <b>Save this prompt</b> keeps the current Rule under a name (the same name
+        replaces it); a saved prompt can be deleted, a built-in one cannot.</p>
+
+    <h4 id="Broadcast_Checks">Checks and bad frames</h4>
+    <table class="table">
+        <tr><th>Badge</th><th>Check</th><th>Default</th></tr>
+        <tr><td>BLOCKY</td><td>Block noise / macroblocking: steps on the 8-px coding grid against the gradients inside the blocks, and concealed
+            (flat) slices</td><td>warn above 1.35 for 0.5 s; alarm above 1.6</td></tr>
+        <tr><td>FROZEN</td><td>Frames keep arriving but nothing changes</td><td>2 s; clears after 0.3 s of motion. <i>Static picture allowed</i>
+            for slates and graphics</td></tr>
+        <tr><td>BLACK / FLAT</td><td>Black frames, and flat colour fields (the blue / green "no input" of upstream gear)</td><td>0.5 s / 1 s</td></tr>
+        <tr><td>NO SIGNAL</td><td>The stream stopped, or no new frame for 500 ms</td><td>at once</td></tr>
+        <tr><td>LOSS / FPS / BITRATE</td><td>Packets lost (SRT too late, TS continuity, RTP gaps), frame rate below 80 % or bitrate below 25 % of
+            the first 10 s</td><td>LOSS alarm above 0.5 %</td></tr>
+    </table>
+    <p>Every analysed frame is flagged in a per-frame log (32 bytes a frame), so any bad frame can be found, not only the ones that became an
+        alert. The <b>Bad frames</b> timeline marks them by kind; click a mark or an alert to open the event: the still of the bad frame, and with a
+        recording the frames around it (cut from the input recording, no re-encode) with the flagged frames marked on the scrub bar,
+        previous / next bad frame and Acknowledge. The thresholds are inputs of the Signal Anomaly node (Open workflow).</p>
+    <p><b>Sensitivity</b> (single channel, under the checks): <b>Low</b>, <b>Normal</b> or <b>High</b> per check - block noise, freeze, black / flat
+        and signal loss. Normal is the defaults above; Low tolerates more (compressed or noisy feeds), High flags faults sooner (for example block
+        noise warns above 1.6 on Low, 1.2 on High; freeze after 4 s on Low, 1 s on High; no signal after 1.5 s on Low, 0.25 s on High). The choice
+        is written into the Signal Anomaly node's inputs, so it is saved with the workflow.</p>
+
+    <h5 id="Broadcast_AI">AI check (optional)</h5>
+    <p>Off by default, single channel only. It learns what this feed normally looks like and flags frames that look unlike it (glitches, wrong
+        source, colour faults, graphics errors) - faults the rule-based checks do not see.</p>
+    <ol>
+        <li>While the picture is clean, press <b>Learn this feed</b>: about 200 frames are collected (frames during a rule-based alarm are skipped)
+            and Anomaly Studio's training (good images only) builds the model; the bar shows <i>Collecting clean frames</i>, <i>Training</i>,
+            <i>Model ready</i>. <b>Learn again</b> replaces it.</li>
+        <li>Tick <b>AI check</b>: the reader's picture is checked 4 times a second at 448 px on the GPU (OpenCV DNN CUDA), added live without a
+            restart; the <b>Score</b> shows the score against its threshold. A score of 1.00 is the alert level at Normal sensitivity.</li>
+        <li>A frame that scores above the threshold for about a second raises a <b>Looks unusual</b> alert (UNUSUAL badge, its own colour on the Bad
+            frames timeline) with a still that carries the heat map of what looked different; it is quiet while a rule-based alarm is active.
+            Alerts, Ack and the results store work as for the other kinds.</li>
+        <li><b>AI sensitivity</b> (Low / Normal / High) is its own setting: Low flags only clear outliers, High smaller differences.</li>
+    </ol>
+    <p><b>Trained models:</b> every model you learn is kept, with a picture of the feed and its date. <b>Trained models</b> lists them:
+        <b>Use</b> loads one into the AI Check node (the check stays on or off as it was), the <i class="bi bi-trash"></i> deletes one.
+        The built-in <b>Demo stream (soccer)</b> model is downloaded the first time you use it. The demo stream picks it by itself when no model
+        is loaded, so its AI check works without learning.</p>
+    <p><b>In the workflow:</b> the <b>AI Rate</b> and <b>AI Check</b> nodes (disabled while the check is off) and the note
+        <i>AI Check: replace with your own node</i> are always in the studio's workflow. The note says how to put your own node in place of AI Check.
+        <b>Open workflow</b> goes straight to the editor, on the graph that is running.</p>
+
+    <h4 id="Broadcast_Alerts">Alerts</h4>
+    <p>Each raised fault is an alert row (kind, input, start, duration, still); <b>Ack</b> / <b>Acknowledge all</b> record who and when in the
+        results store's <code>events</code> table, so the Alert Studio and dashboards see the same events. The chips filter by kind or open alerts.</p>
+
+    <h4 id="Broadcast_Recording">Recording</h4>
+    <p><b>Record</b> (or <kbd>R</kbd>) writes into the session folder <code>assets/recordings/broadcast/&lt;date_time&gt;/</code>:</p>
+    <ul>
+        <li><code>inputs/&lt;name&gt;_&lt;time&gt;.ts</code> + <code>.idx</code>: every input exactly as received (no decode, no re-encode, its audio
+            included); the index gives each picture's byte offset, arrival time and pts for frame-accurate seeking. A stream added while recording
+            is recorded from then on.</li>
+        <li><code>program_&lt;time&gt;.ts</code>: the program (multi-camera), from its first key frame.</li>
+        <li>Always written, recording or not: <code>cuts.jsonl</code> (every cut: time, from, to, by - manual / hotkey / director / protect -,
+            transition, Gemma's reason), <code>director.jsonl</code> (every decision), <code>inputs/&lt;name&gt;.anomalies.jsonl</code> (every
+            raise / clear), <code>&lt;name&gt;.frames.bin</code> (the per-frame flags), <code>stills/</code> and <code>session.json</code>.</li>
+    </ul>
+    <p>The Recording group lists the files with their sizes and the free disk space. Only one NVENC session is used (the program): inputs are never
+        re-encoded.</p>
+
+    <h4 id="Broadcast_Latency">Latency</h4>
+    <ul>
+        <li>The live picture is the reader's own output: receive &rarr; decoded &rarr; on screen, measured and shown on the overlay. With
+            <i>low latency</i> (on in the studio) a picture is closed as soon as the stream pauses after it and NVDEC shows it without a display delay.</li>
+        <li>Every workflow runs in <i>event-driven wake</i>: a node that publishes a frame wakes the nodes reading it at once (no polling hop); see
+            <a href="manual.html#EnvVars">IW_POLL_MODE</a>.</li>
+        <li>Measured on an RTX 3080 Ti Laptop GPU, 720p60 SRT inputs: switcher + program out add about 4 ms (reader &rarr; switcher 0.05 ms,
+            switcher 0.7 ms, switcher &rarr; program out 0.35 ms, NVENC + TS + send 2.6 ms, medians); 8 &times; 1080p30 inputs with their anomaly
+            nodes, switcher and program out use about 4 % of the CPU, 28 % of the GPU and 60 % of NVDEC.</li>
+        <li>Senders: no B-frames and a short GOP (x264 <code>-tune zerolatency</code>, NVENC ULL). SRT latency: 80 ms on a LAN, 250 ms or more on a WAN.</li>
+        <li>An SRT listener accepts a new caller at once when the old one stops or disappears (an encoder restart reconnects in well under a second);
+            a second caller while one is live is refused.</li>
+    </ul>
+
+    <h4 id="Broadcast_Limits">Limits</h4>
+    <ul>
+        <li>SRT input without encryption (a stream with a passphrase is reported, not decoded). Program out sends UDP / RTP, SRT (caller or listener, optional AES passphrase) and RTMP (YouTube, Twitch, Facebook or a custom server), all at once.</li>
+        <li>Program audio: the on-air input's AAC follows the cut, with a short fade (or <b>No audio</b>); the input recordings keep their own audio.</li>
+        <li>Gemma uses at most 6 cameras and answers in about a second: the director cuts every few seconds, not frame-accurately.</li>
+        <li>Sensitivity and the AI check are in the single-channel layout only.</li>
+    </ul>
+
+</div>
+</body>
+</html>

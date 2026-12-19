@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
+    <meta charset="utf-8">
+    <title>Browser - INFINIWORKFLOW Manual</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
+
+    <style>
+        body {
+            padding-top: 70px;
+        }
+
+        /* The fixed navbar (.navbar-fixed-top, ~50px tall) overlaps the top
+           of the viewport, so scrollIntoView()/anchor navigation can land a
+           target's top edge right under it, clipping it. scroll-padding-top
+           reserves that space for ANY scroll-into-view, not just the JS one
+           below - covers native "#id" anchor navigation too. */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        /* ─── Section headings ─── same digital/display font as the nav,
+           so page content and navigation read as one consistent system. */
+        h2, h3 {
+            font-family: 'Orbitron', -apple-system, "Segoe UI", sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        /* ─── Screenshot/GIF framing ─── most images in this doc are bare
+           <img> tags with no sizing at all, so they render at their native
+           (often huge) pixel size - capped here to a reasonable reading
+           size, centered, and given a light card frame (border/radius/
+           shadow) instead of looking like a raw pasted screenshot. Scoped
+           away from the static mockdlg-* illustrations (see the mockdlg-
+           frame rule further down), which already have their own bespoke,
+           intentionally snug image treatment (file thumbnails, tool-tile
+           icons, etc.) that this would otherwise clobber. */
+        img {
+            max-width: 640px;
+            max-height: 480px;
+            width: auto;
+            height: auto;
+            display: block;
+            margin: 16px auto;
+            border-radius: 8px;
+            border: 1px solid #dfe3e8;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+        }
+            .mockdlg-frame img,
+            .mockdlg-frame img.file-thumbnail {
+                max-width: none;
+                max-height: none;
+                width: 100%;
+                height: auto;
+                display: inline;
+                margin: 0;
+                border: none;
+                border-radius: inherit;
+                box-shadow: none;
+            }
+
+            /* Several older sections crop a region out of one big shared
+               screenshot (ui.jpg) by rendering the <img> at its native
+               size inside a fixed-size overflow:hidden <div>, shifted with
+               a large negative margin so only the wanted region shows -
+               e.g. the Flowgraph section's own "top right corner" symptom
+               was this exact technique breaking once the general img rule
+               above shrank the image down (max-width/height), which
+               invalidates the negative-margin math (it's computed against
+               the image's true native pixel size). These need to render at
+               native size, uncapped, for the crop math to still line up -
+               matched by the overflow:hidden wrapper div's own inline
+               style text (no shared class exists on these older divs to
+               hook instead). */
+            div[style*="overflow: hidden"] > img,
+            div[style*="overflow:hidden"] > img {
+                max-width: none;
+                max-height: none;
+                width: auto;
+                height: auto;
+                display: inline;
+                margin: 0;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+        /* ─── Media rows ─── the "short paragraph, then its gif, then the
+           next short paragraph, then its gif" pattern used throughout this
+           doc left a lot of dead vertical space once each image got its own
+           full-width block. Pairing up to 2 (caption + image) blocks per
+           row turns that into a compact side-by-side layout instead -
+           applied selectively to short-caption pairs, not to sections with
+           a long paragraph, an embedded table, etc., which stay full width.
+           Same tile treatment as .gesture-card below (fixed-height cropped
+           image, caption as a gradient overlay instead of stacked text) so
+           mismatched source gif aspect ratios don't leave ragged, unequal-
+           height tiles sitting side by side. */
+        .media-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 16px 0;
+            align-items: flex-start;
+        }
+            .media-row-item {
+                flex: 1 1 260px;
+                min-width: 240px;
+                display: flex;
+                flex-direction: column;
+                border-radius: 14px;
+                overflow: hidden;
+                border: 2px solid rgba(120,150,180,0.45);
+                box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+                background: #111;
+            }
+                .media-row-item img {
+                    display: block;
+                    width: 100%;
+                    height: 380px;
+                    object-fit: cover;
+                    object-position: top;
+                    max-width: none;
+                    max-height: none;
+                    margin: 0;
+                    border: none;
+                    border-radius: 0;
+                    box-shadow: none;
+                }
+                /* Caption lives in its own fixed-height strip BELOW the
+                   image (not overlaid on top of it, which used to hide
+                   part of the picture) - the fixed height (not just a
+                   min-height) is what keeps every tile in a row the same
+                   total height regardless of how long each caption is;
+                   the line-clamp truncates (with an ellipsis) any caption
+                   too long to fit instead of overflowing that fixed box. */
+                .media-row-caption {
+                    height: 72px;
+                    padding: 8px 12px;
+                    background: #17181a;
+                    color: #ddd;
+                    font-size: 0.83em;
+                    line-height: 1.35;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+
+        /* ─── Info tile row ─── one image beside its own block of prose
+           (instead of the image stacked full-width above/below the text) -
+           used for intro/overview sections that have a single screenshot
+           paired with a paragraph or bullet list, not a repeating gallery
+           (that's what .gesture-grid/.media-row are for). */
+        .info-tile-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            margin: 20px 0;
+        }
+            .info-tile-row.reverse {
+                flex-direction: row-reverse;
+            }
+            .info-tile-media {
+                flex: 0 0 42%;
+                max-width: 42%;
+            }
+                .info-tile-media img {
+                    width: 100%;
+                    max-width: none;
+                    max-height: none;
+                    height: auto;
+                    display: block;
+                    margin: 0;
+                    border-radius: 12px;
+                    border: 2px solid rgba(120,150,180,0.45);
+                    box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+                }
+            .info-tile-body {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+                .info-tile-body > p:first-child {
+                    margin-top: 0;
+                }
+                .info-tile-body > p:last-child,
+                .info-tile-body > ul:last-child {
+                    margin-bottom: 0;
+                }
+            @media (max-width: 760px) {
+                .info-tile-row, .info-tile-row.reverse {
+                    flex-direction: column;
+                }
+                .info-tile-media {
+                    max-width: 100%;
+                    flex-basis: auto;
+                }
+            }
+
+        /* ─── Generic two-column row ─── for pairing two arbitrary blocks
+           side by side (a table next to a paragraph+gif, say) that aren't
+           the image+text shape .info-tile-row assumes. */
+        .two-col-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 28px;
+            margin: 18px 0;
+        }
+            .two-col-row > div {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+            @media (max-width: 760px) {
+                .two-col-row {
+                    flex-direction: column;
+                }
+            }
+
+        /* ─── "Cool" icon bullet list ─── each item gets its own accent
+           icon in a small rounded chip instead of a plain default disc
+           bullet, with breathing room between items. */
+        .hub-func-list {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0;
+        }
+            .hub-func-list > li {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(120,150,180,0.18);
+            }
+                .hub-func-list > li:last-child {
+                    border-bottom: none;
+                }
+                .hub-func-list > li > i {
+                    flex: 0 0 auto;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 8px;
+                    background: rgba(79,163,227,0.12);
+                    color: #4fa3e3;
+                    font-size: 1rem;
+                    margin-top: 1px;
+                }
+                /* The text after the icon must be ONE flex child, not left
+                   as bare text nodes + <strong> tags directly inside the
+                   flex <li> - a flex container turns every direct child
+                   (including each raw text run between inline tags) into
+                   its own flex item, which breaks normal inline text flow
+                   and visually splits the sentence onto separate lines. */
+                .hub-func-list > li > span {
+                    flex: 1 1 auto;
+                    min-width: 0;
+                }
+
+        /* ─── Standard content bullets ─── every plain <ul> in the body
+           text (no class - the nav, dropdowns, gesture-grid tiles and
+           hub-func-list all opt out by carrying their own class) plus
+           .viewer-help-list get a small glowing diamond marker instead of
+           the browser's flat black disc, matching the blue accent used
+           everywhere else (Start glow, links, info-tile accents). A
+           .list-section-label item (a fake sub-heading dropped into a list,
+           e.g. "Path Editor Tools") opts back out of the marker/indent. */
+        ul:not([class]) > li,
+        .viewer-help-list > li {
+            position: relative;
+            list-style: none;
+            padding: 4px 0 4px 24px;
+            line-height: 1.5;
+        }
+            ul:not([class]) > li::before,
+            .viewer-help-list > li::before {
+                content: "";
+                position: absolute;
+                left: 3px;
+                top: 12px;
+                width: 8px;
+                height: 8px;
+                background: #4fa3e3;
+                border-radius: 2px;
+                transform: rotate(45deg);
+                box-shadow: 0 0 6px rgba(79,163,227,0.55);
+            }
+            ul:not([class]),
+            .viewer-help-list {
+                list-style: none;
+                padding-left: 0;
+                margin: 14px 0;
+            }
+            ul:not([class]) > li.list-section-label,
+            .viewer-help-list > li.list-section-label {
+                padding-left: 0;
+            }
+                ul:not([class]) > li.list-section-label::before,
+                .viewer-help-list > li.list-section-label::before {
+                    content: none;
+                }
+            /* An inline "this moved elsewhere" aside - its own icon takes
+               the bullet's place instead of stacking a diamond next to it,
+               and the color/weight is muted instead of a full-sentence
+               italic (which read oddly with this font). */
+            ul:not([class]) > li.list-note,
+            .viewer-help-list > li.list-note {
+                padding-left: 0;
+                color: #8a8f96;
+                font-size: 0.92em;
+            }
+                ul:not([class]) > li.list-note::before,
+                .viewer-help-list > li.list-note::before {
+                    content: none;
+                }
+                li.list-note > i {
+                    margin-right: 4px;
+                }
+
+        /* ─── App Menu popout groups ─── used to be one giant nested <ul>
+           (a top-level <li> naming the popout, immediately followed by a
+           sibling <ul> of its items, repeated 7x) - a long undifferentiated
+           scroll with no visual separation between groups. Each popout is
+           now its own bordered card in a responsive grid instead. */
+        /* A CSS grid here would stretch every card in a row to match the
+           row's tallest card - Performance (with its long Synchronize
+           writeup) next to Edit (6 short one-liners) left huge dead space
+           under the short ones. A multi-column ("masonry") layout instead
+           flows cards down each column independently, so a tall card only
+           affects its own column, not its neighbors. */
+        .menu-group-grid {
+            column-width: 630px;
+            column-gap: 18px;
+            margin: 18px 0;
+        }
+            .menu-group-card {
+                display: inline-block;
+                width: 100%;
+                break-inside: avoid;
+                -webkit-column-break-inside: avoid;
+                margin: 0 0 18px;
+                border: 1px solid rgba(120,150,180,0.3);
+                border-radius: 12px;
+                background: #111;
+                box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+                overflow: hidden;
+            }
+                .menu-group-card-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 10px 16px;
+                    background: linear-gradient(135deg, rgba(79,163,227,0.28), rgba(79,163,227,0.06));
+                    color: #7cc0ff;
+                    font-weight: 700;
+                    font-size: 1.05em;
+                    border-bottom: 1px solid rgba(120,150,180,0.25);
+                }
+                .menu-group-card-body {
+                    padding: 2px 16px 4px;
+                    color: #ddd;
+                }
+                    .menu-group-card-body > ul {
+                        margin: 8px 0;
+                    }
+                    .menu-group-card-body li {
+                        font-size: 0.92em;
+                    }
+                    .menu-group-card-body a {
+                        color: #7cc0ff;
+                    }
+
+        /* ─── Gesture cards ─── a repeating "one short caption + one gif"
+           pattern (Toolbox Gestures, and reusable anywhere else that fits)
+           used to be a plain <ul><li> stack: full-width paragraph, then a
+           full-size gif below it, over and over - a lot of dead vertical
+           space for very little text per item. Tiles in a responsive grid
+           with the caption overlaid on the image (instead of stacked above
+           it) read as a real feature showcase instead of a list. */
+        .gesture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin: 18px 0;
+            list-style: none;
+            padding: 0;
+        }
+            /* A fixed 3-column layout instead of auto-fit (which packs as
+               many as fit the viewport per row, e.g. 6 across on a wide
+               screen) - used where the count is deliberately padded out to
+               a clean multiple of 3 with a blank filler tile. */
+            .gesture-grid-3col {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            /* Fixed 2-column layout - for sections with fewer, longer-
+               captioned tiles where a clean 2-across grid reads better
+               than an auto-fit column count that shifts with viewport
+               width. */
+            .gesture-grid-2col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            /* Fixed 4-column layout - one full row, text caption below
+               each image same as every other gesture-card. */
+            .gesture-grid-4col {
+                grid-template-columns: repeat(4, 1fr);
+            }
+                .gesture-card-blank {
+                    visibility: hidden;
+                }
+            .gesture-card {
+                display: flex;
+                flex-direction: column;
+                border-radius: 14px;
+                overflow: hidden;
+                border: 2px solid rgba(120,150,180,0.45);
+                box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+                background: #111;
+            }
+                .gesture-card img {
+                    /* Overrides the general img rule above - this image is
+                       the tile itself, not a framed screenshot floating in
+                       the page. */
+                    display: block;
+                    width: 100%;
+                    height: 380px;
+                    object-fit: cover;
+                    object-position: top;
+                    margin: 0;
+                    max-width: none;
+                    max-height: none;
+                    border: none;
+                    border-radius: 0;
+                    box-shadow: none;
+                }
+                /* Fixed-height strip below the image (not an overlay on top
+                   of it) - keeps every tile in a row the same total height
+                   regardless of caption length; line-clamp truncates (with
+                   an ellipsis) anything too long to fit rather than
+                   overflowing the fixed box. */
+                .gesture-card-caption {
+                    height: 72px;
+                    padding: 8px 12px;
+                    background: #17181a;
+                    color: #ddd;
+                    font-size: 0.83em;
+                    line-height: 1.35;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                /* Modifier for tiles holding a full paragraph rather than a
+                   short caption - no clamp/truncation, height grows to fit
+                   (the grid row still lines both tiles up since both use
+                   the same modifier and CSS grid stretches row height). */
+                .gesture-card-caption-full {
+                    height: auto;
+                    display: block;
+                    -webkit-line-clamp: unset;
+                    overflow: visible;
+                }
+
+        /* ─── Tables, site-wide ─── plain <table> had zero styling at all
+           anywhere in this file, so every table (not just the parameter
+           control reference one) fell back to the browser's bare default:
+           stretched to the full container width, a plain 1px white/gray
+           grid, no header distinction, and default vertical-align leaving
+           content misaligned whenever a row got tall (e.g. one cell holding
+           a screenshot). None of that here - real borders/spacing, a shaded
+           header row, top-alignment, and NOT forced to 100% width (a
+           reasonable max-width instead, so a 2-column table doesn't stretch
+           edge-to-edge just because the page container is wide). */
+        /* ─── Inline code ─── Bootstrap 3's default <code> style is a red
+           (#c7254e) on near-white (#f9f2f4) combination - low contrast and
+           hard to read, e.g. every "get_tool_catalog()"-style mention in
+           prose. "body code" beats Bootstrap's own "code" rule (which loads later):
+           light text on a faint steel-blue tint, to suit the black page. */
+        body code {
+            background: rgba(70, 130, 180, 0.15);
+            color: #d6e6f5;
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(70, 130, 180, 0.35);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        /* Same clean look as the Tools reference grid below (row-underline
+           only, no boxed-in grid of cell borders on every side, a subtle
+           hover highlight) rather than the "excessive border" boxed-grid
+           table look. */
+        /* Colors here are neutral-gray/blue rgba tints (not solid hex
+           grays) deliberately - the reader's browser/OS may force its own
+           dark rendering on top of this page's otherwise-unstyled default
+           background/text, and a solid light hex (e.g. white-ish header
+           background) reads as a jarring "white bar" in that case while a
+           translucent tint still shows up correctly against either an
+           actual light or an actual/forced dark background. Text color is
+           deliberately left alone (never overridden here, including on
+           hover) so it keeps inheriting whatever already-readable color it
+           had. */
+        table {
+            border-collapse: collapse;
+            margin: 18px auto;
+            max-width: 760px;
+            font-size: 0.93em;
+        }
+            th, td {
+                border: none;
+                border-bottom: 1px solid rgba(127,127,127,0.3);
+                padding: 10px 14px;
+                text-align: left;
+                vertical-align: top;
+            }
+            th {
+                background: rgba(127,127,127,0.5);
+                border-bottom: 2px solid rgba(127,127,127,0.4);
+                font-weight: 700;
+                position: sticky;
+                top: 70px;
+                z-index: 5;
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+            }
+            tr:last-child td {
+                border-bottom: none;
+            }
+            tbody tr:hover, tr:hover {
+                background: rgba(79,163,227,0.16);
+            }
+            td img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 4px;
+            }
+
+        /* ─── "Wide" tables ─── every table from Feature Packages onward
+           (marked with this class at publish time) instead of the default
+           760px-capped table: 75% width, no per-cell grid-of-borders (the
+           "ugly white border" complaint), a card-like frame with rounded
+           corners and a soft shadow, and a subtle accent-blue row hover
+           (no zebra striping - tried it, looked worse). Not overflow:hidden
+           (dropped it) - it would clip the sticky header below off the
+           table's own rounded-corner clipping box. */
+        table.tables-wide {
+            width: 75%;
+            max-width: 75%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid rgba(127,127,127,0.35);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+            table.tables-wide th, table.tables-wide td {
+                border: none;
+                border-bottom: 1px solid rgba(127,127,127,0.22);
+            }
+            table.tables-wide th {
+                background: rgba(127,127,127,0.5);
+                border-bottom: 2px solid rgba(127,127,127,0.35);
+                position: sticky;
+                top: 70px;
+                z-index: 5;
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+            }
+            table.tables-wide tr:last-child td {
+                border-bottom: none;
+            }
+            table.tables-wide tr:hover {
+                background: rgba(79,163,227,0.16);
+            }
+            table.tables-wide table.tables-wide {
+                width: 100%;
+                max-width: 100%;
+                margin: 4px 0;
+                box-shadow: none;
+            }
+
+        /* Instance method / Mandatory / Arguments / Return type / Purpose -
+           Arguments (3rd column) widened to 1.2x its ~20% auto share. */
+        .method-table th:nth-child(3), .method-table td:nth-child(3) {
+            width: 24%;
+        }
+        /* Attribute name / Mandatory / Default Value / Description / Example -
+           Example (5th column) widened to 1.2x its ~20% auto share. */
+        .schema-table th:nth-child(5), .schema-table td:nth-child(5) {
+            width: 24%;
+        }
+        /* Argument name / Description / Default Value / Example -
+           Example (4th column) widened to 1.2x its ~25% auto share. */
+        .arg-table th:nth-child(4), .arg-table td:nth-child(4) {
+            width: 30%;
+        }
+        /* Name / OS / Description / Link (Downloadable Packages) -
+           OS shrunk to 1/3 and Description widened to 1.5x their ~25%
+           auto share. */
+        .downloadable_table th:nth-child(2), .downloadable_table td:nth-child(2) {
+            width: 8%;
+        }
+        .downloadable_table th:nth-child(3), .downloadable_table td:nth-child(3) {
+            width: 38%;
+        }
+
+        /* ─── Tools reference grid ─── replaces the old one-tool-per-row
+           <table> (see renderNodeDocTable() near the bottom of this file):
+           each tool is its own small flex row (icon/name/description), laid
+           out 2-per-line via CSS grid instead of stretched across the full
+           page width - half as many rows for the same content. Each tool
+           stays an independent element, so the existing click-to-expand
+           and search-filter logic (which hides/shows one tool at a time)
+           needs no changes. */
+        .node-doc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2px 24px;
+            margin: 15px auto;
+            max-width: 1500px;
+        }
+            .node-doc-row {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 8px 6px;
+                border-bottom: 1px solid #e5e8eb;
+            }
+                .node-doc-row:hover {
+                    background: #f6f8fa;
+                }
+                .node-doc-icon {
+                    flex-shrink: 0;
+                    width: 20px;
+                    text-align: center;
+                    color: #555;
+                    padding-top: 2px;
+                }
+                .node-doc-name {
+                    flex-shrink: 0;
+                    width: 150px;
+                    font-weight: 600;
+                }
+                .node-doc-description {
+                    flex: 1;
+                    min-width: 0;
+                }
+                .node-doc-info {
+                    color: #4fa3e3;
+                    margin-left: 4px;
+                    cursor: pointer;
+                }
+        /* Inputs/Outputs side-by-side layout inside the shared info modal
+           (see .param-desc-modal-body / openInfoModal). */
+        .node-doc-detail {
+            display: flex;
+            gap: 24px;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+            .node-doc-detail-col ul {
+                margin: 4px 0 0;
+                padding-left: 18px;
+            }
+            @media (max-width: 500px) {
+                .node-doc-detail {
+                    flex-direction: column;
+                    gap: 10px;
+                }
+            }
+            .node-doc-empty {
+                grid-column: 1 / -1;
+                color: #888;
+                font-style: italic;
+                padding: 10px 6px;
+            }
+        @media (max-width: 1200px) {
+            .node-doc-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 760px) {
+            .node-doc-grid {
+                grid-template-columns: 1fr;
+            }
+            .node-doc-name {
+                width: 110px;
+            }
+        }
+
+        /* ─── Parameter control reference tiles ─── was a 2-column table
+           (UI Look / Example), then a hover popover for the description -
+           now a 3-across tile grid: the example screenshot on top (shown
+           uncropped via object-fit:contain, since these are UI control
+           screenshots of very different aspect ratios, not photos), the
+           control name below it, and an info icon that opens the full
+           description in a click-triggered modal dialog (shared single
+           dialog, populated from each tile's hidden <template>) instead of
+           a hover popover. */
+        .param-tile img {
+            display: block;
+            width: 100%;
+            height: 170px;
+            object-fit: contain;
+            background: #0a0a0a;
+            padding: 10px;
+            box-sizing: border-box;
+            margin: 0;
+            max-width: none;
+            max-height: none;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+            .param-tile-caption {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                height: auto;
+                padding: 10px 14px;
+                background: #17181a;
+                color: #eee;
+                font-size: 0.92em;
+                font-weight: 600;
+            }
+                .param-tile-caption > i {
+                    flex: 0 0 auto;
+                    color: #4fa3e3;
+                    font-size: 1.15em;
+                    cursor: pointer;
+                }
+                .param-tile-caption > i:hover {
+                    color: #7cc0ff;
+                }
+
+        .param-desc-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+            .param-desc-modal-overlay.open {
+                display: flex;
+            }
+            .param-desc-modal {
+                background: #1a1a1a;
+                color: #ddd;
+                border-radius: 12px;
+                max-width: 560px;
+                width: 100%;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+                border: 1px solid #333;
+            }
+                .param-desc-modal-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+                    padding: 14px 18px;
+                    border-bottom: 1px solid #2a2a2a;
+                    font-weight: 700;
+                    font-size: 1.05em;
+                    color: #fff;
+                    position: sticky;
+                    top: 0;
+                    background: #1a1a1a;
+                }
+                    .param-desc-modal-header > i {
+                        cursor: pointer;
+                        color: #999;
+                    }
+                    .param-desc-modal-header > i:hover {
+                        color: #fff;
+                    }
+                .param-desc-modal-body {
+                    padding: 16px 18px;
+                    line-height: 1.5;
+                    font-size: 0.92em;
+                }
+                    .param-desc-modal-body img {
+                        max-width: 100%;
+                        margin: 10px 0 0;
+                        border-radius: 4px;
+                    }
+
+        /* ─── Nav font ─── a cleaner system font stack + a touch of weight/
+           tracking instead of Bootstrap's plain default, applied to the
+           navbar brand and every dropdown/submenu level. */
+        .navbar, .dropdown-menu, .navbar-brand {
+            font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+
+            .dropdown-menu > li > a {
+                /* Sora - the pick from the per-menu A/B comparison (was ML's
+                   font in that test). NOT uppercase - only the toggle labels
+                   (top-level menu names and submenu parent labels) that were
+                   already uppercase before that experiment stay uppercase;
+                   these leaf items were never uppercase originally. */
+                font-family: 'Sora', -apple-system, "Segoe UI", sans-serif !important;
+                font-size: 1.02em;
+                font-weight: 500;
+                letter-spacing: 0.01em;
+            }
+
+        /* ─── Top-level menu labels ─── a digital/display-style font
+           (Orbitron - the "LCD/sci-fi readout" look), all-caps, so
+           "Start/Workflow/Viewer/Tools/ML/SDK" read as the entry points
+           they are - deliberately different from the dropdown item font
+           above, and scoped to ONLY direct top-level toggles (not the
+           INFINICAM photron-link submenu toggles nested inside Start,
+           which keep their own rainbow glow treatment). */
+        .navbar-nav > li.dropdown > a.dropdown-toggle {
+            font-family: 'Orbitron', -apple-system, "Segoe UI", sans-serif !important;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            font-size: 0.86em;
+        }
+        .navbar-nav > li.dropdown > a.dropdown-toggle { padding-left: 11px; padding-right: 11px; }
+        #node-doc-nav-search { width: 190px; height: 30px; padding: 4px 10px; }
+
+        /* ─── Navbar background ─── a real gradient instead of navbar-
+           inverse's flat #222, so the bar itself has some depth too (not
+           just the dropdown panels below it). Radial glow anchored top-left
+           fading into a darker navy, with the same blue accent family used
+           throughout the nav (#0056b3/#4fa3e3). */
+        .navbar-inverse {
+            background: radial-gradient(ellipse 900px 200px at 15% -40%, #1b3352, #0d0f14 70%) !important;
+            border-color: #2a3040 !important;
+        }
+
+        /* ─── Navbar Dropdowns (hover to open) ─── */
+        @media (min-width: 768px) {
+            .dropdown:hover > .dropdown-menu {
+                display: block;
+            }
+        }
+
+        /* ─── Dropdown Menu Dark Theme ───
+           Deliberately NOT the navbar's own #222 (navbar-inverse's default)
+           - a dropdown using the exact same flat gray as the bar it drops
+           from just reads as a plain continuation of it, not its own panel.
+           A slightly blue-tinted charcoal gradient plus a stronger shadow
+           gives it real depth/separation. */
+        .dropdown-menu {
+            background: linear-gradient(165deg, #12141a, #05060a) !important;
+            border: 1px solid #3a4250 !important;
+            border-top: 2px solid #0056b3 !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+        }
+
+            .dropdown-menu > li > a {
+                color: #fff !important;
+                padding: 12px 20px !important;
+                display: flex !important;
+                align-items: center;
+                justify-content: space-between;
+                line-height: 1.5;
+                border-bottom: 1px solid #333;
+            }
+
+            .dropdown-menu > li:last-child > a {
+                border-bottom: none;
+            }
+
+            .dropdown-menu > li > a:hover,
+            .dropdown-menu > li > a:focus {
+                background-color: #0056b3 !important;
+                color: #ffffff !important;
+            }
+
+        /* ─── Caret spacing ─── */
+        .dropdown-toggle .caret {
+            margin-left: 5px;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ─── Submenu ─── */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+            .dropdown-submenu > a {
+                display: flex !important;
+                align-items: center;
+                justify-content: space-between;
+                /* Same digital/display font treatment as the top-level menu
+                   labels - a submenu toggle (Gestures, Context Menu,
+                   INFINICAM, AI Studios, Data Science, Deep Learning)
+                   is itself a menu entry point, just one level deeper. The
+                   INFINICAM photron-link toggles keep their own
+                   rainbow-glow color animation - only the font changes here. */
+                font-family: 'Orbitron', -apple-system, "Segoe UI", sans-serif !important;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                font-weight: 700;
+                font-size: 0.85em;
+            }
+
+                /* AI Studios / Data Science / Deep Learning (ML menu's first
+                   three submenus) - already proper Upper Camel Case in the
+                   markup itself, left as-is instead of forced uppercase. */
+                .dropdown-submenu > a.submenu-title-case {
+                    text-transform: none;
+                    letter-spacing: 0.01em;
+                }
+
+                /* Manually-curated Tools entries (High Speed Cameras
+                   onward) that live after the auto-generated node-category
+                   list - a different color marks them as a distinct,
+                   hand-maintained group rather than more generated
+                   categories. */
+                .tools-manual-entry > a {
+                    color: #ffb84d !important;
+                }
+                .tools-manual-entry > a:hover,
+                .tools-manual-entry > a:focus {
+                    color: #fff !important;
+                }
+
+                /* Right-arrow indicator on submenu parent */
+                .dropdown-submenu > a::after {
+                    content: "\25B6";
+                    font-size: 8px;
+                    margin-left: 10px;
+                    flex-shrink: 0;
+                    opacity: 0.7;
+                }
+
+            /* Submenu panel - deliberately NOT the same flat #222 as the
+               top-level dropdown: a subtle gradient, a blue accent edge
+               (matching the site's other blue-accent highlights), and its
+               own drop shadow so a submenu reads as its own floating panel
+               rather than a plain continuation of the parent menu. */
+            .dropdown-submenu > .dropdown-menu {
+                display: none;
+                position: absolute;
+                top: 0;
+                left: 100%;
+                margin-top: -5px;
+                margin-left: 1px;
+                z-index: 9999;
+                background: linear-gradient(160deg, #0c0d10, #000000) !important;
+                border: 1px solid #444 !important;
+                border-left: 3px solid #0056b3 !important;
+                border-radius: 0 8px 8px 0;
+                box-shadow: 6px 8px 24px rgba(0,0,0,0.5);
+                min-width: 200px;
+            }
+
+        @media (min-width: 768px) {
+            .dropdown-submenu:hover > .dropdown-menu {
+                display: block;
+            }
+        }
+
+        /* ─── Tools menu: three balanced columns, wide enough that it never scrolls ─── */
+        .dropdown-menu:has(a[href="#AI"]) {
+            column-count: 3;
+            column-gap: 20px;
+            column-fill: balance;
+            width: 860px;
+            max-width: calc(100vw - 40px);
+            max-height: none;
+            overflow: visible;
+        }
+
+            .dropdown-menu:has(a[href="#AI"]) > li {
+                break-inside: avoid;
+            }
+
+        /* ─── Touch / phone nav ───
+           Everything above opens on :hover, which a phone does not have, so
+           below 768px the menus open on tap instead (see the nav script at the
+           bottom of the page) and submenus stack in-flow rather than flying
+           out to the right, where they would land off-screen. */
+        @media (max-width: 767px) {
+            .dropdown-submenu > .dropdown-menu {
+                position: static;
+                float: none;
+                width: auto;
+                min-width: 0;
+                margin: 0 0 0 15px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .dropdown-submenu.open > .dropdown-menu {
+                display: block;
+            }
+
+            /* Arrow points down while a submenu is expanded */
+            .dropdown-submenu.open > a::after {
+                content: "▼";
+            }
+
+            /* The Tools menu's two columns do not fit a phone */
+            .dropdown-menu:has(a[href="#AI"]) {
+                column-count: 1;
+                min-width: 0;
+            }
+
+            .navbar-nav > li.dropdown > .dropdown-menu {
+                width: 100%;
+            }
+
+            /* A long menu scrolls rather than running past the bottom */
+            .navbar-nav .open > .dropdown-menu {
+                max-height: 70vh;
+                overflow-y: auto;
+            }
+        }
+
+
+        /* ─── Spin animation (kept from original) ─── */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        /* ─── Photron Animated Label ─── */
+        @keyframes photron-glow {
+            0% {
+                color: #00f0ff;
+                text-shadow: 0 0 6px #00f0ff, 0 0 12px #00f0ff, 0 0 25px #00cfff;
+            }
+
+            33% {
+                color: #bf00ff;
+                text-shadow: 0 0 6px #bf00ff, 0 0 12px #bf00ff, 0 0 25px #9900cc;
+            }
+
+            66% {
+                color: #ff00c8;
+                text-shadow: 0 0 6px #ff00c8, 0 0 12px #ff00c8, 0 0 25px #cc0099;
+            }
+
+            100% {
+                color: #00f0ff;
+                text-shadow: 0 0 6px #00f0ff, 0 0 12px #00f0ff, 0 0 25px #00cfff;
+            }
+        }
+
+        /* ─── "Start" glow - a calmer single-color pulse (not the
+           multicolor photron-glow flourish above, which is specifically a
+           Photron-brand accent for INFINICAM) so the entry point menu
+           stands out without looking like a special-branded item. ─── */
+        @keyframes start-glow {
+            0%, 100% { text-shadow: 0 0 4px #4fa3e3, 0 0 10px #0056b3; }
+            50% { text-shadow: 0 0 10px #6cb8f5, 0 0 22px #0077e6; }
+        }
+
+        .start-glow {
+            animation: start-glow 2.4s ease-in-out infinite;
+            color: #cfe8ff !important;
+        }
+
+        .photron-link {
+            animation: photron-glow 3s ease-in-out infinite;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            -webkit-text-fill-color: unset; /* override any leftover background-clip style */
+            background: none;
+        }
+
+        /* ─── Mock dialog screenshots ───
+           Static, non-interactive illustrations of real in-app dialogs,
+           reproducing their actual dark chrome/colors (matching distributed_
+           rendering.js's own .dr-* rules and gui_designer.js's own inline
+           styles) so they read as "a screenshot of the dialog" rather than
+           an invented look. Prefixed mockdlg- to avoid any clash with the
+           real dialogs' own class names if this page and a live dialog were
+           ever inspected side by side. */
+        .mockdlg-frame {
+            pointer-events: none;
+            user-select: none;
+            background: #17181a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 640px;
+            margin: 14px 0 22px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        .mockdlg-caption {
+            font-size: 0.8em;
+            color: #6b7783;
+            font-style: italic;
+            margin: -12px 0 6px;
+        }
+        .mockdlg-header {
+            color: #4fa3e3;
+            font-size: 1.1em;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-bottom: 1px solid #262626;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mockdlg-body { padding: 14px 16px; color: #ddd; font-size: 0.85em; }
+        .mockdlg-note { color: #999; font-size: 0.85em; margin-bottom: 10px; }
+        .mockdlg-job-tile {
+            background: #1a1a1d; border: 1px solid #333; border-radius: 8px;
+            padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
+        }
+        .mockdlg-job-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .mockdlg-job-title { font-weight: 700; color: #eee; font-size: 0.95em; display: flex; align-items: center; gap: 6px; }
+        .mockdlg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+        .mockdlg-dot.local { background: #4fa3e3; }
+        .mockdlg-dot.remote { background: #b57bee; }
+        .mockdlg-sub { color: #888; font-size: 0.78em; }
+        .mockdlg-row { display: flex; justify-content: space-between; font-size: 0.78em; color: #aaa; }
+        .mockdlg-badge { color: #76b900; font-weight: 600; }
+        .mockdlg-warn { color: #ff9f0a; font-weight: 600; }
+        .mockdlg-resume-flag { display: flex; align-items: center; gap: 5px; color: #4fa3e3; font-size: 0.75em; font-weight: 600; }
+        .mockdlg-actions { display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end; }
+        .mockdlg-btn { border-radius: 4px; padding: 4px 11px; font-size: 0.76em; font-weight: 600; border: 1px solid; }
+        .mockdlg-btn.resume { background: #4fa3e3; color: #111; border-color: #4fa3e3; }
+        .mockdlg-btn.delete { background: rgba(255,105,97,0.16); color: #ff8078; border-color: #ff6961; }
+        .mockdlg-btn.send { background: #4fa3e3; color: #111; border-color: #4fa3e3; padding: 6px 16px; }
+        .mockdlg-btn.cancel { background: transparent; color: #ff6961; border-color: rgba(255,105,97,0.4); padding: 6px 16px; }
+        .mockdlg-btn.resume.disabled { background: #26262a; color: #5c5c62; border-color: #333; }
+        /* Asset checklist rows (Network Manager's manifest step). */
+        .mockdlg-asset-card {
+            display: flex; align-items: flex-start; gap: 8px;
+            background: #1c1c1e; border: 1px solid #2a2a2a; border-radius: 5px;
+            padding: 7px 9px; margin-bottom: 6px; font-size: 0.85em;
+        }
+        .mockdlg-progress-track { width: 100%; background: #2d2d3d; height: 14px; border-radius: 7px; overflow: hidden; margin: 10px 0; }
+        .mockdlg-progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #4fa3e3); }
+        /* Per-bridge live status card (transposed key/value rows, matching
+           the real 230px sidebar's layout - no room there for a 6-column
+           table, so the real dialog doesn't use one either). */
+        .mockdlg-status-card {
+            border: 1px solid #2a2a2a; border-radius: 5px;
+            padding: 8px 10px; margin-bottom: 8px; font-size: 0.85em;
+        }
+        .mockdlg-status-card-title { color: #ddd; font-weight: 600; margin-bottom: 6px; }
+        .mockdlg-status-card-row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; color: #ccc; }
+        .mockdlg-status-card-row > span:first-child { color: #888; flex-shrink: 0; }
+        .mockdlg-status-card-row > span:last-child { text-align: right; word-break: break-word; }
+        .mockdlg-tabs { display: flex; gap: 2px; border-bottom: 1px solid #2b2b2b; padding: 0 12px; background: #1a1a1a; }
+        .mockdlg-tab { padding: 8px 14px; font-size: 0.82em; color: #8e8e93; border-bottom: 2px solid transparent; }
+        .mockdlg-tab.active { color: #fff; border-bottom-color: #007bff; }
+        .mockdlg-field { margin-bottom: 10px; }
+        .mockdlg-field label { display: block; margin-bottom: 3px; color: #bbb; font-size: 0.8em; }
+        .mockdlg-select, .mockdlg-input {
+            background: #1c1c1c; color: #ddd; border: 1px solid #3a3a3a;
+            border-radius: 4px; padding: 5px 8px; width: 100%; box-sizing: border-box; font-size: 0.85em;
+        }
+        .mockdlg-checkbox-row { display: flex; align-items: center; gap: 7px; font-size: 0.85em; color: #ddd; margin: 8px 0; }
+    </style>
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- Main Style Sheet for Webpage -->
+    <link rel="stylesheet" href="/manual.css">
+<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+
+        <!-- TRANSLATION  -->
+
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
+                <ul class="nav navbar-nav">
+
+                    <li class="dropdown menu-start">
+                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">Start <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manual.html#GettingStarted">Getting started</a></li>
+                            <li><a href="/manual.html#Editions">Editions and licences</a></li>
+                            <li><a href="/manual.html#Edition_Home">Edition homes</a></li>
+                            <li><a href="/manual.html#Editions_Licence">How a licence opens an edition</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">Installation</a>
+                                <ul class="dropdown-menu">
+                                    <li class=""><a href="/manual.html#SystemRequirements">System Requirements</a></li>
+                                    <li class=""><a href="/manual.html#DownloadablePackages">Where IW comes from</a></li>
+                                    <li class=""><a href="/manual.html#InstallationSteps">Installation Steps</a></li>
+                                    <li class=""><a href="/manual.html#FirewallAccess">Firewall Access</a></li>
+                                    <li class=""><a href="/manual.html#ServerBat">Server: INFINIWORKFLOW_SERVER.bat</a></li>
+                                    <li class=""><a href="/manual.html#AutoRestartService">Auto-Restart Service</a></li>
+                                    <li class=""><a href="/manual.html#InstallPatches">Installing Patches</a></li>
+                                    <li class=""><a href="/manual.html#InstallPackages">Installing Packages</a></li>
+                                    <li class=""><a href="/manual.html#PackageImportExport">Import &amp; Export Packages</a></li>
+                                    <li class=""><a href="/manual.html#UserAuthentication">User Authentication</a></li>
+                                    <li class=""><a href="/manual.html#Args">Command line arguments</a></li>
+                                    <li class=""><a href="/manual.html#EnvVars">Environment variables</a></li>
+                                    <li class=""><a href="/manual.html#KnownIssues">Known Issues</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">Tutorial videos (YouTube)</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editions">
+                        <a class="dropdown-toggle" href="javascript:void(0);">Editions <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manual.html#Editions">All editions</a></li>
+                            <li class="dropdown-header">Start here</li>
+                            <li><a href="/showcase_edition.html">Showcase</a></li>
+                            <li class="dropdown-header">AI &amp; Vision</li>
+                            <li><a href="/ai_studio_edition.html">AI Studio</a></li>
+                            <li><a href="/cad_edition.html">CAD</a></li>
+                            <li class="dropdown-header">Motion, Simulation &amp; 3D</li>
+                            <li><a href="/motion_edition.html">Motion</a></li>
+                            <li><a href="/simulation_edition.html">Simulation</a></li>
+                            <li><a href="/digital_twin_edition.html">Digital Twin</a></li>
+                            <li><a href="/volumetric.html">Volumetric</a></li>
+                            <li class="dropdown-header">Manufacturing</li>
+                            <li><a href="/factory_automation_edition.html">Factory Automation</a></li>
+                            <li class="dropdown-header">Materials, Safety &amp; Aerospace</li>
+                            <li><a href="/materials_edition.html">Materials &amp; Stress</a></li>
+                            <li><a href="/crash_edition.html">Crash &amp; Safety</a></li>
+                            <li><a href="/impact_edition.html">Impact &amp; Ballistics</a></li>
+                            <li class="dropdown-header">Fluids, Thermal &amp; Energy</li>
+                            <li><a href="/flow_edition.html">Flow, Spray &amp; Combustion</a></li>
+                            <li><a href="/thermal_edition.html">Thermal</a></li>
+                            <li class="dropdown-header">Physical Sciences</li>
+                            <li><a href="/tomography_edition.html">Tomography</a></li>
+                            <li><a href="/plasma_edition.html">Plasma</a></li>
+                            <li><a href="/infinimath_edition.html">InfiniMath &amp; Paper Studio</a></li>
+                            <li><a href="/astronomy_edition.html">Astronomy &amp; General Relativity</a></li>
+                            <li class="dropdown-header">Life Sciences</li>
+                            <li><a href="/biological_sciences_edition.html">Biological Sciences</a></li>
+                            <li><a href="/cardiac_edition.html">Cardiac &amp; Excitable Tissue</a></li>
+                            <li class="dropdown-header">More</li>
+                            <li><a href="/sports_edition.html">Sports</a></li>
+                            <li><a href="/road_edition.html">Road Inspection</a></li>
+                            <li><a href="/broadcast_edition.html">Broadcast</a></li>
+                            <li><a href="/education_edition.html">Education (free)</a></li>
+                            <li class="dropdown-header">Free camera editions</li>
+                            <li><a href="/infinicam_edition.html">INFINICAM</a></li>
+                            <li><a href="/camera_control_edition.html">Photron Camera Control</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ai">
+                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manual.html#Edition_Home">Asking in plain words (the prompt bar)</a></li>
+                            <li><a href="/manual.html#AI_Panel">The AI assistant panel</a></li>
+                            <li><a href="/manual.html#AI_Stop">Stop</a></li>
+                            <li><a href="/showcase_edition.html#aipanel">Recent conversations, Edit and Refine</a></li>
+                            <li><a href="/manual.html#Clip_Ask_AI">Ask AI on a clip</a></li>
+                            <li><a href="/showcase_edition.html#build">Build a solution by prompt</a></li>
+                            <li><a href="/knowledge_studio.html">Knowledge Studio: ask your documents and clips</a></li>
+                            <li><a href="/genai.html">Generative AI</a></li>
+                            <li><a href="/mcp.html">MCP: AI agents drive IW</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-clips">
+                        <a class="dropdown-toggle" href="javascript:void(0);">Clips <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/clips.html"><b>Clips guide</b></a></li>
+                            <li><a href="/clips.html#import">Importing a clip</a></li>
+                            <li><a href="/clips.html#index">Indexing</a></li>
+                            <li><a href="/clips.html#found">What IW found</a></li>
+                            <li><a href="/clips.html#size">Real-world size</a></li>
+                            <li><a href="/clips.html#tags">Tags and naming objects with AI</a></li>
+                            <li><a href="/clips.html#ask">Asking about clips</a></li>
+                            <li><a href="/clips.html#askai">Ask AI on a clip</a></li>
+                            <li><a href="/clips.html#use">Using a clip</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/motionstudio.html">Measuring motion (Motion Studio)</a></li>
+                            <li><a href="/clip_analysis.html">High-speed clip analysis and reports</a></li>
+                            <li><a href="/knowledge_studio.html">Knowledge Studio</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-dash">
+                        <a class="dropdown-toggle" href="javascript:void(0);">Dashboards <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manual.html#LiveBoards">Sheets, dashboards and documents</a></li>
+                            <li><a href="/live_boards.html">Sheets, Dashboards &amp; Documents guide</a></li>
+                            <li><a href="/manual.html#AlertStudio">Alerts</a></li>
+                            <li><a href="/clip_analysis.html#report">Analysis reports</a></li>
+                            <li><a href="/manual.html#CodegenDashboards">A dashboard as its own app</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ml">
+                        <a class="dropdown-toggle" href="javascript:void(0);">Studios <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/motionstudio.html">Motion Studio</a></li>
+                            <li><a href="/simstudio.html">Sim Studio</a></li>
+                            <li><a href="/knowledge_studio.html">Knowledge Studio</a></li>
+                            <li><a href="/aistudio.html">AI Studio and Video Segmentation Studio</a></li>
+                            <li><a href="/inspectionstudio.html">Inspection Studio</a></li>
+                            <li><a href="/anomalystudio.html">Anomaly Studio</a></li>
+                            <li><a href="/spcstudio.html">SPC &amp; Quality Studio</a></li>
+                            <li><a href="/thermalstudio.html">Thermal Studio</a></li>
+                            <li><a href="/trackingstudio.html">Object Tracking Studio</a></li>
+                            <li><a href="/tomographystudio.html">Tomography Studio</a></li>
+                            <li><a href="/cadstudio.html">3D CAD Studio</a></li>
+                            <li><a href="/splatstudio.html">Splat Studio</a></li>
+                            <li><a href="/planttwin.html">Plant Twin</a></li>
+                            <li><a href="/camerastudio.html">Camera Studio</a></li>
+                            <li><a href="/clip_analysis.html">High-speed clip analysis</a></li>
+                            <li><a href="/manual.html#SportsCoachPro">Sports Coach Pro</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-cam">
+                        <a class="dropdown-toggle" href="javascript:void(0);">Cameras <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manual.html#FASTCAM_Studio">Photron Camera Control (FASTCAM)</a></li>
+                            <li><a href="/fastcam_guide.html">FASTCAM guide</a></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-toggle photron-link" href="javascript:void(0);">
+                                    INFINICAM
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="/manual.html#INFINICAM_Studio">INFINICAM Studio</a></li>
+                                    <li><a href="/manual.html#INFINICAM_Setup">Quick Start Guide</a></li>
+                                    <li><a href="/manual.html#HighSpeedCameras">INFINICAM Tools</a></li>
+                                    <li><a href="/manual.html#NetworkCameras">Network (GbE) Cameras</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="/infinicam.html">INFINICAM guide</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editor">
+                        <a class="dropdown-toggle" href="javascript:void(0);">Editor <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manual.html#Introduction">The full IW: build any pipeline</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">User Interface</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="/manual.html#hub">Hub</a></li>
+                                    <li><a href="/app_menu.html#Menu">App Menu</a></li>
+                                    <li><a href="/manual.html#Catalog">Toolbox</a></li>
+                                    <li><a href="/manual.html#Layouts">Layouts</a></li>
+                                    <li><a href="/manual.html#Editor">Parameter Editor</a></li>
+                                    <li><a href="#ImportExport">Browser</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">Workflow</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="/flowgraph.html#Flowgraph">Flowgraph</a></li>
+
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">Gestures</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="/manual.html#ToolboxGestures">Toolbox Gestures</a></li>
+                                            <li><a href="/flowgraph.html#EdgeGestures">Edge Gestures</a></li>
+                                            <li><a href="/flowgraph.html#NodeGestures">Node Gestures</a></li>
+                                            <li><a href="/flowgraph.html#PortGestures">Port Gestures</a></li>
+                                            <li><a href="/flowgraph.html#DynamicPorts">Adding and Removing Ports</a></li>
+                                            <li><a href="/flowgraph.html#ViewportGestures">Viewport Gestures</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">Context Menu</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="/flowgraph.html#NodeMenu">Node</a></li>
+                                            <li><a href="/flowgraph.html#InspectAdjustNodeMenuFuncs">Inspect & Adjust</a></li>
+                                            <li><a href="/flowgraph.html#AttributeNodeMenuFuncs">Node Attributes</a></li>
+                                            <li><a href="/flowgraph.html#PerformanceNodeMenuFuncs">Performance</a></li>
+                                            <li><a href="/flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
+                                            <li><a href="/flowgraph.html#ExperimentalNodeMenuFuncs">Experimental</a></li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">Network</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="/network_manager.html#DistributionProcessing">Network Manager</a></li>
+                                    <li><a href="/manual.html#OptimizationStudio">Optimization Studio</a></li>
+                                    <li><a href="/manual.html#GpuProfiler">GPU Profiler (Nsight)</a></li>
+                                    <li><a href="/network_manager.html#RenderToClip">Render to Clip</a></li>
+                                    <li><a href="/network_manager.html#DistributedPyTorch">PyTorch Train and PyTorch Test</a></li>
+                                    <li><a href="/network_manager.html#RemoteScriptExecution">Remote Script Execution</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">Viewer</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="/viewer.html#Viewer">Image Viewer</a></li>
+                                    <li><a href="/viewer.html#LiveTiles">Live Tiles</a></li>
+                                    <li><a href="/viewer.html#orbit">Orbit camera (3D)</a></li>
+                                    <li><a href="/viewer.html#ProjectResolution">Project Resolution</a></li>
+                                    <li><a href="/manual.html#PathEditor">Path Editor</a></li>
+                                    <li><a href="/viewer.html#DataFrame">Data frames</a></li>
+                                    <li><a href="/viewer.html#NumpyArrays">Numpy Arrays</a></li>
+                                    <li><a href="/viewer.html#Tensors">Tensors</a></li>
+                                    <li><a href="/manual.html#Audio">Audio</a></li>
+                                    <li><a href="/viewer.html#ThumbnailViewer">Thumbnail Flowgraph Viewer</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">AI and ML</a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">AI Studios</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/aistudio.html">AI Labeling Studio</a></li>
+                            <li><a href="/aistudio.html#VideoStudio">Video Segmentation Studio</a></li>
+                            <li><a href="/aistudio.html#SplittingStudio">Video Splitting Studio</a></li>
+                            <li><a href="/aistudio.html#FineTuning">Fine Tuning</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="/anomalystudio.html">Anomaly Studio</a></li>
+                                    <li><a href="/trackingstudio.html">Object Tracking Studio</a></li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">Data Science</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/viewer.html#DataFrame">Data frames</a></li>
+                            <li><a href="/manual.html#DataScienceSection">Data Science with Pandas</a></li>
+                            <li><a href="/manual.html#PlotsSection">Plotting</a></li>
+                            <li><a href="/viewer.html#NumpyArrays">Numpy Arrays</a></li>
+                            <li><a href="/manual.html#MLSection">Machine Learning with scikit-learn</a></li>
+                            <li><a href="/manual.html#JupyterNotebook">Jupyter Notebook</a></li>
+                            <li><a href="/manual.html#Shadertoy">Shadertoy</a></li>
+                            <li><a href="#Hyperparameters">Hyperparameters</a></li>
+                            <li><a href="#GridSearch">Grid Search</a></li>
+                        </ul>
+                    </li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">Deep Learning</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/viewer.html#Tensors">Tensors</a></li>
+                            <li><a href="#PyTorchTutorial">PyTorch Deep Learning</a></li>
+                            <li><a href="#DeepLearningWizard">Deep Learning Wizard</a></li>
+                            <li><a href="#CreateMacro">Create Model Macro</a></li>
+                            <li><a href="#YOLOX">YOLOX</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="/genai.html">Generative AI</a></li>
+                                    <li><a href="/tools.html#Hugging Face">Hugging Face Hub</a></li>
+                                    <li><a href="/mcp.html">MCP Server</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="/codegen.html">Code generation and GUI Designer</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-tools">
+                        <a class="dropdown-toggle" href="javascript:void(0);">Tools <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+
+                            <!-- START OF AUTO GENERATED TOC  -->
+<li><a href="/tools.html#Actions">Actions Tools</a></li>
+<li><a href="/tools.html#Agents">Agents Tools</a></li>
+<li><a href="/tools.html#AI">AI Tools</a></li>
+<li><a href="/tools.html#Audio">Audio Tools</a></li>
+<li><a href="/tools.html#Color">Color Tools</a></li>
+<li><a href="/tools.html#Composite">Composite Tools</a></li>
+<li><a href="/tools.html#Database">Database Tools</a></li>
+<li><a href="/tools.html#Datascience">Datascience Tools</a></li>
+<li><a href="/tools.html#Experimental">Experimental Tools</a></li>
+<li><a href="/tools.html#ImageProcessing">Image Processing Tools</a></li>
+<li><a href="/tools.html#Grayscale">Grayscale Tools</a></li>
+<li><a href="/tools.html#Hugging Face">Hugging Face Tools</a></li>
+<li><a href="/tools.html#Inputs">Inputs Tools</a></li>
+<li><a href="/tools.html#Live">Live Tools</a></li>
+<li><a href="/tools.html#Logic">Logic Tools</a></li>
+<li><a href="/tools.html#Math">Math Tools</a></li>
+<li><a href="/tools.html#Matrix">Matrix Tools</a></li>
+<li><a href="/tools.html#ML">ML Tools</a></li>
+<li><a href="/tools.html#Outputs">Outputs Tools</a></li>
+<li><a href="/tools.html#Photron">Photron Tools</a></li>
+<li><a href="/tools.html#Plant Twin">Plant Twin Tools</a></li>
+<li><a href="/tools.html#Plot">Plot Tools</a></li>
+<li><a href="/tools.html#Pytorch">Pytorch Tools</a></li>
+<li><a href="/tools.html#Recall">Recall Tools</a></li>
+<li><a href="/tools.html#Rendering">Rendering Tools</a></li>
+<li><a href="/tools.html#Simulation">Simulation Tools</a></li>
+<li><a href="/tools.html#Statistics">Statistics Tools</a></li>
+<li><a href="/tools.html#String">String Tools</a></li>
+<li><a href="/tools.html#Thermal">Thermal Tools</a></li>
+<li><a href="/tools.html#Tracking">Tracking Tools</a></li>
+<li><a href="/tools.html#Tracking">Tracking Tools</a></li>
+<li><a href="/tools.html#Transform">Transform Tools</a></li>
+<li><a href="/tools.html#Triggers">Triggers Tools</a></li>
+<li><a href="/tools.html#Utilities">Utilities Tools</a></li>
+<li><a href="/tools.html#Verticals">Verticals Tools</a></li>
+<li><a href="/tools.html#Widgets">Widgets Tools</a></li>
+
+                            <!-- END OF AUTO GENERATED TOC -->
+                            <li class="tools-manual-entry"><a href="/manual.html#HighSpeedCameras">High Speed Cameras</a></li>
+                            <li class="tools-manual-entry"><a href="/plugin_sdk.html#CustomizingTools">Customizing your own Tools</a></li>
+                            <li class="tools-manual-entry"><a href="/tools.html#SystemPerformance">System Performance</a></li>
+                            <li class="tools-manual-entry"><a href="/manual.html#CreatingTriggers">Creating Triggers</a></li>
+                            <li class="tools-manual-entry"><a href="/manual.html#LoopTriggers">Loop Triggers</a></li>
+                            <li class="tools-manual-entry"><a href="/manual.html#ROS">Robot Operating System (ROS)</a></li>
+
+
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-sdk">
+                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
+                        <ul class="dropdown-menu" style="left: auto; right: 0;">
+                            <li><a href="/plugin_sdk.html#CustomizingTools">Customizing your own Tools</a></li>
+                            <li><a href="/plugin_sdk.html#JsonSchema">JSON Schema</a></li>
+                            <li><a href="/plugin_sdk.html#PythonSDK">Python SDK</a></li>
+                            <li><a href="/plugin_sdk.html#CppSDK">C++ SDK</a></li>
+                            <li><a href="/plugin_sdk.html#ShaderSDK">Shader SDK</a></li>
+                            <li><a href="/plugin_sdk.html#AutomatedTesting">Automated Testing</a></li>
+                            <li><a href="/app_sdk.html">App SDK (iw_app)</a></li>
+                            <li><a href="/mcp.html">MCP / AI Agent</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
+                        <form role="search" onsubmit="return false;" style="margin: 0;">
+                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="Search tools...">
+                        </form>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="/manual.html">Manual</a> &rsaquo; Browser</p>
+    <h2 id="ImportExport">Browser</h2>
+
+    <div class="mockdlg-caption">Example: the Browser's icon view (root folder select, search, view toggles, and a folder/file grid)</div>
+    <div class="mockdlg-frame" style="max-width:50%; background:rgb(20,20,20); margin-left:auto; margin-right:auto;">
+        <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgb(30,30,30); border-bottom:1px solid #333; font-size:0.85em; color:#ddd;">
+            <select class="mockdlg-select" style="width:auto; flex-shrink:0;" disabled><option>$ demos</option></select>
+            <input class="mockdlg-input" placeholder="Enter filter..." style="flex:1;" disabled>
+            <i class="bi bi-list" title="List View" style="padding:4px; color:#999;"></i>
+            <i class="bi bi-card-text" title="Icon View" style="padding:4px; color:#4fa3e3;"></i>
+            <i class="bi bi-folder-plus" title="New Folder" style="padding:4px; color:#999;"></i>
+        </div>
+        <div style="padding:6px 14px; color:#888; font-size:0.78em; border-bottom:1px solid #262626;">$ / demos / Image Processing</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; padding:16px; background:rgb(20,20,20);">
+            <div style="width:70px; text-align:center; font-size:0.75em; color:#ddd;">
+                <div style="height:5em; display:flex; align-items:center; justify-content:center; border-radius:4px;"><i class="bi bi-eject-fill" style="font-size:1.8em; color:darkseagreen;"></i></div>
+                ..
+            </div>
+            <div style="width:70px; text-align:center; font-size:0.75em; color:#ddd;">
+                <div style="height:5em; display:flex; align-items:center; justify-content:center; border-radius:4px;"><i class="bi bi-folder-fill" style="font-size:1.8em; color:rgb(90,150,150);"></i></div>
+                Verticals
+            </div>
+            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik0xNSA1MCBRMzAgMTUgNTUgMzUgVDk1IDI1IiBzdHJva2U9IiM0ZmQxYzUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMjAgNTUgUTQ1IDYwIDYwIDQ1IFQxMDAgNTAiIHN0cm9rZT0iI2Y2YWQ1NSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjU1IiBjeT0iMzUiIHI9IjMiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iOTUiIGN5PSIyNSIgcj0iMyIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" style="width:100%; border-radius:4px;">
+                Contours.json
+            </div>
+            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjcyIiBmaWxsPSIjMmIyMjMzIi8+CjxyZWN0IHg9IjIwIiB5PSIxNCIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjU3YmVlIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNDIiIGN5PSIzMCIgcj0iNyIgZmlsbD0iI2I1N2JlZSIgb3BhY2l0eT0iMC42Ii8+CjxyZWN0IHg9IjE4IiB5PSIxMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjgiIGZpbGw9IiNiNTdiZWUiLz4KPHRleHQgeD0iMTkiIHk9IjE5IiBmb250LXNpemU9IjciIGZpbGw9IiMxYTFhMWEiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiPjAuOTQ8L3RleHQ+Cjwvc3ZnPg==" style="width:100%; border-radius:4px;">
+                Object_Detection.json
+            </div>
+            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY2YjZiIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmZmQ5M2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZmEzZTMiLz4KPC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIGZpbGw9InVybCgjZykiLz4KPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzNiIgeT0iMzYiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMjUiLz4KPC9zdmc+" style="width:100%; border-radius:4px;">
+                Color_Grade.json
+            </div>
+            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjcyIiBmaWxsPSIjMTIzMDNmIi8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iMzYiIHI9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZmEzZTMiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNNTMgMjcgTDUzIDQ1IEw3MCAzNiBaIiBmaWxsPSIjNGZhM2UzIi8+CjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGZhM2UzIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIxMDQiIHk9IjU2IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRmYTNlMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPC9zdmc+" style="width:100%; border-radius:4px;">
+                Live_Camera.json
+            </div>
+        </div>
+    </div>
+
+    <p>
+        The Browser is the file dialog IW opens whenever you load or save a workflow or pick a file for a node. It lets you find, preview and select workflows and asset files. This page also covers other editor features that were moved here from the main manual: <a href="#Customize">Customize Node</a>, <a href="#Grouping">Grouping</a>, <a href="#ProfileMenuFunc">Profile</a>, <a href="#Synchronize">Synchronize</a>, <a href="#ThreadControl">Thread Control</a>, <a href="#Hyperparameters">Hyperparameters</a>, <a href="#GridSearch">Grid Search</a>, <a href="#CreateMacro">Create Model Macro</a>, <a href="#PyTorchTutorial">PyTorch Deep Learning</a> and <a href="#YOLOX">YOLOX</a>.
+    </p>
+
+    <h3>1. Navigating the File System</h3>
+    <p>
+        The file browser works in the asset folders IW knows: <code>${assets}</code> (shown as <code>${demos}</code> when you load or save a workflow), <code>${downloads}</code>, and any folder you add with <code>-path</code> (below). Use the root folder dropdown at the top left to switch between them. When the Browser is choosing a folder, a <i class="bi bi-folder-plus"></i> <strong>New Folder</strong> button is also shown.
+    </p>
+
+    <p><strong>Breadcrumb Navigation:</strong></p>
+    <p>
+        The path bar below the header allows you to jump back to any parent directory by clicking on the folder names.
+        <br><em>Example:</em> <code>$ / demos / Verticals</code>
+    </p>
+    <ul>
+        <li><strong>$ (Root):</strong> Clicking this returns you to the top-level directory.</li>
+        <li><strong>/:</strong> Denotes hierarchy levels between folders.</li>
+        <li><strong>Folder Segments (e.g., demos):</strong> Clicking any segment navigates you back to that specific directory, regardless of depth.</li>
+    </ul>
+
+    <p><strong>Custom Path Mapping:</strong></p>
+    <p>
+        You can define additional directory paths as prefixes using the <code>-path</code> argument when launching the application.
+        <br><em>Example:</em> <code>INFINIWORKFLOW.bat -path "captures=D:\Captures;media=C:\media"</code> (see <a href="/manual.html#Args">Command line arguments</a>). Each name then appears in the root folder dropdown.
+    </p>
+
+    <h3>2. View Modes & Searching</h3>
+    <p>
+        Customize your browsing experience using the icons in the top-right toolbar:
+    </p>
+    <ul>
+        <li><strong>Icon View <i class="bi bi-card-text"></i>:</strong> Displays files with visual thumbnails. Ideal for workflows and image assets.</li>
+        <li><strong>List View <i class="bi bi-list"></i>:</strong> Displays a detailed table including modification dates and file types.</li>
+        <li><strong>Search Bar</strong> (<em>Enter filter...</em>)<strong>:</strong> Type in the filter bar to dynamically hide files that do not match your query. Click the backspace icon <i class="bi bi-backspace-fill"></i> to clear your filter.</li>
+    </ul>
+
+    <h3>3. Workflow Preview</h3>
+    <p>
+        When you select a <code>.json</code> workflow, the Browser shows a preview of it:
+    </p>
+    <ul>
+        <li><strong>Schematic:</strong> A read-only drawing of the workflow's nodes and connections, which you can pan.</li>
+        <li><strong>Information card:</strong> Floats over the schematic and shows <strong>Description</strong> (with the Japanese or English text underneath when the workflow has both), <strong>Requirements</strong>, <strong>Author</strong> and <strong>Rating</strong>. Requirements adds <em>CUDA</em> and/or <em>PyTorch</em> when the workflow uses those nodes.</li>
+        <li><strong>Missing package(s):</strong> In red, the Hub packages the workflow needs that are not installed.</li>
+        <li><strong>Downloads ... on open:</strong> In amber, the size of the media files the workflow uses that are not on this computer yet; they download when you open it (hover to see the file names).</li>
+    </ul>
+
+    <h3>4. Loading and Saving</h3>
+    <p>
+        The Browser is used by <b>File &gt; Load Workflow</b> and <b>File &gt; Save Workflow</b>, by <b>Help &gt; Live Tutorials</b> (fixed to the tutorials folder), and by any node input that takes a file. When loading, the system validates your hardware
+        against the workflow requirements. To share a workflow together with its extensions and asset files, use
+        <a href="/manual.html#PackageImportExport">Export Package</a> instead.
+    </p>
+    <blockquote>
+        <strong>Note:</strong> If the requirement text turns <strong>red</strong>, this computer has no CUDA device, and the selected workflow uses CUDA or PyTorch nodes that will not run here.
+    </blockquote>
+
+
+
+
+
+
+    <h3 id="Customize">Customize Node</h3>
+    <p>
+        Hide or show the inputs and outputs for a selected node. This feature allows you to simplify the workflow to focus on the most relevant inputs and outputs.
+        The Customize menu is also a concise way of seeing all descriptions for each input/output in one place.
+        The following cutomizations are available in each node:
+    </p>
+    <ul class="gesture-grid gesture-grid-3col">
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_flowgraph.gif" />
+            <div class="gesture-card-caption">Change the inputs/outputs that show up in the flowgraph</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_editor.gif" />
+            <div class="gesture-card-caption">Change the inputs/outputs that show up in the editor menu</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_rename.gif" />
+            <div class="gesture-card-caption">Rename the inputs/outputs</div>
+        </li>
+    </ul>
+
+    <h3 id="Grouping">Grouping</h3>
+    <p>
+        Grouping lets you take a set of connected nodes and combine them into a single compound group node.
+        Grouping reduces the visual complexity of your flowgraph, and you can go further and export a group node
+        as a fully-fledged tool of its own.
+    </p>
+    <ul class="gesture-grid gesture-grid-3col">
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_group_nodes.gif" />
+            <div class="gesture-card-caption">Select a set of nodes and press g (or the Group menu option) to group them</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_move_group_node.gif" />
+            <div class="gesture-card-caption">Click a group node to select it and move it around like a regular node</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_hide_child_group_node.gif" />
+            <div class="gesture-card-caption">Click the resize icon (top-left) to hide/show the child nodes</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_edit_group_node.gif" />
+            <div class="gesture-card-caption">With children hidden, a group looks/behaves like a regular node - double click to view an output, or edit to see every child's parameters</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_ungroup_node.gif" />
+            <div class="gesture-card-caption">Press u to ungroup, revealing the original nodes again</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_export_group_node.jpg" />
+            <div class="gesture-card-caption">"Export Group..." saves a group permanently as a new tool - name, description, url, tags, icon, and category</div>
+        </li>
+    </ul>
+    <p>
+        See also the section on <a href="#Customize">Customize Nodes</a> which in combination with Grouping allows you
+        to create customized group nodes.
+    </p>
+
+    <h3 id="ProfileMenuFunc">Profile</h3>
+    <p>
+        Profile is available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu, or press <kbd>P</kbd> with the flowgraph focused (not while typing into a node). It measures each node's execution performance and briefly shows an
+        FPS speed-dial badge on every active node, fading out automatically after a few seconds. The arc length shows the FPS; the colour shows where the node's output
+        lives - green for GPU memory, amber for system memory, grey until that is known. It has no effect on performance when not in use.
+    </p>
+    <p>
+        While Profile is running the edges show what flows through them. Each edge leaving a measured node gets a small label at its midpoint listing, one per line,
+        the image size (for example <code>1920&times;1080</code>), the channels and bit depth (<code>3&times;8-bit</code>), the frame rate and the resulting data rate in MB/s.
+        The edge's colour and thickness follow that data rate, from thin blue for about 1 MB/s to thick red for 1 GB/s and above, and its dashes move faster
+        the higher the frame rate. Edges that carry something other than an image, or come from Python nodes, show the frame rate only.
+        Everything returns to normal when the profile fades out.
+    </p>
+
+    <h3 id="Synchronize">Synchronize</h3>
+    <p>
+        Synchronize is available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu when the selected node has 2 or more connected inputs (moved here
+        from the node's right-click context menu, and renamed from "Balance Inputs"). Every node runs on its own free-running thread, so two branches feeding the
+        same node can drift out of sync - one branch might be 3 nodes deep and slower to update than a branch feeding straight from the camera. This opens the
+        <b>Synchronize</b> dialog:
+    </p>
+    <ul>
+        <li>Click <b>Measure</b> to run a measurement pass (1-15 seconds, extending automatically until every branch has produced at least one
+            frame). For each connected input, it compares how many times that branch's immediate upstream node rendered during the window - which
+            gives each branch's average update period - against the slowest branch, and reports the gap as a real <i>delay (ms)</i> in a table
+            (branch, port, delay in ms).</li>
+        <li>Click <b>Apply</b> to automatically insert a <code>cv.delay_balance</code> node inline on every branch that's ahead of the slowest one,
+            each configured to hold its input back by the measured number of milliseconds - bringing all the branches back in sync with the slowest one.</li>
+        <li>The dialog re-measures automatically after applying, so you can confirm the branches are now balanced, or re-run it later if you edit
+            the graph and the timing drifts again.</li>
+    </ul>
+    <p>
+        The inserted <code>cv.delay_balance</code> nodes are ordinary nodes - you can select one afterward and hand-tune its <code>delay_ms</code>
+        parameter in the Parameter Editor if needed. It's a time-based sample-and-hold (holds one frame, only refreshing it once real wall-clock
+        time has actually elapsed), not a frame-count buffer, since a branch's own update count isn't a reliable stand-in for elapsed time. This
+        compensation only makes sense while the graph is genuinely free-running live/interactive, so it is automatically bypassed (acts as a
+        pass-through) during export and other batch/composite rendering, and during Stabilization frame tracking.
+    </p>
+
+    <h3 id="ThreadControl">Thread Control</h3>
+    <p>
+        Merge Threads and Split Threads are available from the toolbar's <a href="/app_menu.html#PerformanceMenu">Performance</a> menu (moved here from the node's right-click
+        context menu). By default each C++ node is executed in a different CPU thread for automatic pipeline acceleration, however, there may be circumstances
+        where you want to finely control the order of stream processing:
+    </p>
+    <ul>
+        <li><i class="bi bi-cpu"></i> <b>Merge Threads:</b> for the selected nodes, merges them to run in the same CPU thread group.</li>
+        <li><i class="bi bi-cpu-fill"></i> <b>Split Threads:</b> for the selected nodes, splits them to run on different CPU threads.</li>
+    </ul>
+
+    <h3 id="Hyperparameters">Hyperparameters</h3>
+    <p>
+        You can set the hyperparameters using the node context menu and selecting <a href="/flowgraph.html#MLNodeNodeMenuFuncs">'Hyperparameters'</a>.
+        This brings up a dialog that allows you to select each input parameter and also set the range of values you want to have as part
+        of the <a href="#GridSearch">Grid Search</a>. The dialog also includes the documentation for the model including the values expected for each hyperparameter argument.
+    </p>
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_hyperparams.gif" />
+
+    <h3 id="GridSearch">Grid Search</h3>
+    <p>
+        Once you have created a ML model using the <a href="/manual.html#MLSection">ML Tools</a> and you have refined your <a href="#Hyperparameters">'Hyperparameters'</a> then you can start a
+        Grid Search on a metric node you wish to maximize or minimize such as the "R2 Score" ML tool.
+        Select the metric node and then bring up the context menu and select <a href="/flowgraph.html#MLNodeNodeMenuFuncs">'Grid Search...'</a>.
+    </p>
+    <ul class="gesture-grid gesture-grid-3col">
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch.gif" />
+            <div class="gesture-card-caption">Starting a Grid Search on a metric node (e.g. R2 Score)</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_progress.gif" />
+            <div class="gesture-card-caption">Grid Search runs in a separate process - watch progress with <b>Windows &gt; Show Grid Search</b>, with color indicators for the best/worst combination so far</div>
+        </li>
+        <li class="gesture-card">
+            <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_optimize.gif" />
+            <div class="gesture-card-caption">Once complete, click "Select" on a result row to apply that combination's hyperparameters to your model</div>
+        </li>
+    </ul>
+
+
+    <p>
+        You can also click on the Import link to load the assets created during the Grid Search. Each ML model tool allows you to save the model to a file, by default models will not be saved but it is recommended whenever you have complex models
+        that take time to execute. A common practice when doing a Grid Search is to connect the "Is Batch" tool to the "save" input parameter of the model - this will
+        always be true when a Grid Search is being done in the background batch process - thus, all the models will be saved during the Grid Search process.
+        The import will then allow you to copy the model into your workflow folder:
+    </p>
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_import.gif" />
+
+
+
+    <h3 id="CreateMacro">Create Model Macro</h3>
+    <p>
+        When building models using the Torch nodes, the neural networks can get large with multiple nodes to generate
+        the entire neural network. You can create a macro to create a tool that replaces all the nodes with a new tool which can be further used in
+        the future and promotes sharing of models. To create a macro, select the node in your flowgraph that is a "Sequential" Torch Tool, then show the context menu for the node and select <a href="/flowgraph.html#MLNodeNodeMenuFuncs">'Create Model Macro...'</a>.
+        The dialog allows you to name and set optional notes that will be associated with this new tool.
+    </p>
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_create_macro.gif" />
+
+
+    <h3 id="PyTorchTutorial">PyTorch Deep Learning</h3>
+
+    <p>PyTorch is an open source machine learning framework that is excellent in performing Deep Learning.</p>
+
+    <h4>Tensor Manipulation & Conversion</h4>
+
+    <p>You can find the properties of a tensor by using nodes such as Size, Dimension, Mean, Sum, Standard Deviation, and more. Further, you can combine two or more tensors together via either basic arithmetic (add, subtract, multiply, divide, etc.) or concatenation (concatenate, horizontal stack, vertical stack, etc.).</p>
+
+    <p>Additionally, you can convert tensors to and from DataFrames, NumpyArrays, and Images.</p>
+
+    <h4>Tensor Default Types</h4>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_torch_default_type.jpg" />
+
+    <p>In PyTorch, a tensor can be one of many data types. In Infiniworkflow, all tensors are of data type torch.float32 by default (as this is the standard default within PyTorch as well). However, if you wish to change the data type of a tensor, simply drag in a Set Default Type node into the workflow and select one of 4 data types: torch.float32, torch.float64, torch.float16, and torch.bfloat16. This will change the data type of ALL tensors within the workflow. Note that this node doesn’t need to be connected to any other node to work; simply having it somewhere within the workflow is enough.</p>
+
+    <h4 id="DeepLearningWizard">Deep Learning Wizard</h4>
+
+    <p>Building a training graph by hand means wiring a model stack, an optimizer, a loss function, a dataset loader and a train node in the right order. The <b>Deep Learning Wizard</b>, on the <i>AI</i> menu, asks four questions instead &mdash; what you are training, where the data is, what the model looks like, and how long to train &mdash; and then lays out the whole workflow for you.</p>
+
+    <p>It builds eight kinds of training:</p>
+
+    <ul>
+        <li><b>Regression</b> &mdash; predict numbers from a table.</li>
+        <li><b>Classification</b> &mdash; predict one class per image.</li>
+        <li><b>Segmentation</b> &mdash; predict a class for every pixel.</li>
+        <li><b>Detection</b> &mdash; find objects and draw boxes around them.</li>
+        <li><b>Anomaly</b> &mdash; learn what normal looks like, then score how far each sample departs from it.</li>
+        <li><b>Restoration</b> &mdash; denoise images or increase their resolution.</li>
+        <li><b>Similarity</b> &mdash; embed images so that alike things sit close together.</li>
+        <li><b>Generative</b> &mdash; train a generator to make new images from noise.</li>
+    </ul>
+
+    <p>Each kind offers only the datasets that suit it. Classification, anomaly, restoration and similarity can use any of the labelled image sets; segmentation needs per-pixel masks; detection needs boxes. Most of these sets download themselves the first time the workflow runs, and the wizard shows the size of the download beside each one, so nothing is fetched without warning. A progress bar and a working Abort appear on the loader node while it downloads.</p>
+
+    <p>By default the wizard also adds the matching <i>Test</i> node and a second loader pointed at the held-back split, so one workflow both trains the model and scores it. Untick <i>Also score the trained model</i> on the last page if you only want the training half.</p>
+
+    <h4>Neural Networks</h4>
+    <p>Neural Networks in Infiniworkflow can be Trained, Tested, and finally exported to a custom AI Inference node or exported to ONNX. The following sections will break down how to create a neural network, along with bringing in custom datasets and creating your own Inference Macros based on the neural nets you create.</p>
+
+    <h4>Neural Networks: Regression, Classification, & Segmentation</h4>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_torch_regression.jpg" width="40%" />
+
+    <p>The steps for creating a Neural Network, whether that be for Regression, Classification, or Segmentation, are more or less the same. The following section will describe in detail how to create a Neural Network for Regression, but most all steps can be copied for Classification or Segmentation. Exceptions and differences to note for creating Classification or Segmentation Neural Networks will be detailed at the end of this section.</p>
+
+    <p>To begin regression training (or any kind of training for that matter), we need 4 key inputs: a Neural Network Model, an Optimizer function, a Loss/Criterion Function, and the Data that the model will train on. </p>
+
+    <p>The Sequential node performs two actions behind the scenes. Firstly, it combines all machine learning modules that are provided as inputs (including nodes such as Linear, ReLU, Conv2D, MaxPooling2D, LogSoftmax, etc.) into a PyTorch Sequential container; to adjust the amount of input modules the Sequential node takes in, select the Sequential node and use the <b>+</b> / <b>&minus;</b> buttons that appear below it (see <a href="/flowgraph.html#DynamicPorts">Adding and Removing Ports</a>). Then, the Sequential node takes the Sequential Container and creates a neural network model out of it, with a base class of torch.nn.Module. The output of the Sequential node will thus be the “model” input of the Regression Train node.</p>
+
+    <p>Several optimizer functions are included in InfiniWorkflow. Most are intuitive (simply set the Neural Network Model as an input, set the Learning Rate and Weight Decay as needed, then set the output of the Optimizer node as an input to Regression Train), but the Per Parameter Optimizer is easy to misunderstand. The Per Parameter Optimizer node only works in tandem with another Optimizer node (such as Adam Optimizer), so make sure to connect the output of Per Parameter Optimizer as an input to the standard Optimizer node.</p>
+
+    <p>Using the Per Parameter Optimizer, specify the individual penalization weights you wish to set for specific parameter groups from your model; note that, if you wanted, you could set an individual penalization weight for each of your model’s parameter groups, but you would need to have a Per Parameter Optimizer node for each of these weights (additionally, you would need to Add Inputs to your standard Optimizer like an Adam Optimizer, and then feed each of your Per Parameter Optimizer nodes into your standard Optimizer). Any parameter groups that are not explicitly specified in any Per Parameter Optimizer nodes will take on the weights specified by the standard Optimizer node.</p>
+
+    <p>The output of the standard Optimizers is a torch.optim. Connect this as an input to the Regression Train node.</p>
+
+    <p> </p>
+
+    <p>Several loss functions are included in InfiniWorkflow. Simply connect the one you would like to use as input to Regression Train.</p>
+
+    <p>In order to perform Regression, you need clean, numerical data. Assuming that your data is viable, set it as the input to the Train Test Split node. This will allow you to split data into Training data and Testing data. Set the Training data as an input to the Regression Train node.</p>
+
+    <p>Edit the Regression Train node and hit the Trigger button to initiate training. You can see the status of the training in real-time with <b>Windows &gt; Render Status</b> on the App Menu. If at any point you want to stop training, simply hit the Abort button within the Render Status Console. If you would like to save the output model once training is complete, click the “save state dict” box to enable saving, and specify where on your local machine you would like the output to be saved to.</p>
+
+    <p>With training complete, you can now begin testing your data, which you can do in 2 main ways. The first way is to have a Regression Test node in the same workflow as your Training, and connect the nodes appropriately. The second way is to use a Load Torch Model node, which you can only do if you saved the training output model to your local machine. Note that if you do want to use the Load Torch Model, you need to hit the Trigger in order to bring the data in from your local machine into Infiniworkflow. Furthermore, if you use this method you can have your training and testing in different workflows entirely. However, you would need to either recreate your model entirely (i.e. the Sequential node and all modules that feed into it in your Training workflow), or alternatively create a Macro on the Sequential node in the Training workflow such that the Macro can then be instantly brought into your Testing workflow (and any other workflow you want).</p>
+
+    <p>Your training and testing is now complete. The same steps can be repeated for performing Classification or Segmentation, with the biggest exception being the way that the datasets for Classification or Segmentation will appear in Infiniworkflow. An example from the CIFAR10 Dataset can be seen below. View and edit the node and set the “train” input to either Train, Test, or Validate (if Validate is an option).</p>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_cifar_dataset_gif.gif" />
+
+    <p>Below is an example of a training workflow for a Convolutional Neural Network that performs Classification on the MNIST Dataset. Note the similarities between this and the Regression example seen above, with the principal exception being the number of layers that are fed into the Sequential node.</p>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_cifar_workflow.jpg" width="40%" />
+
+    <p>If you wish to create a Convolutional Neural Network (like the one depicted above) but do not want to immediately attempt creating the neural net from scratch, you can use the Convolutional Neural Net node instead to rapidly prototype your desired neural net.</p>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_cnn_node.jpg" width="30%" />
+
+    <p>The first three inputs relate to information on the input image data that this CNN will be trained on. The fourth input is how many classes the CNN will be trained to identify. All CNNs are composed of various convolution cycles followed by various fully connected layers. Since this node is meant for rapid prototyping, what is within each of these layers is already set. Each convolution layer is composed of a Convolution 2D, ReLU, and Max Pooling 2D node; each fully connected layer is composed of a Linear and ReLU node, apart from the last fully connected layer, which only has a Linear node. A Flatten node separates the convolution layers from the fully connected layers. Specifications for kernel size can be set in the convolution kernel size and pooling kernel size inputs. The final input is a boolean of whether the CNN ends with a LogSoftmax node at the end. Once again, this node is meant for primitive prototyping, and therefore is not fully robust; each fully connected layer only halves the number of filters until it gets to the desired number of classes the dataset identifies.</p>
+
+    <h4>Datasets In INFINIWORKFLOW</h4>
+
+    <p>A few common datasets are already implemented in Infiniworkflow for classification and segmentation. These include CIFAR10, MNIST, FashionMNIST, and Cityscapes.</p>
+
+    <p>Bringing in custom datasets can be done in one of two ways. The first is via the Generic Dataset node; simply specify the naming convention of your inputs and outputs (X and Y), list all the classes, set the directory of where the dataset is coming from on your local machine, and set a colormap if one exists (for the purpose of segmentation).</p>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_generic_dataset_node.jpg" width="30%" />
+
+    <p>The second (and probably more useful) approach is to create a plugin for your desired dataset. Refer to the <a href="/plugin_sdk.html#CustomizingTools">Customizing Tools</a> section on how to do so.</p>
+
+    <h4>Create AI Inference Tools Using Your ML Models</h4>
+
+    <p>Once a model has been trained, users can then take their model and immediately begin using them within Infiniworkflow as a custom node for AI Inference. These nodes are called Inference Tools. (Alternatively, after a model is trained, the model and its weights can be exported to ONNX, a popular machine learning framework, using the Export to ONNX node.)</p>
+
+    <p>To create an Inference Tool, simply right-click and select “Create Inference Tool...” after your model has been trained. NOTE: The “Create Inference Tool” option will only appear under a Training Node (i.e. any node that is capable of training a model) after the model has been trained, not before.</p>
+
+    <p>Fill in the name of your Tool and any notes associated with it, and hit “Ok”. A prompt should inform you that “New tool has been added”, one which you can find in the toolbox alongside your other nodes. This node will now be able to perform AI Inference using the machine learning model you created and trained.</p>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_create_inference_tool.gif" />
+
+
+    <h3 id="YOLOX">YOLOX</h3>
+
+    <p>YOLOX is a version of the computer vision object detection model YOLO (You Only Look Once) that is better for fine-tuning.</p>
+
+    <h4>YOLOX Train</h4>
+
+    <p>Training a pretrained YOLOX model on custom data requires a dataset as well as some hyperparameters. <a target="_blank" href="https://github.com/Megvii-BaseDetection/YOLOX/blob/main/docs/train_custom_data.md">YOLOX Train Custom Data</a></p>
+
+    <p>The image dataset must be in COCO or VOC format and labeled using Labelme or CVAT. The YOLOX Train node takes in the COCO/VOC dataset directory, train annotation/labels JSON, and validation annotation/labels JSON.</p>
+
+    <p>The hyperparameters include image size (416x416 for YOLOX light models, 640x640 for standard YOLOX models), the number of unique classes in the dataset, and the filepath to the checkpoint or pretrained PyTorch (.pth) model.</p>
+
+    <p>The experiment (exp) file contains all the other hyperparameters that can be adjusted, with args exposing a select few for ease of use.</p>
+
+    <p>The name and output directory determine the name of the fine-tuned model (.onnx) and the output directory where the log data is written to, as seen below:</p>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_yolox_output_files.png" width="40%" />
+
+    <p>The YOLOX Train node outputs a model that is trained on the input dataset, so it can classify things outside of the 80 COCO classes that it is originally trained on, like manholes.</p>
+
+    <h4>Tensorboard Visualization</h4>
+
+    <p>Tensorboard is a web-based visualization tool for tracking machine learning training and validation errors.</p>
+
+    <p>It simply takes in the output directory of an ML training process and a localhost port to be hosted on.</p>
+
+    <p>If port is 6006, then triggering the node and opening localhost:6006 will show graphs like these updating live as the model trains:</p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start;">
+        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val1.png" style="flex:1 1 300px; max-width:400px;" />
+        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val2.png" style="flex:1 1 300px; max-width:400px;" />
+    </div>
+
+    <h4>YOLOX Inference</h4>
+
+    <p>ONNXRuntime is a high-performance engine tool for ONNX models.</p>
+
+    <p>INFINIWORKFLOW has general ONNX Runtime nodes (for example Onnx Runtime Classification) as well as an <b>Onnx Runtime YOLOX</b> node.</p>
+
+    <p>The YOLOX Train node outputs an .onnx model, so the Onnx Runtime YOLOX node can run it.</p>
+
+    <p>The relevant inputs for running inference on YOLOX are the model input, the list of class labels if they are not the standard COCO classes, and the input size (416x416 for YOLOX light models, 640x640 for standard YOLOX models).</p>
+
+    <img src="https://photrondev.github.io/iw_packages/assets/ui_yolox_manhole.png" width="40%" />
+
+    <p>The Onnx Runtime YOLOX node outputs a preview of the detected objects as well as an output matrix.</p>
+
+
+    <script>
+        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
+        (function () {
+            var s = document.getElementById('node-doc-nav-search');
+            if (!s) return;
+            var timer = null;
+            function go() {
+                var q = s.value.trim();
+                if (q) location.href = '/tools.html?q=' + encodeURIComponent(q);
+            }
+            s.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
+            });
+            s.addEventListener('input', function () {
+                clearTimeout(timer);
+                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
+            });
+        })();
+    </script>
+    <script>
+        /* ─── Phone nav ───
+           The nav menus are hover-only above 768px. Touch devices never fire
+           hover, and no toggle carries data-toggle="dropdown", so below that
+           width nothing opened at all - these handlers do the opening. Desktop
+           returns early everywhere, leaving the hover behaviour untouched. */
+        (function () {
+            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
+
+            function closeAll() {
+                $('.navbar-nav > li.dropdown').removeClass('open');
+                $('.dropdown-submenu').removeClass('open');
+            }
+
+            $(function () {
+                // Top level: Start / Tools / ML / SDK
+                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
+                    if (!phone()) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var item = $(this).parent();
+                    var wasOpen = item.hasClass('open');
+                    closeAll();
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Submenu headings expand in place; only leaf links navigate
+                $('.dropdown-submenu > a').on('click', function (event) {
+                    if (!phone()) return;
+                    var item = $(this).parent();
+                    if (!item.children('.dropdown-menu').length) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var wasOpen = item.hasClass('open');
+                    item.siblings('.dropdown-submenu').removeClass('open');
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Following a link closes the menu behind it
+                $('.navbar-nav .dropdown-menu a').on('click', function () {
+                    if (!phone()) return;
+                    if ($(this).parent().hasClass('dropdown-submenu')) return;
+                    closeAll();
+                    $('#myNavbar').collapse('hide');
+                });
+
+                // Tapping the page outside the bar closes it too
+                $(document).on('click', function (event) {
+                    if (!phone()) return;
+                    if ($(event.target).closest('.navbar').length) return;
+                    closeAll();
+                });
+
+                $('#myNavbar').on('hidden.bs.collapse', closeAll);
+            });
+        })();
+    </script>
+<script>
+    // keep the page below the fixed navbar however many rows it wraps to
+    (function () {
+        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
+        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
+    })();
+</script>
+</body>
+</html>

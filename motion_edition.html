@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Edition - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-bullseye"></i> Motion Edition</h1>
+    <p class="lede">Measure motion in high-speed footage: pick a Motion Studio application, or say what to measure, and read the results in real units with their uncertainty.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>For anyone who measures motion in high-speed footage and needs nothing else: test engineers, labs and universities. The edition is
+        <a href="motionstudio.html">Motion Studio</a> on its own, with every one of its applications, the clip library and the AI assistant. The workflow editor is never shown.</p>
+    <p>Licence: <b>Motion, Simulation &amp; 3D</b> (the Simulation Edition's licence opens it too). A full licence and the 90-day trial include it. Not free.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>This edition has no desktop shortcut of its own. Start it from the <b>InfiniWorkflow Editions</b> desktop shortcut (pick its tile), with
+        <code>INFINIWORKFLOW_MOTION_EDITION.bat</code> in the install folder, or with <code>app.py -edition motion</code>.</p>
+    <p>The edition opens on its home. <b>Settings</b> (bottom left) has Editions and licence, Check for updates, Packages, <b>Remote browser</b> and the User guide;
+        <b>Tutorial</b> (top) plays the edition's video; <b>Exit</b> (bottom right) asks first, then closes INFINIWORKFLOW. Started from the Editions shortcut, an
+        <b>Editions</b> button beside <b>Settings</b> goes back to the edition tiles.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <figure style="margin:10px 0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/RWg5fgy1roI" title="Motion Edition tutorial" allowfullscreen style="max-width:100%;border:0;border-radius:10px"></iframe><figcaption style="color:#8b95a5;font-size:13px">Motion Edition tutorial: the home, an application, tracking and the results.</figcaption></figure>
+
+    <h3>Motion Studio</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/y0pnjYwMw5Q" title="Motion Studio tour" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Motion Studio tour</b>: the full tour of Motion Studio</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/tWkXkIqWnJ0" title="Sensors &amp; Event finder" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Sensors &amp; Event finder</b>: DAQ channels synced to the video, and the events found in the recording (2:47)</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/FhbpxOyWIZg" title="Flow &amp; PIV deep dive" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Flow &amp; PIV deep dive</b>: particle image velocimetry from start to export (25:27)</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/lP_5vGTnLHg" title="Markerless biomechanics" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Markerless biomechanics</b>: 3D keypoints without markers (3:14)</figcaption></figure>
+    </div>
+
+    <h3>Each application</h3>
+    <p>The same videos play from a tile's <b>Video</b> link on the home and from <b>Watch how</b> in the studio.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/n0bGiUFaPzY" title="Material Testing Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Material Testing Studio</b>: Strain, elongation, Poisson's ratio</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/-ITpy7_jP9w" title="Crash Analysis Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Crash Analysis Studio</b>: Dummy and head kinematics, injury criteria</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/G1H3wXp_Dck" title="Airbag Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Airbag Studio</b>: Shape, volume and inflation rate</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/gXxwD-jbiqI" title="Drop &amp; Impact Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Drop &amp; Impact Studio</b>: Impact speed, bounce, contact time</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/99VN9QEpi7I" title="Biomechanics Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Biomechanics Studio</b>: Joint angles, speed, coordination</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/fgEoQBWWQkE" title="Vibration Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Vibration Studio</b>: Natural frequencies, damping, mode shapes</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/fxA6PjXtC4Q" title="Rotating Machinery Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Rotating Machinery Studio</b>: RPM, run-out, shaft orbit</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/yo5hrzR85vQ" title="Ballistics Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Ballistics Studio</b>: Velocity, drag, trajectory</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Ni2CUhxwNBs" title="Spray &amp; Droplet Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Spray &amp; Droplet Studio</b>: Droplet speeds, plume growth</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/6AkDd_ONiqU" title="Robot Path Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Robot Path Studio</b>: Path accuracy, repeatability, cycle time</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/To_OZM5xcek" title="Physics Lab Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Physics Lab Studio</b>: Projectiles, pendulums, collisions</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/RSKXdqeAN_g" title="Line QA Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Line QA Studio</b>: Every cycle against a golden run</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/GfB31iGwk4E" title="Blast Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Blast Studio</b>: Shock speed, overpressure, fragments</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/nWo9W-N9cuk" title="Cavitation &amp; Bubble Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Cavitation &amp; Bubble Studio</b>: Bubble wall tracked: R(t), collapse time, Rayleigh fit, rebounds</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/0Cqa1x42GkE" title="Fracture &amp; Crack Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Fracture &amp; Crack Studio</b>: Crack tips tracked: tip speed with &plusmn;, arrest, branching, fragments</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/vh99gkgQ6HI" title="Inkjet &amp; Drop Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Inkjet &amp; Drop Studio</b>: Drops and satellites tracked: speed, volume, break-off, merging</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/XkmJZU94MHk" title="Combustion &amp; Flame Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Combustion &amp; Flame Studio</b>: Flame front tracked: speed, acceleration, radius, knock, light</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/zOo715yCkjM" title="Vocal Folds &amp; Kymograph Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Vocal Folds &amp; Kymograph Studio</b>: Kymogram, f0, open quotient, left / right asymmetry</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/SHzBUZcCq5g" title="Flow &amp; PIV Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Flow &amp; PIV Studio</b>: Velocity fields, vorticity, mean and RMS of seeded flows</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/7eTCdNBWuPg" title="Strain &amp; DIC Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Strain &amp; DIC Studio</b>: Full-field strain from a speckle pattern, tensile properties with &plusmn;</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/y-Uk5l2ArVQ" title="3D Particle Tracking Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>3D Particle Tracking Studio</b>: Shake-the-Box tracks of seeded volumes, 4 cameras, &plusmn; on v and a</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Ibk6uOGt4tA" title="Motion Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Motion Studio</b>: Every application, or choose points, method and views yourself.</figcaption></figure>
+    </div>
+
+    <h2 id="home">4. The home</h2>
+    <p>The home has the same layout as the other editions. The prompt bar asks <i>What do you want to measure? e.g. the speed of the dummy's head, or how far the bracket bends</i>;
+        <b>Go</b> hands the request to the AI assistant named on the <b>AI:</b> chip, which opens Motion Studio and sets it up through IW's own tools. Under it are three tabs:</p>
+    <ul>
+        <li><b>Studios</b>: one tile per Motion Studio application (below). A tile opens Motion Studio on that application; its <b>Video</b> link plays the application's tutorial.
+            These tiles are the only application picker in this edition: Motion Studio has no launcher here.</li>
+        <li><b>Clips</b>: the clip library shared with Knowledge Studio and Showcase: import, thumbnails, play, tags. Right after an import IW asks for the clip's
+            <a href="showcase_edition.html#size">real-world size</a> (<b>Auto measure</b>, <b>Ruler</b>, <b>Rectangle on the floor or a surface</b>, <b>Later</b> or <b>Pixels are fine</b>).
+            Each card has <b>Ask AI</b>: the clip's name goes on the prompt bar, so the request works on exactly that clip. See <a href="knowledge_studio.html#myclips">My clips</a>.</li>
+        <li><b>Ask</b>: questions about the clips in plain words, about one clip or <b>All clips</b>; each answer cites the frames it comes from. See <a href="knowledge_studio.html#ask">Ask</a>.</li>
+    </ul>
+    <table>
+        <tr><th>Tile</th><th>What it measures</th><th>Guide</th></tr>
+        <tr><td><i class="bi bi-grid-3x3"></i> <b>Material Testing Studio</b></td><td>Strain, elongation, Poisson's ratio</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-car-front-fill"></i> <b>Crash Analysis Studio</b></td><td>Dummy and head kinematics, injury criteria</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-balloon-fill"></i> <b>Airbag Studio</b></td><td>Shape, volume and inflation rate</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-arrow-down-circle"></i> <b>Drop &amp; Impact Studio</b></td><td>Impact speed, bounce, contact time</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-person-arms-up"></i> <b>Biomechanics Studio</b></td><td>Joint angles, speed, coordination</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-soundwave"></i> <b>Vibration Studio</b></td><td>Natural frequencies, damping, mode shapes</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-gear-wide-connected"></i> <b>Rotating Machinery Studio</b></td><td>RPM, run-out, shaft orbit</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-bullseye"></i> <b>Ballistics Studio</b></td><td>Velocity, drag, trajectory</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-droplet-half"></i> <b>Spray &amp; Droplet Studio</b></td><td>Droplet speeds, plume growth</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-robot"></i> <b>Robot Path Studio</b></td><td>Path accuracy, repeatability, cycle time</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-mortarboard"></i> <b>Physics Lab Studio</b></td><td>Projectiles, pendulums, collisions</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-clipboard2-check"></i> <b>Line QA Studio</b></td><td>Every cycle against a golden run</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-asterisk"></i> <b>Blast Studio</b></td><td>Shock speed, overpressure, fragments</td><td><a href="motionstudio.html#apps">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-fire"></i> <b>Welding &amp; Laser Studio</b></td><td>Melt-pool tip and spatter tracked, seam, keyhole, SPC</td><td><a href="motionstudio.html#welding">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-record-circle"></i> <b>Cavitation &amp; Bubble Studio</b></td><td>Bubble wall tracked: R(t), collapse time, Rayleigh fit, rebounds</td><td><a href="motionstudio.html#cavitation">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-lightning"></i> <b>Fracture &amp; Crack Studio</b></td><td>Crack tips tracked: tip speed with &plusmn;, arrest, branching, fragments</td><td><a href="motionstudio.html#fracture">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-droplet"></i> <b>Inkjet &amp; Drop Studio</b></td><td>Drops and satellites tracked: speed, volume, break-off, merging</td><td><a href="motionstudio.html#inkjet">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-dribbble"></i> <b>Ball Impact Studio</b></td><td>Ball and club tracked: speeds with &plusmn;, launch angle, strike duration, ball bulge</td><td><a href="motionstudio.html#ballimpact">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-brightness-alt-high"></i> <b>Combustion &amp; Flame Studio</b></td><td>Flame front tracked: speed, acceleration, radius, knock, light</td><td><a href="motionstudio.html#combustion">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-soundwave"></i> <b>Vocal Folds &amp; Kymograph Studio</b></td><td>Kymogram, f0, open quotient, left / right asymmetry</td><td><a href="motionstudio.html#kymograph">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-wind"></i> <b>Flow &amp; PIV Studio</b></td><td>Velocity fields, vorticity, mean and RMS of seeded flows</td><td><a href="motionstudio.html#piv">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-grid-3x3-gap"></i> <b>Strain &amp; DIC Studio</b></td><td>Full-field strain from a speckle pattern, tensile properties with &plusmn;</td><td><a href="motionstudio.html#dic">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-badge-3d"></i> <b>3D Particle Tracking Studio</b></td><td>Shake-the-Box tracks of seeded volumes, 4 cameras, &plusmn; on v and a</td><td><a href="motionstudio.html#lpt">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-camera-reels"></i> <b>Camera Coverage Studio</b></td><td>Where each camera holds the target: seen frames, blind spans, px/mm, blur</td><td><a href="motionstudio.html#coverage">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-sign-stop"></i> <b>Traffic &amp; Near-Miss Studio</b></td><td>People and vehicles tracked from above: paths, speeds, closest approach</td><td><a href="motionstudio.html#traffic">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-lightbulb"></i> <b>Lighting &amp; Strobe Studio</b></td><td>A moving part's light level, SNR, uniformity, contrast and motion blur</td><td><a href="motionstudio.html#lighting">Motion Studio guide</a></td></tr>
+        <tr><td><i class="bi bi-bullseye"></i> <b>Motion Studio</b></td><td>Every application, or choose points, method and views yourself.</td><td><a href="motionstudio.html#start">Motion Studio guide</a></td></tr>
+    </table>
+
+    <h2 id="use">5. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_01_home.jpg" alt="The Motion home: the prompt bar, then one tile per Motion Studio application, Clips and Ask." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Motion home: the prompt bar, then one tile per Motion Studio application, Clips and Ask.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_02_points.jpg" alt="Biomechanics Studio on the shipped runner clip: the five points placed on the frame, the capture rate entered and the clip's calibration used for the scale." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Biomechanics Studio on the shipped runner clip: the five points placed on the frame, the capture rate entered and the clip's calibration used for the scale.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_03_track.jpg" alt="Track: all 235 frames tracked, the five points and their paths on the clip, and each point's state and confidence on the right." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Track: all 235 frames tracked, the five points and their paths on the clip, and each point's state and confidence on the right.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_04_results.jpg" alt="Results: paths coloured by speed on the clip, hip speed with its uncertainty, tracking quality, joint angles, segment lengths and the stick figure; Export CSV, Excel or a PDF report." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Results: paths coloured by speed on the clip, hip speed with its uncertainty, tracking quality, joint angles, segment lengths and the stick figure; Export CSV, Excel or a PDF report.</figcaption></figure>
+    <ol>
+        <li>On the home, import your clip in <b>Clips</b> (or use one already there) and set its real-world size when asked.</li>
+        <li>Click the tile of the application that measures what you need, or <b>Motion Studio</b> for Custom points. Or type what to measure in the prompt bar and press
+            <b>Go</b>; follow the AI in the AI assistant panel and check its points before you rely on the numbers.</li>
+        <li>In Motion Studio work through its four steps: <a href="motionstudio.html#source">Source</a>, <a href="motionstudio.html#points">Points</a> (with <a href="motionstudio.html#scale">Time &amp; scale</a>), <a href="motionstudio.html#track">Track</a> and
+            <a href="motionstudio.html#results">Results</a>; <a href="motionstudio.html#prompt">Ask AI to measure</a> in its top bar changes the setup by a sentence. Export to CSV, Excel or a PDF report (<a href="motionstudio.html#export">Export</a>).</li>
+        <li>The <i class="bi bi-grid-3x3-gap"></i> button in Motion Studio comes back to the home's <b>Studios</b> tab with the clip kept, so the next tile opens on it.</li>
+    </ol>
+    <p>While the AI works, the <b>AI assistant</b> panel (bottom right) shows your request, each IW tool it calls and its answer; <b>Stop</b> ends the work at once.
+        The clock button beside <b>Go</b> lists <b>Recent AI conversations</b> (also after a restart); a finished panel ends with a <b>Refine</b> box that goes on in the same conversation.</p>
+
+<h2 id="details">7. Details</h2>
+    <p>Motion Studio only: its applications, their examples, tracking and results. The home has the same layout as the other editions:
+        the prompt bar ("What do you want to measure?"), then <b>Studios</b> (one tile per application) | <b>Clips</b> | <b>Ask</b>. The editor is never shown.
+        Each application's play button shows how it is used and opens its example. Everything about Motion Studio itself is in the <a href="motionstudio.html">Motion Studio guide</a>.</p>
+
+</div>
+</body>
+</html>

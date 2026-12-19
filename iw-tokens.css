@@ -1,0 +1,114 @@
+/* Copyright (c) 2026 Photron USA Inc. - All rights reserved. */
+/* IW themes: one token set per theme on <html data-iw-theme="...">; iw_theme.js switches it (default instrument).
+   Consumers (live/dashboard.css, mstudio/ms.css) map these onto their own names only for non-classic themes,
+   so "classic" keeps today's literals exactly; its block below mirrors those values for JS readers.
+   Fonts: bundled Barlow Semi Condensed / JetBrains Mono first, then faces already on the machine (Bahnschrift: Windows 10+,
+   DIN Alternate: macOS/iOS, Roboto Condensed: Android/ChromeOS). */
+
+/* Bundled latin / latin-ext subsets (fonts/README.md); other scripts (CJK) fall through to the system fonts in each stack */
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/BarlowSemiCondensed-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/BarlowSemiCondensed-400-latin-ext.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/BarlowSemiCondensed-500-latin.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/BarlowSemiCondensed-500-latin-ext.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/BarlowSemiCondensed-600-latin.woff2") format("woff2"); font-weight: 600 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/BarlowSemiCondensed-600-latin-ext.woff2") format("woff2"); font-weight: 600 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-400-latin-ext.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-500-latin.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-500-latin-ext.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Instrument (default): a measuring instrument. Graphite, one signal yellow for interaction only, scope colours for data. */
+:root, :root[data-iw-theme="instrument"] {
+    --iw-bg: #121211; --iw-panel: #191918; --iw-panel-2: #20201e; --iw-sunken: #151514;
+    --iw-line: #2c2c29; --iw-line-2: #45443f; --iw-line-3: #5a5953;
+    --iw-ink: #ecebe6; --iw-ink-2: #a9a69e; --iw-ink-3: #77746c;
+    --iw-accent: #f2c230; --iw-accent-ink: #141411; --iw-accent-rgb: 242, 194, 48;
+    --iw-s1: #1f9fb3; --iw-s2: #b38f1a; --iw-s3: #d1588b; --iw-s4: #6587e0; --iw-s5: #8fae3c; --iw-s6: #c26f3e; --iw-s7: #9a86d6; --iw-s8: #5fb59a;
+    --iw-data-rgb: 31, 159, 179;
+    --iw-dash1: none; --iw-dash2: 7 4; --iw-dash3: 2 3; --iw-dash4: 10 3 2 3;
+    --iw-seq1: #1c2324; --iw-seq2: #173a40; --iw-seq3: #14535c; --iw-seq4: #136d79; --iw-seq5: #1a8798; --iw-seq6: #1f9fb3; --iw-seq7: #5fbccb; --iw-seq8: #a3d9e1;
+    --iw-ok: #4caf84; --iw-warn: #e8913a; --iw-out: #ff5d3b; --iw-out-ink: #141411; --iw-nj: #77746c;
+    --iw-grat: #2c2c29; --iw-video: #000;
+    --iw-r: 2px; --iw-r-lg: 2px; --iw-shadow: none; --iw-flat: 1;
+    --iw-f-ui: "Barlow Semi Condensed", "Bahnschrift SemiCondensed", Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --iw-f-num: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+    --iw-f-head: var(--iw-f-ui);
+    --iw-scheme: dark;
+}
+/* Classic: today's look (dashboard.css / live_core.js values). Nothing reads these to style it. */
+:root[data-iw-theme="classic"] {
+    --iw-bg: #070a10; --iw-panel: #131923; --iw-panel-2: #19212e; --iw-sunken: #0a0d12;
+    --iw-line: rgba(255, 255, 255, 0.07); --iw-line-2: #2a3342; --iw-line-3: #3a4558;
+    --iw-ink: #eef2f8; --iw-ink-2: #aab4c3; --iw-ink-3: #6f7a8b;
+    --iw-accent: #3987e5; --iw-accent-ink: #0b0f16; --iw-accent-rgb: 57, 135, 229;
+    --iw-s1: #3987e5; --iw-s2: #d95926; --iw-s3: #199e70; --iw-s4: #c98500; --iw-s5: #d55181; --iw-s6: #008300; --iw-s7: #9085e9; --iw-s8: #e66767;
+    --iw-data-rgb: 57, 135, 229;
+    --iw-seq1: #122338; --iw-seq2: #104281; --iw-seq3: #184f95; --iw-seq4: #256abf; --iw-seq5: #3987e5; --iw-seq6: #6da7ec; --iw-seq7: #9ec5f4; --iw-seq8: #cde2fb;
+    --iw-ok: #0ca30c; --iw-warn: #fab219; --iw-out: #d03b3b; --iw-out-ink: #fff; --iw-nj: #6f7a8b;
+    --iw-grat: rgba(255, 255, 255, 0.06); --iw-video: #05070b;
+    --iw-r: 10px; --iw-r-lg: 16px; --iw-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); --iw-flat: 0;
+    --iw-f-ui: "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+    --iw-f-num: Consolas, monospace;
+    --iw-f-head: var(--iw-f-ui);
+    --iw-scheme: dark;
+}
+/* Lab notebook: a printed lab book. Paper and ink, serif text, graph-paper plots, red pencil for the playhead. */
+:root[data-iw-theme="notebook"] {
+    --iw-bg: #ebe7dc; --iw-panel: #f7f5ef; --iw-panel-2: #efebe1; --iw-sunken: #f2efe7;
+    --iw-line: #e2ddd0; --iw-line-2: #c9c2b2; --iw-line-3: #a39c8b;
+    --iw-ink: #1d1d1b; --iw-ink-2: #52504a; --iw-ink-3: #857f72;
+    --iw-accent: #1d1d1b; --iw-accent-ink: #f7f5ef; --iw-accent-rgb: 29, 29, 27;
+    --iw-mark: #c23b22; --iw-hilite: #f3d54e;
+    --iw-s1: #1d5fa8; --iw-s2: #c0562c; --iw-s3: #2b8a63; --iw-s4: #8c4fa3; --iw-s5: #8a7a1c; --iw-s6: #3d8fa6; --iw-s7: #a8486a; --iw-s8: #5b6b2e;
+    --iw-data-rgb: 29, 95, 168;
+    /* point markers drawn over video: bright enough on footage */
+    --iw-pt1: #2aa7c9; --iw-pt2: #e0a21a; --iw-pt3: #e2609a; --iw-pt4: #7f9cf0; --iw-pt5: #9cc24a; --iw-pt6: #e5824a; --iw-pt7: #b39cf0; --iw-pt8: #5fc4a6;
+    --iw-dash1: none; --iw-dash2: 7 4; --iw-dash3: 2 3; --iw-dash4: 10 3 2 3;
+    --iw-seq1: #eef2f7; --iw-seq2: #d3dfee; --iw-seq3: #b3c9e3; --iw-seq4: #8aaed4; --iw-seq5: #5f90c3; --iw-seq6: #3a74b4; --iw-seq7: #1d5fa8; --iw-seq8: #123f73;
+    --iw-ok: #2f7d4f; --iw-warn: #b8741a; --iw-out: #c23b22; --iw-out-ink: #fff; --iw-nj: #857f72;
+    --iw-grat: #dfe4ea; --iw-video: #000;
+    --iw-r: 3px; --iw-r-lg: 3px; --iw-shadow: none; --iw-flat: 1;
+    --iw-f-ui: "Sitka Text", Cambria, Georgia, "Times New Roman", serif;
+    --iw-f-num: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+    --iw-f-head: Georgia, "Times New Roman", serif;
+    --iw-scheme: light;
+}
+/* Photron (provisional): an engineering datasheet. White sheet, DIN type, heavy section rules, deep corporate blue. */
+:root[data-iw-theme="photron"] {
+    --iw-bg: #ececea; --iw-panel: #ffffff; --iw-panel-2: #f4f4f2; --iw-sunken: #f7f7f5;
+    --iw-line: #e2e2df; --iw-line-2: #bdbdb8; --iw-line-3: #9a9a95;
+    --iw-ink: #1b1b1b; --iw-ink-2: #4f4f4c; --iw-ink-3: #83837e;
+    --iw-accent: #00479d; --iw-accent-ink: #fff; --iw-accent-rgb: 0, 71, 157;
+    --iw-hilite: #ffcc00;
+    --iw-s1: #1a5fb4; --iw-s2: #e07a10; --iw-s3: #a03d8c; --iw-s4: #2c9c8f; --iw-s5: #7a8c1e; --iw-s6: #c2452d; --iw-s7: #5b4fb0; --iw-s8: #8a6a3a;
+    --iw-data-rgb: 26, 95, 180;
+    /* point markers drawn over video: bright enough on footage */
+    --iw-pt1: #2aa7c9; --iw-pt2: #e0a21a; --iw-pt3: #e2609a; --iw-pt4: #7f9cf0; --iw-pt5: #9cc24a; --iw-pt6: #e5824a; --iw-pt7: #b39cf0; --iw-pt8: #5fc4a6;
+    --iw-dash1: none; --iw-dash2: 7 4; --iw-dash3: 2 3; --iw-dash4: 10 3 2 3;
+    --iw-seq1: #eef3fa; --iw-seq2: #d0def2; --iw-seq3: #a9c3e7; --iw-seq4: #7ea5da; --iw-seq5: #5286cb; --iw-seq6: #2d69bb; --iw-seq7: #1a5fb4; --iw-seq8: #0e3d7a;
+    --iw-ok: #2a7d46; --iw-warn: #c27a00; --iw-out: #d0341f; --iw-out-ink: #fff; --iw-nj: #83837e;
+    --iw-grat: #e2e2df; --iw-video: #000;
+    --iw-r: 0px; --iw-r-lg: 0px; --iw-shadow: none; --iw-flat: 1;
+    --iw-f-ui: Bahnschrift, "DIN Alternate", "DIN 2014", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --iw-f-num: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+    --iw-f-head: var(--iw-f-ui);
+    --iw-scheme: light;
+}
+/* Broadcast: TV sports graphics. Black, lime cue bars, condensed titles, big tabular numerals, slanted status flags. */
+:root[data-iw-theme="broadcast"] {
+    --iw-bg: #050506; --iw-panel: #0d0d0f; --iw-panel-2: #18181c; --iw-sunken: #08080a;
+    --iw-line: #222227; --iw-line-2: #3a3a42; --iw-line-3: #55555f;
+    --iw-ink: #ffffff; --iw-ink-2: #c3c3cc; --iw-ink-3: #8b8b96;
+    --iw-accent: #c6ff1a; --iw-accent-ink: #0a0a0a; --iw-accent-rgb: 198, 255, 26;
+    --iw-s1: #00b4ff; --iw-s2: #ff8a00; --iw-s3: #ff2e88; --iw-s4: #a78bff; --iw-s5: #ffd400; --iw-s6: #00d6a3; --iw-s7: #ff6b5a; --iw-s8: #8fa3ff;
+    --iw-data-rgb: 0, 180, 255;
+    --iw-dash1: none; --iw-dash2: 7 4; --iw-dash3: 2 3; --iw-dash4: 10 3 2 3;
+    --iw-seq1: #0d1a20; --iw-seq2: #08303d; --iw-seq3: #05495d; --iw-seq4: #03627e; --iw-seq5: #0080a8; --iw-seq6: #00a0d4; --iw-seq7: #00b4ff; --iw-seq8: #7fd9ff;
+    --iw-ok: #22d672; --iw-warn: #ffb000; --iw-out: #ff3131; --iw-out-ink: #fff; --iw-nj: #8b8b96;
+    --iw-grat: #1a1a1e; --iw-video: #000;
+    --iw-r: 0px; --iw-r-lg: 0px; --iw-shadow: none; --iw-flat: 1;
+    --iw-f-ui: "Bahnschrift Condensed", "Barlow Semi Condensed", "DIN Condensed", "Bahnschrift SemiCondensed", Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif;
+    --iw-f-num: "Bahnschrift Condensed", "Barlow Semi Condensed", "DIN Condensed", "Bahnschrift SemiCondensed", Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif;
+    --iw-f-head: var(--iw-f-ui);
+    --iw-scheme: dark;
+}

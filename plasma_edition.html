@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasma Edition - User Guide</title>
+<link href="bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="/doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-activity"></i> Plasma Edition</h1>
+    <p class="lede">Read a plasma mode and rebuild the plasma's cross-section from several fast cameras.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+
+    <h2 id="for">1. What it is for</h2>
+    <p>For fusion research with several fast cameras: read a plasma edge mode's toroidal mode number n, and rebuild the plasma's cross-section from the cameras' sight lines.
+        Licence area <b>Physical Sciences</b>. It is not free: a full licence and the 90-day trial include it. Simulated data only so far: real shots are needed to validate it on a real plasma.</p>
+
+    <h2 id="start">2. Starting</h2>
+    <p>Start IW from the <b>InfiniWorkflow Editions</b> desktop shortcut and pick this edition's tile (the installer makes one Editions shortcut, not one per edition),
+        or run <code>INFINIWORKFLOW_PLASMA_EDITION.bat</code> in the IW folder, or <code>app.py -edition plasma</code>. It opens on the edition's home.</p>
+
+    <h2 id="videos">3. Videos</h2>
+    <p>The Plasma Edition: the mode number and the cross-section.</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/CJPW_xacX88" title="Plasma Edition" allowfullscreen></iframe>
+
+    <p>Tomography Studio in depth, one chapter per app: see the plasma cross-section chapter.</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/k5ooNhmKyRs" title="Tomography Studio" allowfullscreen></iframe>
+
+    <h2 id="home">4. The home</h2>
+    <p>The home has the same layout as every edition home (see <a href="manual.html#Edition_Home">Edition homes</a> in the manual).
+        The prompt bar asks <i>Which plasma mode do you want to analyse?</i>: type a request and press <b>Go</b>, and the AI assistant named on the <b>AI:</b> chip does the work with IW's own tools,
+        live in the AI panel (with <b>Stop</b>, <b>Refine</b> and <b>Recent AI conversations</b>). <b>Studios | Clips | Ask</b>: <b>Studios</b> holds the tiles below,
+        <b>Clips</b> is your clip library (each clip has <b>Ask AI</b>), and <b>Ask</b> asks about the clips in plain words. <b>Tutorial</b> (top) plays the edition's video;
+        <b>Settings</b> and <b>Exit</b> are at the bottom.</p>
+
+    <table>
+        <tr><th>Tile</th><th>What it does</th><th>Guide</th></tr>
+        <tr><td><b>Plasma mode number</b></td><td>Sim Studio's plasma template: a rotating edge mode filmed by six fast cameras, the mode number read back and checked against the truth.</td><td><a href="#Plasma_Mode_Number">Plasma mode number below</a></td></tr>
+        <tr><td><b>Plasma cross-section</b></td><td>The plasma's emission across the torus, rebuilt from the cameras' sight lines and checked against the truth.</td><td><a href="/tomographystudio.html">Plasma cross-section</a> (Tomography Studio)</td></tr>
+        <tr><td><b>Camera Studio</b></td><td>Calibrate the cameras around the vessel and check what each one covers.</td><td><a href="/camerastudio.html">Camera Studio</a></td></tr>
+        <tr><td><b>INFINICAM Studio</b></td><td>Record synced INFINICAM takes straight to disk.</td><td><a href="infinicam.html">INFINICAM guide</a></td></tr>
+        <tr><td><b>Photron Camera Control</b></td><td>Record FASTCAM takes: Rec ready, trigger and memory download per camera.</td><td><a href="fastcam_guide.html">Photron Camera Control guide</a></td></tr>
+        <tr><td><b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="manual.html#Flowgraph">Workflow editor</a></td></tr>
+    </table>
+
+    <p>Sim Studio and Tomography Studio are shared with other editions. In this edition Sim Studio has only the plasma template, and Tomography Studio opens on the
+        <b>Plasma cross-section</b> app only (its other apps, examples and volumes are not part of this edition). The editor has the <b>Plasma Mode Number</b> node and the camera,
+        reader and writer basics.</p>
+
+    <h2 id="use">5. Step by step</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_01_home.jpg" alt="The Plasma home: Plasma mode number, Plasma cross-section and the workflow editor." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Plasma home: Plasma mode number, Plasma cross-section and the workflow editor.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_02_mode_analysis.jpg" alt="Plasma mode number in Sim Studio after Simulate: the edge mode seen by six cameras, the score of each n (found n = 3 = true, confidence 0.99), the cross phase against camera angle and the Verdict." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Plasma mode number in Sim Studio after Simulate: the edge mode seen by six cameras, the score of each n (found n = 3 = true, confidence 0.99), the cross phase against camera angle and the Verdict.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_03_camera_preview.jpg" alt="Quick render: the six cameras as one mosaic, every 4th frame, with the mode slowed down." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Quick render: the six cameras as one mosaic, every 4th frame, with the mode slowed down.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_04_cross_section.jpg" alt="Plasma cross-section in Tomography Studio: the truth with the cameras' sight lines, the cross-section rebuilt from the lines (Fourier-Bessel) and the difference; Result gives the error and the match with the truth." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Plasma cross-section in Tomography Studio: the truth with the cameras' sight lines, the cross-section rebuilt from the lines (Fourier-Bessel) and the difference; Result gives the error and the match with the truth.</figcaption></figure>
+    <h3>Plasma mode number (simulated)</h3>
+    <ol>
+        <li>Press the <b>Plasma mode number</b> tile: Sim Studio opens on the plasma template, a rotating edge mode filmed by six fast cameras with the true n known.</li>
+        <li>Set the mode (n, m, frequency, amplitude), the noise, the cameras (frame rate, frames per take, image size, layout A, B or six evenly spaced, a calibration error),
+            the rotation, an optional second mode and drift, and a seed.</li>
+        <li>Press <b>Simulate</b>. The <b>Results</b> give the mode number found against the true one, the rotation, the confidence, the margin to the next n and the frequency error,
+            with a <b>Verdict</b>. The <b>Mode analysis</b> shows the score of each n, the cross phase against the camera angle difference (a line of slope n) and the spectrum.</li>
+        <li><b>Quick render</b> plays the cameras every 4th frame as one mosaic (<b>Camera preview</b>, <b>Play</b>); <b>Full render</b> writes one movie per camera, ready for a workflow.</li>
+    </ol>
+    <h3>Plasma cross-section</h3>
+    <ol>
+        <li>Press the <b>Plasma cross-section</b> tile: Tomography Studio opens on that app.</li>
+        <li>Choose <b>Views</b>, <b>Lines per view</b>, <b>Edge ripple m</b>, <b>Noise</b> and a <b>Method</b> (Fourier-Bessel, <b>Smooth fit</b> or SART), then press <b>Rebuild</b>.</li>
+        <li>The screen shows <b>Truth and sight lines</b>, <b>Rebuilt from the lines</b> and <b>Difference</b>; <b>Result</b> gives the error and the match with the truth.
+            Details: <a href="/tomographystudio.html">Plasma cross-section</a> in the manual.</li>
+    </ol>
+    <h3>On real footage</h3>
+    <p>In the <b>Workflow editor</b>, connect 2 to 8 camera readers (or live cameras) to a <b>Plasma Mode Number</b> node and enter their angles around the torus: it gives n,
+        the confidence, the rotation and the mode's frequency (see the details below).</p>
+
+<h2 id="details">7. Details</h2>
+    <h3 id="Plasma_Edition">Plasma Edition</h3>
+    <p>Licence <b>Physical Sciences</b> (<code>-edition plasma</code>, <code>INFINIWORKFLOW_PLASMA_EDITION.bat</code>). Its home opens
+        <a href="#Plasma_Mode_Number">Plasma mode number</a> (Sim Studio with the plasma template only: a rotating edge mode filmed by six fast cameras
+        at different toroidal angles, the true n known), <b>Plasma cross-section</b> (Tomography Studio opened on that app only: the plasma's emission
+        across the torus rebuilt from the cameras' sight lines, see <a href="/tomographystudio.html">Tomography Studio</a>; also Studios &gt; Additional studios &gt; Plasma &gt; Plasma cross-section; its other apps, examples and
+        volumes are not part of this edition), Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's
+        nodes. Tutorial: <a href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Plasma Edition</a>.
+        The <b>Plasma Mode Number</b> node takes 2 to 8 cameras
+        and their toroidal angles and reads the mode number n, a confidence and the mode's frequency, without tomography: the same pixel in two
+        cameras differs in phase by n times their angle difference. It runs on the GPU when there is one, in C++ otherwise; below the
+        <i>no mode below</i> confidence it reports 0. Simulated data only so far: real shots are needed to validate it on a real plasma.
+        A full licence and the 90-day trial include it.</p>
+
+    <h3 id="Plasma_Mode_Number">Plasma mode number</h3>
+    <p>In a tokamak, an instability at the plasma's edge often shows up as a pattern that rotates around the torus at kilohertz rates. Its
+        <b>toroidal mode number n</b> is how many times the pattern repeats once around the torus. The plasma app reads n from several fast
+        cameras placed at different angles around the torus, with no tomography: each camera sees the same view, only turned around the torus,
+        so the pattern's flicker at the same pixel is shifted between two cameras by n times their angle difference, whatever the poloidal
+        number m. IW finds the mode's frequency, compares that shift across all the cameras, tries n = 1 to 5 both ways round and keeps the
+        best fit; how well it fits is the <b>confidence</b> (0 to 1), and the way round is the mode's <b>rotation</b> (+1 towards increasing
+        toroidal angle, -1 the other way). Below 0.45 it reports <b>no mode</b>.</p>
+    <p><b>Plasma mode number</b> on the Plasma Edition home (also Studios &gt; Additional studios &gt; Plasma &gt; Plasma Studio) opens Sim Studio on
+        the plasma template: a rotating edge mode filmed by six fast cameras, with the true n known. You set the mode (n, m, frequency in kHz,
+        amplitude), the noise (signal-to-noise in dB), the cameras (frame rate, 100,000 fps by default; frames per take, 256; image size; the
+        camera layout: A, B or six evenly spaced; a calibration error), the mode's rotation, a second, weaker mode and a drift if you like, and a seed.
+        <b>Simulate</b> renders the take and reads n back: <i>Mode number found</i>, <i>True mode number</i>, <i>Rotation found</i>, <i>Confidence</i>, <i>Margin to
+        the next n</i> and <i>Frequency error</i>, with a match / mismatch verdict. The view shows the torus from above with the cameras and the
+        rotating mode, the score of every n, the phase shift against each camera's angle (the points lie on a line whose slope is n) and the
+        spectrum with the mode's peak. <b>Quick render</b> plays every fourth frame of all the cameras as one mosaic; <b>Full render</b> writes
+        one movie per camera with the exact truth, ready for a workflow.</p>
+    <p>The <b>Plasma Mode Number</b> node does the same on any footage, live or recorded: 2 to 8 camera inputs, their angles around the torus
+        in degrees (default 0, 40, 95, 150, 210, 290), the frame rate, the frames per analysis (256) and new frames between analyses (64), the
+        highest n tried (5, up to 12), the no-mode threshold (0.45) and the analysis width (64 pixels). It gives the mode number (0 = no mode),
+        the confidence, the rotation (+1 / -1), the mode's frequency in Hz, the score of each n, each camera's phase shift, a preview picture (the scores as bars, n,
+        confidence, frequency), the best n even below the threshold, and how many analyses have run. It runs on the GPU when there is one.</p>
+    <p>Checked against the simulation's truth: n = 1, 2, 3, 4 and 5 with layout A, n = 2 with layout B, and a take with no mode are all
+        read correctly, and so is a mode turning the other way. Limits: simulated data only so far, so it still has to be validated on real shots; every camera must see the same part
+        of the plasma, and their angles around the torus must be known (unevenly spaced cameras, like layout A, avoid mixing up modes).</p>
+
+</div>
+</body>
+</html>

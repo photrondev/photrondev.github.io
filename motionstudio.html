@@ -99,7 +99,9 @@
         .m-body { grid-template-columns: 1fr; } .m-left { border-right: 0; border-bottom: 1px solid var(--line); }
         .m-charts { grid-template-columns: 1fr; } .m-top .m-steps { order: 5; width: 100%; }
     }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
 </style>
+    <link rel="stylesheet" href="/doc_mobile.css">
 </head>
 <body>
 <div class="wrap">
@@ -112,19 +114,19 @@
         (every application, Flow &amp; PIV, Camera Studio and multi-camera 3D; also in Help &gt; Videos).</p>
     <nav><a href="#start">Start</a><a href="#screen">The screen</a><a href="#source">1 Source</a><a href="#points">2 Points</a><a href="#scale">Time &amp; scale</a>
         <a href="#track">3 Track</a><a href="#results">4 Results</a><a href="#sensors">Sensors &amp; Events</a><a href="#multicam">Multi-camera (3D)</a><a href="#multicam-road">Road cracks</a><a href="#piv">Flow &amp; PIV</a><a href="#lpt">3D particle tracking</a><a href="#dic">Strain &amp; DIC</a><a href="#markerless">Markerless 3D</a><a href="#apps">Applications</a><a href="#welding">Welding</a><a href="#cavitation">Cavitation</a><a href="#fracture">Fracture</a><a href="#inkjet">Inkjet</a><a href="#ballimpact">Ball impact</a><a href="#combustion">Combustion</a><a href="#kymograph">Vocal folds</a><a href="#export">Export</a>
-        <a href="#prompt">AI prompt</a><a href="#reset">Reset all</a><a href="#node">Tracker node</a><a href="#limits">Good results &amp; limits</a></nav>
+        <a href="#prompt">Ask AI</a><a href="#ai-panel">AI panel</a><a href="#reset">Reset all</a><a href="#node">Tracker node</a><a href="#limits">Good results &amp; limits</a></nav>
 
     <!-- ================= START ================= -->
     <h2 id="start">1. Start: what are you measuring?</h2>
     <p>Opening the studio pauses the workflow, hides the toolbox and closes the editor and the viewer; closing it brings back the toolbox and playback.
         On first open it asks what you are measuring. Each tile is a customer application, not a tracking technique: it opens its own studio, with its own
-        name, colour, named points, tracking settings, result cards and charts. <b>Custom</b> lets you choose everything yourself. The
+        name, colour, named points, tracking settings, result cards and charts. The last tile, <b>Motion Studio</b> (Custom), lets you choose everything yourself. The
         <i class="bi bi-grid-3x3-gap"></i> button in the top bar brings this page back to switch application.</p>
 
     <div class="mock">
         <div class="m-launch">
             <div class="h"><i class="bi bi-bullseye"></i>What are you measuring?</div>
-            <p>Pick an application, or describe it in the bar above and the AI sets everything up from the clip.</p>
+            <p>Pick an application, or let the AI set everything up from the clip and your question. <span class="m-btn"><i class="bi bi-stars"></i>Ask AI to measure</span></p>
             <div class="m-grid">
                 <div class="tile" style="--a:#38bdf8"><i class="bi bi-grid-3x3"></i><b>Material Testing Studio</b><span>Strain, elongation, Poisson's ratio</span></div>
                 <div class="tile" style="--a:#f87171"><i class="bi bi-car-front-fill"></i><b>Crash Analysis Studio</b><span>Dummy and head kinematics, injury criteria</span></div>
@@ -140,29 +142,31 @@
                 <div class="tile" style="--a:#34d399"><i class="bi bi-clipboard2-check"></i><b>Line QA Studio</b><span>Every cycle against a golden run</span></div>
                 <div class="tile" style="--a:#ef4444"><i class="bi bi-asterisk"></i><b>Blast Studio</b><span>Shock speed, overpressure, fragments</span></div>
                 <div class="tile" style="--a:#f97316"><i class="bi bi-fire"></i><b>Welding &amp; Laser Studio</b><span>Melt-pool tip and spatter tracked, seam, keyhole, SPC</span></div>
-                <div class="tile" style="--a:#60a5fa"><i class="bi bi-record-circle"></i><b>Cavitation &amp; Bubble Studio</b><span>Bubble wall tracked: R(t), collapse time, Rayleigh fit</span></div>
-                <div class="tile" style="--a:#fca5a5"><i class="bi bi-lightning"></i><b>Fracture &amp; Crack Studio</b><span>Crack tips tracked: tip speed, arrest, branching</span></div>
-                <div class="tile" style="--a:#38bdf8"><i class="bi bi-droplet"></i><b>Inkjet &amp; Drop Studio</b><span>Drops and satellites: speed, volume, break-off</span></div>
-                <div class="tile" style="--a:#84cc16"><i class="bi bi-dribbble"></i><b>Ball Impact Studio</b><span>Ball and club: speeds, launch angle, strike duration</span></div>
-                <div class="tile" style="--a:#ff7a45"><i class="bi bi-brightness-alt-high"></i><b>Combustion &amp; Flame Studio</b><span>Flame front: speed, acceleration, radius, knock</span></div>
-                <div class="tile" style="--a:#c084fc"><i class="bi bi-soundwave"></i><b>Vocal Folds &amp; Kymograph Studio</b><span>Kymogram, f0, open quotient, asymmetry</span></div>
-                <div class="tile" style="--a:#22d3ee"><i class="bi bi-wind"></i><b>Flow &amp; PIV Studio</b><span>Velocity fields, vorticity, mean and RMS</span></div>
-                <div class="tile" style="--a:#a3e635"><i class="bi bi-grid-3x3-gap"></i><b>Strain &amp; DIC Studio</b><span>Full-field strain from a speckle pattern</span></div>
-                <div class="tile" style="--a:#22d3ee"><i class="bi bi-badge-3d"></i><b>3D Particle Tracking Studio</b><span>Shake-the-Box tracks, 4 cameras</span></div>
+                <div class="tile" style="--a:#60a5fa"><i class="bi bi-record-circle"></i><b>Cavitation &amp; Bubble Studio</b><span>Bubble wall tracked: R(t), collapse time, Rayleigh fit, rebounds</span></div>
+                <div class="tile" style="--a:#fca5a5"><i class="bi bi-lightning"></i><b>Fracture &amp; Crack Studio</b><span>Crack tips tracked: tip speed with ±, arrest, branching, fragments</span></div>
+                <div class="tile" style="--a:#38bdf8"><i class="bi bi-droplet"></i><b>Inkjet &amp; Drop Studio</b><span>Drops and satellites tracked: speed, volume, break-off, merging</span></div>
+                <div class="tile" style="--a:#84cc16"><i class="bi bi-dribbble"></i><b>Ball Impact Studio</b><span>Ball and club tracked: speeds with ±, launch angle, strike duration, ball bulge</span></div>
+                <div class="tile" style="--a:#ff7a45"><i class="bi bi-brightness-alt-high"></i><b>Combustion &amp; Flame Studio</b><span>Flame front tracked: speed, acceleration, radius, knock, light</span></div>
+                <div class="tile" style="--a:#c084fc"><i class="bi bi-soundwave"></i><b>Vocal Folds &amp; Kymograph Studio</b><span>Kymogram, f0, open quotient, left / right asymmetry</span></div>
+                <div class="tile" style="--a:#22d3ee"><i class="bi bi-wind"></i><b>Flow &amp; PIV Studio</b><span>Velocity fields, vorticity, mean and RMS of seeded flows</span></div>
+                <div class="tile" style="--a:#a3e635"><i class="bi bi-grid-3x3-gap"></i><b>Strain &amp; DIC Studio</b><span>Full-field strain from a speckle pattern, tensile properties with ±</span></div>
+                <div class="tile" style="--a:#22d3ee"><i class="bi bi-badge-3d"></i><b>3D Particle Tracking Studio</b><span>Shake-the-Box tracks of seeded volumes, 4 cameras, ± on v and a</span></div>
                 <div class="tile" style="--a:#38bdf8"><i class="bi bi-camera-reels"></i><b>Camera Coverage Studio</b><span>Where each camera holds the target: seen frames, blind spans, px/mm, blur</span></div>
                 <div class="tile" style="--a:#facc15"><i class="bi bi-sign-stop"></i><b>Traffic &amp; Near-Miss Studio</b><span>People and vehicles tracked from above: paths, speeds, closest approach</span></div>
                 <div class="tile" style="--a:#fde047"><i class="bi bi-lightbulb"></i><b>Lighting &amp; Strobe Studio</b><span>A moving part's light level, SNR, uniformity, contrast and motion blur</span></div>
-                <div class="tile" style="--a:#3987e5"><i class="bi bi-bullseye"></i><b>Custom</b><span>Choose points, method and views yourself</span></div>
+                <div class="tile" style="--a:#3987e5"><i class="bi bi-bullseye"></i><b>Motion Studio</b><span>Choose points, method and views yourself</span></div>
             </div>
         </div>
     </div>
     <p class="cap">The launcher. Each tile sets up points, tracking method, group model, filters, analyses and charts for that application.
-        A tile with a <i class="bi bi-play-circle-fill"></i> plays the application's tutorial.</p>
+        A tile's <b>Video</b> link plays the application's tutorial; the Crash tile carries the <b>Crash templates</b> as chips.</p>
     <p><b>Editions.</b> In an edition with its own home page, the home's tiles are the application picker and the
         <i class="bi bi-grid-3x3-gap"></i> button goes back to that home. An edition can offer only some applications
         (Flow, Spray &amp; Combustion: PIV, particle tracking, sprays, combustion, cavitation, inkjet and DIC; Sports: Biomechanics); the crash templates show only where Crash is offered.
-        The <b>Motion Edition</b> home has every application as a tile, <b>My clips</b> (the clip library) and a
-        <i>What do you want to measure?</i> box: the AI assistant opens Motion Studio and sets it up (see <a href="#prompt">Set up with a prompt</a>).</p>
+        The <b>Motion Edition</b> home has a <i>What do you want to measure?</i> prompt bar and the tabs <b>Studios</b> (every application as a tile),
+        <b>Clips</b> (My clips, the clip library) and <b>Ask</b>: from the prompt bar the AI assistant opens Motion Studio and sets it up (see <a href="#prompt">Ask AI to measure</a>).
+        In the Motion Edition the home's <b>Studios</b> tab is the only application picker: Motion Studio has no launcher there, and the
+        <i class="bi bi-grid-3x3-gap"></i> button goes back to that tab with the open clip kept, so the next tile opens on it.</p>
 
     <p>After you pick the application, the studio opens on its first step, <a href="#source">Source</a>. The studio's state (application, clip, points, keys,
         scale, settings) is saved in the workflow file, so a saved workflow reopens the studio exactly as you left it.</p>
@@ -172,14 +176,18 @@
     <p>Everything fits on one screen: the frame on the left with the timeline, the tracking buttons and one lane per point; the current step's pane on the right.
         The four steps, <b>Source</b>, <b>Points</b>, <b>Track</b> and <b>Results</b>, are in the middle of the top bar; you can move between them at any time.
         On the right of the top bar: <i class="bi bi-activity"></i> <a href="#sensors">Sensors</a> and <i class="bi bi-flag"></i> <a href="#events">Events</a> (in every application),
-        <i class="bi bi-stars"></i> <a href="#prompt">AI setup</a>, <i class="bi bi-arrow-counterclockwise"></i> <a href="#reset">Reset all</a>,
+        <i class="bi bi-stars"></i> <a href="#prompt">Ask AI to measure</a>, <i class="bi bi-arrow-counterclockwise"></i> <a href="#reset">Reset all</a>,
         <i class="bi bi-play-circle-fill"></i> <a href="#howto">Watch how</a> (when the application has a tutorial), <i class="bi bi-palette"></i> <b>Theme</b>
         (one setting shared with the Analytics dashboards; the canvases redraw in its colours), <i class="bi bi-question-lg"></i> this guide, and &#10005; to close.
         The top bar stays on one row down to 1366 px: on narrower screens the buttons show only their icons and the chips only their numbers (hover for the words),
-        and applications with many steps (Flow &amp; PIV, Strain &amp; DIC, 3D Particle Tracking) draw their step tabs tighter.</p>
+        and applications with many steps (Flow &amp; PIV, Strain &amp; DIC, 3D Particle Tracking) draw their step tabs tighter.
+        The chips left of the buttons show <b>Knowledge Studio</b> (the clip has Knowledge Studio notes; hover for them), the scale (<b>mm</b> with its source, or an amber
+        <b>pixels</b>), the time base (<b>N fps capture</b>, or an amber <b>N fps playback</b> when the capture rate is not known) and, after a run, the tracking speed (<b>N fps best</b>).</p>
     <p>Each point is drawn as a ring (its tracking state: green tracking, amber uncertain, red lost) with a dark halo, and its name on a label chip edged in the
         point's colour. The <i class="bi bi-circle-half"></i> button in the zoom bar switches the markers between <b>dark</b> chips (best on bright footage) and
-        <b>light</b> chips (best on dark footage); the choice is remembered.</p>
+        <b>light</b> chips (best on dark footage); the choice is remembered. The zoom bar also has zoom out / in, <b>1:1</b> (actual pixels),
+        <i class="bi bi-rulers"></i> a scale bar on the frame (shown when the scale is known in mm) and <b>Fit view</b>.
+        Under the frame, <i class="bi bi-play-fill"></i> plays the clip to review the tracking, at 0.25×, 0.5×, 1× or 2× of the file's playback rate.</p>
 
     <div class="mock" style="--a:#f87171">
         <div class="m-top">
@@ -190,9 +198,9 @@
             <div class="m-steps"><span><i>1</i>Source</span><span class="on"><i>2</i>Points</span><span><i>3</i>Track</span><span><i>4</i>Results</span></div>
             <span class="m-grow"></span>
             <span class="m-chip">10,000 fps capture</span><span class="m-chip">0.82 mm/px</span>
-            <span class="m-btn"><i class="bi bi-arrow-counterclockwise"></i></span><span class="m-btn"><i class="bi bi-question-lg"></i></span><span class="m-btn">&#10005;</span>
+            <span class="m-btn"><i class="bi bi-activity"></i>Sensors</span><span class="m-btn"><i class="bi bi-flag"></i>Events</span><span class="m-btn"><i class="bi bi-stars"></i>Ask AI to measure</span>
+            <span class="m-btn"><i class="bi bi-arrow-counterclockwise"></i></span><span class="m-btn"><i class="bi bi-play-circle-fill"></i></span><span class="m-btn"><i class="bi bi-palette"></i></span><span class="m-btn"><i class="bi bi-question-lg"></i></span><span class="m-btn">&#10005;</span>
         </div>
-        <div class="m-prompt"><i class="bi bi-stars"></i><span class="in">Describe what to measure, e.g. 'head acceleration of the dummy in g' - then refine: 'use optical flow', 'smooth more'</span><span class="m-btn pri"><i class="bi bi-magic"></i>Set up</span></div>
         <div class="m-body">
             <div class="m-left">
                 <div class="m-frame">
@@ -210,12 +218,12 @@
                         <text x="388" y="44" fill="#fca5a5" font-size="11">Head</text><text x="400" y="118" fill="#fcd34d" font-size="11">Chest</text><text x="478" y="186" fill="#cbd5e1" font-size="11">Sled reference</text>
                     </svg>
                 </div>
-                <div class="m-tl"><span class="m-btn"><i class="bi bi-chevron-left"></i></span><span class="m-btn"><i class="bi bi-chevron-right"></i></span><span class="rng"></span><span class="m-now">frame 92 / 240 · 9.20 ms</span></div>
+                <div class="m-tl"><span class="m-btn"><i class="bi bi-chevron-left"></i></span><span class="m-btn"><i class="bi bi-chevron-right"></i></span><span class="m-btn"><i class="bi bi-play-fill"></i></span><span class="m-btn">1×</span><span class="rng"></span><span class="m-now">frame 92 / 240 · 9.20 ms</span></div>
                 <div class="m-tr">
                     <span class="m-btn"><i class="bi bi-skip-backward-fill"></i></span><span class="m-btn"><i class="bi bi-skip-start-fill"></i></span>
                     <span class="m-btn stop"><i class="bi bi-stop-fill"></i></span><span class="m-btn"><i class="bi bi-skip-end-fill"></i></span>
                     <span class="m-btn pri"><i class="bi bi-skip-forward-fill"></i>Track</span><span class="m-btn key"><i class="bi bi-key-fill"></i>Key</span>
-                    <span class="m-status">Last run: 240 frames · 157 fps best</span>
+                    <span class="m-status">Last run: 240 frames · 4 points · <b>157 fps</b></span>
                 </div>
                 <div class="m-lanes">
                     <div class="lane"><span>Head 1</span><div class="bar"><b class="s1" style="width:38%"></b><b class="s2" style="width:20%"></b><b class="s0" style="width:4%"></b><b class="s2" style="width:38%"></b></div></div>
@@ -254,7 +262,10 @@
         <tr><td>Click on the frame</td><td>Add a point (to the active body, or the next named point)</td></tr>
         <tr><td>Drag a point</td><td>Move it; a magnifier (loupe) beside the cursor shows the pixels. Moving a point sets a key on that frame</td></tr>
         <tr><td>Right-click a point</td><td>Remove it</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>Close the studio</td></tr>
+        <tr><td><kbd>Space</kbd> (tap), <i class="bi bi-play-fill"></i></td><td>Play / pause, to review the tracking</td></tr>
+        <tr><td>Wheel, <kbd>+</kbd> <kbd>-</kbd>, <kbd>1</kbd>, <kbd>F</kbd></td><td>Zoom at the cursor, zoom in / out, actual pixels, fit the frame</td></tr>
+        <tr><td>Middle-drag, or <kbd>Space</kbd> + drag</td><td>Pan</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Stop a running track; otherwise close the studio</td></tr>
     </table>
 
     <!-- ================= SOURCE ================= -->
@@ -264,8 +275,10 @@
         brings your one-camera session back as you left it.</p>
     <p>Pick the clip to measure. The list shows the workflow's <b>Movie Reader</b> and <b>Photron Movie Reader</b> nodes; click one to use its clip.
         <b>Open...</b> opens IW's file browser to pick any other MP4 or Photron MRAW (Assets, Downloads, Documents); it is listed under <b>Opened</b>.
-        <b>My clips</b> (<i class="bi bi-collection-play"></i>) opens the clip library shared with Knowledge Studio and Showcase: import, tag and play clips,
-        use one here, or say what to measure and let the AI assistant set the studio up.
+        <b>My clips</b>, the clip library shared with Knowledge Studio and Showcase, is part of the Source step: while no clip is open its clip cards fill the
+        big area on the left (<i>Pick a clip from My clips on the left, or import one.</i>); once a clip is open they sit in the Source pane under the clip card.
+        Import, tag and play clips there; <b>Open</b> on a card (or its picture) uses that clip. To have the AI set up the measurement, use
+        <a href="#prompt">Ask AI to measure</a> in the top bar.
         The clip is read where it is, never copied or uploaded. The card below shows its size, frame count and playback rate. <b>Next: points</b> goes on;
         clicking on the frame also goes straight to placing points. A demo clip that is listed but not on this PC yet is offered for download first.</p>
     <div class="mock" style="--a:#fbbf24">
@@ -322,14 +335,17 @@
     <p>The <b>Time &amp; scale</b> card decides what the numbers mean. Both choices show as chips in the top bar and are saved with the studio.</p>
     <ul>
         <li><b>Capture rate.</b> A Photron file states it (<i>From the Photron file</i>). An MP4 only gives its playback rate, so enter the camera's capture rate; otherwise
-            times, speeds and accelerations are in playback time and the results say so. Vibration, Rotating machinery, Ballistics and Biomechanics refuse to give results without it.</li>
+            times, speeds and accelerations are in playback time and the results say so. For Vibration, Rotating machinery, Ballistics, Biomechanics, Robot path, Airbag and Blast the card warns in red that the application needs it; until you enter it,
+            their times, speeds, rpm and frequencies stay in playback time and the Results step says so.</li>
         <li><b>Scale</b>:
             <ul>
-                <li><b>The clip's calibration</b>, made in <a href="/knowledge_studio.html#describe">Knowledge Studio &gt; Describe &gt; Calibrate</a> (lens correction included);</li>
+                <li><b>The clip's calibration</b>, made in <a href="/knowledge_studio.html#describe">Knowledge Studio &gt; Describe &gt; Calibrate</a> (lens correction included)
+                    or with <b>Real-world size</b> on a clip card in My clips (<i>Auto measure</i>, <i>Ruler</i> or <i>Rectangle</i>, also asked right after an import);</li>
                 <li><b>Two points</b> a known distance apart;</li>
                 <li><b>From gravity</b> (Drop &amp; impact): the object's free fall against 9.81 m/s&sup2;, stated as an assumption;</li>
-                <li><b>From the projectile</b> (Ballistics): its stated diameter, measured edge to edge on one frame with the ruler button and the loupe;</li>
+                <li><b>From the projectile</b> (Ballistics, and the pendulum bob in Physics Lab): its stated diameter, measured edge to edge on one frame with the ruler button and the loupe;</li>
                 <li><b>From a segment</b> (Biomechanics): a stated segment length, e.g. the shank, over its median tracked length;</li>
+                <li><b>Stated</b>: a known number of mm per pixel;</li>
                 <li><b>Pixels</b>: no scale.</li>
             </ul>
             The scale's own uncertainty is carried into every scaled value.</li>
@@ -346,7 +362,10 @@
         <tr><td><i class="bi bi-skip-end-fill"></i> / <i class="bi bi-skip-start-fill"></i></td><td>Track one frame forward / back</td></tr>
         <tr><td><i class="bi bi-stop-fill" style="color:var(--lost)"></i></td><td>Cancel</td></tr>
         <tr><td><span style="color:#fbbf24"><i class="bi bi-key-fill"></i> Key</span></td><td>Set a key: the points as they are now on this frame. The tracker never moves a key; tracking restarts there from your positions.</td></tr>
+        <tr><td><i class="bi bi-chevron-bar-left"></i> / <i class="bi bi-chevron-bar-right"></i></td><td>Go to the previous / next key</td></tr>
     </table>
+    <p>The Track pane counts the frames tracked and how many are <b>Tracking</b>, <b>Uncertain</b> and <b>Lost</b>, lists every point with its state, position and score,
+        and has <b>Motion vectors</b> (the white arrows on the frame, on or off) and <b>Next: results</b>.</p>
     <p>While it tracks, the frame shows the newest tracked frame with its points and trails, the timeline follows it, and the lanes fill in.
         The preview skips frames when tracking is faster than the display; every frame is still tracked.</p>
     <p>Every point gets a state on every frame, shown by its colour on the frame and in its lane:</p>
@@ -384,7 +403,7 @@
         The speed tag is measured end to end, decoding included (28 points on a 1280 &times; 674 clip): <b>Fast</b> &ge; 200 fps, <b>Medium</b> 60&ndash;200, <b>Slow</b> &lt; 60.</p>
     <table class="t">
         <tr><th>Method</th><th>How it works</th><th>Good at</th><th>Limits</th><th>Speed</th></tr>
-        <tr><td><b>Template (NCC, sub-pixel)</b><br>default</td><td>Remembers a small patch around each point on the first frame and finds the best match in a search area around where the point should be now
+        <tr><td><b>Template (NCC, sub-pixel)</b><br>fallback when a method is missing</td><td>Remembers a small patch around each point on the first frame and finds the best match in a search area around where the point should be now
             (normalised cross-correlation, so brightness changes do not matter). A parabola through the best match gives a position finer than one pixel.</td>
             <td>Most accurate on textured surfaces; ignores brightness changes; matching the first patch means no drift on long clips.</td>
             <td>Needs texture in the patch; the search area must cover the largest move between two frames; strong rotation or scale change needs a group model.</td><td>Fast &middot; 328 fps</td></tr>
@@ -407,6 +426,9 @@
             <td>Needs a quadrant mark at each point. A mark hidden behind a look-alike can be taken for it; two points never sit on one mark (the one whose angle does not continue is lost).</td><td>Fast &middot; over 1,000 fps of tracking (8 marks, 1280 &times; 720)</td></tr>
         <tr><td><b>Circle target (dot / ring)</b></td><td>The centre of a round mark: the point around which every ring of pixels is most even, fitted sub-pixel with a light ramp allowed for.</td>
             <td>Round dots and rings through blur, scale and uneven light: 0.008 px RMS on rendered dots.</td><td>Needs a round mark; no angle.</td><td>Fast</td></tr>
+        <tr><td><b>Edge (moves along its normal)</b></td><td>Follows an edge that moves across itself, finding the steepest fall in brightness along the edge's normal, sub-pixel.</td>
+            <td>Edges that move across themselves: a vocal-fold edge, a vibrating outline. The Vocal Folds application uses it on the fold edges.</td>
+            <td>One edge per point, dark side ahead; an edge that vanishes (a closed gap) holds as uncertain.</td><td>not measured</td></tr>
     </table>
     <p><b>Auto points in a box</b> with <i>Quadrant target</i> or <i>Circle target</i> finds the marks themselves (not corners): every clearly symmetric mark in the box, best first;
         dots, thin lines and speckle are left out for quadrants, quadrants for circles. On the NHTSA sled clip it finds the eight marks on the dummy's head in one click.</p>
@@ -435,9 +457,16 @@
 
     <!-- ================= RESULTS ================= -->
     <h2 id="results">6. Step 4, Results</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_08_results_full.jpg" alt="The Results step of Motion Studio with the AI panel closed: result cards and the displacement, speed and acceleration graphs." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Results step of Biomechanics Studio (AI panel closed): Analyse frames, events by eye, the result cards, the joint table and the joint angle, angular velocity, segment length and stick figure charts.</figcaption></figure>
+
     <p>Results shows the application's own cards and four charts, synced with the frame: the crosshair on the charts follows the current frame. Every value carries its
         uncertainty (&plusmn; one standard deviation unless it says 95 %), and charts draw a &plusmn;1&sigma; band. The fit window is chosen from the data
         (the longest window whose residuals still match the tracking noise), and the cards show <i>Computing...</i> until the server's analysis arrives.</p>
+    <p><b>Analyse frames</b> (first and last frame, with the span in ms) is the analysis window: the cards, charts and exports use only these frames.
+        By default it is the whole tracked span; <a href="#prompt">Ask AI to measure</a> sets it from a time in your request. When the clip is calibrated,
+        <b>Speed in</b> under the cards switches the speed card and the speed chart between <b>m/s</b>, <b>km/h</b> and <b>mph</b>; the choice is saved with the studio.</p>
+    <p>When an application's own analysis cannot run on the track (for example a QA, vibration or rotating clip without the repeated cycles it needs), Results
+        shows a warning with the reason, followed by <i>The track's speed and distance are below.</i>, and the general cards and charts in its place.</p>
 
     <div class="mock" style="--a:#3987e5">
         <div class="m-top">
@@ -557,7 +586,7 @@
                         <g font-size="9" fill="#9aa7b8"><text x="330" y="262">A 0.00 px off</text><text x="410" y="262">B 0.05 px off</text><text x="490" y="262">C 0.06 px off</text></g>
                     </svg>
                 </div>
-                <div class="m-tl"><span class="m-btn"><i class="bi bi-chevron-left"></i></span><span class="m-btn"><i class="bi bi-chevron-right"></i></span><span class="rng"></span><span class="m-now">150 / 436 · 0.1500 s</span></div>
+                <div class="m-tl"><span class="m-btn"><i class="bi bi-chevron-left"></i></span><span class="m-btn"><i class="bi bi-chevron-right"></i></span><span class="m-btn"><i class="bi bi-play-fill"></i></span><span class="m-btn">1×</span><span class="rng"></span><span class="m-now">150 / 436 · 0.1500 s</span></div>
             </div>
             <div class="m-right">
                 <div class="m-card"><h4><i class="bi bi-bullseye"></i>Points · 3D · 3 cameras</h4>
@@ -696,7 +725,7 @@
     <p>Particle image velocimetry measures a whole flow field from frames of a seeded fluid (tracer particles in a laser sheet, smoke, fog).
         Pick <b>Flow &amp; PIV Studio</b> on the start screen: instead of points, every frame pair gives a grid of vectors with an uncertainty each,
         and a run gives the mean and RMS fields with the uncertainty of the mean. The pixels run in the engine on the GPU (node <code>cv.piv</code>);
-        Flow &amp; PIV has its own six steps and no tracking transport. <b>AI setup</b> (top bar) proposes the settings: the engine probes a pair
+        Flow &amp; PIV has its own six steps and no tracking transport. <b>Ask AI to measure</b> (top bar) proposes the settings: the engine probes a pair
         (particle size, seeding, largest shift, a static model), rules pick the window from the one-quarter rule and particles per window, the pair
         spacing for a slow flow, background subtraction and the auto mask; the AI reads only those numbers and your question (for example a stated
         reference length). The plan shows as changes with their reasons; nothing changes before Apply. Apply also sets the run's frame range
@@ -1043,7 +1072,7 @@
                 (points hidden by the airbag, slipping or mis-snapped) the peak card says <i>not computed after X ms: fit not rigid</i>, in the studio and in the report.</p>
             <p><b>Demos:</b> <i>Crash Analysis</i> carries the 6 vehicle points as its Sled reference (head peak about 47 g against the sensor's 41 g); <i>Crash 6DoF</i> carries
                 the 2 A-pillar points that Quadrant target can hold (bolts and sill holes are not quadrant marks), which removes the camera's shake only in part.</p>
-            <p><b>Crash templates</b> (the Points step's template list, the launcher and AI setup): <b>Frontal</b> (Head, Chest, Pelvis, Vehicle reference), <b>Side impact</b>
+            <p><b>Crash templates</b> (the Points step's template list, the Crash tile and Ask AI to measure): <b>Frontal</b> (Head, Chest, Pelvis, Vehicle reference), <b>Side impact</b>
                 (Head, Thorax, Pelvis, Door / B-pillar, Vehicle reference), <b>Pedestrian headform</b> (Headform, Fixed reference) and <b>Drop tower</b> (Impactor, Specimen, Fixed reference).
                 Each body gets its SAE J211 class (head, headform, impactor and pelvis CFC 1000; chest and thorax CFC 180; structure CFC 60; the filter shows <i>template</i>) and a one-line
                 hint for where to place its points. HIC is read for the head, headform or impactor. A class the capture rate cannot carry (CFC 1000 needs over 4,155 fps) is refused for that
@@ -1494,7 +1523,7 @@
                 against the exact mean radius per frame (RMS, bias, p95) and the burning velocity, Markstein length, acceleration onset and &alpha; against the
                 true values; <i>CSV</i> writes them beside the take. On the default lean flame (equivalence ratio 0.5): radius 0.09 mm RMS over 190 frames,
                 S<sub>L</sub> within 0.1 %, L<sub>b</sub> &minus;0.33 against &minus;0.30 mm, the onset within 5 %, &alpha; 1.49 against 1.48.</p>
-            <p><b>A simulated optical engine</b> (Sim Studio, <i>Optical engine: knock and SPCCI</i>, <i>Open in Motion Studio</i>) opens set up: the scale, the
+            <p><b>A simulated optical engine</b> (Sim Studio, <i>Optical engine: SPCCI and knock</i>, <i>Open in Motion Studio</i>) opens set up: the scale, the
                 frame rate, time zero at the spark, Kernel with the spark as the ignition point, and the cylinder pressure transducer as a <b>DAQ lane</b> under the
                 viewer (its CSV on the camera clock). After Track, a <b>vs simulation</b> card scores the tracked flame radius against the exact footprint, the
                 camera's flash, and the pressure's <b>knock onset</b> (where the 4&ndash;20 kHz ripple first passes 0.5 bar), <b>MAPO</b> and the <b>ringing
@@ -1700,16 +1729,58 @@
     </ul>
 
     <!-- ================= PROMPT ================= -->
-    <h2 id="prompt">13. Set up with a prompt</h2>
-    <p><b>AI setup</b> (the button in the top bar) opens a dialog that takes a plain sentence, e.g. <i>"head acceleration of the dummy in g"</i>; suggestion chips show typical
-        requests for the application, including the crash templates. The dialog shows the proposed setup as a table (application, method, group, template / search, start frame,
-        filter, smoothing, units) and nothing changes until <b>Apply</b>. Later requests refine it (<i>"use optical flow"</i>, <i>"smooth more"</i>, <i>"it tumbles"</i>). With an empty prompt,
-        <b>Set up from the clip</b> proposes a setup from what Knowledge Studio knows about the clip: its notes, timed boxes, activity, detections and calibration.
-        The AI only reads this text, never the frames. Without an AI, built-in rules are used (<i>AI unavailable: rules used</i>).</p>
-    <p><b>Let the AI assistant do it.</b> <i>What do you want to measure?</i> in <b>My clips</b> (Source step) or on the Motion Edition home hands the request to
-        the chosen AI assistant, which works the open studio only through IW's MCP tools, as you would: it keeps the open clip (or finds one in My clips when
-        none is open), opens the application, applies a settings plan (with the camera's capture rate for a high-speed clip), looks at one frame to place the
-        named points, tracks and opens the results, then says what it did. Progress shows while it works; check its points before relying on the numbers.</p>
+    <h2 id="prompt">13. Ask AI to measure</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_03_measure_prompt.jpg" alt="With the runner clip chosen, the user says what to measure and picks Measure with Motion Studio from the menu beside Build the solution." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">With the runner clip chosen, the user says what to measure and picks Measure with Motion Studio from the menu beside Build the solution.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_04_ai_panel_steps.jpg" alt="The AI assistant panel shows each step live while the AI sets up Motion Studio; Stop ends it." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The AI assistant panel shows each step live while the AI sets up Motion Studio; Stop ends it.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_07_results_exercise.jpg" alt="Motion Studio's results for the jump-rope clip: the tracked point, the result cards and graphs in real units, with the AI's summary beside them." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Motion Studio's results for the jump-rope clip: the tracked point, the result cards and graphs in real units, with the AI's summary beside them.</figcaption></figure>
+
+    <p><b>Ask AI to measure</b> (<i class="bi bi-stars"></i>, in the top bar and on the launcher) needs an open clip. It opens a window titled
+        <i>What do you want to measure?</i> (<i>Change the measurement</i> once a setup is applied). The window lists what the AI knows about the clip: size, frames,
+        capture rate, calibration, and Knowledge Studio's notes, timed notes, detections and activity profile. Type a plain sentence, e.g.
+        <i>"head acceleration of the dummy in g"</i>, or click a suggestion chip; the crash templates are there too. Press <b>Go</b> (or Enter): the button shows
+        <i>Thinking...</i> and the AI's proposal comes back as a table of changes (application, method, group, template / search, start frame, filter, smoothing,
+        units), each with its reason. Nothing changes until <b>Apply</b>; the toast then says <i>Measurement set up: N changes</i>. Later requests refine it
+        (<i>"use optical flow"</i>, <i>"smooth more"</i>, <i>"it tumbles"</i>). <b>Cancel</b> while it thinks stops the AI too. <b>Go</b> with an empty box
+        proposes a setup from what Knowledge Studio knows about the clip alone. The AI only reads this text, never the frames. Without an AI,
+        built-in rules are used and the AI panel says <i>The AI assistant did not answer: this plan is from rules.</i></p>
+    <ul>
+        <li><b>Time range.</b> A request with a time in it (<i>"from 13 seconds on"</i>) sets the analysis window: <b>Analyse frames</b> on the Results step shows it,
+            and tracking keeps to it.</li>
+        <li><b>Speed unit.</b> Ask for <i>km/h</i> or <i>mph</i> and the Results step shows speeds in that unit. You can change it there at any time
+            (<b>Speed in</b>, see <a href="#results">Results</a>).</li>
+        <li><b>Application choice.</b> The speed, distance or acceleration of one object moving through the scene (a vehicle, a forklift, a person) is measured in
+            Traffic (filmed from above) or Custom. Applications whose results need repeated cycles (QA, robots, rotating machinery, vibration, kymograph) are
+            not used for such a request; if the AI picks one, IW opens Custom instead and the AI's reply says why. A request about cycles, spins or vibration keeps them.</li>
+    </ul>
+    <p>On Flow &amp; PIV the window is titled <i>What do you want to measure? · Flow &amp; PIV</i>. <b>Go</b> shows <i>Measuring the pair...</i> while the engine
+        probes a pair; <b>Stop</b> ends the AI and keeps your question in the box; <b>Cancel</b> or Esc closes the window and stops the AI too.</p>
+
+    <h3 id="ai-panel">The AI assistant panel</h3>
+    <p>Every AI request opens the <b>AI assistant</b> panel at the side. It shows your request, the clip it is about, the steps the AI takes as it takes them,
+        and its answer. For <b>Ask AI to measure</b> the answer names the proposed application, the named objects and the tracking method, any warnings, and ends with
+        <i>Check each change in the Ask AI window, then press Apply.</i> The panel closes only with its &#10005;; a closed panel leaves an <i>AI assistant</i>
+        pill that brings it back. <b>Stop</b> (<i class="bi bi-stop-fill"></i>) at the bottom ends the AI's work on the server, not just the wait; the panel then says
+        <i>Stopped.</i></p>
+    <p>When the AI has answered, the <b>Refine</b> box under it (<i>Refine: ask for a change or the next step</i>) and <b>Go</b> send a follow-up in the same
+        conversation. <b>Edit</b> (<i class="bi bi-pencil"></i>) beside a prompt changes that prompt: the AI goes on from there, and the later answers stay, marked
+        replaced. Conversations are saved, also across a restart, in one store shared by every AI prompt in IW. A <b>Recent AI conversations</b> list reopens one
+        with its prompts and answers; each shows where it came from (for example <i>Motion Studio Propose</i>, <i>Flow &amp; PIV AI setup</i>,
+        <i>Ask AI on a clip</i>). The trash button deletes one after a confirmation.</p>
+
+    <h3 id="ai-assistant">Let the AI assistant do it</h3>
+    <p>On the Motion Edition home, the <i>What do you want to measure?</i> prompt bar (above the <b>Studios</b>, <b>Clips</b> and <b>Ask</b> tabs) hands the request to the chosen AI assistant, which works the studio only
+        through IW's MCP tools, as you would: it opens the clip (or finds one in My clips), opens the application, applies a settings plan (with the camera's
+        capture rate for a high-speed clip), looks at one frame to place the named points, tracks within the analysis window and opens the results, then says what
+        it did. While it works the button reads <i>Working...</i> with a <b>Stop</b> beside it, and the AI panel shows its steps. Motion Studio opens in the
+        background and shows itself once the AI uses it; while the AI chooses, the studio says <i>The AI is choosing the application...</i> instead of showing
+        the tiles. Check its points before relying on the numbers.</p>
+    <p><b>Ask AI on a clip.</b> Each clip card in My clips has an <b>Ask AI</b> (<i class="bi bi-stars"></i>) button. It puts the clip as a chip in front of the
+        prompt, so the request is about that clip without typing its name; the chip's &#10005; takes it off. A clip that is still being indexed shows <b>Stop</b>
+        instead, to stop indexing it.</p>
+    <p><b>From Showcase.</b> The arrow beside Showcase's <b>Build the solution</b> button opens a menu with <b>Measure with Motion Studio</b> (the button then reads <b>Measuring...</b>). It opens Motion Studio in the background on the clip and the
+        AI assistant sets up the application as above (<i>The AI assistant is setting up Motion Studio...</i>). When the AI is done, Motion Studio comes to the
+        front. If no points are placed yet, Showcase says so: place the point(s) on the object, then press Track. Stopping before the AI used the studio closes
+        it again.</p>
 
     <!-- ================= NODE ================= -->
     <h2 id="reset">14. Reset all</h2>
@@ -1728,16 +1799,18 @@
     <p>The studio runs on the C++ node <b>Multi-Point Tracker</b> (<code>cv.multi_point_tracker</code>, Tracking category, CUDA and CPU builds), which you can also use
         in any live workflow:</p>
     <ul>
-        <li><b>Methods:</b> template matching (NCC, sub-pixel peak), pyramidal optical flow with a forward-backward check, marker centroid, and the AI box trackers
-            NanoTrack (all points in one batched network pass) and DaSiamRPN (up to 8 points), each from its optional feature package.</li>
-        <li><b>Group model:</b> 2 points similarity, 3 affine, 4+ perspective; only sure points vote, and hidden points are placed by the group and re-acquired.</li>
+        <li><b>Methods:</b> template matching (NCC, sub-pixel peak), pyramidal optical flow with a forward-backward check, marker centroid, quadrant target, circle symmetry,
+            edge (along its normal), front (leading edge), and the AI box trackers NanoTrack (all points in one batched network pass) and DaSiamRPN (up to 8 points),
+            each from its optional feature package.</li>
+        <li><b>Group model:</b> None, Similarity (2+ points), Affine (3+), Perspective (4+), or Auto (the default: picks by the point count, 2 similarity, 3 affine, 4+ perspective);
+            only sure points vote, and hidden points are placed by the group and re-acquired.</li>
         <li><b>World units:</b> optional <i>lens</i> (a Camera Studio <code>.calib</code>) and <i>world_homography</i> inputs.</li>
         <li><b>Outputs:</b> a preview (trails, state colours, motion vectors, group outline), the points matrix for the current frame, and <i>history</i>: every frame since
             the restart, so a slow reader (logger, Live Sheet, Python) never misses a frame. <i>history_frames</i> caps it (default 10,000, 0 = off).</li>
         <li><b>Studio mode:</b> the <i>frame</i> and <i>keys</i> inputs let it track in either direction and restart from hand-set keys; with <i>frame</i> = -1 it runs live.</li>
     </ul>
-    <p>The tracker's fixed cost is under 1 ms a frame on both builds; the studio shows its tracking speed (<i>fps best</i>) after each run.</p>
-    <p>For box tracking in other workflows, <b>Multi Box Tracker</b> (<code>cv.multi_box_tracker</code>, NanoTrack feature package) follows N boxes (x, y, w, h) at once and
+    <p>The tracker's fixed cost is under 1 ms a frame on both builds; the studio shows its tracking speed after each run (<i>Last run: N frames · N points · N fps</i> beside the Track buttons, and the <i>fps best</i> chip in the top bar).</p>
+    <p>For box tracking in other workflows, <b>Multi-Box Tracker</b> (<code>cv.multi_box_tracker</code>, NanoTrack feature package) follows N boxes (x, y, w, h) at once and
         outputs the boxes, a confidence per box and a preview; <i>Start</i> or new boxes restart it. Demo: <i>demos/Inference/Multi Box Tracker.json</i>.</p>
 
     <!-- ================= LIMITS ================= -->
