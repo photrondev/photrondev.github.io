@@ -149,7 +149,7 @@ document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a.yt[data-id]");
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    var f = document.createElement("iframe");
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
     f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
     f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
     a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
