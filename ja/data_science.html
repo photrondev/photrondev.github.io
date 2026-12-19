@@ -212,7 +212,7 @@
                                 <a href="#">ユーザーインターフェース</a>
                                 <ul class="dropdown-menu">
                                     <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="../en/app_menu.html#Menu">アプリメニュー</a></li>
+                                    <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
                                     <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
                                     <li><a href="toolbox.html#Layouts">レイアウト</a></li>
                                     <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
@@ -222,28 +222,28 @@
                             <li class="dropdown-submenu">
                                 <a href="#">ワークフロー</a>
                                 <ul class="dropdown-menu">
-                                    <li><a href="../en/flowgraph.html#Flowgraph">フローグラフ</a></li>
+                                    <li><a href="flowgraph.html#Flowgraph">フローグラフ</a></li>
 
                                     <li class="dropdown-submenu">
                                         <a href="#" class="submenu-title-case">ジェスチャー</a>
                                         <ul class="dropdown-menu">
                                             <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
-                                            <li><a href="../en/flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
+                                            <li><a href="flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
                                         </ul>
                                     </li>
                                     <li class="dropdown-submenu">
                                         <a href="#" class="submenu-title-case">コンテキストメニュー</a>
                                         <ul class="dropdown-menu">
-                                            <li><a href="../en/flowgraph.html#NodeMenu">ノード</a></li>
-                                            <li><a href="../en/flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
-                                            <li><a href="../en/flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
-                                            <li><a href="../en/flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
-                                            <li><a href="../en/flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="../en/flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
+                                            <li><a href="flowgraph.html#NodeMenu">ノード</a></li>
+                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
+                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
+                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
+                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
+                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
                                         </ul>
                                     </li>
 
@@ -252,12 +252,12 @@
                             <li class="dropdown-submenu">
                                 <a href="#">ネットワーク</a>
                                 <ul class="dropdown-menu">
-                                    <li><a href="../en/network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
+                                    <li><a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
                                     <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
                                     <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
-                                    <li><a href="../en/network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
-                                    <li><a href="../en/network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
-                                    <li><a href="../en/network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
+                                    <li><a href="network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
+                                    <li><a href="network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
+                                    <li><a href="network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
                                 </ul>
                             </li>
                             <li class="dropdown-submenu">
@@ -598,7 +598,7 @@ mcp.set_parameter(blur, "ksize", "15,15")</pre>
         </tbody>
     </table>
     <p>
-        ノードの <strong>+</strong> ボタンでポートを追加できます（<a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。追加するたびに型を尋ねられます。入力の型は <em>any</em>、int、double、string、map、image2D、matrix2D、DataFrame のいずれかです。出力の型はこれらのいずれか、または <em>auto</em> で、auto は <strong>out</strong> と同様に値に合わせて変わります。ダイアログ上部のバーにポートが一覧表示され、クリックするとそのポート用のコードを挿入できます。
+        ノードの <strong>+</strong> ボタンでポートを追加できます（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。追加するたびに型を尋ねられます。入力の型は <em>any</em>、int、double、string、map、image2D、matrix2D、DataFrame のいずれかです。出力の型はこれらのいずれか、または <em>auto</em> で、auto は <strong>out</strong> と同様に値に合わせて変わります。ダイアログ上部のバーにポートが一覧表示され、クリックするとそのポート用のコードを挿入できます。
     </p>
     <pre>img = get_input(0)          # or get_input("in 1") - images arrive as OpenCV BGR arrays
 n = get_input(1)            # numbers as int/float, maps as dicts, tables as DataFrames

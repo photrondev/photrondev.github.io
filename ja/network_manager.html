@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
+    <meta charset="utf-8">
+    <meta name="iw-source-sha256" content="c3c3c7df4d3dc00842df76eb0f2a101b7455b90b3bdcd31c7c55538ab38baba2">
+    <meta name="iw-source-sections" content="(top)=c98a89f86c,DistributionProcessing=dbce8c8507,RenderToClip=c0974e0d13,DistributedPyTorch=aff20ba102,RemoteScriptExecution=79d7b38d62">
+    <title>ネットワークマネージャー - INFINIWORKFLOW マニュアル</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
+
+    <link rel="stylesheet" href="../manual_page.css">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- Main Style Sheet for Webpage -->
+    <link rel="stylesheet" href="../manual.css">
+    <link rel="stylesheet" href="../manual_theme.css">
+<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+
+        <!-- TRANSLATION  -->
+
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
+                <ul class="nav navbar-nav">
+
+                    <li class="dropdown menu-start">
+                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#GettingStarted">使い始める</a></li>
+                            <li><a href="editions_guide.html#Editions">エディションとライセンス</a></li>
+                            <li><a href="editions_guide.html#Edition_Home">エディションホーム</a></li>
+                            <li><a href="editions_guide.html#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">インストール</a>
+                                <ul class="dropdown-menu">
+                                    <li class=""><a href="install.html#SystemRequirements">システム要件</a></li>
+                                    <li class=""><a href="install.html#DownloadablePackages">IW の入手先</a></li>
+                                    <li class=""><a href="install.html#InstallationSteps">インストール手順</a></li>
+                                    <li class=""><a href="install.html#FirewallAccess">ファイアウォールの許可</a></li>
+                                    <li class=""><a href="install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
+                                    <li class=""><a href="install.html#AutoRestartService">自動再起動サービス</a></li>
+                                    <li class=""><a href="install.html#InstallPatches">パッチのインストール</a></li>
+                                    <li class=""><a href="install.html#InstallPackages">パッケージのインストール</a></li>
+                                    <li class=""><a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
+                                    <li class=""><a href="install.html#UserAuthentication">ユーザー認証</a></li>
+                                    <li class=""><a href="install.html#Args">コマンドライン引数</a></li>
+                                    <li class=""><a href="install.html#EnvVars">環境変数</a></li>
+                                    <li class=""><a href="install.html#KnownIssues">既知の問題</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editions">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="editions_guide.html#Editions">すべてのエディション</a></li>
+                            <li class="dropdown-header">まずはここから</li>
+                            <li><a href="showcase_edition.html">Showcase</a></li>
+                            <li class="dropdown-header">AI・ビジョン</li>
+                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
+                            <li><a href="../en/cad_edition.html">CAD</a></li>
+                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
+                            <li><a href="../en/motion_edition.html">Motion</a></li>
+                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
+                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
+                            <li><a href="../en/volumetric.html">Volumetric</a></li>
+                            <li class="dropdown-header">製造</li>
+                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
+                            <li class="dropdown-header">材料・安全・航空宇宙</li>
+                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
+                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
+                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
+                            <li class="dropdown-header">流体・熱・エネルギー</li>
+                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
+                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
+                            <li class="dropdown-header">物理科学</li>
+                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
+                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
+                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
+                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
+                            <li class="dropdown-header">ライフサイエンス</li>
+                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
+                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
+                            <li class="dropdown-header">その他</li>
+                            <li><a href="../en/sports_edition.html">Sports</a></li>
+                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
+                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
+                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
+                            <li class="dropdown-header">無料のカメラ向けエディション</li>
+                            <li><a href="../en/infinicam_edition.html">INFINICAM</a></li>
+                            <li><a href="../en/camera_control_edition.html">Photron カメラコントロール</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ai">
+                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="editions_guide.html#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
+                            <li><a href="editions_guide.html#AI_Panel">AI アシスタントパネル</a></li>
+                            <li><a href="editions_guide.html#AI_Stop">停止</a></li>
+                            <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
+                            <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
+                            <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="../en/genai.html">生成 AI</a></li>
+                            <li><a href="../en/mcp.html">MCP：AI エージェントが IW を操作</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-clips">
+                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="clips.html"><b>クリップガイド</b></a></li>
+                            <li><a href="clips.html#import">クリップの取り込み</a></li>
+                            <li><a href="clips.html#index">インデックス作成</a></li>
+                            <li><a href="clips.html#found">IW が見つけたもの</a></li>
+                            <li><a href="clips.html#size">実寸</a></li>
+                            <li><a href="clips.html#tags">タグと AI による物体の命名</a></li>
+                            <li><a href="clips.html#ask">クリップについて質問する</a></li>
+                            <li><a href="clips.html#askai">クリップについて AI に質問</a></li>
+                            <li><a href="clips.html#use">クリップを使う</a></li>
+                            <li class="divider"></li>
+                            <li><a href="../en/motionstudio.html">動きの計測（Motion Studio）</a></li>
+                            <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-dash">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
+                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
+                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
+                            <li><a href="clip_analysis.html#report">解析レポート</a></li>
+                            <li><a href="gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ml">
+                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/motionstudio.html">Motion Studio</a></li>
+                            <li><a href="../en/simstudio.html">Sim Studio</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
+                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
+                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
+                            <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
+                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
+                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
+                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
+                            <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
+                            <li><a href="index.html#SportsCoachPro">Sports Coach Pro</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-cam">
+                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
+                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
+                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
+                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
+                                    <li><a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editor">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ユーザーインターフェース</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="index.html#hub">Hub</a></li>
+                                    <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
+                                    <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
+                                    <li><a href="toolbox.html#Layouts">レイアウト</a></li>
+                                    <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
+                                    <li><a href="browser.html#ImportExport">ブラウザー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ワークフロー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="flowgraph.html#Flowgraph">フローグラフ</a></li>
+
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
+                                            <li><a href="flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="flowgraph.html#NodeMenu">ノード</a></li>
+                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
+                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
+                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
+                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
+                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ネットワーク</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#DistributionProcessing">ネットワークマネージャー</a></li>
+                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
+                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
+                                    <li><a href="#RenderToClip">クリップへのレンダリング</a></li>
+                                    <li><a href="#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
+                                    <li><a href="#RemoteScriptExecution">リモートスクリプト実行</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ビューアー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="viewer.html#Viewer">画像ビューアー</a></li>
+                                    <li><a href="viewer.html#LiveTiles">ライブタイル</a></li>
+                                    <li><a href="viewer.html#orbit">オービットカメラ（3D）</a></li>
+                                    <li><a href="viewer.html#ProjectResolution">プロジェクト解像度</a></li>
+                                    <li><a href="path_editor.html#PathEditor">パスエディター</a></li>
+                                    <li><a href="viewer.html#DataFrame">データフレーム</a></li>
+                                    <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
+                                    <li><a href="viewer.html#Tensors">テンソル</a></li>
+                                    <li><a href="utilities.html#Audio">オーディオ</a></li>
+                                    <li><a href="viewer.html#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">AI と機械学習</a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/aistudio.html">AI ラベリングスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
+                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                                    <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">データサイエンス</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="viewer.html#DataFrame">データフレーム</a></li>
+                            <li><a href="data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
+                            <li><a href="data_science.html#PlotsSection">プロット</a></li>
+                            <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
+                            <li><a href="data_science.html#MLSection">scikit-learn による機械学習</a></li>
+                            <li><a href="data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
+                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
+                            <li><a href="browser.html#Hyperparameters">ハイパーパラメーター</a></li>
+                            <li><a href="browser.html#GridSearch">グリッドサーチ</a></li>
+                        </ul>
+                    </li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">ディープラーニング</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="viewer.html#Tensors">テンソル</a></li>
+                            <li><a href="browser.html#PyTorchTutorial">PyTorch ディープラーニング</a></li>
+                            <li><a href="browser.html#DeepLearningWizard">ディープラーニングウィザード</a></li>
+                            <li><a href="browser.html#CreateMacro">モデルマクロの作成</a></li>
+                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/genai.html">生成 AI</a></li>
+                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
+                                    <li><a href="../en/mcp.html">MCP サーバー</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/codegen.html">コード生成と GUI デザイナー</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-tools">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+
+                            <!-- START OF AUTO GENERATED TOC  -->
+<li><a href="../en/tools.html#Actions">アクション</a></li>
+<li><a href="../en/tools.html#Agents">エージェント</a></li>
+<li><a href="../en/tools.html#AI">AI</a></li>
+<li><a href="../en/tools.html#Audio">オーディオ</a></li>
+<li><a href="../en/tools.html#Color">カラー</a></li>
+<li><a href="../en/tools.html#Composite">合成</a></li>
+<li><a href="../en/tools.html#Database">データベース</a></li>
+<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
+<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
+<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
+<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
+<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
+<li><a href="../en/tools.html#Inputs">入力</a></li>
+<li><a href="../en/tools.html#Live">ライブ</a></li>
+<li><a href="../en/tools.html#Logic">ロジック</a></li>
+<li><a href="../en/tools.html#Math">数学</a></li>
+<li><a href="../en/tools.html#Matrix">行列</a></li>
+<li><a href="../en/tools.html#ML">ML</a></li>
+<li><a href="../en/tools.html#Outputs">出力</a></li>
+<li><a href="../en/tools.html#Photron">Photron</a></li>
+<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
+<li><a href="../en/tools.html#Plot">プロット</a></li>
+<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
+<li><a href="../en/tools.html#Recall">Recall</a></li>
+<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
+<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
+<li><a href="../en/tools.html#Statistics">統計</a></li>
+<li><a href="../en/tools.html#String">文字列</a></li>
+<li><a href="../en/tools.html#Thermal">サーマル</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Transform">変換</a></li>
+<li><a href="../en/tools.html#Triggers">トリガー</a></li>
+<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
+<li><a href="../en/tools.html#Verticals">業種別</a></li>
+<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
+
+                            <!-- END OF AUTO GENERATED TOC -->
+                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
+                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">トリガーの作成</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">ループトリガー</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
+
+
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-sdk">
+                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
+                        <ul class="dropdown-menu" style="left: auto; right: 0;">
+                            <li><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li><a href="plugin_sdk.html#JsonSchema">JSON スキーマ</a></li>
+                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
+                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
+                            <li><a href="plugin_sdk.html#ShaderSDK">シェーダー SDK</a></li>
+                            <li><a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></li>
+                            <li><a href="../en/app_sdk.html">アプリ SDK（iw_app）</a></li>
+                            <li><a href="../en/mcp.html">MCP / AI エージェント</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
+                        <form role="search" onsubmit="return false;" style="margin: 0;">
+                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
+                        </form>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › ネットワークマネージャー</p>
+    <h2 id="DistributionProcessing">ネットワークマネージャー</h2>
+    <p>
+        ネットワークマネージャーは、ワークフローの一部を、この PC 上の別のプロセスや、ネットワーク上の別の PC で実行します。重い処理をより多くのハードウェアに分散したり、GPU 負荷の高いノードを専用のマシンに移したりするのに使います。ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューにある <i class="bi bi-hdd-network"></i> ネットワークマネージャーのボタンから開きます。
+    </p>
+    <h4>ノードと実行先の選択</h4>
+    <p>
+        ダイアログを開くとワークフローの模式図が表示され、選択していたノードはすでに選択された状態になっています。ノードをクリックするか、枠をドラッグして複数を選択し、送信するノードの集まりを作ります。選択範囲は、グラフ上でひと続きの 1 つの領域（境界で入ってくるエッジが 1 本、出ていくエッジが 1 本）でなければなりません。この画面の<b>プロファイル</b>ボタンは、各ノードの速度を短時間計測するので、何を送るかを決める前に、どのノードが遅いかを確認できます。サイドバーには、ネットワーク上で見つかったピア（<code>-distributed-listen</code> を付けて起動したほかの IW。このようなピアでは、一致する <code>-distributed-token</code> も必要で、ポート 5099 でジョブを受け付けます）が一覧表示されます。そこで実行先と、選択したノードを実行するその実行先の CUDA デバイスを選びます。
+    </p>
+    <h4>モード</h4>
+    <p>
+        ノード選択のステップには、<b>モード</b>の行もあります。モードは同時に 1 つしか選べず、どのモードを選べるかは選択内容によって決まります。
+    </p>
+    <ul>
+        <li><b>ストリーム</b>：このセクションで説明している通常の動作です。選択範囲を実行先で継続的に実行し、結果をリアルタイムにストリームで返します。1 つのノードでも複数のノードでも使えます。</li>
+        <li><b>レンダリング</b>：代わりに、1 つのノードの出力をそのままディスクに記録します。ノードは 1 つだけなので、2 つ目を選択した時点で無効になります。<a href="#RenderToClip">クリップへのレンダリング</a>を参照してください。</li>
+        <li><b>PyTorch Train</b> / <b>PyTorch Test</b>：1 つの PyTorch ノードの学習またはテストの実行全体を、自己完結した 1 つのジョブとして引き渡します。このチップは、選択範囲が PyTorch の学習ノードまたはテストノード 1 つの場合にだけ表示され、どちらであるかに合わせた名前になります。<a href="#DistributedPyTorch">PyTorch Train と PyTorch Test</a> を参照してください。</li>
+    </ul>
+
+    <div class="mockdlg-caption">例：選択範囲を送信する前に、ピアとデバイスを選ぶ画面</div>
+    <div class="mockdlg-frame" style="margin-left:auto; margin-right:auto;">
+        <div class="mockdlg-header"><i class="bi bi-hdd-network"></i><span>ネットワークマネージャー</span></div>
+        <div class="mockdlg-body" style="display:flex; gap:16px;">
+            <div style="flex:1; min-width:0; background:#0e0e10; border:1px solid #262626; border-radius:6px; min-height:110px; display:flex; align-items:center; justify-content:center; color:#555; font-size:0.8em;">
+                （ワークフローの模式図 - ノードをクリックして選択）
+            </div>
+            <div style="width:180px; flex-shrink:0;">
+                <div class="mockdlg-field"><label>サーバーを選択</label>
+                    <div style="background:#1c1c1c; border:1px solid #3a3a3a; border-radius:4px; overflow:hidden;">
+                        <div style="padding:6px 8px; font-size:0.85em; color:#4fa3e3; background:rgba(79,163,227,0.18); font-weight:600;">このマシン<br><span style="color:#888; font-weight:normal; font-size:0.9em;">127.0.0.1</span></div>
+                        <div style="padding:6px 8px; font-size:0.85em; color:#ccc; border-top:1px solid #2a2a2a;">GPU-WORKSTATION<br><span style="color:#888; font-size:0.9em;">192.168.1.42</span></div>
+                    </div>
+                </div>
+                <div class="mockdlg-field"><label>Cuda デバイス</label>
+                    <select class="mockdlg-select" disabled><option>デバイス 0 - RTX 4090</option></select>
+                </div>
+            </div>
+        </div>
+        <div style="padding:0 16px 14px; display:flex; justify-content:flex-end; gap:8px;">
+            <div class="mockdlg-btn cancel">キャンセル</div>
+            <div class="mockdlg-btn send">次へ</div>
+        </div>
+    </div>
+
+    <h4>分散先の候補の提案</h4>
+    <p>
+        開いているワークフローについて<a href="browser.html#ProfileMenuFunc">プロファイル</a>を実行して実際の処理時間のデータが得られると、模式図の横に <i class="bi bi-lightbulb"></i> <b>提案</b>ボタンが表示されます。このボタンを押すと、選択範囲の候補をランキング順に並べた小さな一覧が開きます。各候補は、ダイアログ自体が課すすべての規則であらかじめチェック済みなので、ここに表示されるものは必ず送信できます。候補は 1 つのノードから数個のノードまで段階的に並びます。最初の候補はワークフローで最も遅いノード 1 つだけで、次の候補には直接隣接するノードのうち次に遅いものが加わり、以下同様に続きます。常にひと続きの 1 つの領域で、ばらばらに選ばれることはありません。各行には、ノードの小さなプレビュー、短縮される推定時間、新しい境界を越える推定データ量が表示されます。すでに分散済みのノード（ブリッジ）と、ディスプレイやビューアーのノードは、どちらもピアに送っても意味がないので、候補になりません。いずれかの行の <b>Use this selection</b>（この選択を使う）をクリックすると、一覧が閉じてその候補がそのまま通常のノード選択に反映され、いつもどおりピアとデバイスを選べる状態になります。
+    </p>
+    <p>
+        選択範囲の境界で外に出る画像出力には、まだ何も接続されていないものも含め、すべてローカルの Distributed Source ノードに実際のポートが作られます。そのため、分散を解除しなくても、あとで新しいものを接続する場所が必ずあります。CUDA で高速化されたノードの出力も、ローカルでは GPU バッファーではなく通常の画像型として公開されます。実際のピクセルは常に通常のデータとしてネットワークを越えるためで、GPU メモリそのものがマシン間（またはプロセス間）で共有されることはありません。Distributed Source ノードをダブルクリックすると、ほかの画像を出力するノードと同じく、現在の出力がリアルタイムに表示されます。
+    </p>
+
+    <h4>アセットのチェックリスト</h4>
+    <p>
+        <b>次へ</b>をクリックすると、選択したノードのファイル入力が参照しているファイル（モデル、LUT、メディアなど）のマニフェストが作られます。<b>リモート</b>の実行先の場合、各項目は既定でチェックが入りますが、実行先に一致するコピーがすでにあると思われる場合は「target already has this」（実行先にあり）と表示され、チェックは外れています。コピーしたくないほかの項目のチェックを外し、<b>コピー</b>をクリックすると実際に転送されます。<b>ローカル</b>の実行先（このマシン。同じスレッド内でも別のプロセスでも）の場合は、同じ一覧が読み取り専用の「参照ファイル」として表示されます。ローカルの実行先は、チェックリストを作成したのとまったく同じファイルシステムからすべてのファイルを読むので、何もコピーされません。<b>次へ</b>をクリックして続けてください。どちらの場合も、安全に移せない可能性のあるノードは、ここで警告として示されます。何も参照されていない場合、このステップは自動的に省略されます。
+    </p>
+    <p>
+        <b>PyTorch Train</b> または <b>PyTorch Test</b> のジョブでは、この一覧の作り方が異なります。ジョブはファイルをその場所で読むのではなく、すべてのコピーを自分で持ち運ぶためです。マニフェストには、選択したノード<em>とそこにデータを送るすべてのノード</em>（Load Torch Model が読むチェックポイント、データローダーが指しているフォルダーなど）が含まれ、フォルダーは中身の一覧ではなく、ファイル数と合計サイズを示す 1 つの項目として表示されます。ローカルの実行先では、一覧は表示されますが、何もコピーされません。
+    </p>
+
+    <h4>送信と、開始を待つ実行</h4>
+    <p>
+        <b>コピー</b>をクリックすると、チェックしたアセットが進捗バー付き（キャンセル可能）で実行先に転送されます。コピーが終わると（コピーするものがなければすぐに）、ダイアログは<b>準備完了</b>のステップになります。この時点では、まだ何もグラフに送られていません。<b>続行</b>をクリックしたときに初めて、選択したノードが Distributed Sink と Distributed Source という 1 組のブリッジノードに置き換えられ、ジョブが始まります。Sink はシステムからデータを送り出し、Source は処理済みのデータを受け取ります。2 つのブリッジノードは選択範囲があった場所に配置され、Sink は Source のすぐ上に重ねて置かれます。接続の設定（クライアントの URL と Source の CUDA デバイス）はジョブが入力し、ノード上には表示されないので、手で設定するものはありません。そのため、ワークフローが変更される前に、アセットのチェックリストを確認して取りやめることができます。
+    </p>
+    <div class="mockdlg-caption">例：サイドバーの 3 つのステップ（左から順に、アセットのチェックリスト、コピー中、最後の準備完了の確認）</div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:14px 0 22px;">
+        <div class="mockdlg-frame" style="width:230px; margin:0;">
+            <div class="mockdlg-body" style="font-size:0.8em;">
+                <div style="color:#eee; font-weight:600; margin-bottom:8px;">コピーするアセット</div>
+                <div class="mockdlg-note" style="margin-bottom:8px;">選択したノードのファイル入力が参照しているファイルです。コピーしたくないもののチェックを外してください。</div>
+                <div class="mockdlg-asset-card">
+                    <input type="checkbox" checked disabled style="margin-top:2px;">
+                    <div style="min-width:0;">
+                        <div style="word-break:break-all; color:#ddd;">${assets}/yolo8/yolov8n.onnx</div>
+                        <div class="mockdlg-note" style="margin:2px 0 0;">6.23 MB</div>
+                    </div>
+                </div>
+                <div class="mockdlg-asset-card">
+                    <input type="checkbox" disabled style="margin-top:2px;">
+                    <div style="min-width:0;">
+                        <div style="word-break:break-all; color:#ddd;">${assets}/yolo5/classes.txt</div>
+                        <div class="mockdlg-note" style="margin:2px 0 0;">0.01 MB <span class="mockdlg-badge">実行先にあり</span></div>
+                    </div>
+                </div>
+            </div>
+            <div style="padding:0 16px 14px; display:flex; justify-content:flex-end;">
+                <div class="mockdlg-btn send">コピー</div>
+            </div>
+        </div>
+        <div class="mockdlg-frame" style="width:230px; margin:0;">
+            <div class="mockdlg-body" style="font-size:0.8em;">
+                <div style="color:#eee; font-weight:600; margin-bottom:8px;">アセットをコピーしています...</div>
+                <div class="mockdlg-progress-track"><div class="mockdlg-progress-fill" style="width:64%;"></div></div>
+                <div class="mockdlg-note">1 / 2 ファイル - 64%</div>
+                <div class="mockdlg-btn cancel" style="width:100%; text-align:center; margin-top:10px; box-sizing:border-box;">キャンセル</div>
+            </div>
+        </div>
+        <div class="mockdlg-frame" style="width:230px; margin:0;">
+            <div class="mockdlg-body" style="font-size:0.8em;">
+                <div style="color:#eee; font-weight:600; margin-bottom:8px;">準備完了</div>
+                <div class="mockdlg-note">アセットをコピーしました。1 ファイル。続行をクリックすると、分散グループを作成してすぐにジョブを開始します。</div>
+            </div>
+            <div style="padding:0 16px 14px; display:flex; justify-content:flex-end;">
+                <div class="mockdlg-btn send">続行</div>
+            </div>
+        </div>
+    </div>
+
+    <h4>複数のジョブを同時に実行する</h4>
+    <p>
+        複数の分散ジョブを同時に実行できます。ローカルの実行先（このマシン。実際の 2 台目のマシンを使わずに分散をテストするためのもの）では、同時に何個でもジョブを実行できます。リモートのピアは 1 台につき同時に 1 ジョブまでですが、別々のピアであれば、それぞれが同時に自分のジョブを実行できます。あるジョブの選択範囲が、すでに実行中の別のジョブの境界にあるノードに接している場合は、必要に応じて、その接続が別のジョブのブリッジポートに振り向けられるだけで、拒否されたり失われたりすることはありません。
+    </p>
+
+    <h4>実行中のジョブの監視</h4>
+    <p>
+        1 つ以上のジョブが実行中の場合、ダイアログを開き直すとジョブの選択画面が開きます。ジョブごとに実行先と状態を示すタイルがあり、ジョブごとの<b>再開</b>／<b>消去</b>ボタンと、<b>Resume All</b>（すべて再開）／<b>Delete All</b>（すべて削除）のショートカットがあります。<b>Clear Completed</b>（完了したものを消去）ボタンは、終了したジョブ（スクリプト、クリップ、エクスポートのジョブとも）をまとめて削除し、実行中のものとジョブが作成したファイルはそのまま残します。タイルを選ぶと、そのジョブの状態の表がリアルタイムに表示され（数秒ごとに更新）、各ブリッジの役割、実行先、状態、フレーム数、運んでいるデータが示されます。状態は、処理のたびに送られるハートビートから判定されます。最近フレームが届いていれば<b>接続</b>、最後のフレームから時間が経ちすぎていれば <b>Stalled</b>（停滞）、接続が確立する前は <b>Waiting...</b>（待機中）／<b>未接続</b>になります。<b>Delete (Undistribute)</b>（削除（分散を解除））をクリックすると、ジョブを終了して元のノードを復元します。
+    </p>
+    <div class="mockdlg-caption">例：ジョブの選択画面。正常なローカルのジョブと、再開が必要なリモートのジョブ</div>
+    <div class="mockdlg-frame" style="margin-left:auto; margin-right:auto;">
+        <div class="mockdlg-header"><i class="bi bi-hdd-network"></i><span>ネットワークマネージャー</span></div>
+        <div class="mockdlg-body">
+            <div class="mockdlg-note">このワークフローに分散ジョブが 2 件あります。ジョブをクリックして開くか、その再開／消去を直接使ってください。</div>
+            <div class="mockdlg-job-grid">
+                <div class="mockdlg-job-tile">
+                    <div class="mockdlg-job-title"><span class="mockdlg-dot local"></span>Canny + Find Contours</div>
+                    <div class="mockdlg-sub">127.0.0.1</div>
+                    <div class="mockdlg-row"><span>Sink + Source </span><span class="mockdlg-badge">接続</span></div>
+                    <div class="mockdlg-actions">
+                        <div class="mockdlg-btn resume disabled" title="実行中のため、再開するものはありません">再開</div>
+                        <div class="mockdlg-btn delete">消去</div>
+                    </div>
+                </div>
+                <div class="mockdlg-job-tile">
+                    <div class="mockdlg-job-title"><span class="mockdlg-dot remote"></span>YOLO Detect</div>
+                    <div class="mockdlg-sub">192.168.1.42</div>
+                    <div class="mockdlg-row"><span>Sink + Source </span><span class="mockdlg-warn">未接続</span></div>
+                    <div class="mockdlg-resume-flag"><i class="bi bi-arrow-repeat"></i>再開が必要</div>
+                    <div class="mockdlg-actions">
+                        <div class="mockdlg-btn resume">再開</div>
+                        <div class="mockdlg-btn delete">消去</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="padding:0 16px 14px; display:flex; justify-content:flex-end; gap:8px;">
+            <div class="mockdlg-btn cancel">すべて削除</div>
+            <div class="mockdlg-btn send"><i class="bi bi-arrow-repeat"></i> すべて再開（1）</div>
+        </div>
+    </div>
+
+    <div class="mockdlg-caption">例：上の「YOLO Detect」のジョブのタイルを選んだあとに表示される、リアルタイムの状態カード（ブリッジごとに 1 枚）</div>
+    <div class="mockdlg-frame" style="width:260px; margin-left:auto; margin-right:auto;">
+        <div class="mockdlg-body">
+            <div class="mockdlg-status-card">
+                <div class="mockdlg-status-card-title">Distributed Sink</div>
+                <div class="mockdlg-status-card-row"><span>役職 </span><span>Sink（データを送り出す）</span></div>
+                <div class="mockdlg-status-card-row"><span>ターゲット </span><span>192.168.1.42</span></div>
+                <div class="mockdlg-status-card-row"><span>状態</span><span class="mockdlg-warn">未接続</span></div>
+                <div class="mockdlg-status-card-row"><span>フレーム</span><span>-</span></div>
+                <div class="mockdlg-status-card-row"><span>運ぶデータ </span><span>source, confidenceThreshold</span></div>
+            </div>
+            <div class="mockdlg-status-card" style="margin-bottom:0;">
+                <div class="mockdlg-status-card-title">Distributed Source</div>
+                <div class="mockdlg-status-card-row"><span>役職 </span><span>Source（データを受け取る）</span></div>
+                <div class="mockdlg-status-card-row"><span>ターゲット </span><span>192.168.1.42</span></div>
+                <div class="mockdlg-status-card-row"><span>状態</span><span class="mockdlg-warn">未接続</span></div>
+                <div class="mockdlg-status-card-row"><span>フレーム</span><span>-</span></div>
+                <div class="mockdlg-status-card-row"><span>運ぶデータ </span><span>out, numDetects</span></div>
+            </div>
+        </div>
+    </div>
+
+    <h4>再起動後の再開</h4>
+    <p>
+        分散ジョブのブリッジノードはワークフローの一部として保存されるので、ジョブはアプリを閉じて開き直しても（または保存したワークフローを読み込んでも）残りますが、その下の接続自体は保存されないため、再接続を指示する必要があります。再開が必要なジョブのグループノードは、フローグラフ上で点滅して強調表示されるので、すぐに見つけられます。ネットワークマネージャーのダイアログを開くと、ジョブごとの<b>再開</b>ボタン（またはすべてのジョブをまとめて再開する <b>Resume All</b>）を備えたバナーが表示され、再接続できます。
+    </p>
+
+    <h3 id="RenderToClip">クリップへのレンダリング</h3>
+    <p>
+        クリップへのレンダリングは、1 つのノードの出力をそのままディスクに書き出します（動画、または数値や行列の値の場合は CSV）。ワークフローのうち、処理が重い部分や遅い部分（検出器、オプティカルフローの処理など、GPU 負荷の高いもの）を通常のファイルとして「固定」し、毎回計算し直す代わりにすぐに再生したり読み込んだりできるようにするのに便利です。同じ<a href="#DistributionProcessing">ネットワークマネージャー</a>ダイアログから、ノード選択のステップにある、同時に 1 つしか選べないモードの 1 つとして開きます：<b>ストリーム</b>（ダイアログの通常の、継続的な分散とストリーミングの動作）、<b>レンダリング</b>（この機能）、そして PyTorch の学習ノードまたはテストノードを 1 つ選択している場合の <b>PyTorch Train</b>／<b>PyTorch Test</b>（<a href="#DistributedPyTorch">PyTorch Train と PyTorch Test</a> を参照）です。有効になるモードは常に 1 つだけで、どれを選べるかは現在の選択内容によって決まります。レンダリングはノードをちょうど 1 つ選択する必要があるので、2 つ以上選択した時点で無効になります。ストリームは、1 つのノードの選択でも複数のノードの選択でも使えます（従来と同じ規則で、そもそもストリームに有効な選択である場合）。
+    </p>
+    <h4>ノードとその出力の選択</h4>
+    <p>
+        通常の分散の選択とは異なり、レンダリングでは常に、出力を記録したいノードをちょうど 1 つ選びます。そのノードにデータを送るものはすべて、そのノードからグラフを逆にたどって自動的に見つかるので、ソースを手で選択する必要はありません。ノードを 1 つ選択してレンダリングを選ぶと、そのノードで記録できるすべての出力の一覧が表示されます。画像／CUDA の出力は動画ファイルに記録され（出力ごとに形式とコーデックを選べます）、数値（double/int）の出力は 1 列の CSV に、matrix2D の出力は記録中に現れた最大の行列に合わせて埋めた CSV に記録されます。既定でチェックが入るのは最初の画像／CUDA の出力だけです（ノードに画像出力がない場合は、種類を問わず最初の出力）。ほかにも記録したい出力があればチェックを入れ、不要なものは外し、自動生成されたファイル名を使わない場合はそれぞれ編集します。<b>保存先</b>フィールド（フォルダーの参照ボタン付き）で、プロジェクトのアセットの下にある既定の <code>clip_renders</code> サブフォルダー以外の保存先を選べます。開始フレームと終了フレームの範囲を設定し、<b>次へ</b>をクリックして進みます。ストリームと同じく、レンダリングでも、書き出しが実際に始まる前にピアの選択と（リモートの実行先の場合は）アセットのコピーを行います。
+    </p>
+    <p>
+        ローカルのレンダリングは、常に別の INFINIWORKFLOW のプロセスで実行され、このセッション自身のライブのグラフやスレッドを共有することはありません。通常の分散ジョブにあるような「このセッションで実行」という選択肢はありません。クリップを記録するために自分の対話型セッションを中断しては意味がないからです。リモートの実行先はストリームの場合と同じように使えます。ピアを選ぶと、書き出しはそのピアで実行されます。
+    </p>
+    <p>
+        書き出しの進捗は 100% までリアルタイムに表示され、ジョブは通常の分散ジョブやスクリプトのジョブと同じ選択画面に専用のタイルとして表示されます。実行中は、いつもどおりキャンセルできます。
+    </p>
+    <h4>置き換え、保持、ファイルのみ保持</h4>
+    <p>
+        書き出しが終わると、記録した出力をどうするかを尋ねるダイアログが表示されます。グラフに自動的に適用されるものはありません。カードをクリックして内容を確認してから、<b>確定</b>を押します。
+    </p>
+    <ul>
+        <li><b>「交換する」（Replace：置き換え）</b>：記録したノード（と、その結果として使われなくなる上流のノード。グラフ内でほかに何かにデータを送っているものはそのまま残ります）を削除し、記録した出力ごとに読み込みノード（動画には Movie Reader、CSV の出力には Numeric Reader または Matrix2D Reader）を追加して、元のノードがデータを送っていた先につなぎ直します。安全な場合にだけ選べます。記録した出力以外にもノードにライブの接続がある場合、ノードを削除するとその接続が知らないうちに失われるため、「交換する」は理由の説明とともに無効になります。</li>
+        <li><b>保持</b>：元のノードとその既存の接続をすべて一切変更せずに残し、同じ読み込みノードを接続されていない状態で横に追加します。下流のノードを、記録したファイルを読む方式に切り替えたい場合は、自分で接続してください。</li>
+        <li><b>ファイルのみ保持</b>：グラフには一切手を加えません。書き出したファイルがディスクに残るだけです。</li>
+    </ul>
+    <p>
+        いずれの場合も、「交換する」または「保持」で追加された読み込みノードには、一般的なツール名ではなく出力ファイルの名前が付くので、一度に複数追加しても（記録した出力ごとに 1 つ）、キャンバス上で簡単に見分けられます。
+    </p>
+    <p>
+        選ばずにダイアログを閉じても、ジョブは残ります。ネットワークマネージャーのジョブの選択画面からそのタイルを再び開けば、あとで同じ選択ができます。最終的に何を選んでも、書き出したファイルはディスク上にあります。
+    </p>
+
+    <h3 id="DistributedPyTorch">PyTorch Train と PyTorch Test</h3>
+    <p>
+        学習とテストは、通常の分散ジョブのように複数のマシンに分割されるのではなく、実行全体が 1 つの自己完結したジョブとして引き渡されます。選択したノードが、単独で動くスクリプトと必要なものすべてを生成し、そのパッケージが実行先に送られ、グラフもアプリも独自のネットワークもない状態でそこで実行されます。ストリームやレンダリングと同じ<a href="#DistributionProcessing">ネットワークマネージャー</a>ダイアログから、ノード選択のステップにある 3 番目のモードとして開きます。このモードは、選択範囲が PyTorch の学習ノードまたはテストノード 1 つの場合にだけ表示され、選択したノードの種類に合わせて <b>PyTorch Train</b> または <b>PyTorch Test</b> と表示されます。
+    </p>
+    <p>
+        ノードは、事前に少なくとも 1 回は実行しておく必要があります。送られる内容はノードのライブの入力（学習の場合はモデル、オプティマイザー、損失関数、テストの場合は学習済みの重みとテストセット）から読み取られるので、まだこれらを生成していないグラフは、空のまま送られるのではなく拒否されます。
+    </p>
+    <h4>コピーされるもの</h4>
+    <p>
+        ジョブは自分のファイルを持ち運ぶので、アセットのステップには、選択したノード<em>とそこにデータを送るすべてのノード</em>が参照するもの（Load Torch Model が読むチェックポイント、データローダーが指しているフォルダーなど）がすべて一覧表示されます。フォルダーは中身の一覧ではなく、ファイル数と合計サイズを示す 1 つの項目として表示されます。
+    </p>
+    <ul>
+        <li><b>ローカルの実行先</b>は、このセッションと同じファイルシステムを読むので、何もコピーされません。それでも一覧は、別のマシンに送るとしたら<em>送られる</em>ものとして表示されます。</li>
+        <li><b>リモートのピア</b>には、それらのファイルがジョブ自体にコピーされて届き、ジョブは到着時にデータセットの参照先を自分のコピーに切り替えます。256 MB を超えるフォルダーはコピーされません。ジョブは 1 つのメッセージとして送られるため、ある程度の大きさのデータセットは、あらかじめピアに置いておく必要があります。その場合、知らないうちに省略されるのではなく、フォルダー名とサイズが示されます。</li>
+    </ul>
+    <h4>実行の監視</h4>
+    <p>
+        ジョブは、分散、クリップ、スクリプトのジョブと並んで選択画面に専用のタイルとして表示され、開くとジョブのコンソールがリアルタイムに表示されます。学習の場合は、エポックごとの <code>loss</code> が届くたびにグラフに描かれます。テストの場合は、代わりに正解と不正解の比率を示すリングが中央にパーセント付きで表示され、バッチが採点されるたびに更新されます。ジョブが終わると、同じ概要が改めて表示されます。
+    </p>
+    <h4>結果</h4>
+    <p>
+        すべての PyTorch ノードは、最後の実行（状態、損失の履歴、精度の表、重み）を <code>${assets}/.pytorch_results/&lt;workflow&gt;/&lt;node&gt;</code> の下に保存します。そのため、開き直したワークフローでも「学習が必要」ではなく最後の実行が表示されます。
+    </p>
+    <ul>
+        <li><b>ローカルのジョブ</b>は、実行しながらそのフォルダーに直接書き込むので、ノードの内容がそのまま埋まります。</li>
+        <li><b>リモートのジョブ</b>はピア上に書き込みます。終了すると、ダイアログ（<b>トレーニング完了</b>または <b>Testing finished</b>（テスト完了））に<b>コピー</b>が表示され、結果を手元の同じフォルダーに持ち帰り、それが属するノードを示します。コピーするまでローカルは何も変わりません。コピーすると、ノードに結果が表示され、再起動後も表示されたままです。</li>
+    </ul>
+    <h4>要件</h4>
+    <ul>
+        <li>ほかのネットワークマネージャーのジョブと同じく、ピアは <a href="install.html#DistributedListenArg"><code>-distributed-listen</code></a> と一致する <code>-distributed-token</code> を付けて起動する必要があります。</li>
+        <li>このマシンに送ったジョブも、意図的に同じ制御チャネルを通ります。そのため、ローカルの場合も、リモートで使われるのとまったく同じコードが動作します。このインスタンスが待ち受けていない場合は、ここで直接ジョブを実行し、その旨を表示します。</li>
+        <li>ジョブには使用するデバイスが指示され、実行先で CUDA が使えない場合は、100 倍も遅い CPU での実行に黙って切り替えるのではなく、<em>実行を拒否</em>します。</li>
+        <li>いずれの場合も、実行はこのセッションではなく専用のプロセスで行われるので、GPU をアプリと奪い合うことはありません。</li>
+    </ul>
+
+    <h3 id="RemoteScriptExecution">リモートスクリプト実行</h3>
+    <p>
+        リモートスクリプト実行は、上記のネットワークマネージャーとは別の、より手軽な入口です。専用の <i class="bi bi-file-earmark-play"></i> Remote Script Execution（リモートスクリプト実行）ボタンから開きます。このボタンは<a href="app_menu.html#WindowsMenu">「窓」（Windows）</a>メニューにあり、ワークフローのノードにはまったく触れずに、このマシンまたはピアで Python スクリプトを実行するだけです。
+    </p>
+    <p>
+        開くとすぐに <code>.py</code> ファイルまたはフォルダーを選ぶ画面になります。フォルダーを選んだ場合は、その中の <code>batch.py</code>（Video Studio の書き出しで使われる固定の名前）を実行します。既知のピアから実行先のマシンを選び、<b>実行</b>をクリックします。ダイアログは状態の表示に切り替わり、スクリプトのジョブがその状態（実行中、終了、失敗）とともに一覧表示されます。ボタンで<b>ビュー</b>、実行中のジョブの<b>キャンセル</b>、終了したジョブの<b>「却下」（Dismiss：閉じる）</b>ができ、そのジョブの出力をリアルタイムに流すコンソールのペインもあります。ここで追跡、一覧表示されるのは、このマシンから開始したジョブだけです。リモートのピアで実行するために送ったスクリプトは、このダイアログでは追跡されずにそのピアで実行されます。
+    </p>
+    <p>
+        同じピアへの送信の仕組みは、AI スタジオの「一括前処理」と「一括学習」のダイアログにある「このジョブを分散実行」チェックボックスでも使われています（<a href="../en/aistudio.html">AI スタジオのマニュアル</a>を参照）。これにより、INFINIWORKFLOW を終了してローカルで実行する代わりに、生成した一括処理のスクリプトをリモートのピアに送ります。
+    </p>
+
+    <script>
+        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
+        (function () {
+            var s = document.getElementById('node-doc-nav-search');
+            if (!s) return;
+            var timer = null;
+            function go() {
+                var q = s.value.trim();
+                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+            }
+            s.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
+            });
+            s.addEventListener('input', function () {
+                clearTimeout(timer);
+                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
+            });
+        })();
+    </script>
+    <script>
+        /* ─── Phone nav ───
+           The nav menus are hover-only above 768px. Touch devices never fire
+           hover, and no toggle carries data-toggle="dropdown", so below that
+           width nothing opened at all - these handlers do the opening. Desktop
+           returns early everywhere, leaving the hover behaviour untouched. */
+        (function () {
+            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
+
+            function closeAll() {
+                $('.navbar-nav > li.dropdown').removeClass('open');
+                $('.dropdown-submenu').removeClass('open');
+            }
+
+            $(function () {
+                // Top level: Start / Tools / ML / SDK
+                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
+                    if (!phone()) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var item = $(this).parent();
+                    var wasOpen = item.hasClass('open');
+                    closeAll();
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Submenu headings expand in place; only leaf links navigate
+                $('.dropdown-submenu > a').on('click', function (event) {
+                    if (!phone()) return;
+                    var item = $(this).parent();
+                    if (!item.children('.dropdown-menu').length) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var wasOpen = item.hasClass('open');
+                    item.siblings('.dropdown-submenu').removeClass('open');
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Following a link closes the menu behind it
+                $('.navbar-nav .dropdown-menu a').on('click', function () {
+                    if (!phone()) return;
+                    if ($(this).parent().hasClass('dropdown-submenu')) return;
+                    closeAll();
+                    $('#myNavbar').collapse('hide');
+                });
+
+                // Tapping the page outside the bar closes it too
+                $(document).on('click', function (event) {
+                    if (!phone()) return;
+                    if ($(event.target).closest('.navbar').length) return;
+                    closeAll();
+                });
+
+                $('#myNavbar').on('hidden.bs.collapse', closeAll);
+            });
+        })();
+    </script>
+<script>
+    // keep the page below the fixed navbar however many rows it wraps to
+    (function () {
+        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
+        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
+    })();
+</script>
+</body>
+</html>

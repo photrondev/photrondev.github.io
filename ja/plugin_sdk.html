@@ -211,7 +211,7 @@
                                 <a href="#">ユーザーインターフェース</a>
                                 <ul class="dropdown-menu">
                                     <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="../en/app_menu.html#Menu">アプリメニュー</a></li>
+                                    <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
                                     <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
                                     <li><a href="toolbox.html#Layouts">レイアウト</a></li>
                                     <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
@@ -221,28 +221,28 @@
                             <li class="dropdown-submenu">
                                 <a href="#">ワークフロー</a>
                                 <ul class="dropdown-menu">
-                                    <li><a href="../en/flowgraph.html#Flowgraph">フローグラフ</a></li>
+                                    <li><a href="flowgraph.html#Flowgraph">フローグラフ</a></li>
 
                                     <li class="dropdown-submenu">
                                         <a href="#" class="submenu-title-case">ジェスチャー</a>
                                         <ul class="dropdown-menu">
                                             <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
-                                            <li><a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
-                                            <li><a href="../en/flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
+                                            <li><a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
+                                            <li><a href="flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
                                         </ul>
                                     </li>
                                     <li class="dropdown-submenu">
                                         <a href="#" class="submenu-title-case">コンテキストメニュー</a>
                                         <ul class="dropdown-menu">
-                                            <li><a href="../en/flowgraph.html#NodeMenu">ノード</a></li>
-                                            <li><a href="../en/flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
-                                            <li><a href="../en/flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
-                                            <li><a href="../en/flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
-                                            <li><a href="../en/flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="../en/flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
+                                            <li><a href="flowgraph.html#NodeMenu">ノード</a></li>
+                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
+                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
+                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
+                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
+                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
                                         </ul>
                                     </li>
 
@@ -251,12 +251,12 @@
                             <li class="dropdown-submenu">
                                 <a href="#">ネットワーク</a>
                                 <ul class="dropdown-menu">
-                                    <li><a href="../en/network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
+                                    <li><a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
                                     <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
                                     <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
-                                    <li><a href="../en/network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
-                                    <li><a href="../en/network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
-                                    <li><a href="../en/network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
+                                    <li><a href="network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
+                                    <li><a href="network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
+                                    <li><a href="network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
                                 </ul>
                             </li>
                             <li class="dropdown-submenu">
@@ -629,7 +629,7 @@ bool PluginImpl::execute(PluginHost* host)
         <div class="sig"><pre class="sig-code"><code>copy(self, host) -&gt; PluginApi</code></pre><div class="sig-d"><b>必須。</b>ツールの新しいコピーを返します（ノードごとに専用のコピーを持ちます）。</div></div>
         <div class="sig"><pre class="sig-code"><code>execute(self, host) -&gt; None</code></pre><div class="sig-d"><b>必須。</b>入力が変わったときに実行されます。入力を読み取って計算し、<code>host.set_output_value(...)</code> を呼びます。失敗した場合は <code>host.set_error_message(...)</code> を呼びます。</div></div>
         <div class="sig"><pre class="sig-code"><code>view_html(self, host, nth_output) -&gt; str</code></pre><div class="sig-d"><b>必須。</b>出力 <code>nth_output</code> を表示したときにビューアーに表示する HTML です。計算は <code>execute</code> で行い、結果を <code>self</code> に保持して、ここで返します。</div></div>
-        <div class="sig"><pre class="sig-code"><code>has_dynamic_inputs(self, host) -&gt; bool</code></pre><div class="sig-d"><code>True</code> にすると、ノードの下に入力の + と − ボタンを表示します（<a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。既定値は <code>False</code> です。</div></div>
+        <div class="sig"><pre class="sig-code"><code>has_dynamic_inputs(self, host) -&gt; bool</code></pre><div class="sig-d"><code>True</code> にすると、ノードの下に入力の + と − ボタンを表示します（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。既定値は <code>False</code> です。</div></div>
         <div class="sig"><pre class="sig-code"><code>has_dynamic_outputs(self, host) -&gt; bool</code></pre><div class="sig-d">出力について同じことを行います。</div></div>
         <div class="sig"><pre class="sig-code"><code>supervise_inputs(self, inputs_flags) -&gt; bool</code></pre><div class="sig-d"><code>"supervise": true</code> を指定した場合：<code>inputs_flags</code> の各項目（入力ごとに 1 つ）に<a href="#sdk-supervise">監視フラグ</a>を設定し、<code>True</code> を返します。</div></div>
         <div class="sig"><pre class="sig-code"><code>supervise_value(self, nth_index) -&gt; str | None</code></pre><div class="sig-d"><code>supervise_values</code> に記載した入力について：新しい値を文字列で返す（例：<code>"0.0,0.0,1.0"</code>）か、変更しない場合は <code>None</code> を返します。</div></div>
