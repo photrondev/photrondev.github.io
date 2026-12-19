@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="e50df2116aae226444b0687ddab268f66fd3542acc0fc16b2b6c4e4ff96337c2">
-    <meta name="iw-source-sections" content="(top)=fbcf592be8,h:High-speed clip analysis=ad1cb6917f,nodes=4caf26848e,run=77edd43dc0,block=f43131314b,report=da71793ad9">
+    <meta name="iw-source-sha256" content="8ad2c878ef96fa2517d3af7aec572cbcb4871abfe2b090d0357b7203e6ed65bc">
+    <meta name="iw-source-sections" content="(top)=fbcf592be8,h:High-speed clip analysis=ad1cb6917f,nodes=4caf26848e,run=77edd43dc0,block=f43131314b,report=170144781c">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ハイスピードのクリップ解析 - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
@@ -32,9 +32,9 @@
     <nav><a href="#nodes">ノード</a><a href="#run">解析の実行</a><a href="#block">ダッシュボードのブロック</a><a href="#report">レポート</a></nav>
 
     <h2 id="nodes">1. ノード</h2>
-    <p>5 つの C++ ノード（ツールボックスの<b>トラッキング</b>）が、ハイスピードのクリップ全体を GPU で一度だけ解析し（CUDA がなくても CPU 版が動作します）、結果を保持します。開き直したり、表示方法だけを変えたりする場合は、すぐに反映されます。どのノードもライセンスが必要です（無料のノードには含まれません）。</p>
+    <p>5つの C++ ノード（ツールボックスの<b>トラッキング</b>）が、ハイスピードのクリップ全体を GPU で一度だけ解析し（CUDA がなくても CPU 版が動作します）、結果を保持します。結果を開き直したり、表示方法だけを変えたりする場合は、解析し直さずにすぐ表示されます。どのノードもライセンスが必要です（無料のノードには含まれません）。</p>
     <table>
-        <tr><th>ノード</th><th>対象</th><th>用途</th></tr>
+        <tr><th>ノード</th><th>対象</th><th>得られる結果</th></tr>
         <tr><td><b>Clip Motion Analysis</b><br><code>cv.motion_analysis</code></td><td>高速の衝突やキック：動く物体 1つ</td>
             <td>1つの物体を追跡し、その全体の動きと変形（波打ち、曲がり）を分離します。ビューごとの動画（変形のヒートマップ、動きの履歴、方向の矢印、画像）と、フレームごとの速度、回転、変形を出力します。クリップにスケールが保存されていれば単位は m/s です。GPU 上で RAFT オプティカルフローを使用します（GPU がない場合は、精度が大きく劣る CPU のフローを使用します）。</td></tr>
         <tr><td><b>Tensile Strain Analysis</b><br><code>cv.tensile_strain</code></td><td>スペックルやドットを付けた平板試験片を破断するまで引っ張る試験</td>
@@ -42,7 +42,7 @@
         <tr><td><b>Crack Analysis</b><br><code>cv.crack_analysis</code></td><td>ガラスなどの脆性物体の破壊</td>
             <td>新しいき裂が発生した時刻、き裂の起点と進展方向、き裂先端の速度、き裂のネットワーク（長さ、分岐点、放射状き裂と横断き裂）、破片の飛散の様子（矢印、速度のヒートマップ、軌跡）を求めます。</td></tr>
         <tr><td><b>Blast Analysis</b><br><code>cv.blast_analysis</code></td><td>爆発試験：爆風、火球</td>
-            <td>衝撃波の半径と速度の時間変化と方向ごとの値、明るさで分類した火球と煙の輪郭（炎、煙）、成長の矢印、煙の内部の動き、飛散する粒子、カメラの揺れを求めます。<b>除外ボックス</b>で試験台を煙の領域から除外できます。</td></tr>
+            <td>衝撃波の半径と速度の時間変化と方向ごとの値、明るさで分類した火球と噴煙の輪郭（炎、煙）、成長の矢印、噴煙の内部の動き、飛散する粒子、カメラの揺れを求めます。<b>除外ボックス</b>で試験台を噴煙の領域から除外できます。</td></tr>
         <tr><td><b>RAFT オプティカルフロー</b><br><code>cv.raft_optical_flow</code></td><td>あらゆる動画をフレームごとに</td>
             <td>前のフレームからのすべてのピクセルの動きを GPU 上の RAFT ニューラルネットワークで求め、カラーホイールまたは矢印で表示します。</td></tr>
     </table>
@@ -52,7 +52,7 @@
 
     <ul>
         <li><b>プロンプトで</b>：Showcase エディション（<a href="showcase_edition.html#analysis">ソリューションの作成</a>）、エディションホームのプロンプト、または AI チャットで、解析したい内容を入力します。例：<i>ボールが当たったときにどう変形するかを解析</i>。AI がノードを追加して設定し、結果をダッシュボードに配置します。追跡する対象を指定すると（<i>ボールではなくブーツ</i>）、AI がクリップのフレームを見て、対象の全体が映っているフレームでその周りに物体ボックスを描き、名前を付けます。ダッシュボードには追跡している対象が表示されます。</li>
-        <li><b>手動で</b>：ワークフローエディターでノードを追加し、クリップを選びます（ファイルブラウザーでは、動きとひずみには <code>.cihx .cih .mp4 .avi .mov</code>、き裂と爆発には <code>.mp4 .avi .mov</code> が表示されます）。ノードの <code>results</code> 出力をダッシュボードに配置します（全幅のブロック 1 つ）。</li>
+        <li><b>手動で</b>：ワークフローエディターでノードを追加し、クリップを選びます（ファイルブラウザーでは、動きとひずみには <code>.cihx .cih .mp4 .avi .mov</code>、き裂と爆発には <code>.mp4 .avi .mov</code> が表示されます）。ノードの <code>results</code> 出力をダッシュボードに配置します（全幅のブロック 1つ）。</li>
     </ul>
     <p><b>フレーム/秒</b>には、カメラの<i>撮影</i>レートを指定する必要があります（0 にするとファイルから読み取ります。mp4 には通常、再生レートしか記録されていません）。<b>mm / ピクセル</b>（または基準長さ、あるいはクリップに保存された<a href="clips.html#size">実寸</a>。<b>mm / ピクセル</b> = 0 のとき読み取られます）を指定しない場合は、スケールを仮定し、すべての数値にその旨が表示されます。各ノードには <code>summary</code> 出力もあり、結果を文章で出力します。RAFT のモデルファイル（約 21 MB）は、ノードが初めて必要としたときにダウンロードされます。実行中は、ブロックに進捗が表示されます。</p>
 
@@ -62,7 +62,7 @@
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_04_view_direction.jpg" alt="方向ビュー：各部分がどちらへ動くかを矢印で示します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">方向ビュー：各部分がどちらへ動くかを矢印で示します。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_05_view_picture.jpg" alt="画像ビュー：追跡している物体を緑の輪郭で示したクリップそのもの。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">画像ビュー：追跡している物体を緑の輪郭で示したクリップそのもの。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_06_time_slider.jpg" alt="時間スライダーをドラッグすると、解析結果をフレームごとにたどれます。読み取り値とグラフのカーソルも連動します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">時間スライダーをドラッグすると、解析結果をフレームごとにたどれます。読み取り値とグラフのカーソルも連動します。</figcaption></figure>
-    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_07_choose_object.jpg" alt="物体の選択：物体がはっきり映っているフレームを選んでその周りに枠をドラッグし、「この物体を解析」で、その物体を対象に解析をやり直します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">物体の選択：物体がはっきり映っているフレームを選んでその周りに枠をドラッグし、「この物体を解析」で、その物体を対象に解析をやり直します。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_07_choose_object.jpg" alt="Choose object（物体の選択）：物体がはっきり映っているフレームを選んでその周りに枠をドラッグし、「Analyse this object」（この物体を解析）で、その物体を対象に解析をやり直します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Choose object（物体の選択）：物体がはっきり映っているフレームを選んでその周りに枠をドラッグし、「Analyse this object」（この物体を解析）で、その物体を対象に解析をやり直します。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_08_3d_view.jpg" alt="3D ビュー：計測した動きを立体上に表示し、フレームの再生に合わせて回転・移動します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">3D ビュー：計測した動きを立体上に表示し、フレームの再生に合わせて回転・移動します。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_09_save_video_menu.jpg" alt="動画を保存：画像のみ、または数値とグラフ付きで、選んだ速度で保存します。「保存」で動画ファイルを書き出します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">動画を保存：画像のみ、または数値とグラフ付きで、選んだ速度で保存します。「保存」で動画ファイルを書き出します。</figcaption></figure>
 
@@ -79,8 +79,9 @@
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_10_report_top.jpg" alt="レポート：クリップの動きのレポートが IW 内で開き、検出した内容、主要な数値、時間変化のグラフが表示されます。「Save as PDF」（PDF として保存）でコピーを保存できます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">レポート：クリップの動きのレポートが IW 内で開き、検出した内容、主要な数値、時間変化のグラフが表示されます。「Save as PDF」（PDF として保存）でコピーを保存できます。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_11_report_frames.jpg" alt="レポートの後半：基準フレームを各ビュー（Picture、Deformation、Motion history、Direction）と 3D の立体上に表示しています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">レポートの後半：基準フレームを各ビュー（Picture、Deformation、Motion history、Direction）と 3D の立体上に表示しています。</figcaption></figure>
 
-    <p>ブロックの<b>レポート</b>を押すと、解析の完成したレポートが開きます。要約、グラフ、各ビューの重要な瞬間、専用のフレームスライダー付きの 3D ビュー、計測方法、読み取るべきでない点が含まれます。<b>Save as PDF</b>（PDF として保存）で印刷できます。ページにはクリップのフレームが含まれるため、クリップが機密であればレポートも機密扱いになります。ダッシュボードのドキュメント、その PDF エクスポート、スケジュール設定したレポートでは、短いページではなく、この詳細なレポートが得られます。</p>
+    <p>ブロックの<b>レポート</b>を押すと、解析の完成したレポートが開きます。要約、グラフ、各ビューの重要な瞬間、専用のフレームスライダー付きの 3D ビュー、計測方法、結果を解釈するうえでの注意点が含まれます。<b>Save as PDF</b>（PDF として保存）で印刷できます。ページにはクリップのフレームが含まれるため、クリップが機密であればレポートも機密扱いになります。ダッシュボードのドキュメント、その PDF エクスポート、スケジュール設定したレポートでは、短いページではなく、この詳細なレポートが得られます。</p>
 
 </div>
+<script src="../doc_lang.js"></script>
 </body>
 </html>

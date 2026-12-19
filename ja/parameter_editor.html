@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -407,7 +407,7 @@
 
     <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › パラメーターエディター</p>
 <h2 id="Editor">パラメーターエディター</h2>
-    <p>パラメーターエディターには、1つのノードの設定が表示されます。ノードをダブルクリックするか、右クリックして<b>編集...</b>または <b>View &amp; Edit...</b>（表示と編集）を選ぶと開きます。</p>
+    <p>パラメーターエディターには、1つのノードの設定が表示されます。ノードをダブルクリックするか、右クリックして<b>編集...</b>または<b>表示と編集...</b>を選ぶと開きます。</p>
 
     <div class="mockdlg-caption">例：YOLO8 分類ノードの編集</div>
     <div class="mockdlg-frame" style="max-width:520px; margin-left:auto; margin-right:auto;">
@@ -463,9 +463,9 @@
         <thead><tr><th>コントロール</th><th>外観</th><th>パラメーターの型（JSON）</th><th>使い方</th></tr></thead>
         <tbody>
             <tr id="ctl-numeric"><td class="ctl-name">数値テキストフィールド</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_numeric_control.jpg" alt="数値テキストフィールド"></td><td class="ctl-type"><code>int</code>、<code>double</code>、または <code>numeric</code></td><td class="ctl-use">値を入力するか、増減の矢印を使います。フィールドの下をドラッグするとスライダーとして使えます（Shift キーで細かく、Ctrl キーで大きく変化）。<i class="bi bi-calculator"></i> の電卓では、+ − × ÷ で値を計算できます。</td></tr>
-            <tr id="ctl-numeric2"><td class="ctl-name">Numeric2 テキストフィールド</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_numeric2_control.jpg" alt="Numeric2 テキストフィールド"></td><td class="ctl-type"><code>int2</code>、<code>float2</code>、<code>double2</code>、または <code>numeric2</code></td><td class="ctl-use">2つの値が横に並び、それぞれ同じドラッグ操作とキー操作が使えます。3 値の型（<code>int3</code>、<code>double3</code> など）では 3 つのフィールドが表示されます。</td></tr>
+            <tr id="ctl-numeric2"><td class="ctl-name">Numeric2 テキストフィールド</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_numeric2_control.jpg" alt="Numeric2 テキストフィールド"></td><td class="ctl-type"><code>int2</code>、<code>float2</code>、<code>double2</code>、または <code>numeric2</code></td><td class="ctl-use">2つの値が横に並び、それぞれ同じドラッグ操作とキー操作が使えます。3 値の型（<code>int3</code>、<code>double3</code> など）では 3つのフィールドが表示されます。</td></tr>
             <tr id="ctl-slider"><td class="ctl-name">数値スライダー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_slider_control.jpg" alt="数値スライダー"></td><td class="ctl-type">数値型 + <code>"look": "slider"</code>（<code>min</code>、<code>max</code> 付き）</td><td class="ctl-use">最小値と最大値の間でドラッグします。Shift キーで細かく、Ctrl キーで大きく変化します。</td></tr>
-            <tr id="ctl-slider2"><td class="ctl-name">Numeric2 スライダー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_slider2_control.jpg" alt="Numeric2 スライダー"></td><td class="ctl-type">2 値の型 + <code>"look": "slider"</code></td><td class="ctl-use">2 つのスライダー。鍵アイコンで連動させると、両方が一緒に変化します。</td></tr>
+            <tr id="ctl-slider2"><td class="ctl-name">Numeric2 スライダー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_slider2_control.jpg" alt="Numeric2 スライダー"></td><td class="ctl-type">2 値の型 + <code>"look": "slider"</code></td><td class="ctl-use">2つのスライダー。鍵アイコンで連動させると、両方が一緒に変化します。</td></tr>
             <tr id="ctl-checkbox"><td class="ctl-name">チェックボックス</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_checkbox_control.jpg" alt="チェックボックス"></td><td class="ctl-type"><code>bool</code></td><td class="ctl-use">オンまたはオフ。</td></tr>
             <tr id="ctl-select"><td class="ctl-name">選択メニュー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_select_control.jpg" alt="選択メニュー"></td><td class="ctl-type"><code>string</code> または <code>int</code> + <code>permitted</code></td><td class="ctl-use">一覧から値を 1つ選びます。</td></tr>
             <tr id="ctl-multiselect"><td class="ctl-name">複数選択メニュー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_multi_select_control.jpg" alt="複数選択メニュー"></td><td class="ctl-type"><code>string</code> + <code>permitted</code> + <code>"multiple": true</code></td><td class="ctl-use">複数の値をタグとして表示します。フィールドをクリックすると、選べる値が表示されます。独自の値を入力できるものもあります。</td></tr>
@@ -490,7 +490,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

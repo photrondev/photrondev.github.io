@@ -5,7 +5,7 @@
 // Back included; it never changes IW's own language (the infiniworkflow/locale cookie), which decides only until a choice. The #anchor is kept both ways,
 // and on a Japanese page the links to other pages that have a Japanese version go to their ja/ page.
 (function () {
-    var JA_PAGES = ["index.html"];   // pages with a Japanese version in ja/
+    var JA_PAGES = ["app_menu.html","browser.html","camera_edition.html","cameras_nodes.html","clip_analysis.html","clips.html","data_science.html","editions_guide.html","flowgraph.html","gpu_profiler.html","gui_designer.html","index.html","infinicam_quickstart.html","install.html","network_manager.html","parameter_editor.html","path_editor.html","plugin_sdk.html","showcase_edition.html","toolbox.html","utilities.html","viewer.html"];   // pages with a Japanese version in ja/
     var STORE = "iw-doc-lang";        // "en" or "ja", once chosen with this switch
     var JA = String.fromCharCode(0x65e5, 0x672c, 0x8a9e);   // the word Japanese in Japanese; ASCII here, the file may be served without a charset
     var path = location.pathname;
@@ -52,9 +52,27 @@
         document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href^='../en/']"); if (a) toJa(a); }, true);
     }
 
+    // Pages without the hub's menu bar (edition and studio guides): a slim top bar with the way back to the manual home + the switch
+    function topBar() {
+        if (document.querySelector(".navbar") || document.getElementById("iw-doc-top") || page === "index.html") return;
+        var bar = document.createElement("div");
+        bar.id = "iw-doc-top";
+        var home = isJaDoc ? String.fromCharCode(0x30de, 0x30cb, 0x30e5, 0x30a2, 0x30eb, 0x306e, 0x30c8, 0x30c3, 0x30d7) : "Manual home";   // ja: manual top
+        bar.innerHTML = '<a class="iw-doc-home" href="index.html"><span aria-hidden="true">&larr;</span> ' + home + '</a><span id="iw-doc-lang"></span>';
+        document.body.insertBefore(bar, document.body.firstChild);
+        var st = document.createElement("style");
+        st.textContent = "html{scroll-padding-top:52px}" +
+            "#iw-doc-top{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;" +
+            "width:100%;height:44px;padding:0 16px;margin:0 0 8px;background:rgba(13,15,20,0.96);border-bottom:1px solid #2a3040;font:14px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif}" +
+            "#iw-doc-top .iw-doc-home{color:#e6e9ee;text-decoration:none;font-weight:600;white-space:nowrap}" +
+            "#iw-doc-top .iw-doc-home:hover{color:#4fa3e3}";
+        document.head.appendChild(st);
+    }
+
     function mount() {
+        topBar();
         var box = document.getElementById("iw-doc-lang");
-        if (!box || !hasJa) { if (box && box.parentNode) box.parentNode.style.display = "none"; return; }
+        if (!box || !hasJa) { if (box && box.parentNode) (box.parentNode.id === "iw-doc-top" ? box : box.parentNode).style.display = "none"; return; }
         box.innerHTML = '<span class="iw-doc-lang" role="group" aria-label="' + (isJaDoc ? String.fromCharCode(0x8a00, 0x8a9e) : "Language") + '">' +
             '<a href="#" data-lang="en" lang="en"' + (isJaDoc ? "" : ' aria-current="true"') + '>EN</a>' +
             '<a href="#" data-lang="ja" lang="ja"' + (isJaDoc ? ' aria-current="true"' : "") + '>' + JA + '</a></span>';

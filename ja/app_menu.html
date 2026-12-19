@@ -3,8 +3,8 @@
 <head>
     <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
     <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="b2dc42f18f981e6198c95a345164ae67849d39a5250ee13343380d7a297d0fe6">
-    <meta name="iw-source-sections" content="(top)=4c8ffde140,Menu=8355ae69fe">
+    <meta name="iw-source-sha256" content="9cfeec92e519356cd3a69053f32d67d37d0982e80f6a4a2790539fef7e198f62">
+    <meta name="iw-source-sections" content="(top)=4c8ffde140,Menu=7a498eccce">
     <title>アプリメニュー - INFINIWORKFLOW マニュアル</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -411,7 +411,7 @@
     </div>
     <p class="mockdlg-note">IW と同じく、上のアイコンにポインターを合わせると名前が表示されます。金色のアイコンは AI の機能を開き、赤いアイコンは消去または終了を行います（新しいワークフロー、終了）。左側のアイコンはそれぞれメニュー（ファイル、編集、ワークフローグラフ、カスタマイズ、「窓」（Windows）、アナリティクス、パフォーマンス、「Artificial Intelligence」（AI）、スタジオ、設定、ヘルプ）を開きます。各メニューについては以下で説明します。</p>
 
-    <p><i class="bi bi-justify"></i> <strong>ツールボックスの表示／非表示</strong>（ツールチップにビルド日が表示されます）。<i class="bi bi-pin-fill"></i> <strong>ドック</strong>を使うと、上端にポインターを合わせるまで隠れるのではなく、アプリメニューを開いたままにします。<i class="bi bi-collection"></i> <strong>エディション</strong>でエディションの画面を開きます（<a href="editions_guide.html#Editions">エディションとライセンス</a>を参照）。</p>
+    <p><i class="bi bi-justify"></i> <strong>ツールボックスの表示／非表示</strong>（ツールチップにビルド日が表示されます）。<i class="bi bi-pin-fill"></i> <strong>ドック</strong>は、アプリメニューを隠さずに開いたままにします（ドックしていないときは、上端にポインターを合わせるまで隠れます）。<i class="bi bi-collection"></i> <strong>エディション</strong>でエディションの画面を開きます（<a href="editions_guide.html#Editions">エディションとライセンス</a>を参照）。</p>
 
     <div class="menu-group-grid">
         <div class="menu-group-card">
@@ -419,8 +419,8 @@
             <div class="menu-group-card-body">
                 <ul>
                     <li><i class="bi bi-cloud-upload"></i> ワークフローを読み込む：<a href="browser.html#ImportExport">ブラウザー</a>でワークフローを開きます</li>
-                    <li><i class="bi bi-cloud-download"></i> ワークフローを保存：<a href="browser.html#ImportExport">ブラウザー</a>を使ってワークフローを保存します。<span id="SaveDiff"></span>最初に、<b>ファイルを最後に保存してから変更された内容</b>を差分形式で表示します：追加されたノード（緑の +）、削除されたノード（赤の −）、編集されたノード（琥珀色の ~。各パラメーターを「旧 → 新」で表示し、メモやコードなど複数行の値は行ごとの差分で表示）、追加・削除されたエッジ、移動したノード、グループ、ブックマーク、公開、解像度の変更。概要の行に変更の種類ごとの数が表示され、右側のミニマップには、追加されたノードが緑、編集されたノードが琥珀色、削除されたノードが元の位置に赤い破線の影として、移動が青い矢印で示されます。変更にポインターを合わせるとマップ上の位置が分かり、クリックするとキャンバス上のそのノードが選択されます。<kbd>Enter</kbd> を押すか <b>Proceed...</b>（続行）を押すとブラウザーに進み、そこでファイルを保存します。<kbd>Esc</kbd> でキャンセルします。<b>保存前に変更を表示</b>のチェックを外すと、以後は直接ブラウザーに進みます。その場合も、Shift キーを押しながら「ワークフローを保存」をクリックすると変更が表示されます。一度も保存していないワークフローは、直接ブラウザーに進みます。</li>
-                    <li><i class="bi bi-star"></i> 「評価とラベルのワークフロー」（Rate &amp; Label Workflow：ワークフローの評価とラベル）：ワークフローの著者、説明、星による評価、学習用ラベル、要件を設定する<b>ワークフロー情報</b>パネルを開きます。パネルはレーダーと同じようにフローグラフの上に浮かび、操作の妨げになりません。ヘッダーをドラッグして移動し、角からサイズを変更でき、閉じた位置で再び開きます。変更は入力と同時に保存され（ヘッダーに「保存」が一瞬表示されます）、ワークフローと一緒にファイルに書き込まれます。レーダーのヘッダーにある <i class="bi bi-star"></i> ボタンからも開け、別のワークフローを開くとその内容に切り替わります。</li>
+                    <li><i class="bi bi-cloud-download"></i> ワークフローを保存：<a href="browser.html#ImportExport">ブラウザー</a>を使ってワークフローを保存します。<span id="SaveDiff"></span>最初に、<b>ファイルを最後に保存してから変更された内容</b>を差分形式で表示します：追加されたノード（緑の +）、削除されたノード（赤の −）、編集されたノード（琥珀色の ~。各パラメーターを「旧 → 新」で表示し、メモやコードなど複数行の値は行ごとの差分で表示）、追加・削除されたエッジ、移動したノード、グループ、ブックマーク、公開、解像度の変更。概要の行に変更の種類ごとの数が表示され、右側のミニマップには、追加されたノードが緑、編集されたノードが琥珀色、削除されたノードが元の位置に赤い破線の影として、移動が青い矢印で示されます。変更にポインターを合わせるとマップ上の位置が分かり、クリックするとキャンバス上のそのノードが選択されます。<kbd>Enter</kbd> を押すか <b>続行...</b>を押すとブラウザーに進み、そこでファイルを保存します。<kbd>Esc</kbd> でキャンセルします。<b>保存前に変更を表示</b>のチェックを外すと、以後は直接ブラウザーに進みます。その場合も、Shift キーを押しながら「ワークフローを保存」をクリックすると変更が表示されます。一度も保存していないワークフローは、直接ブラウザーに進みます。</li>
+                    <li><i class="bi bi-star"></i> 「評価とラベルのワークフロー」（Rate &amp; Label Workflow：ワークフローの評価とラベル）：ワークフローの著者、説明、星による評価、学習用ラベル、要件を設定する<b>ワークフロー情報</b>パネルを開きます。パネルはレーダーと同じようにフローグラフの上に浮かび、操作の妨げになりません。ヘッダーをドラッグして移動し、角からサイズを変更でき、閉じた位置で再び開きます。変更は入力と同時に保存され（ヘッダーに「保存されました」が一瞬表示されます）、ワークフローと一緒にファイルに書き込まれます。レーダーのヘッダーにある <i class="bi bi-star"></i> ボタンからも開け、別のワークフローを開くとその内容に切り替わります。</li>
                     <li><i class="bi bi-box-arrow-in-down"></i> パッケージをインポート：パッケージの zip（拡張機能とアセットを含むワークフロー）をインストールします。<a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a>を参照してください</li>
                     <li><i class="bi bi-box-arrow-up"></i> パッケージをエクスポート：ワークフローを、その拡張機能と参照しているすべてのファイルとともに zip にまとめ、ダウンロードフォルダーに保存します。<a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a>を参照してください</li>
                     <li><i class="bi bi-sliders"></i> アプリ設定をエクスポート：ワークフローから生成したアプリの設定ファイルを書き出します。<a href="gui_designer.html#GuiDesignerCodegen">GUI デザイナー</a>を参照してください</li>
@@ -452,13 +452,13 @@
                     <li><i class="bi bi-zoom-out"></i> ズームアウト（<kbd>-</kbd>）</li>
                     <li><i class="bi bi-aspect-ratio"></i> ズームフィット（<kbd>f</kbd>）：すべてのノードを表示します</li>
                     <li><i class="bi bi-zoom-in"></i> ズームイン（<kbd>+</kbd>）</li>
-                    <li><i class="bi bi-search"></i> Find nodes...（ノードを検索）：名前でノードを探し、そのノードに表示を移動して選択します</li>
-                    <li><i class="bi bi-diagram-3 rotate-90"></i> Auto arrange the nodes（ノードの自動配置）：エッジに沿ってグラフを左から右へ列状に配置し、エッジの交差が少なくなるように各列を並べ、実際のサイズに合わせてノードの間隔を空けます。接続されていない別々の部分は、上下に積み重ねて配置します。2 つ以上のノードを選択している場合はそれらだけを配置し、キャンバス上の元の位置にとどめます。選択が 0 または 1 つの場合は、グラフ全体を配置します。どちらの場合も、配置したものが収まるように表示がズームします。付箋は移動しません。自動配置は元に戻したり、やり直したりできます</li>
+                    <li><i class="bi bi-search"></i> ノードの検索...：名前でノードを探し、そのノードに表示を移動して選択します</li>
+                    <li><i class="bi bi-diagram-3 rotate-90"></i> ノードの自動配置：エッジに沿ってグラフを左から右へ列状に配置し、エッジの交差が少なくなるように各列を並べ、実際のサイズに合わせてノードの間隔を空けます。接続されていない別々の部分は、上下に積み重ねて配置します。2つ以上のノードを選択している場合はそれらだけを配置し、キャンバス上の元の位置にとどめます。選択が 0 または 1つの場合は、グラフ全体を配置します。どちらの場合も、配置したものが収まるように表示がズームします。付箋は移動しません。自動配置は元に戻したり、やり直したりできます</li>
                     <li class="list-note"><i class="bi bi-arrow-right-circle"></i> プロファイルは、下記の<a href="#PerformanceMenu">パフォーマンス</a>メニューに移動しました。</li>
-                    <li><i class="bi bi-arrow-left-circle-fill"></i> 前に選択：選択したノードより上流にあるすべてのノードを選択に追加します</li>
+                    <li><i class="bi bi-arrow-left-circle-fill"></i> 「前に選択」（Select before）：選択したノードより上流にあるすべてのノードを選択に追加します</li>
                     <li><i class="bi bi-arrow-right-circle-fill"></i> Select after（後ろを選択）：選択したノードより下流にあるすべてのノードを選択に追加します</li>
-                    <li><i class="bi bi-radar"></i> レーダー：フローグラフ全体を表示する小さな概要ウィンドウです。ツールバーの <i class="bi bi-radar"></i> レーダーボタン（このメニュー内ではありません）を押すと、<b>常に表示</b>、<b>自動</b>（既定。ノードが画面外にあるときだけ表示）、<b>オフ</b>のメニューが開きます。常に表示のときはボタンが青く、オフのときは淡色表示になります。ウィンドウはタイトルバーをドラッグして移動し、角からサイズを変更でき、閉じた位置で再び開きます。<i class="bi bi-pin-angle"></i> ピンを使うと、すべてのノードが画面内にあるときも表示したままになります。ピンを外すと自動に戻ります。<i class="bi bi-arrows-fullscreen"></i> フィットですべてのノードが画面に収まるようにグラフをズームし、<i class="bi bi-x-lg"></i> でオフにします。ウィンドウ内では、青い長方形をドラッグしてパンし、クリックでその位置に移動し、スクロールでズームします。灰色のボックスはノード、青は選択、緑はビューアーに表示中のノードです。<span id="Radar"></span>下端の数字の並びは、4 つの<a href="flowgraph.html#ViewportBookmarks">ビューポートのブックマーク</a>です。空の数字をクリックすると現在の表示をブックマークし、黄色の数字をクリックするとその表示に移動し、Shift + クリックで上書き、右クリックで消去します。ブックマークした表示は、レーダー上に黄色の破線の長方形で描かれます</li>
-                    <li id="Lenses"><i class="bi bi-window-plus"></i> レンズ：フローグラフの追加の表示で、それぞれ独自のズームとパンを持ちます。レーダーの下端の行の右にあるボタンから開きます。<i class="bi bi-layout-split"></i> <b>Split View ×2</b> と <i class="bi bi-grid-fill"></i> <b>×4</b> は、フローグラフの上にレンズをタイル状に並べます。ペイン 1～4 は、対応する<a href="flowgraph.html#ViewportBookmarks">ビューポートのブックマーク</a> 1～4 が設定されていればそれを開き、ブックマークした範囲全体をペインに収めます。ブックマークのないペインは、最初はその下にあったものをそのまま表示するので、ブックマークなしの分割は、いずれかのペインをパン（何もない所をドラッグ）またはズーム（スクロール）するまで、変化がないように見えます。<i class="bi bi-window-plus"></i> <b>フローティングレンズ</b>は、移動とサイズ変更ができるウィンドウを 1 つ開きます。レンズ内ではノードを選択し（Shift キーで選択に追加）、ドラッグし（元に戻す操作も通常どおり使えます）、ダブルクリックして「表示と編集」で開けます。エッジの接続と右クリックメニューはメインの表示で行います。レンズの上にマウスを置いて <kbd>F</kbd> を押すと、そのレンズにすべてのノードが収まります。レンズにポインターを合わせるとヘッダーが表示されます。<b>1–4</b> のチップはレーダーと同じように使え（空のチップをクリックするとレンズの表示内容をブックマークし、設定済みのチップをクリックするとレンズがその表示に移動し、Shift + クリックで上書き）、レンズが表示中のチップは点灯します。<i class="bi bi-bullseye"></i> はそのレンズの表示をメインのフローグラフに表示してレンズを閉じ、<i class="bi bi-arrows-fullscreen"></i> はレンズ内にすべてのノードを収め、<i class="bi bi-x-lg"></i> はすべてのレンズを閉じて通常の表示に戻ります。<i class="bi bi-x-square"></i> <b>レンズを閉じる</b>（レンズを開いている間、レーダーに表示）で、すべてのレンズを閉じます。レンズはリアルタイムに更新されます。サムネイル、Python のディスプレイ（表、グラフ）、プロファイルの色、どこで行った編集も、すべてのレンズに反映されます。レンズを開いている間、メニューのツールバーは自動的に隠れ（上端にポインターを合わせると表示）、レンズを閉じると固定表示の状態に戻ります。「表示と編集」でノードを開くとレンズが非表示になり、メニューのツールバーが再び固定表示になります。「表示と編集」を解除すると、レンズが元の状態で戻り、ツールバーは再び自動的に隠れます。レーダーには、開いている各レンズの範囲がそのレンズの色（L1、L2...）で、ブックマークの破線の長方形と並んで示されます。</li>
+                    <li><i class="bi bi-radar"></i> レーダー：フローグラフ全体を表示する小さな概要ウィンドウです。ツールバーの <i class="bi bi-radar"></i> レーダーボタン（このメニュー内ではありません）を押すと、<b>常に表示</b>、<b>自動</b>（既定。ノードが画面外にあるときだけ表示）、<b>オフ</b>のメニューが開きます。常に表示のときはボタンが青く、オフのときは淡色表示になります。ウィンドウはタイトルバーをドラッグして移動し、角からサイズを変更でき、閉じた位置で再び開きます。<i class="bi bi-pin-angle"></i> ピンを使うと、すべてのノードが画面内にあるときも表示したままになります。ピンを外すと自動に戻ります。<i class="bi bi-arrows-fullscreen"></i> フィットですべてのノードが画面に収まるようにグラフをズームし、<i class="bi bi-x-lg"></i> でオフにします。ウィンドウ内では、青い長方形をドラッグしてパンし、クリックでその位置に移動し、スクロールでズームします。灰色のボックスはノード、青は選択、緑はビューアーに表示中のノードです。<span id="Radar"></span>下端の数字の並びは、4つの<a href="flowgraph.html#ViewportBookmarks">ビューポートのブックマーク</a>です。空の数字をクリックすると現在の表示をブックマークし、黄色の数字をクリックするとその表示に移動し、Shift + クリックで上書き、右クリックで消去します。ブックマークした表示は、レーダー上に黄色の破線の長方形で描かれます</li>
+                    <li id="Lenses"><i class="bi bi-window-plus"></i> レンズ：フローグラフの追加の表示で、それぞれ独自のズームとパンを持ちます。レーダーの下端の行の右にあるボタンから開きます。<i class="bi bi-layout-split"></i> <b>分割表示 ×2</b> と <i class="bi bi-grid-fill"></i> <b>×4</b> は、フローグラフの上にレンズをタイル状に並べます。ペイン 1～4 は、対応する<a href="flowgraph.html#ViewportBookmarks">ビューポートのブックマーク</a> 1～4 が設定されていればそれを開き、ブックマークした範囲全体をペインに収めます。ブックマークのないペインは、最初はその下にあったものをそのまま表示するので、ブックマークなしの分割は、いずれかのペインをパン（何もない所をドラッグ）またはズーム（スクロール）するまで、変化がないように見えます。<i class="bi bi-window-plus"></i> <b>フローティングレンズ</b>は、移動とサイズ変更ができるウィンドウを 1つ開きます。レンズ内ではノードを選択し（Shift キーで選択に追加）、ドラッグし（元に戻す操作も通常どおり使えます）、ダブルクリックして「表示と編集」で開けます。エッジの接続と右クリックメニューはメインの表示で行います。レンズの上にマウスを置いて <kbd>F</kbd> を押すと、そのレンズにすべてのノードが収まります。レンズにポインターを合わせるとヘッダーが表示されます。<b>1–4</b> のチップはレーダーと同じように使え（空のチップをクリックするとレンズの表示内容をブックマークし、設定済みのチップをクリックするとレンズがその表示に移動し、Shift + クリックで上書き）、レンズが表示中のチップは点灯します。<i class="bi bi-bullseye"></i> はそのレンズの表示をメインのフローグラフに表示してレンズを閉じ、<i class="bi bi-arrows-fullscreen"></i> はレンズ内にすべてのノードを収め、<i class="bi bi-x-lg"></i> はすべてのレンズを閉じて通常の表示に戻ります。<i class="bi bi-x-square"></i> <b>レンズを閉じる</b>（レンズを開いている間、レーダーに表示）で、すべてのレンズを閉じます。レンズはリアルタイムに更新されます。サムネイル、Python のディスプレイ（表、グラフ）、プロファイルの色、どこで行った編集も、すべてのレンズに反映されます。レンズを開いている間、メニューのツールバーは自動的に隠れ（上端にポインターを合わせると表示）、レンズを閉じると固定表示の状態に戻ります。「表示と編集」でノードを開くとレンズが非表示になり、メニューのツールバーが再び固定表示になります。「表示と編集」を解除すると、レンズが元の状態で戻り、ツールバーは再び自動的に隠れます。レーダーには、開いている各レンズの範囲がそのレンズの色（L1、L2...）で、ブックマークの破線の長方形と並んで示されます。</li>
                 </ul>
             </div>
         </div>
@@ -468,7 +468,7 @@
             <div class="menu-group-card-body">
                 <ul>
                     <li>
-                        <i class="glyphicon glyphicon-italic"></i> Rename...（名前の変更）：ノードの名前を変更します。新しいノードにはツールの名前が付き、重複しないように番号が追加されます。<br> メニューを使わずに名前を変更することもできます。<b>ノードのタイトルを 1 回クリック</b>するとその場で編集できるようになり、名前全体が選択されるので、入力すると置き換わります。<b>Enter</b> キーを押すか別の場所をクリックすると新しい名前が確定し、<b>Esc</b> キーで取り消します。タイトルをドラッグしてノードを移動する操作はこれまでどおり使え、移動しなかったクリックだけが編集を開始します。名前が読めなくなるほどズームアウトしている場合はクリックしても何も起こらないので、このメニューから名前を変更します（同じズームで、名前の下のヒントも消えます）。ノードのダブルクリックは、引き続き「表示と編集」です。
+                        <i class="glyphicon glyphicon-italic"></i> 名前を変更...：ノードの名前を変更します。新しいノードにはツールの名前が付き、重複しないように番号が追加されます。<br> メニューを使わずに名前を変更することもできます。<b>ノードのタイトルを 1 回クリック</b>するとその場で編集できるようになり、名前全体が選択されるので、入力すると置き換わります。<b>Enter</b> キーを押すか別の場所をクリックすると新しい名前が確定し、<b>Esc</b> キーで取り消します。タイトルをドラッグしてノードを移動する操作はこれまでどおり使え、移動しなかったクリックだけが編集を開始します。名前が読めなくなるほどズームアウトしている場合はクリックしても何も起こらないので、このメニューから名前を変更します（同じズームで、名前の下のヒントも消えます）。ノードのダブルクリックは、引き続き「表示と編集」です。
                     </li>
                     <li>
                         <i class="bi bi-magnet-fill"></i> グループ：選択したノードをグループノードにまとめます。<a href="browser.html#Grouping">グループノード</a>を参照してください
@@ -477,12 +477,12 @@
                         <i class="bi bi-magnet"></i> グループを解除する：選択したグループを元のノードに戻します。<a href="browser.html#Grouping">グループノード</a>を参照してください
                     </li>
                     <li>
-                        <i class="bi bi-clipboard-heart"></i> Customize...（カスタマイズ）：フローグラフやパラメーターエディターでのノードの入力と出力の表示・非表示を切り替え、名前を変更します。<a href="browser.html#Customize">ノードのカスタマイズ</a>を参照してください
+                        <i class="bi bi-clipboard-heart"></i> カスタマイズ...：フローグラフやパラメーターエディターでのノードの入力と出力の表示・非表示を切り替え、名前を変更します。<a href="browser.html#Customize">ノードのカスタマイズ</a>を参照してください
                     </li>
                     <li>
                         <i class="bi bi-file-earmark-spreadsheet"></i> Export Group...（グループをエクスポート）：選択したグループを新しいツールとして保存します。<a href="browser.html#Grouping">グループノード</a>を参照してください
                     </li>
-                    <li class="list-note"><i class="bi bi-plus-lg"></i><i class="bi bi-dash-lg"></i> 入力と出力の挿入／削除は、ノード自体に移動しました（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。入力や出力を動的に変えられるノードを 1 つだけ選択すると、すぐ下に小さな <b>+</b> / <b>−</b> ボタンが表示されます。左の組で入力を、右の組で出力を追加または削除します。削除できるのは使われていない最後の入力だけなので、最後の入力が必須の場合や接続されている場合、<b>−</b> は淡色表示になります</li>
+                    <li class="list-note"><i class="bi bi-plus-lg"></i><i class="bi bi-dash-lg"></i> 入力と出力の挿入／削除は、ノード自体に移動しました（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。入力や出力を動的に変えられるノードを 1つだけ選択すると、すぐ下に小さな <b>+</b> / <b>−</b> ボタンが表示されます。左の組で入力を、右の組で出力を追加または削除します。削除できるのは使われていない最後の入力だけなので、最後の入力が必須の場合や接続されている場合、<b>−</b> は淡色表示になります</li>
                     <li><i class="bi bi-file-earmark-zip"></i> カスタムノードとして保存：選択したノードについて、現在の設定を既定値とする再利用可能な新しいノードを作成し、アセットファイルとともに zip にまとめてダウンロードフォルダーに保存します。この zip はほかの人と共有できます。ワークフロー全体をまとめるには、代わりに<a href="install.html#PackageImportExport">パッケージをエクスポート</a>を使います</li>
                 </ul>
             </div>
@@ -495,7 +495,7 @@
                     <li><i class="bi bi-infinity"></i> INFINIWORKFLOW HUB：ハブ（プラットフォームの情報、パッケージ、新機能など）</li>
                     <li><i class="bi bi-cart"></i> アプリコードの生成：アプリケーションに組み込むためのコードを生成します。<a href="../en/codegen.html">コードジェネレーター</a>を参照してください</li>
                     <li><i class="bi bi-grid-3x3-gap"></i> <a href="viewer.html#LiveTiles">ライブタイル</a>：フローグラフを、ノードのライブ出力のグリッドに切り替えます。アプリメニューのバーにある <i class="bi bi-grid-3x3-gap"></i> ボタンと同じ切り替えです</li>
-                    <li><i class="bi bi-camera"></i> <a href="index.html#CameraStudio">Camera Studio</a>、<i class="bi bi-camera-reels"></i> <a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a>、<i class="bi bi-camera-video"></i> <a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール</a>：カメラ用のスタジオ（後の 2 つはスタジオメニューにもあります）</li>
+                    <li><i class="bi bi-camera"></i> <a href="index.html#CameraStudio">Camera Studio</a>、<i class="bi bi-camera-reels"></i> <a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a>、<i class="bi bi-camera-video"></i> <a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール</a>：カメラ用のスタジオ（後の 2つはスタジオメニューにもあります）</li>
                     <li><i class="bi bi-terminal"></i> レンダリングステータス：レンダリングと学習の進捗、警告、エラーを表示するコンソール</li>
                     <li><i class="bi bi-grid-3x3-gap-fill"></i> グリッド検索を表示：<a href="browser.html#GridSearch">グリッドサーチ</a>の進捗と結果</li>
                     <li><i class="bi bi-file-earmark-play"></i> <a href="network_manager.html#RemoteScriptExecution">Remote Script Execution</a>（リモートスクリプト実行）：リモートスクリプト実行のダイアログを開きます。ワークフローのノードに触れずに、このマシンまたはピアで Python スクリプトを実行する単独の手段です。</li>
@@ -507,17 +507,17 @@
             <div class="menu-group-card-header"><i class="bi bi-bar-chart-line"></i> アナリティクス</div>
             <div class="menu-group-card-body">
                 <ul>
-                    <li><i class="bi bi-table"></i> <a href="../en/live_boards.html#LiveBoards">シート</a>：セルにワークフローのライブの値、画像、履歴を表示できる Excel のようなワークブック。<a href="../en/live_boards.html#sheets">シート、ダッシュボード、ドキュメントのガイド</a>を参照してください</li>
+                    <li><i class="bi bi-table"></i> <a href="../en/live_boards.html#LiveBoards">シート</a>：セルにワークフローのライブの値、画像、履歴を表示できる Excel のようなワークブック。<a href="../en/live_boards.html#sheets">シート・ダッシュボード・ドキュメント ガイド</a>を参照してください</li>
                     <li><i class="bi bi-speedometer2"></i> <a href="../en/live_boards.html#LiveBoards">ダッシュボード</a>：ライブの KPI タイル、グラフ、ゲージ、ヒートマップ、カメラビュー。アラートとスケジュール設定した PDF レポート付き</li>
                     <li><i class="bi bi-file-earmark-richtext"></i> <a href="../en/live_boards.html#LiveBoards">ドキュメント</a>：署名すると内容が固定されるライブブロック付きのレポート</li>
                     <li><i class="bi bi-journal-bookmark"></i> <a href="flowgraph.html#KnowledgeStudio">ナレッジスタジオ</a>：ドキュメント、映像、表の Recall ライブラリ。質問すると引用付きの回答が得られます</li>
                     <li><i class="bi bi-bell-fill"></i> <a href="../en/live_boards.html#AlertStudio">Alert Studio</a>：ワークフローのシートとダッシュボードのすべてのアラートとスケジュール設定したレポートを 1 か所で管理</li>
                     <li><i class="bi bi-play-circle"></i> <a href="../en/live_boards.html#RecipeStart">ジョブを開始</a>：やりたいことを自分の言葉で入力し、既成のジョブを選び、自分の映像について 2～3 の質問に答えて「作成」を押すと、数秒でアプリが動きます</li>
-                    <li><i class="bi bi-folder2-open"></i> <a href="../en/live_boards.html#OpenAnalytics">アナリティクス スタジオ</a>：ダッシュボード、シート、ドキュメント、アプリのいずれかを持つ保存済みのすべてのワークフローを 1 つのフラットな一覧で表示します。1 つ選ぶと、そのまま開きます</li>
-                    <li><i class="bi bi-boxes"></i> <a href="../en/live_boards.html#AppSpecPanel">ソリューション スタジオ</a>：アプリ全体（カメラ、検出器、イベント、ダッシュボード）を、ワークフローと一緒に保存する 1 つの仕様として扱います。<b>Write with AI</b>（AI で作成）は、説明からこれを作成します</li>
+                    <li><i class="bi bi-folder2-open"></i> <a href="../en/live_boards.html#OpenAnalytics">アナリティクス スタジオ</a>：ダッシュボード、シート、ドキュメント、アプリのいずれかを持つ保存済みのすべてのワークフローを 1つのフラットな一覧で表示します。1つ選ぶと、そのまま開きます</li>
+                    <li><i class="bi bi-boxes"></i> <a href="../en/live_boards.html#AppSpecPanel">ソリューション スタジオ</a>：アプリ全体（カメラ、検出器、イベント、ダッシュボード）を、ワークフローと一緒に保存する 1つの仕様として扱います。<b>Write with AI</b>（AI で作成）は、説明からこれを作成します</li>
                     <li><i class="bi bi-lightbulb-fill"></i> <a href="flowgraph.html#Roadmap">ロードマップ</a>：アナリティクスの概要、アイデアのバックログ、機能のモックアップを全画面で表示</li>
                 </ul>
-                <p>メニューの順序は、ジョブを開始、アナリティクス スタジオ、ダッシュボード、シート、ドキュメント、ナレッジスタジオ、Alert Studio、ソリューション スタジオ、ロードマップです。<a href="clip_analysis.html">ハイスピードのクリップ解析</a>（クリップ全体の動き、引張ひずみ、き裂、爆発の解析）はメニュー項目ではなく、ダッシュボードのブロックです。</p>
+                <p>メニューの順序は、ジョブを開始、アナリティクス スタジオ、ダッシュボード、シート、ドキュメント、ナレッジスタジオ、Alert Studio、ソリューション スタジオ、ロードマップです。<a href="clip_analysis.html">ハイスピードクリップ解析</a>（クリップ全体の動き、引張ひずみ、き裂、爆発の解析）はメニュー項目ではなく、ダッシュボードのブロックです。</p>
             </div>
         </div>
 
@@ -526,18 +526,18 @@
             <div class="menu-group-card-body">
                 <ul>
                     <li><i class="bi bi-speedometer2"></i> <a href="browser.html#ProfileMenuFunc">プロファイル</a>（<kbd>P</kbd>）：動作中のすべてのノードに FPS の速度計バッジをリアルタイムに表示し、各エッジに流れている内容をラベルで示します。詳しくは<a href="browser.html#ProfileMenuFunc">プロファイル</a>を参照してください。</li>
-                    <li><i class="bi bi-hdd-network"></i> <a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a>：ネットワークマネージャーのダイアログを開きます。ワークフローの一部を、別のプロセスやネットワーク上の別のマシンで実行するためのものです。同じダイアログの<b>レンダリング</b>モードでは、1 つのノードの出力をそのままディスクに書き出します。詳しくは<a href="network_manager.html#RenderToClip">クリップへのレンダリング</a>を参照してください。</li>
+                    <li><i class="bi bi-hdd-network"></i> <a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a>：ネットワークマネージャーのダイアログを開きます。ワークフローの一部を、別のプロセスやネットワーク上の別のマシンで実行するためのものです。同じダイアログの<b>レンダリング</b>モードでは、1つのノードの出力をそのままディスクに書き出します。詳しくは<a href="network_manager.html#RenderToClip">クリップへのレンダリング</a>を参照してください。</li>
                     <li><i class="bi bi-lightning-charge"></i> <a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a>：ワークフローの AI ノードを、ワークフロー自身のフレームで OpenCV FP32、FP16、NVIDIA TensorRT を使って計測し、結果が一致することを確認したうえで、同じ結果でより高速な場合に TensorRT を適用します。</li>
-                    <li><i class="bi bi-activity"></i> <a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a>：ワークフロー全体（Nsight Systems）または 1 つのノードの GPU カーネル（Nsight Compute）をヘッドレスの実行でプロファイルし、すべての数値を説明します。ノードの右クリックメニューの <b>Profile...</b>からも使えます。</li>
+                    <li><i class="bi bi-activity"></i> <a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a>：ワークフロー全体（Nsight Systems）または 1つのノードの GPU カーネル（Nsight Compute）をヘッドレスの実行でプロファイルし、すべての数値を説明します。ノードの右クリックメニューの<b>プロファイル...</b>からも使えます。</li>
                     <li>
-                        <i class="bi bi-hourglass-split"></i> <a href="browser.html#Synchronize">Synchronize...</a>（同期）：選択したノードに接続済みの入力が 2 つ以上ある場合に使えます。<b>同期</b>のダイアログを開き、ずれてしまった分岐をそろえます。詳しくは<a href="browser.html#Synchronize">同期</a>を参照してください。
+                        <i class="bi bi-hourglass-split"></i> <a href="browser.html#Synchronize">Synchronize...</a>（同期）：選択したノードに接続済みの入力が 2つ以上ある場合に使えます。<b>同期</b>のダイアログを開き、ずれてしまった分岐をそろえます。詳しくは<a href="browser.html#Synchronize">同期</a>を参照してください。
                     </li>
                     <li>
                         <i class="bi bi-cpu"></i> <a href="browser.html#ThreadControl">スレッドのマージ</a>：選択したノードを同じ CPU スレッドグループで実行します。詳しくは<a href="browser.html#ThreadControl">スレッドの制御</a>を参照してください。
                     </li>
                     <li><i class="bi bi-cpu-fill"></i> <a href="browser.html#ThreadControl">分割スレッド</a>：選択したノードを別々の CPU スレッドで実行します。詳しくは<a href="browser.html#ThreadControl">スレッドの制御</a>を参照してください。</li>
                     <li><i class="bi bi-nvidia"></i> Cuda デバイスを選択：PC に GPU が複数ある場合に、新しい CUDA ノードを実行する GPU を選びます。</li>
-                    <li><i class="bi bi-gear"></i> 設定：速度に関する設定（ハードウェアデコード、ゼロコピーの GPU フレーム、ビューアーがフレームをエンコードして送る方法）を 1 つのダイアログにまとめたもので、Conservative（安全重視）と Optimized（最適化）のプリセットがあります。設定は IW を次に起動したときに有効になります。</li>
+                    <li><i class="bi bi-gear"></i> 設定：速度に関する設定（ハードウェアデコード、ゼロコピーの GPU フレーム、ビューアーがフレームをエンコードして送る方法）を 1つのダイアログにまとめたもので、Conservative（安全重視）と Optimized（最適化）のプリセットがあります。設定は IW を次に起動したときに有効になります。</li>
                 </ul>
             </div>
         </div>
@@ -548,12 +548,12 @@
                 <ul>
                     <li><i class="bi bi-lightbulb"></i> <a href="index.html#GenerativeAI">生成 AI</a>：やりたいことを説明すると、AI がワークフローを作成または変更します。</li>
                     <li><i class="bi bi-bookmark"></i> ビデオセグメンテーションスタジオ：動画内の物体をセグメンテーションしてラベルを付けます。</li>
-                    <li><i class="bi bi-bookmark"></i> AI Detection Studio：自分の映像で検出器のラベリング、学習、実行を行います。</li>
+                    <li><i class="bi bi-bookmark"></i> AI Detection Studio（AI 検出スタジオ）：自分の映像で検出器のラベリング、学習、実行を行います。</li>
                     <li><i class="bi bi-shield-exclamation"></i> <a href="index.html#AnomalyStudio">Anomaly Studio</a>：良品画像だけから良品を学習し、異なるものをヒートマップ付きで検出します（Inspection Studio の Source と Anomaly のステップ）。</li>
-                    <li><i class="bi bi-people"></i> <a href="../en/trackingstudio.html#TrackingStudio">Object Tracking Studio</a>：検出器のボックス（人、車両、部品）に持続的な ID を付け、ラインの通過数やゾーン内の滞在時間をカウントします。</li>
+                    <li><i class="bi bi-people"></i> <a href="../en/trackingstudio.html#TrackingStudio">Object Tracking Studio</a>：検出器のボックス（人、車両、部品）に追跡中も変わらない ID を付け、ラインの通過数やゾーン内の滞在時間をカウントします。</li>
                     <li><i class="bi bi-fire"></i> <a href="browser.html#PyTorchTutorial">ディープラーニングウィザード</a>：PyTorch のモデルを段階的に構築して学習します。</li>
                     <li><i class="bi bi-emoji-smile"></i> <a href="../en/tools.html#Hugging Face">Hugging Face Hub</a>：ビジョンモデルを探してノードとして追加します（PyTorch を備えた CUDA GPU が必要）。</li>
-                    <li><i class="bi bi-robot"></i> <a href="../en/mcp.html#mcp">MCP AI Agent</a>：MCP サーバーを通じて、AI アシスタントをワークフローに接続します。</li>
+                    <li><i class="bi bi-robot"></i> <a href="../en/mcp.html#mcp">MCP AI Agent</a>（MCP AI エージェント）：MCP サーバーを通じて、AI アシスタントをワークフローに接続します。</li>
                 </ul>
             </div>
         </div>
@@ -574,7 +574,7 @@
                     <li><i class="bi bi-box-seam"></i> <a href="index.html#SimStudio">Sim Studio</a>：シミュレーションする試験セル（部品、治具、床）をメートル単位で作ります。</li>
                     <li data-source-only><i class="bi bi-boxes"></i> <a href="editions_guide.html#Volumetric_Capture_Studio">Volumetric Capture Studio</a>：同期した複数のハイスピードカメラで、部品の 3D の振動と変形を求めます。</li>
                     <li data-source-only><i class="bi bi-layers"></i> <a href="index.html#Tomography_Studio">トモグラフィー スタジオ</a>：脳の MRI と CT のスライスと 3D、再構成、流れ、火炎、産業用 CT など。</li>
-                    <li data-source-only><i class="bi bi-activity"></i> <a href="../en/plasma_edition.html">プラズマスタジオ</a>：複数の高速カメラから、プラズマモードのトロイダルモード数を求めます（Sim Studio のプラズマテンプレート）。</li>
+                    <li data-source-only><i class="bi bi-activity"></i> <a href="../en/plasma_edition.html">プラズマスタジオ</a>：複数のハイスピードカメラから、プラズマモードのトロイダルモード数を求めます（Sim Studio のプラズマテンプレート）。</li>
                     <li data-source-only><i class="bi bi-circle"></i> <a href="../en/plasma_edition.html">プラズマ断面</a>：カメラの視線から再構成した、トーラス断面のプラズマの発光（そのアプリでのトモグラフィー スタジオ）。</li>
                     <li data-source-only><i class="bi bi-bricks"></i> <a href="../en/materials_edition.html">材料スタジオ</a>：縞投影、光弾性、映像による振動計測、ホプキンソン棒、基板落下。いずれも厳密な真値と照合済み。</li>
                     <li data-source-only><i class="bi bi-thermometer-sun"></i> <a href="../en/thermal_edition.html">Heat Studio</a>：2 色および多波長の放射温度計測、熱流束、3D モデル上の温度、沸騰と限界熱流束。いずれも厳密な真値と照合済み。</li>
@@ -583,7 +583,7 @@
                     <li><i class="bi bi-stars"></i> <a href="../en/astronomy_edition.html">天文スタジオ</a>：大気を通した鮮明な画像、掩蔽、流星、太陽、重力。いずれも厳密な真値と照合済み。</li>
                     <li data-source-only><i class="bi bi-calculator"></i> <a href="../en/infinimath_edition.html">InfiniMath Studio</a>：GPU ノートブック。配列、スペクトル、フィルター、フィッティング、常微分方程式を、クリップや計測値に対して何千も同時に処理します。</li>
                     <li data-source-only><i class="bi bi-journal-richtext"></i> <a href="../en/infinimath_edition.html">Paper Studio</a>：結果から研究論文を作成します。図と数値はリンクされ、Methods は実行内容から作られ、PDF と LaTeX で出力します。</li>
-                    <li><i class="bi bi-stopwatch"></i> <a href="index.html#SportsCoachPro">Sports Coach Pro</a>：競技ごとのタイル。カメラまたはデモ映像で、その競技の分析ダッシュボードが開きます。</li>
+                    <li><i class="bi bi-stopwatch"></i> <a href="index.html#SportsCoachPro">Sports Coach Pro</a>：競技ごとのタイル。カメラまたはデモクリップで、その競技の分析ダッシュボードが開きます。</li>
                     <li><i class="bi bi-camera-reels"></i> <a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a>：INFINICAM のセットアップ、表示、撮影を行います。</li>
                     <li><i class="bi bi-camera-video"></i> <a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール</a>：FASTCAM カメラを検出、設定、撮影、ダウンロードします。</li>
                     <li><i class="bi bi-broadcast"></i> <a href="../en/broadcast_edition.html#Broadcast_Studio">Broadcast Studio</a>：SRT / RTP のライブストリームをフレームごとに確認し、複数のストリームから番組をスイッチングします。</li>
@@ -637,7 +637,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
@@ -712,5 +712,6 @@
         window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
     })();
 </script>
+<script src="../doc_lang.js"></script>
 </body>
 </html>

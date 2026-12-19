@@ -3,8 +3,8 @@
 <head>
     <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
     <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="5f434a0e5bb773ed2ad6da42a320c741109969ebce156b76ca4833ea6d784c03">
-    <meta name="iw-source-sections" content="(top)=8ae120b184,ImportExport=d253c67d2d,h:1. Navigating the File System=27bb500d01,h:2. View Modes &amp; Searching=6799167b33,h:3. Workflow Preview=aef124bfa9,h:4. Loading and Saving=5c13c1e0c7,Customize=b86c10a181,Grouping=cb12f99501,ProfileMenuFunc=52c2b4a63f,Synchronize=e3878d3a17,ThreadControl=b99eb2ea7b,Hyperparameters=85370234db,GridSearch=85abdbf363,CreateMacro=94814a6a78,PyTorchTutorial=fb0b2004fe,YOLOX=143232691e">
+    <meta name="iw-source-sha256" content="fb8cc5941a5d76ab91c9c3dad0757dfcbc870d2cab85e18bc57ef553e9b6785d">
+    <meta name="iw-source-sections" content="(top)=8ae120b184,ImportExport=d253c67d2d,h:1. Navigating the File System=27bb500d01,h:2. View Modes &amp; Searching=6799167b33,h:3. Workflow Preview=aef124bfa9,h:4. Loading and Saving=5c13c1e0c7,Customize=b86c10a181,Grouping=cb12f99501,ProfileMenuFunc=52c2b4a63f,Synchronize=e3878d3a17,ThreadControl=b99eb2ea7b,Hyperparameters=85370234db,GridSearch=85abdbf363,CreateMacro=94814a6a78,PyTorchTutorial=fb0b2004fe,YOLOX=5996423906">
     <title>ブラウザー - INFINIWORKFLOW マニュアル</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -477,10 +477,10 @@
         <code>.json</code> のワークフローを選ぶと、ブラウザーにプレビューが表示されます。
     </p>
     <ul>
-        <li><strong>回路図：</strong>ワークフローのノードと接続を描いた読み取り専用の図で、パンできます。</li>
-        <li><strong>情報カード：</strong>回路図の上に重ねて表示され、<strong>説明</strong>（ワークフローに日本語と英語の両方がある場合は、その下にもう一方のテキストを表示）、<strong>要件</strong>、<strong>著者</strong>、<strong>評価</strong>を示します。ワークフローがそのノードを使う場合、要件には <em>CUDA</em> や <em>PyTorch</em> が追加されます。</li>
+        <li><strong>スキーマティック：</strong>ワークフローのノードと接続を描いた読み取り専用の図で、パンできます。</li>
+        <li><strong>情報カード：</strong>スキーマティックの上に重ねて表示され、<strong>説明</strong>（ワークフローに日本語と英語の両方がある場合は、その下にもう一方のテキストを表示）、<strong>要件</strong>、<strong>著者</strong>、<strong>評価</strong>を示します。ワークフローがそのノードを使う場合、要件には <em>CUDA</em> や <em>PyTorch</em> が追加されます。</li>
         <li><strong>Missing package(s)：</strong>（不足しているパッケージ）ワークフローに必要で、インストールされていない Hub のパッケージが赤で表示されます。</li>
-        <li><strong>Downloads ... on open：</strong>（開くときにダウンロード）ワークフローが使うメディアファイルのうち、まだこのコンピューターにないもののサイズが琥珀色で表示されます。これらはワークフローを開くときにダウンロードされます（ポインターを合わせるとファイル名が表示されます）。</li>
+        <li><strong>「開くときに ... をダウンロードします」：</strong>ワークフローが使うメディアファイルのうち、まだこのコンピューターにないもののサイズが琥珀色で表示されます。これらはワークフローを開くときにダウンロードされます（ポインターを合わせるとファイル名が表示されます）。</li>
     </ul>
 
     <h3>4. 読み込みと保存</h3>
@@ -498,7 +498,7 @@
 
     <h3 id="Customize">ノードのカスタマイズ</h3>
     <p>
-        <b>Customize...</b>（カスタマイズ）では、選択したノードの入力と出力の表示・非表示を切り替え、フローグラフとエディターに使うものだけを表示できます。すべての入力と出力の説明も 1 か所にまとめて表示されます。ノードごとに次のことができます。
+        <b>カスタマイズ...</b>では、選択したノードの入力と出力の表示・非表示を切り替え、フローグラフとエディターに使うものだけを表示できます。すべての入力と出力の説明も 1 か所にまとめて表示されます。ノードごとに次のことができます。
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
@@ -517,7 +517,7 @@
 
     <h3 id="Grouping">グループ化</h3>
     <p>
-        グループ化では、接続された一連のノードを 1 つのグループノードにまとめます。大きなフローグラフを見やすく保てるほか、グループを独自のツールとしてエクスポートすることもできます。
+        グループ化では、接続された一連のノードを 1つのグループノードにまとめます。大きなフローグラフを見やすく保てるほか、グループを独自のツールとしてエクスポートすることもできます。
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
@@ -534,7 +534,7 @@
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_edit_group_node.gif" />
-            <div class="gesture-card-caption">内部のノードを非表示にすると、グループは 1 つのノードのように動作します。ダブルクリックで出力を表示し、編集すると内部のすべてのノードのパラメーターが表示されます</div>
+            <div class="gesture-card-caption">内部のノードを非表示にすると、グループは 1つのノードのように動作します。ダブルクリックで出力を表示し、編集すると内部のすべてのノードのパラメーターが表示されます</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_ungroup_node.gif" />
@@ -559,7 +559,7 @@
 
     <h3 id="Synchronize">同期</h3>
     <p>
-        同期（Synchronize）は、選択したノードに接続済みの入力が 2 つ以上ある場合に、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューから使えます（以前はノードの右クリックメニューの「Balance Inputs」でした）。各ノードはそれぞれ専用のスレッドで動作するため、同じノードに入力する 2 つの分岐がずれることがあります。たとえば、3 ノードを経由する分岐は、カメラから直接来る分岐より更新が遅れます。同期を選ぶとダイアログが開きます。
+        同期（Synchronize）は、選択したノードに接続済みの入力が 2つ以上ある場合に、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューから使えます（以前はノードの右クリックメニューの「Balance Inputs」でした）。各ノードはそれぞれ専用のスレッドで動作するため、同じノードに入力する 2つの分岐がずれることがあります。たとえば、3 ノードを経由する分岐は、カメラから直接来る分岐より更新が遅れます。同期を選ぶとダイアログが開きます。
     </p>
     <ul>
         <li><b>測定</b>では、分岐を 1～15 秒間監視します（すべての分岐が少なくとも 1 フレームを送るまでは延長）。各分岐の更新レートを最も遅い分岐と比較し、その差を分岐とポートごとに <i>delay (ms)</i>（遅延）として一覧表示します。</li>
@@ -567,27 +567,27 @@
         <li>適用後、ダイアログはもう一度測定するので、結果を確認できます。あとでグラフを変更した場合は、もう一度実行してください。</li>
     </ul>
     <p>
-        挿入された <code>cv.delay_balance</code> ノードは普通のノードなので、パラメーターエディターで <code>delay_ms</code> を変更できます。各ノードは 1 フレームを保持し、設定した時間が経過してから更新します（フレーム数ではなく時間による遅延です）。遅延はグラフがライブで動作している間だけ適用されます。エクスポート、バッチレンダリング、手ブレ補正のトラッキングの間は、フレームをそのまま通過させます。
+        挿入された <code>cv.delay_balance</code> ノードは通常のノードなので、パラメーターエディターで <code>delay_ms</code> を変更できます。各ノードは 1 フレームを保持し、設定した時間が経過してから更新します（フレーム数ではなく時間による遅延です）。遅延はグラフがライブで動作している間だけ適用されます。エクスポート、バッチレンダリング、手ブレ補正のトラッキングの間は、フレームをそのまま通過させます。
     </p>
 
     <h3 id="ThreadControl">スレッドの制御</h3>
     <p>
-        「スレッドのマージ」と「分割スレッド」は、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューから使えます（以前はノードの右クリックメニューにありました）。既定では、C++ のノードはそれぞれ専用の CPU スレッドで動作し、並列に処理されます。順序を制御する必要がある場合は、この 2 つの項目でこれを変更します。
+        「スレッドのマージ」と「分割スレッド」は、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューから使えます（以前はノードの右クリックメニューにありました）。既定では、C++ のノードはそれぞれ専用の CPU スレッドで動作し、並列に処理されます。順序を制御する必要がある場合は、この 2つの項目でこれを変更します。
     </p>
     <ul>
-        <li><i class="bi bi-cpu"></i> <b>スレッドのマージ：</b>選択したノードを 1 つの CPU スレッドで実行します。</li>
+        <li><i class="bi bi-cpu"></i> <b>スレッドのマージ：</b>選択したノードを 1つの CPU スレッドで実行します。</li>
         <li><i class="bi bi-cpu-fill"></i> <b>分割スレッド：</b>選択した各ノードを、再びそれぞれ専用の CPU スレッドで実行します。</li>
     </ul>
 
     <h3 id="Hyperparameters">ハイパーパラメーター</h3>
     <p>
-        ML モデルのノードを右クリックして <a href="flowgraph.html#MLNodeNodeMenuFuncs">Hyperparameters...</a>（ハイパーパラメーター）を選びます。ダイアログにはモデルのパラメーターが一覧表示されます。<a href="#GridSearch">グリッドサーチ</a>で変化させるパラメーターと、それぞれの値の範囲を選びます。各パラメーターに指定できる値を記載したモデルのドキュメントも表示されます。
+        ML モデルのノードを右クリックして<a href="flowgraph.html#MLNodeNodeMenuFuncs">ハイパーパラメーター...</a>を選びます。ダイアログにはモデルのパラメーターが一覧表示されます。<a href="#GridSearch">グリッドサーチ</a>で変化させるパラメーターと、それぞれの値の範囲を選びます。各パラメーターに指定できる値を記載したモデルのドキュメントも表示されます。
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_hyperparams.gif" />
 
     <h3 id="GridSearch">グリッドサーチ</h3>
     <p>
-        <a href="data_science.html#MLSection">ML ツール</a>で作成したモデルで<a href="#Hyperparameters">ハイパーパラメーター</a>を設定すると、グリッドサーチがすべての組み合わせを試し、<b>R2 スコア</b>などの評価指標ノードで最もよい値が得られた組み合わせを残します。評価指標ノードを右クリックして <a href="flowgraph.html#MLNodeNodeMenuFuncs">Grid Search...</a>（グリッドサーチ）を選びます。
+        <a href="data_science.html#MLSection">ML ツール</a>で作成したモデルで<a href="#Hyperparameters">ハイパーパラメーター</a>を設定すると、グリッドサーチがすべての組み合わせを試し、<b>R2 スコア</b>などの評価指標ノードで最もよい値が得られた組み合わせを残します。評価指標ノードを右クリックして<a href="flowgraph.html#MLNodeNodeMenuFuncs">グリッド検索...</a>を選びます。
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
@@ -614,7 +614,7 @@
 
     <h3 id="CreateMacro">モデルマクロの作成</h3>
     <p>
-        Torch のノードで作成したニューラルネットワークは、多くのノードからなることがあります。モデルマクロは、それらを再利用・共有できる 1 つの新しいツールに置き換えます。<b>「一連」（Sequential）</b>ノードを右クリックして <a href="flowgraph.html#MLNodeNodeMenuFuncs">Create Model Macro...</a>（モデルマクロを作成）を選び、ツールの名前と、必要に応じてメモを入力します。
+        Torch のノードで作成したニューラルネットワークは、多くのノードからなることがあります。モデルマクロは、それらを再利用・共有できる 1つの新しいツールに置き換えます。<b>「一連」（Sequential）</b>ノードを右クリックして<a href="flowgraph.html#MLNodeNodeMenuFuncs">モデルマクロを作成します...</a>を選び、ツールの名前と、必要に応じてメモを入力します。
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_create_macro.gif" />
 
@@ -637,16 +637,16 @@
 
     <h4 id="DeepLearningWizard">ディープラーニングウィザード</h4>
 
-    <p>学習用のグラフには、モデル、オプティマイザ、損失関数、データセットローダー、学習ノードを、正しい順序でつなぐ必要があります。<b>ディープラーニングウィザード</b>（<i>AI</i> メニュー）は、代わりに 4 つの質問（何を学習するか、データの場所、モデルの構成、学習の長さ）をして、ワークフローを作成します。</p>
+    <p>学習用のグラフには、モデル、オプティマイザー、損失関数、データセットローダー、学習ノードを、正しい順序でつなぐ必要があります。<b>ディープラーニングウィザード</b>（<i>AI</i> メニュー）は、代わりに 4つの質問（何を学習するか、データの場所、モデルの構成、学習時間）をして、ワークフローを作成します。</p>
 
     <p>作成できる学習は 8 種類です。</p>
 
     <ul>
         <li><b>回帰</b>：表から数値を予測します。</li>
-        <li><b>分類</b>：画像ごとにクラスを 1 つ予測します。</li>
+        <li><b>分類</b>：画像ごとにクラスを 1つ予測します。</li>
         <li><b>セグメンテーション</b>：ピクセルごとにクラスを予測します。</li>
         <li><b>検出</b>：物体を見つけて、その周りにボックスを描きます。</li>
-        <li><b>異常</b>：正常な状態を学習し、各サンプルがそこからどれだけ離れているかを採点します。</li>
+        <li><b>異常</b>：正常な状態を学習し、各サンプルがそこからどれだけ離れているかをスコア化します。</li>
         <li><b>Restoration</b>（復元）：画像のノイズを除去したり、解像度を上げたりします。</li>
         <li><b>Similarity</b>（類似度）：似たものが近くに来るように画像を埋め込みます。</li>
         <li><b>Generative</b>（生成）：ノイズから新しい画像を作る生成器を学習します。</li>
@@ -654,7 +654,7 @@
 
     <p>各種類では、その種類に適したデータセットだけが表示されます。分類、異常、復元、類似度では、ラベル付きの画像セットのどれでも使えます。セグメンテーションにはピクセルごとのマスクが、検出にはボックスが必要です。ほとんどのデータセットはワークフローの初回実行時にダウンロードされ、ウィザードには各ダウンロードのサイズが横に表示されます。ダウンロード中は、ローダーのノードに進捗バーと「アボート」ボタンが表示されます。</p>
 
-    <p>既定では、ウィザードは対応する<i>テスト</i>ノードと、取り分けておいた分割データ用の 2 つ目のローダーも追加するので、1 つのワークフローでモデルの学習と採点ができます。学習部分だけが必要な場合は、最後のページで <i>Also score the trained model</i>（学習したモデルも採点する）のチェックを外します。</p>
+    <p>既定では、ウィザードは対応する<i>テスト</i>ノードと、取り分けておいた分割データ用の 2つ目のローダーも追加するので、1つのワークフローでモデルの学習と評価ができます。学習部分だけが必要な場合は、最後のページで <i>Also score the trained model</i>（学習したモデルも評価する）のチェックを外します。</p>
 
     <h4>ニューラルネットワーク</h4>
     <p>IW のニューラルネットワークは、学習とテストを行ったあと、独自の推論ノードにしたり、ONNX にエクスポートしたりできます。以下のセクションでは、ネットワークを手動で構築し、独自のデータセットを取り込み、学習済みモデルから推論ツールを作る方法を説明します。</p>
@@ -665,11 +665,11 @@
 
     <p>回帰、分類、セグメンテーションのネットワークは、同じ方法で構築します。以下の手順では回帰を例にし、分類とセグメンテーションとの違いは最後に説明します。</p>
 
-    <p><b>回帰トレイン</b>（Regression Train）には、モデル、オプティマイザ、損失関数、学習データの 4 つが必要です。</p>
+    <p><b>回帰トレイン</b>（Regression Train）には、モデル、オプティマイザー、損失関数、学習データの 4つが必要です。</p>
 
-    <p><b>モデル。</b><b>「一連」（Sequential）</b>ノードは、層のノード（Linear、ReLU、Conv2D、MaxPooling2D、LogSoftmax など）を入力として受け取り、1 つの PyTorch モデル（<code>torch.nn.Module</code>）にまとめます。受け取る層の数を変えるには、ノードを選択して下にある <b>+</b> / <b>−</b> ボタンを使います（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。出力を回帰トレインの<b>モデル</b>（model）入力に接続します。</p>
+    <p><b>モデル。</b><b>「一連」（Sequential）</b>ノードは、層のノード（Linear、ReLU、Conv2D、MaxPooling2D、LogSoftmax など）を入力として受け取り、1つの PyTorch モデル（<code>torch.nn.Module</code>）にまとめます。受け取る層の数を変えるには、ノードを選択して下にある <b>+</b> / <b>−</b> ボタンを使います（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。出力を回帰トレインの<b>モデル</b>（model）入力に接続します。</p>
 
-    <p><b>オプティマイザ。</b>ほとんどのオプティマイザのノードは、モデル、学習率、重み減衰を受け取り、その出力（<code>torch.optim</code>）を回帰トレインの<b>オプティマイザ</b>（optimizer）入力に接続します。<b>パラメータごとのオプティマイザー</b>（Per Parameter Optimizer）は異なり、モデルの選んだパラメーターグループに独自の重みを設定します。その出力は回帰トレインではなく、<b>アダム・オプティマイザー</b>（Adam Optimizer）などの標準のオプティマイザに接続します。複数のグループを扱う場合は、グループごとにパラメータごとのオプティマイザーを 1 つ使い、標準のオプティマイザにその分の入力を追加します。どのパラメータごとのオプティマイザーにも指定されていないグループには、標準のオプティマイザの設定が使われます。</p>
+    <p><b>オプティマイザー。</b>ほとんどのオプティマイザーのノードは、モデル、学習率、重み減衰を受け取り、その出力（<code>torch.optim</code>）を回帰トレインの<b>オプティマイザー</b>（optimizer）入力に接続します。<b>パラメータごとのオプティマイザー</b>（Per Parameter Optimizer）は異なり、モデルの選んだパラメーターグループに独自の重みを設定します。その出力は回帰トレインではなく、<b>アダム・オプティマイザー</b>（Adam Optimizer）などの標準のオプティマイザーに接続します。複数のグループを扱う場合は、グループごとにパラメータごとのオプティマイザーを 1つ使い、標準のオプティマイザーにその分の入力を追加します。どのパラメータごとのオプティマイザーにも指定されていないグループには、標準のオプティマイザーの設定が使われます。</p>
 
     <p><b>損失関数。</b>損失関数のノードのいずれかを <b>loss function</b>（損失関数）入力に接続します。</p>
 
@@ -691,7 +691,7 @@
 
     <img src="https://photrondev.github.io/iw_packages/assets/ui_cnn_node.jpg" />
 
-    <p>最初の 3 つの入力で入力画像を指定し、4 つ目でクラスの数を指定します。層の構成は固定です。各畳み込み層は Convolution 2D、ReLU、Max Pooling 2D からなり、その後に Flatten が続きます。各全結合層は Linear と ReLU からなりますが、最後の層だけは Linear のみです。convolution kernel size と pooling kernel size の入力でカーネルを設定し、最後の入力で末尾に LogSoftmax を追加します。全結合層ごとに特徴量の数が半分になり、最終的にクラスの数になります。このノードは手早く試すためのもので、最終的なモデル向けではありません。</p>
+    <p>最初の 3つの入力で入力画像を指定し、4つ目でクラスの数を指定します。層の構成は固定です。各畳み込み層は Convolution 2D、ReLU、Max Pooling 2D からなり、その後に Flatten が続きます。各全結合層は Linear と ReLU からなりますが、最後の層だけは Linear のみです。convolution kernel size と pooling kernel size の入力でカーネルを設定し、最後の入力で末尾に LogSoftmax を追加します。全結合層ごとに特徴量の数が半分になり、最終的にクラスの数になります。このノードは手早く試すためのもので、最終的なモデル向けではありません。</p>
 
     <h4>INFINIWORKFLOW のデータセット</h4>
 
@@ -707,7 +707,7 @@
 
     <p>学習済みモデルは、新しいデータでモデルを実行する独自のノード、<b>推論ツール</b>にできます。（モデルとその重みを ONNX にエクスポートする場合は、代わりに <b>ONNX に変換する</b>（Export to ONNX）ノードを使います。）</p>
 
-    <p>学習が終わったら、学習ノードを右クリックして <b>Create Inference Tool...</b>（推論ツールを作成）を選びます。この項目は、モデルを学習するノードで、学習が済んでいる場合にだけ表示されます。</p>
+    <p>学習が終わったら、学習ノードを右クリックして<b>推論ツールを作成する...</b>を選びます。この項目は、モデルを学習するノードで、学習が済んでいる場合にだけ表示されます。</p>
 
     <p>名前と必要なメモを入力して <b>OK</b> を押します。IW に「新しいツールが追加されました」と表示され、新しいツールがほかのノードと一緒にツールボックスに追加されます。</p>
 
@@ -731,7 +731,7 @@
 
     <h4>YOLOX 推論</h4>
 
-    <p>IW には、YOLOX モデル用のノードが 2 つあります：<b>YOLOX 推論</b>と <b>ONNX ランタイム Yolox</b>（ONNX Runtime は ONNX モデル用の推論エンジンです。IW には、Onnx Runtime Classification などのほかの ONNX Runtime ノードもあります）。</p>
+    <p>IW には、YOLOX モデル用のノードが 2つあります：<b>YOLOX 推論</b>と <b>ONNX ランタイム Yolox</b>（ONNX Runtime は ONNX モデル用の推論エンジンです。IW には、Onnx Runtime Classification などのほかの ONNX Runtime ノードもあります）。</p>
 
     <p>ONNX ランタイム Yolox は、<b>モデル</b>（.onnx）、標準の COCO クラス以外の場合は<b>クラス</b>、入力の<b>サイズ</b>（軽量の YOLOX モデルでは 416x416、標準のモデルでは 640x640）を受け取ります。</p>
 
@@ -748,7 +748,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
@@ -823,5 +823,6 @@
         window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
     })();
 </script>
+<script src="../doc_lang.js"></script>
 </body>
 </html>

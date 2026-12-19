@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -416,13 +416,13 @@
 
     <h4>2. INFINICAM 保存ノード：</h4>
 
-    <p><b>INFINICAM ムービー保存</b>（Infinicam Save Movie）は、接続したカメラの映像を撮影します。ビューアーノードからのエッジは不要で、トリガーが実行されたときに撮影します。</p>
+    <p><b>INFINICAM ムービー保存</b>（Infinicam Save Movie）は、接続したカメラの映像を撮影します。ビューアーノードからのエッジは不要で、トリガーがかかると撮影します。</p>
 
     <img src="https://photrondev.github.io/iw_packages/assets/infinicam_save_nodes.jpg" />
 
-    <p>トリガーされると、トリガーの前（プリロール）とあと（ポストロール）のフレームを保存します。例：部品がコンベアから落ち始めたときにトリガーを設定するワークフロー。プリロール 2000、ポストロール 1000 の場合、落下前の 2000 フレームと落下後の 1000 フレーム、合計 3000 フレームが得られます。</p>
+    <p>トリガーされると、トリガーの前（プリロール）とあと（ポストロール）のフレームを保存します。例：部品がコンベアから落ち始めた時点で、ワークフローがトリガーをかけるとします。プリロール 2000、ポストロール 1000 の場合、落下前の 2000 フレームと落下後の 1000 フレーム、合計 3000 フレームが得られます。</p>
 
-    <p><b>形式</b>（format）入力で、<b>.avi</b>、<b>.mp4</b>、<b>.mdat (compressed)</b>（圧縮）のいずれかを選びます。.avi と .mp4 は、すべてのフレームをデコードし、選んだコーデックで再エンコードするため、時間がかかります。.mdat はカメラ自身が圧縮したフレームをそのまま保存するので、保存が速く、細部もすべて保たれます。画像を含む .mdat と、撮影の設定を含む .cih の 2 つのファイルが書き出されます。2 秒の .mdat は数百メガバイトになることがあります。.mdat は <b>Infinicam ムービーリーダー</b>ノードで開きます。</p>
+    <p><b>形式</b>（format）入力で、<b>.avi</b>、<b>.mp4</b>、<b>.mdat (compressed)</b>（圧縮）のいずれかを選びます。.avi と .mp4 は、すべてのフレームをデコードし、選んだコーデックで再エンコードするため、時間がかかります。.mdat はカメラ自身が圧縮したフレームをそのまま保存するので、保存が速く、細部もすべて保たれます。画像を含む .mdat と、撮影の設定を含む .cih の 2つのファイルが書き出されます。2 秒の .mdat は数百メガバイトになることがあります。.mdat は <b>Infinicam ムービーリーダー</b>ノードで開きます。</p>
 
     <p>保存中にもう一度トリガーすると、途中で停止します。それまでに集めたフレームが書き出されます。</p>
 
@@ -432,11 +432,11 @@
 
     <p>INFINICAM を 3 台以上接続すると、ツールボックスに<b>「インフィニカム トリオ」（Infinicam Trio）</b>も表示されます。3 台のモノクロカメラを 1つの同期したユニットとして動作させ、それぞれのフレームを 1 枚のカラー画像にまとめます。左が赤、中央が緑、右が青です。3 台のカメラは 1 組の設定（フレームレート、シャッター、解像度、露光）を共有します。</p>
 
-    <p>Trio ノードをキャンバスにドロップすると選択画面が開くので、左、中央、右の各スロットにカメラをドラッグします。この選択はそのノードで固定されます。別のカメラを使うには、ノードを削除して新しい Trio ノードを追加します。カラーカメラは使用できません。左のカメラが同期のマスターで、中央と右はそれに従います。フレームの同期がずれた場合（フレーム落ち、ケーブルの緩みなど）、ノードは最後の正常な画像を保持し、同期が低下していることを報告します。</p>
+    <p>Trio ノードをキャンバスにドロップすると選択画面が開くので、左、中央、右の各スロットにカメラをドラッグします。この選択はそのノードで固定されます。別のカメラを使うには、ノードを削除して新しい Trio ノードを追加します。カラーカメラは使用できません。左のカメラが同期のマスターで、中央と右はそれに従います。フレームの同期がずれた場合（フレーム落ち、ケーブルの緩みなど）、ノードは最後の正常な画像を保持し、同期が乱れていることを通知します。</p>
 
-    <p>出力：<b>out</b>（カラー合成画像）、<b>strip</b>（3 つのフレームを横に並べたもの）、<b>stitched</b>（Camera Studio の <b>stitch</b> 行列を使った 1 枚の横長画像）。strip と stitched は、何かが使っている間だけ計算されます。</p>
+    <p>出力：<b>out</b>（カラー合成画像）、<b>strip</b>（3つのフレームを横に並べたもの）、<b>stitched</b>（Camera Studio の <b>stitch</b> 行列を使った 1 枚の横長画像）。strip と stitched は、何かが使っている間だけ計算されます。</p>
 
-    <p>Trio を撮影するには、出力を <b>Infinicam Trio Save Movie</b> に接続し、トリガーを実行します。カラーの .avi または .mp4（上記と同じくプリロールとポストロール付き）、または静止画の .png を保存します。合成画像は PC 上で作られるため、Trio には .mdat はありません。</p>
+    <p>Trio を撮影するには、出力を <b>Infinicam Trio Save Movie</b> に接続し、トリガーをかけます。カラーの .avi または .mp4（上記と同じくプリロールとポストロール付き）、または静止画の .png を保存します。合成画像は PC 上で作られるため、Trio には .mdat はありません。</p>
 
     <h4 id="NetworkCameras">4. ネットワーク（GbE）カメラ：</h4>
 
@@ -456,7 +456,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

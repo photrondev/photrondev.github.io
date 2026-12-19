@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -419,11 +419,11 @@
     <p>ウィジェットツールは、フローグラフ上に直接コントロールを配置します。パラメーターエディターを開かずに値を変更できます。</p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_widgets.jpg" />
     <p>
-        ウィジェットは、よく変更する値にだけ追加します。このフローグラフには、<b>ウィジェット ファイルブラウザ</b>、<b>ウィジェット選択リスト</b>、スライダー、2 つの<b>ウィジェット出力</b>ノードがあります。
+        ウィジェットは、よく変更する値にだけ追加します。このフローグラフには、<b>ウィジェット ファイルブラウザ</b>、<b>ウィジェット選択リスト</b>、スライダー、2つの<b>ウィジェット出力</b>ノードがあります。
     </p>
     <img src="https://photrondev.github.io/iw_packages/assets/ui_widgets_graph.jpg" />
     <p id="StickyNotes">
-        「ウィジェットノート」（<b>Widget Note</b>）は、コメント用の付箋を追加します。そのまま文字を入力できます。黄色のタイトル帯をドラッグして移動し、タイトルをクリックすると名前を変更できます。右下の折り返された角をドラッグするとサイズを変更できます。テキストとサイズはワークフローと一緒に保存されます。ノートは大きくズームアウトしても表示されたままで、自動配置でも位置は変わりません。
+        <b>ウィジェットノート</b>は、コメント用の付箋を追加します。そのまま文字を入力できます。黄色のタイトル帯をドラッグして移動し、タイトルをクリックすると名前を変更できます。右下の折り返された角をドラッグするとサイズを変更できます。テキストとサイズはワークフローと一緒に保存されます。ノートは大きくズームアウトしても表示されたままで、自動配置でも位置は変わりません。
     </p>
 
     <p>
@@ -540,7 +540,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

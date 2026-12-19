@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -421,7 +421,7 @@
         12 GB 以上の空きディスク容量が必要です。Windows と Linux の PC では、使用するモデルに十分なメモリを備えた NVIDIA GPU を強くお勧めします。プロセッサーのコア数が多いほど、処理も快適になります。
     </p>
     <p>
-        NVIDIA GPU がない場合は、<b>Standard</b>（標準）ビルド（Windows と Linux PC）を使用します。ダウンロードサイズが小さく、どの PC でも動作しますが、GPU による高速化がないため、学習と AI 推論は大幅に遅くなります。<a href="#DownloadablePackages">IW の入手先</a>を参照してください。
+        NVIDIA GPU がない場合は、<b>標準</b>ビルド（Windows と Linux PC）を使用してください。ダウンロードサイズが小さく、どの PC でも動作しますが、GPU による高速化がないため、学習と AI 推論は大幅に遅くなります。<a href="#DownloadablePackages">IW の入手先</a>を参照してください。
     </p>
     <p>
         INFINIWORKFLOW は専用のウィンドウ（IW ウィンドウ）で開くため、ブラウザーは不要です。IW ウィンドウがない場合（オフにしている場合や、Linux サーバーに ssh 経由で接続している場合）に限り、ブラウザーで開きます。その場合は、最新の Google Chrome（バージョン 131.0.6778.140 以降）を使用してください。macOS では、Mac の AirPlay レシーバーがポート 5000 を使用するため、IW はポート 5000 ではなく 5200（<code>http://127.0.0.1:5200</code>）で待ち受けます。
@@ -429,7 +429,7 @@
 
 
     <h3 id="DownloadablePackages">IW の入手先</h3>
-    <p>IW がインストールするものはすべて、Photron が GitHub で公開しているリリース <a target="_blank" href="https://github.com/photrondev/iw_packages/releases">github.com/photrondev/iw_packages/releases</a> から取得されます：インストーラー、パッチ、そしてすべてのスタジオ、AI モデル、デモクリップ。各ダウンロードは使用前に検証され（サイズと sha256）、中断したダウンロードは続きから再開されます。通常、このページを自分で開く必要はありません。インストーラー、<b>アップデートを確認</b>、各スタジオが必要なものを取得します。</p>
+    <p>IW がインストールするものは、インストーラー、パッチ、すべてのスタジオ、AI モデル、デモクリップまで、すべて Photron が GitHub で公開しているリリース <a target="_blank" href="https://github.com/photrondev/iw_packages/releases">github.com/photrondev/iw_packages/releases</a> から取得されます。各ダウンロードは使用前に検証され（サイズと sha256）、中断したダウンロードは続きから再開されます。通常、このページを自分で開く必要はありません。インストーラー、<b>アップデートを確認</b>、各スタジオが必要なものを取得します。</p>
     <table class="tables-wide">
         <thead><tr><th>システム</th><th>インストール方法</th><th>インストール用リリース</th><th>パッチ用リリース</th></tr></thead>
         <tbody>
@@ -447,9 +447,9 @@
     </table>
     <ul>
         <li><b>Intel Mac には対応していません。</b>macOS では、Apple シリコン搭載の Mac（M1 以降）が必要です。GPU の処理は Metal（MPS）で実行されます。</li>
-        <li><b>CUDA ビルドまたは標準ビルド</b>（Windows と Linux PC）：CUDA ビルドは NVIDIA GPU を使用するため、PC に NVIDIA GPU がある場合はこちらを使います。標準ビルドは GPU による高速化なしでどの PC でも動作し、ダウンロードサイズも小さくなります。Windows のセットアップは自動的に選択します（変更も可能です）。Linux で標準ビルドを使うには <code>--platform linux_noncuda</code> を使用します。Jetson と Mac のビルドはそれぞれ 1 種類です。</li>
+        <li><b>CUDA ビルドまたは標準ビルド</b>（Windows と Linux PC）：CUDA ビルドは NVIDIA GPU を使用するため、PC に NVIDIA GPU がある場合はこちらを使います。標準ビルドは GPU による高速化なしでどの PC でも動作し、ダウンロードサイズも小さくなります。Windows のセットアップではビルドが自動的に選択されます（変更も可能です）。Linux で標準ビルドを使うには <code>--platform linux_noncuda</code> を使用します。Jetson と Mac のビルドはそれぞれ 1 種類です。</li>
         <li><b>大きなファイルは分割：</b>フルインストーラーは数 GB あるため、2 GB 未満の分割ファイルと、その sha256 の一覧（<code>*.parts.json</code>）として公開されています。インストーラーが分割ファイルをダウンロードし、検証して結合します。オフラインでインストールする場合を除き、分割ファイルを扱う必要はありません。</li>
-        <li><b>インストール先の PC がインターネットに接続できない場合</b>：リリースの分割ファイル（またはフル zip）を USB メモリにコピーし、そこからインストールします。Windows のセットアップは同じ場所にあるファイルを使用し、1 コマンドのインストーラーは <code>--offline FOLDER</code> を受け付けます。AWS クラウドについては Photron にお問い合わせください。</li>
+        <li><b>インストール先の PC がインターネットに接続できない場合</b>：リリースの分割ファイル（またはフル zip）を USB メモリにコピーし、そこからインストールします。Windows のセットアップは同じ場所にあるファイルを使用し、1 コマンドのインストーラーでは <code>--offline FOLDER</code> を指定します。AWS クラウドについては Photron にお問い合わせください。</li>
     </ul>
 
     <h3 id="InstallationSteps">インストール手順</h3>
@@ -508,7 +508,7 @@
                 <button type="button" class="iws-tab" role="tab" data-tab="uninstall">アンインストール</button>
             </div>
             <div class="iws-layer iws-sums">
-                <p class="iws-sum on" data-panel="usb">USB メモリ内の<b>「Install InfiniWorkflow」</b>をダブルクリックし、<b>はい</b>をクリックします。必要なものはすべて USB メモリに入っているため（すべてのスタジオ、AI Studio、ダッシュボード、最新のパッチ）、選択することは何もありません。</p>
+                <p class="iws-sum on" data-panel="usb">USB メモリ内の<b>「Install InfiniWorkflow」</b>をダブルクリックし、<b>はい</b>をクリックします。必要なものはすべて USB メモリに入っているため（すべてのスタジオ、AI Studio、ダッシュボード、最新のパッチ）、選択する項目はありません。</p>
                 <p class="iws-sum" data-panel="web"><b>InfiniWorkflow_Setup.exe</b> を<a target="_blank" href="https://github.com/photrondev/iw_packages/releases/tag/installer">インストーラーのリリースページ</a>からダウンロードして実行し、<b>はい</b>をクリックします（管理者権限が必要で、C:\Program Files\InfiniWorkflow にインストールされます）。セットアップは Windows 専用です（macOS、Linux、Jetson は後述の 1 コマンドで行います）。セットアップは、2 GB 未満に分割されたフルインストーラー（合計約 3.2 GB。PyTorch を含む Python パッケージを合わせると、ダウンロードは約 6 GB、ディスク使用量は約 12 GB）をダウンロードします。各分割ファイルを検証し、中断したダウンロードはもう一度実行すると続きから再開します。分割ファイルやフルインストーラーの zip が同じフォルダー（たとえば USB メモリ）にすでにある場合は、それを使用するため、インターネットは不要です。スタジオ、モデル、デモクリップは、InfiniWorkflow で初めて使用するときにダウンロードされます。セットアップはビルドを自動で選びます。NVIDIA GPU が見つかった場合は CUDA ビルド、見つからない場合は標準ビルド（GPU による高速化なし、ダウンロードサイズが小さい）です。続いて、ビルド（選択は変更できます）、ライセンス契約、インストール先フォルダー、最新パッチを取得するかどうか（推奨）を確認します。その後インストールしてパッチを適用し、デスクトップとスタートメニューにショートカットを作成します。</p>
                 <p class="iws-sum" data-panel="modify">スタートメニューの InfiniWorkflow フォルダーを開き、<b>Get the latest patch</b>（最新のパッチを取得）または <b>Add packages</b>（パッケージを追加）を選びます（Windows の「設定」の「アプリ」で「変更」を選んでも同じです）。</p>
                 <p class="iws-sum" data-panel="uninstall">スタートメニューの InfiniWorkflow フォルダーを開き、<b>Uninstall InfiniWorkflow</b> を選びます（または Windows の「設定」の「アプリ」から削除します）。</p>
@@ -533,7 +533,7 @@
                 <div class="iws-shot" data-panel="web" data-shot="5"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow セットアップ</div><div class="iws-head"><b>インストール </b><span>InfiniWorkflow をインストールしています。しばらくお待ちください。</span></div><div class="iws-body">インストーラーの分割ファイルを取得して確認しています...<div class="iws-list">ステップ 1/5: インストーラーを展開しています (10～20 分)...<br>ステップ 2/5: Windows の設定 (ファイアウォール、EULA)...<br>ステップ 3/5: PyTorch と Python パッケージをインストールしています (download.pytorch.org から約 3 GB をダウンロード、インターネットが必要)...<br>ステップ 4/5: スタジオのパッケージをインストールしています...<br>ステップ 5/5: ショートカットとアンインストーラー...<br>パッチとパッケージをインストールしています...</div></div><div class="iws-foot"><span class="iws-btn">&lt; 戻る</span><span class="iws-btn">次へ &gt;</span><span class="iws-btn">キャンセル</span></div></div><p class="iws-cap">セットアップは GitHub からインストーラーの分割ファイルを取得して検証し、5つのステップを実行した後、パッチを適用します。スタジオ、モデル、デモクリップはこれに含まれず、InfiniWorkflow で初めて使用するときにインストールされます。</p></div>
                 <div class="iws-shot" data-panel="web" data-shot="6"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow セットアップ</div><div class="iws-body"><div style="float:left;width:84px;height:100%;margin:-10px 12px 0 -12px;background:linear-gradient(#2e6b45,#14301f)"></div><b class="iws-big">InfiniWorkflow セットアップの完了</b> InfiniWorkflow がこのコンピューターにインストールされました。<br><br>[完了] をクリックしてセットアップを閉じてください。</div><div class="iws-foot"><span class="iws-btn primary">完了</span></div></div><p class="iws-cap">完了しました。デスクトップまたはスタートメニューのショートカットから InfiniWorkflow を起動してください。</p></div>
                 <div class="iws-shot" data-panel="modify" data-shot="0"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow セットアップ</div><div class="iws-head"><b>何をしますか?</b><span>InfiniWorkflow はこのコンピューターに既にインストールされています。</span></div><div class="iws-body"><label><span class="iws-radio on"></span>最新のパッチを取得する</label><label><span class="iws-radio"></span>パッケージを追加する (スタジオ、AI モデル、接続...)</label><label><span class="iws-radio"></span>インストーラー zip から InfiniWorkflow を再インストールする</label></div><div class="iws-foot"><span class="iws-btn">&lt; 戻る</span><span class="iws-btn primary">次へ &gt;</span></div></div><p class="iws-cap">ライセンスやフォルダーの確認はありません。セットアップは既存のインストールを使用します。</p></div>
-                <div class="iws-shot" data-panel="modify" data-shot="1"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow セットアップ</div><div class="iws-head"><b>パッケージ </b><span>InfiniWorkflow に追加するものを選択してください。</span></div><div class="iws-body"><label><span class="iws-box on dis"></span>スタジオ (インストール済み)</label><label><span class="iws-box"></span>AI モデルズー - 検出器とビジョンモデル</label><label><span class="iws-box on"></span>接続とクラウド - プロトコル、IoT、クラウド</label><label><span class="iws-box"></span>その他 - オーディオ、3D、カメラ、スクリプト、業界別デモ</label></div><div class="iws-foot"><span class="iws-btn">&lt; 戻る</span><span class="iws-btn primary">次へ &gt;</span></div></div><p class="iws-cap">すべてのグループが表示されます。パッチで追加されたパッケージもここに表示されます。</p></div>
+                <div class="iws-shot" data-panel="modify" data-shot="1"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow セットアップ</div><div class="iws-head"><b>パッケージ </b><span>InfiniWorkflow に追加するものを選択してください。</span></div><div class="iws-body"><label><span class="iws-box on dis"></span>スタジオ (インストール済み)</label><label><span class="iws-box"></span>AI モデル集 - 検出器とビジョンモデル</label><label><span class="iws-box on"></span>接続とクラウド - プロトコル、IoT、クラウド</label><label><span class="iws-box"></span>その他 - オーディオ、3D、カメラ、スクリプト、業界別デモ</label></div><div class="iws-foot"><span class="iws-btn">&lt; 戻る</span><span class="iws-btn primary">次へ &gt;</span></div></div><p class="iws-cap">すべてのグループが表示されます。パッチで追加されたパッケージもここに表示されます。</p></div>
                 <div class="iws-shot" data-panel="modify" data-shot="2"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow セットアップ</div><div class="iws-head"><b>インストール </b><span>InfiniWorkflow をインストールしています。しばらくお待ちください。</span></div><div class="iws-body">パッチとパッケージをインストールしています...<div class="iws-list">パッケージをインストールしています: serial, mqtt<br> serial: 完了<br> mqtt: 完了<br>完了しました。</div></div><div class="iws-foot"><span class="iws-btn">&lt; 戻る</span><span class="iws-btn primary">次へ &gt;</span></div></div><p class="iws-cap">InfiniWorkflow 独自のパッケージインストーラーです。Python パッケージ（インストール済みのものは変更しません）とファイルを、検証しながらインストールします。各パッケージは記録されるため、パッケージマネージャーにインストール済みとして表示されます。</p></div>
                 <div class="iws-shot" data-panel="uninstall" data-shot="0"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow のアンインストール</div><div class="iws-head"><b>InfiniWorkflow のアンインストール </b><span>InfiniWorkflow をこのコンピューターから削除します。</span></div><div class="iws-body">InfiniWorkflow を次の場所からアンインストールします:<br><b>C:\Program Files\InfiniWorkflow</b></div><div class="iws-foot"><span class="iws-btn">&lt; 戻る</span><span class="iws-btn primary">次へ &gt;</span></div></div><p class="iws-cap">先に InfiniWorkflow を終了してください。</p></div>
                 <div class="iws-shot" data-panel="uninstall" data-shot="1"><div class="iws-win"><div class="iws-title"><i class="bi bi-tree-fill"></i>InfiniWorkflow のアンインストール</div><div class="iws-body"><b class="iws-big">assets フォルダーも削除しますか?</b>デモ映像、モデル、追加したファイル。<br><br>残す場合は [いいえ] を選択してください。<br><br><span class="iws-btn">はい</span><span class="iws-btn primary">いいえ</span></div><div class="iws-foot"><span class="iws-btn">閉じる</span></div></div><p class="iws-cap">プログラム、ショートカット、ファイアウォールのルールを削除します。assets フォルダーは、「はい」を選ばない限り残ります。</p></div>
@@ -567,7 +567,7 @@
     <hr style="border: 0; border-top: 1px solid #444; margin: 20px 0;">
 
     <h4 id="UnixInstall">Linux PC、Jetson、macOS：1つのコマンドでインストール</h4>
-    <p>ターミナルを開き、使用するコンピューター用の行を実行します。3つとも同じスクリプトです。スクリプトはコンピューターの種類を判別し、そのシステム用のパッケージを検証済みの分割ファイルでダウンロードして <code>~/infiniworkflow</code> に展開し、IW 専用の Python 環境を作成し、PyTorch と Python パッケージをインストールし、<b>InfiniWorkflow</b> ランチャー（デスクトップアイコンとアプリメニュー。macOS では <code>~/Applications</code>）を追加し、最後に IW を一度起動して動作を確認します。システムライブラリのインストールが必要な場合は、パスワードを求められます。</p>
+    <p>ターミナルを開き、使用するコンピューター用の行を実行します。3つとも同じスクリプトです。スクリプトはコンピューターの種類を判別し、そのシステム用のパッケージを分割してダウンロードしながら検証して <code>~/infiniworkflow</code> に展開し、IW 専用の Python 環境を作成し、PyTorch と Python パッケージをインストールし、<b>InfiniWorkflow</b> ランチャー（デスクトップアイコンとアプリメニュー。macOS では <code>~/Applications</code>）を追加し、最後に IW を一度起動して動作を確認します。システムライブラリのインストールが必要な場合は、パスワードを求められます。</p>
 <pre>
 # Linux PC (x86_64)
 curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer-linux/install_iw.sh | bash
@@ -586,7 +586,7 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
             <tr><td>macOS</td><td>Apple シリコン搭載の Mac と、python.org の Python 3。macOS では INFINICAM カメラは使用できません。</td></tr>
         </tbody>
     </table>
-    <p>パッケージのコンパイル済みアプリは 1つの Python バージョン用にビルドされています。お使いの Python のバージョンが異なる場合は、何も変更する前にスクリプトがその旨を表示します。所要時間は約 30 分で、その大半は Python パッケージのインストールです。インストール後は <b>InfiniWorkflow</b> アイコン、または <code>~/infiniworkflow/INFINIWORKFLOW.sh</code>（macOS：<code>INFINIWORKFLOW.command</code>）から IW を起動します。ディスプレイのある Linux PC や Jetson、および macOS では、IW は専用のウィンドウで開きます。ディスプレイがない場合（ssh 経由のサーバー）は、別のマシンの Chrome を使用します（<b>設定 &gt; リモートブラウザー</b>）。macOS ではポート 5200 を使用します（5000 は AirPlay が使用）。</p>
+    <p>パッケージのコンパイル済みアプリは 1つの Python バージョン用にビルドされています。お使いの Python のバージョンが異なる場合は、何かを変更する前にスクリプトがその旨を表示します。所要時間は約 30 分で、その大半は Python パッケージのインストールです。インストール後は <b>InfiniWorkflow</b> アイコン、または <code>~/infiniworkflow/INFINIWORKFLOW.sh</code>（macOS：<code>INFINIWORKFLOW.command</code>）から IW を起動します。ディスプレイのある Linux PC や Jetson、および macOS では、IW は専用のウィンドウで開きます。ディスプレイがない場合（ssh 経由のサーバー）は、別のマシンの Chrome を使用します（<b>設定 &gt; リモートブラウザー</b>）。macOS ではポート 5200 を使用します（5000 は AirPlay が使用）。</p>
     <p>便利なオプション（<code>bash install_iw.sh --help</code> ですべて表示。<code>curl ... | bash -s -- OPTIONS</code> と一緒に指定）：</p>
     <table class="tables-wide">
         <tbody>
@@ -640,10 +640,10 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
 
     <h3 id="AutoRestartService">自動再起動サービスとして実行</h3>
     <p>
-        無人で動作する<a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a>のピアやレンダリングサーバーは、クラッシュしたときや、誰かがウィンドウを閉じたときに、自動で復帰するようにしておくべきです。<code>scripts/iw_watchdog.py</code> は、どの OS でもこれを行います。IW を起動し、終了するのを待って、再び起動します。クラッシュループ防止機能により、壊れた設定で再起動を際限なく繰り返すことはありません。300 秒以内に 5 回再起動すると 60 秒待機し、起動から 10 秒以内の終了はすべてクラッシュとみなします。完全にあきらめることはありません。
+        無人で動作する<a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a>のピアやレンダリングサーバーは、クラッシュしたときや、誰かがウィンドウを閉じたときに、自動的に復帰させる必要があります。<code>scripts/iw_watchdog.py</code> は、どの OS でもこれを行います。IW を起動し、終了するのを待って、再び起動します。クラッシュループ防止機能により、壊れた設定で再起動を際限なく繰り返すことはありません。300 秒以内に 5 回再起動すると 60 秒待機し、起動から 10 秒以内の終了はすべてクラッシュとみなします。再起動を完全にやめることはありません。
     </p>
     <p>
-        ウォッチドッグはサービスではなく、普通のスクリプトです。各 OS のサービスマネージャーは、起動時からウォッチドッグを動かし続けるためだけに使い、IW の再起動はウォッチドッグが行います。
+        ウォッチドッグはサービスではなく、普通のスクリプトです。各 OS のサービスマネージャーの役割は、起動時からウォッチドッグを動かし続けることだけで、IW の再起動はウォッチドッグが行います。
     </p>
     <p>まず手動で実行して、動作を確認します。</p>
 <pre>python iw_watchdog.py --dir "C:\InfiniWorkflow" --extra-args "-nobrowser -port 5000"</pre>
@@ -658,7 +658,7 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
         <code>-distributed-listen</code> を指定すると、この IW がポート 5099 でジョブを受け付けます。<code>-distributed-token</code> は共有シークレットで、送信側の IW も同じものを使う必要があります。指定しないと、すべてのジョブが拒否されます。<a href="#Args">コマンドライン引数</a>のほかのフラグ（<code>-resolution</code>、<code>-port</code> など）も同じ文字列に含めます。
     </p>
     <p>
-        正常に停止した場合（Ctrl+C、またはサービスマネージャーによる停止）、ウォッチドッグは IW を再起動せずに終了します。Linux と macOS では、停止を SIGTERM として IW に渡すので、IW は正常に終了します。Windows では停止は強制的に行われ、残ったものは IW の次回の起動時に IW が片付けます。
+        正常に停止した場合（Ctrl+C、またはサービスマネージャーによる停止）、ウォッチドッグは IW を再起動せずに終了します。Linux と macOS では、停止を SIGTERM として IW に渡すので、IW は正常に終了します。Windows では停止は強制的に行われ、残ったものは次回の起動時に IW が片付けます。
     </p>
 
     <h4>systemd（Linux）</h4>
@@ -723,7 +723,7 @@ nssm start InfiniWorkflowWatchdog</pre>
         アプリケーションパッチは、少数のファイルでインストールを更新します。Windows では IW が更新を確認します。更新が公開されると、通知の<b>ダウンロード</b>をクリックし（インストールキューでダウンロードされます）、次に<b>終了してインストール</b>をクリックします。IW が終了してパッチを適用し、再起動します。何か失敗した場合は、元のバージョンに戻ります。この通知は、フル機能の IW とすべてのエディション（INFINICAM Studio と Photron カメラコントロールのページを含む）に表示されます。<b>ヘルプ &gt; アップデートを確認</b>でいつでも確認できます。
     </p>
     <p>
-        <b>元に戻す：</b>IW は最後の更新で変更されたファイルを保持しているため、1つ前のバージョンに戻せます：<b>ヘルプ &gt; アップデートを確認</b> &gt; <b>Go back to ...</b>（... に戻す）。更新後に IW が起動しない場合は、元に戻すかどうかを IW が尋ねます。<code>INFINIWORKFLOW_PREVIOUS_VERSION.bat</code> を実行することもできます。保持されるのは 1つ前のバージョンだけです。更新のたびに置き換えられ、元に戻すと使い切られます。また、保持されるのはその更新で変更されたファイルだけで、zip 形式で保存されます。プロジェクトや、その後に変更したデモやレイアウトはそのまま残ります。更新でインストールされた Python ライブラリもそのまま残ります。元に戻した後、離れたバージョンが再び提示されることはなく、次の新しいバージョンが提示されます。
+        <b>元に戻す：</b>IW は最後の更新で変更されたファイルを保持しているため、1つ前のバージョンに戻せます：<b>ヘルプ &gt; アップデートを確認</b> &gt; <b>... に戻す</b>。更新後に IW が起動しない場合は、元に戻すかどうかを IW が尋ねます。<code>INFINIWORKFLOW_PREVIOUS_VERSION.bat</code> を実行することもできます。保持されるのは 1つ前のバージョンだけです。更新のたびに置き換えられ、元に戻すと使い切られます。また、保持されるのはその更新で変更されたファイルだけで、zip 形式で保存されます。プロジェクトや、その後に変更したデモやレイアウトはそのまま残ります。更新でインストールされた Python ライブラリもそのまま残ります。元に戻す前のバージョンが再び提示されることはなく、その次の新しいバージョンが提示されます。
     </p>
     <p>
         Linux、Jetson、macOS でも同じように動作します。IW は自身のパッチリリース（<code>patch-linux</code>、<code>patch-jetson</code>、<code>patch-osx</code>）を確認し、<b>終了してインストール</b>をクリックすると更新をインストールします。
@@ -736,7 +736,7 @@ nssm start InfiniWorkflowWatchdog</pre>
 
     <h3 id="PackageImportExport">パッケージのインポートとエクスポート</h3>
     <p>
-        <strong>パッケージ</strong>は、ワークフローと、それを別のマシンで実行するために必要なすべてのもの（使用している拡張機能（カスタムノード）と、参照しているアセットファイル（動画、画像、ML モデルなど））をまとめた zip ファイルです。パッケージは<a href="#InstallPackages">ダウンロード可能なパッケージ</a>（<code>demos/</code>、<code>Extensions/</code>、<code>assets/</code>）と同じ構成なので、エクスポートしたパッケージは <code>patch.bat</code>／<code>patch.sh</code> でもインストールでき、ダウンロードしたパッケージは「パッケージをインポート」でインストールできます。
+        <strong>パッケージ</strong>とは、ワークフローと、それを別のマシンで実行するために必要なすべてのもの、つまり使用している拡張機能（カスタムノード）と参照しているアセットファイル（動画、画像、ML モデルなど）をまとめた zip ファイルです。パッケージは<a href="#InstallPackages">ダウンロード可能なパッケージ</a>（<code>demos/</code>、<code>Extensions/</code>、<code>assets/</code>）と同じ構成なので、エクスポートしたパッケージは <code>patch.bat</code>／<code>patch.sh</code> でもインストールでき、ダウンロードしたパッケージは「パッケージをインポート」でインストールできます。
     </p>
 
     <h4><i class="bi bi-box-arrow-up"></i> パッケージをエクスポート</h4>
@@ -744,26 +744,26 @@ nssm start InfiniWorkflowWatchdog</pre>
         <strong>ファイル &gt; パッケージをエクスポート</strong>は、現在のワークフローをスキャンし、見つかったものを 3つのグループに分けて一覧表示します。
     </p>
     <ul>
-        <li><strong>Workflow</strong>（ワークフロー）：ワークフロー自体（<code>demos/&lt;name&gt;.json</code> として保存）と、サムネイルがある場合はそのサムネイル</li>
-        <li><strong>Extensions</strong>（拡張機能）：ワークフロー内のすべての拡張ノードと、その実装ファイル（<code>.py</code>、<code>.plugin</code>、<code>.glsl</code>、<code>.pickle</code>、<code>.group</code>）</li>
-        <li><strong>Assets</strong>（アセット）：ノードが参照するすべてのファイル、フォルダー、連番画像（ノードが既定で使うモデルを含む）</li>
+        <li><strong>ワークフロー</strong>：ワークフロー自体（<code>demos/&lt;name&gt;.json</code> として保存）と、サムネイルがある場合はそのサムネイル</li>
+        <li><strong>拡張機能</strong>：ワークフロー内のすべての拡張ノードと、その実装ファイル（<code>.py</code>、<code>.plugin</code>、<code>.glsl</code>、<code>.pickle</code>、<code>.group</code>）</li>
+        <li><strong>アセット</strong>：ノードが参照するすべてのファイル、フォルダー、連番画像（ノードが既定で使うモデルを含む）</li>
     </ul>
     <p>
-        既定ではすべてが選択されています。項目のチェックを外すと除外され、グループの見出しのチェックボックスでグループ全体を選択または解除できます（グループの見出しには、選択した項目の数とサイズが表示されます）。フィルターボックスで一覧を絞り込め、一覧の下の合計にパッケージのサイズが表示されます。グループの見出しをクリックすると折りたためます。
+        既定ではすべてが選択されています。項目のチェックを外すと除外され、グループの見出しのチェックボックスでグループ全体を選択または解除できます（グループの見出しには、選択した項目の数とサイズが表示されます）。フィルターボックスで一覧を絞り込めます。一覧の下の合計には、パッケージのサイズが表示されます。グループの見出しをクリックすると折りたためます。
     </p>
     <p>
         <code>assets</code> フォルダーの外にあるファイル（<code>D:\videos\clip.mp4</code> や、ワークフローからの相対パスなど）は、別のマシンには存在しません。これらには <em>assets にコピー</em>と表示され、パッケージでは <code>assets/imported/&lt;name&gt;/</code> の下に保存され、パッケージ内のワークフローはそこを参照するように書き換えられます。開いているワークフローは変更されません。
     </p>
     <p>
-        <strong>Name</strong>（名前）、<strong>Major</strong>（メジャー）、<strong>マイナーバージョン</strong>を入力します。パッケージはダウンロードフォルダーに <code>&lt;name&gt;_v&lt;major&gt;_&lt;minor&gt;.zip</code> として保存されます。ダイアログにはフルパスが表示され、同じ名前のファイルがすでにあって置き換えられる場合は警告が表示されます。進捗バーで書き込みの進み具合がわかり、<strong>キャンセル</strong>でエクスポートを中止して途中まで作成した zip を削除します。完了すると、パッケージの保存先がダイアログに表示され、<strong>フォルダーを開く</strong>でファイルマネージャーに表示できます。
+        <strong>名前</strong>、<strong>メジャーバージョン</strong>、<strong>マイナーバージョン</strong>を入力します。パッケージはダウンロードフォルダーに <code>&lt;name&gt;_v&lt;major&gt;_&lt;minor&gt;.zip</code> として保存されます。ダイアログにはフルパスが表示され、同じ名前のファイルがすでにあって置き換えられる場合は警告が表示されます。進捗バーで書き込みの進み具合がわかり、<strong>キャンセル</strong>でエクスポートを中止して途中まで作成した zip を削除します。完了すると、パッケージの保存先がダイアログに表示され、<strong>フォルダーを開く</strong>でファイルマネージャーに表示できます。
     </p>
 
     <h4><i class="bi bi-box-arrow-in-down"></i> パッケージをインポート</h4>
     <p>
-        <strong>ファイル &gt; パッケージをインポート</strong>は、ダウンロードフォルダーにある zip ファイルを新しい順に一覧表示します。クリックして開くか、<strong>参照...</strong>で別のフォルダーの zip を選びます。内容は同じ Workflow／Extensions／Assets のグループに分けて表示され、既定ではすべて選択されています。<em>既存を置換</em>と表示された項目は、すでにあるファイルを上書きします。置き換えられるファイルの総数は一覧の下に表示されます。
+        <strong>ファイル &gt; パッケージをインポート</strong>は、ダウンロードフォルダーにある zip ファイルを新しい順に一覧表示します。クリックして開くか、<strong>参照...</strong>で別のフォルダーの zip を選びます。内容はエクスポートと同じ「ワークフロー」「拡張機能」「アセット」のグループに分けて表示され、既定ではすべて選択されています。<em>既存を置換</em>と表示された項目は、すでにあるファイルを上書きします。置き換えられるファイルの総数は一覧の下に表示されます。
     </p>
     <p>
-        <strong>インポート</strong>をクリックすると、選択した項目がインストールされます。ファイルは最初に一時フォルダーに展開されるため、<strong>キャンセル</strong>してもインストール環境は変更されません。ワークフローは demos フォルダーに、拡張機能は <code>Extensions</code> に、アセットは <code>assets</code> にインストールされます。新しい拡張機能はすぐに読み込まれ、ツールボックスが更新されます。インポートした拡張機能が読み込み済みのものを置き換えた場合は、新しいバージョンを使うために INFINIWORKFLOW を再起動するよう求められます。パッケージにワークフローが含まれている場合は、<strong>ワークフローを読み込む</strong>で開けます。
+        <strong>「輸入」（インポート）</strong>をクリックすると、選択した項目がインストールされます。ファイルは最初に一時フォルダーに展開されるため、<strong>キャンセル</strong>してもインストール環境は変更されません。ワークフローは demos フォルダーに、拡張機能は <code>Extensions</code> に、アセットは <code>assets</code> にインストールされます。新しい拡張機能はすぐに読み込まれ、ツールボックスが更新されます。インポートした拡張機能が読み込み済みのものを置き換えた場合は、新しいバージョンを使うために INFINIWORKFLOW を再起動するよう求められます。パッケージにワークフローが含まれている場合は、<strong>ワークフローを読み込む</strong>で開けます。
     </p>
     <p>
         パッケージの中には、アプリケーション自体を更新するものがあります。<code>photron_engine</code>、<code>app</code>・<code>external</code>・<code>backend</code> フォルダー、<code>requirements.txt</code> を含むものや、読み込み済みのネイティブの <code>.plugin</code> を置き換えるものです。これらは INFINIWORKFLOW の実行中にはインストールできません。「パッケージをインポート」はその旨を伝え、代わりに実行するコマンドを表示します。INFINIWORKFLOW を終了し、インストール先フォルダーでコマンドプロンプトを開いて、次を実行します。
@@ -875,7 +875,7 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <tr>
             <td>-final</td>
-            <td>バッチモードで、IW が終了するきっかけとなるノード（名前または UUID）</td>
+            <td>バッチモードで、処理後に IW を終了させるノード（名前または UUID）</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -final R2Score</pre></td>
         </tr>
@@ -987,7 +987,7 @@ nssm start InfiniWorkflowWatchdog</pre>
 
         <tr>
             <td>-multi-instance</td>
-            <td>すでに実行中の IW を閉じるかどうかを尋ねない（Windows では、ウィンドウ付きの 2 つ目の IW がポート 5000 で起動すると確認を求める）。テスト用、または意図的に同じポートで 2 つ目の IW を実行する場合に使用</td>
+            <td>すでに実行中の IW を閉じるかどうかを尋ねない（Windows では、ウィンドウ付きの 2つ目の IW がポート 5000 で起動すると確認を求める）。テスト用、または意図的に同じポートで 2つ目の IW を実行する場合に使用</td>
             <td></td>
             <td><pre>..\python.exe app.pyc -multi-instance</pre></td>
         </tr>
@@ -1110,7 +1110,7 @@ nssm start InfiniWorkflowWatchdog</pre>
     <table class="table">
         <tr><th>変数</th><th>説明</th></tr>
         <tr><td>IW_POLL_MODE=1</td><td>既定では、各ノードのスレッドは、入力に新しいフレームが届くかパラメーターが変わるまで待機し、その後すぐに実行します（リーダー、カメラ、タイマーなど入力のないノードは独自のペースで動作します）。<code>IW_POLL_MODE=1</code> にすると、従来の時間ベースのポーリングに戻ります。比較したい場合や、ワークフローの動作が変わった場合に使用します。IW を起動する前に設定し（例：<code>set IW_POLL_MODE=1</code>）、同じコマンドプロンプトから <b>INFINIWORKFLOW.bat</b> を起動します。</td></tr>
-        <tr><td>IW_FASTCAM_SIM=N</td><td>テストやデモ用に、N 台のシミュレーションの FASTCAM カメラを起動します。<a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール</a>を参照してください。</td></tr>
+        <tr><td>IW_FASTCAM_SIM=N</td><td>テストやデモ用に、シミュレートした FASTCAM カメラを N 台起動します。<a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール</a>を参照してください。</td></tr>
     </table>
 
     <div id="KnownIssues" style="height:100px"> </div>
@@ -1146,7 +1146,7 @@ nssm start InfiniWorkflowWatchdog</pre>
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

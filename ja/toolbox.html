@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -410,7 +410,7 @@
     <p>ツールボックスには、すべてのツールが入っています。ツールをフローグラフに追加すると、ノードになります。</p>
 
     <p>
-        最初のタブにはすべてのツールが表示されます。星のタブには、最近使ったツールが一覧表示されます。そのほかのタブはそれぞれ 1つのカテゴリ（Computer Vision、ML など）で、タブにポインターを合わせると名前が表示されます。<b>Search tools...</b>に入力すると、現在のタブの中で絞り込めます。ピンでツールボックスをドッキングします。<b>レイアウト</b>の横の歯車ボタンには、<b>あいまい検索</b>、<b>新しいカテゴリー</b>、レイアウトのコマンド、<b>「工場のデフォルト」（初期設定に戻す）</b>、<b>Animate Tooltip</b> があります。淡色表示のタイルは、インストールされていないパッケージが必要なツールです。
+        最初のタブにはすべてのツールが表示されます。星のタブには、最近使ったツールが一覧表示されます。そのほかのタブはそれぞれ 1つのカテゴリ（Computer Vision、ML など）で、タブにポインターを合わせると名前が表示されます。<b>Search tools...</b>（ツールを検索）に入力すると、現在のタブの中で絞り込めます。ピンでツールボックスをドッキングします。<b>レイアウト</b>の横の歯車ボタンには、<b>あいまい検索</b>、<b>新しいカテゴリー</b>、レイアウトのコマンド、<b>「工場のデフォルト」（初期設定に戻す）</b>、<b>Animate Tooltip</b>（ツールチップのアニメーション）があります。淡色表示のタイルは、インストールされていないパッケージが必要なツールです。
     </p>
 
     <div class="mockdlg-caption">例：キャンバスの下部にドッキングしたツールボックス。カテゴリのタブ、検索、ドラッグして使うツールのタイルが表示されています</div>
@@ -540,7 +540,7 @@
         </li>
     </ul>
     <p>
-        やり直すには、レイアウトを選んでから、歯車ボタンの<b>「レイアウトをリセットします」</b>を選びます。表示中のレイアウトがリセットされます。<b>「レイアウトを削除します」</b>（独自のレイアウトがある場合に表示）では、削除する独自のレイアウトを選びます。組み込みの 4 つのレイアウトは削除できません。<b>「工場のデフォルト」（初期設定に戻す）</b>は、ツールボックス全体をリセットします。
+        やり直すには、レイアウトを選んでから、歯車ボタンの<b>「レイアウトをリセットします」</b>を選びます。表示中のレイアウトがリセットされます。<b>「レイアウトを削除します」</b>（独自のレイアウトがある場合に表示）では、削除する独自のレイアウトを選びます。組み込みの 4つのレイアウトは削除できません。<b>「工場のデフォルト」（初期設定に戻す）</b>は、ツールボックス全体をリセットします。
     </p>
 
     <script>
@@ -551,7 +551,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -471,7 +471,7 @@
         <h4>パス編集の詳細</h4>
 
         <div class="tool-section">
-            <h3><i class="bi bi-pentagon-fill"></i> インサート形状（多角形と曲線）</h3>
+            <h3><i class="bi bi-pentagon-fill"></i> 「インサート形状」（Insert Shape）：多角形と曲線</h3>
             <ul>
                 <li><strong>クリック：</strong>角を配置します。</li>
                 <li><strong>クリックしてドラッグ：</strong>曲線の点を配置してベジェハンドルを引き出します。描きながら曲線を作れます。</li>
@@ -499,7 +499,7 @@
         </div>
 
         <div class="tool-section">
-            <h3>シェイプ変形モード</h3>
+            <h3>図形の変形モード</h3>
             <p>1つの図形のすべての点を選択すると（辺を Ctrl + クリックすると全点を選択できます）、図形の周りにボックスが表示されます。</p>
             <ul>
                 <li><strong>移動：</strong>中央の十字をドラッグします。十字の棒の一方からドラッグを始めると、横方向だけ、または縦方向だけに移動します。</li>
@@ -517,7 +517,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

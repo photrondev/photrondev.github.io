@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="iw-source-sha256" content="2dcbb5cebc09b0cf5acd915f029346c6432d031e5b719c584e5f7d5247b53995">
     <meta name="iw-source-sections" content="(top)=4f82a22ab4,GpuProfiler=8bd9cbfddc">
-    <title>GPU プロファイラー（Nsight） - INFINIWORKFLOW マニュアル</title>
+    <title>GPU プロファイラー (Nsight) - INFINIWORKFLOW マニュアル</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -406,9 +406,9 @@
 
 
     <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › GPU プロファイラー (Nsight)</p>
-<h2 id="GpuProfiler">GPU プロファイラー（Nsight）</h2>
+<h2 id="GpuProfiler">GPU プロファイラー (Nsight)</h2>
     <p>
-        <b>パフォーマンス &gt; GPU プロファイラー (Nsight)</b>は、NVIDIA のプロファイラーを使って、GPU が実際に何をしているかをフレームごとに表示します。1つのノードを対象にするには、ノードを右クリックして <b>Profile...</b>（プロファイル）を選びます。IW は開いているワークフローを保存し、それを<i>ヘッドレス</i>で独自のプロセス（<code>nsight_runner.py</code>：同じ IW ランタイムエンジン、ブラウザーなし）で実行して、プロファイラーの下で N フレーム処理した後、レポートを読み取ってすべての数値を説明します。自分のセッションはプロファイルされません。プロファイラーを開くと再生が一時停止し、GPU が空いた状態になります。各結果には、同じレポートを NVIDIA の完全なビューで見るための <b>Nsight Systems で開く</b>／<b>Nsight Compute で開く</b>があります。実際のコマンドが表示され、引数テーブル（値、既定値、意味、重要な理由。双方向に同期）で編集でき、<b>リセット</b>で IW の推奨値に戻せます。
+        <b>パフォーマンス &gt; GPU プロファイラー (Nsight)</b>は、NVIDIA のプロファイラーを使って、GPU が実際に何をしているかをフレームごとに表示します。1つのノードを対象にするには、ノードを右クリックして<b>プロファイル...</b>を選びます。IW は開いているワークフローを保存し、<i>ヘッドレス</i>で専用のプロセス（<code>nsight_runner.py</code>：同じ IW ランタイムエンジン、ブラウザーなし）として実行し、プロファイラーで N フレームを計測したあと、レポートを読み取ってすべての数値を説明します。自分のセッションはプロファイルされません。プロファイラーを開くと再生が一時停止し、GPU が空いた状態になります。各結果には、同じレポートを NVIDIA の完全なビューで見るための <b>Nsight Systems で開く</b>／<b>Nsight Compute で開く</b>があります。実際のコマンドが表示され、引数テーブル（値、既定値、意味、重要な理由。双方向に同期）で編集でき、<b>リセット</b>で IW の推奨値に戻せます。
     </p>
     <ul>
         <li><b>ワークフロー</b>（Nsight Systems、<code>nsys profile --trace=cuda,nvtx</code>、既定は 60 フレーム）：フレームあたりの実時間（プロファイラーのオーバーヘッドを含む）、フレームあたりの GPU 処理（カーネル＋コピー）、GPU 使用率（%）と空き時間、フレームあたりのカーネル起動数、メモリコピー。GPU タイムラインの帯（緑はカーネル、青はコピー、暗い部分はアイドル）。GPU 時間の多い順のカーネル（クリックするとそのカーネルをプロファイル）。CPU 側の CUDA 呼び出しとコピー（ms、回数、MB）。最も長いアイドル区間とその前後の処理。そして数値から組み立てたわかりやすい文章による<i>意味</i>の説明。各ノードの処理は、タイムライン上で名前付きの範囲（NVTX）として表示されます。</li>
@@ -430,7 +430,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

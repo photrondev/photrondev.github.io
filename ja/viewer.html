@@ -3,8 +3,8 @@
 <head>
     <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
     <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="4698ca7be9a44f5f0f6e5f5eb09c7c538765c05f727c1b6367c32ef85b91b410">
-    <meta name="iw-source-sections" content="(top)=1f429ebcac,Viewer=f912e0e215,measurement=22192caec7,keystone=915752fcb5,stabilize=6aee72cd93,orbit=4ce5eead90,multiview=4750c659c3,LiveTiles=76b6debb3c,DataFrame=f334885c8f,NumpyArrays=b57d72feba,Tensors=4fcce02626,ProjectResolution=3a67216fe9">
+    <meta name="iw-source-sha256" content="9b3f9b38d4d748e7b8734803d8b4b9142b96156e356258666d2860ddc47b423f">
+    <meta name="iw-source-sections" content="(top)=1f429ebcac,Viewer=f912e0e215,measurement=22192caec7,keystone=915752fcb5,stabilize=6aee72cd93,orbit=4ce5eead90,multiview=4750c659c3,LiveTiles=76b6debb3c,DataFrame=f334885c8f,NumpyArrays=b57d72feba,Tensors=4fcce02626,ProjectResolution=2ffb74fe36">
     <title>ビューアー - INFINIWORKFLOW マニュアル</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -471,13 +471,13 @@
             <li><i class="bi bi-rulers"></i> <strong>計測：</strong>画像上で<a href="#measurement">計測</a>します（定規、角度、半径、直径、複数セグメント）。</li>
             <li><i class="bi bi-bounding-box"></i> <strong>キーストーン：</strong>シーン内の 4 隅の領域を、平らな長方形に<a href="#keystone">補正</a>します。</li>
             <li><i class="bi bi-compass"></i> <strong>手ブレ補正（Stabilize）：</strong>1 点または 2 点を追跡し、それをもとに動画の<a href="#stabilize">ブレを補正</a>します。</li>
-            <li><i class="bi bi-columns-gap"></i> <strong>マルチビュー：</strong>現在のビューを、最大 3 つのほかのソースとリアルタイムに比較します。<a href="#multiview">マルチビュー</a>を参照してください。</li>
+            <li><i class="bi bi-columns-gap"></i> <strong>マルチビュー：</strong>現在のビューを、最大 3つのほかのソースとリアルタイムに比較します。<a href="#multiview">マルチビュー</a>を参照してください。</li>
         </ul>
         <li><i class="bi bi-book"></i> <strong>ジェスチャー：</strong>ビューアーで使えるマウス操作とタッチ操作を表示します。</li>
         <li><i class="bi bi-badge-3d"></i> <strong>オービット：</strong>ボタンではありません。3D シーンのノード（ガウシアンスプラット レンダリング）では、画像上に <b>Orbit</b> バッジが自動で表示され、マウスでそのカメラを回転、ズーム、パンできます。<a href="#orbit">オービットカメラ</a>を参照してください。</li>
 
         <li class="list-section-label" style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px; font-weight: bold; color: #aaa;">パスエディターのツール</li>
-        <li><i class="bi bi-circle"></i> <strong>「挿入点」（Insert Point）</strong>（<kbd>p</kbd>）<strong>：</strong>点を 1 つ配置します。</li>
+        <li><i class="bi bi-circle"></i> <strong>「挿入点」（Insert Point）</strong>（<kbd>p</kbd>）<strong>：</strong>点を 1つ配置します。</li>
         <li><i class="bi bi-square-fill"></i> <strong>長方形の挿入</strong>（<kbd>r</kbd>）<strong>：</strong>長方形を描きます。</li>
         <li><i class="bi bi-circle-fill"></i> <strong>楕円の挿入</strong>（<kbd>e</kbd>）<strong>：</strong>円または楕円を描きます。</li>
         <li><i class="bi bi-pentagon-fill"></i> <strong>「インサート形状」（Insert Shape）</strong>（<kbd>m</kbd>）<strong>：</strong>角ごとに 1 回クリックして多角形を描きます。</li>
@@ -502,7 +502,7 @@
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_outputs.gif" />
             <div class="gesture-card-caption">
-                ノードを表示するには、ノードを右クリックして<a href="flowgraph.html#InspectAdjustNodeMenuFuncs">表示、または「表示と編集」</a>を選びます。出力が複数あるノードでは、どの出力を表示するかメニューで尋ねられます。出力ポートをダブルクリックすると、その出力を直接表示できます。
+                ノードを表示するには、ノードを右クリックして<a href="flowgraph.html#InspectAdjustNodeMenuFuncs">「表示」または「表示と編集」</a>を選びます。出力が複数あるノードでは、どの出力を表示するかメニューで尋ねられます。出力ポートをダブルクリックすると、その出力を直接表示できます。
             </div>
         </li>
         <li class="gesture-card">
@@ -520,7 +520,7 @@
         <li class="gesture-card" id="ThumbnailViewer">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_thumbnail_viewer.gif" />
             <div class="gesture-card-caption">
-                ビューアーに表示できるノードは一度に 1 つです。フローグラフで複数の出力を同時に確認するには、<b>サムネイル画像ディスプレイ</b>または<b>完全な画像ディスプレイ</b>（Full Image Display）ツールを使います。角にポインターを合わせて <i class='bi bi-arrows-angle-expand'></i> をクリックすると、拡大または縮小できます。ほかの<a href="utilities.html#DisplaysSection">ディスプレイノード</a>も使えます。
+                ビューアーに表示できるノードは一度に 1つです。フローグラフで複数の出力を同時に確認するには、<b>サムネイル画像ディスプレイ</b>または<b>完全な画像ディスプレイ</b>（Full Image Display）ツールを使います。角にポインターを合わせて <i class='bi bi-arrows-angle-expand'></i> をクリックすると、拡大または縮小できます。ほかの<a href="utilities.html#DisplaysSection">ディスプレイノード</a>も使えます。
             </div>
         </li>
         <li class="gesture-card gesture-card-blank" aria-hidden="true"></li>
@@ -538,7 +538,7 @@
     <ul>
         <li><strong>計測モードのボタン：</strong>ツールを選びます：<strong>Calibrate Quad</strong>（四角形でキャリブレーション）、<strong>定規</strong>、<strong>角度</strong>、<strong>Angle 2 Lines</strong>（2 直線の角度）、<strong>Multi-Segment</strong>（複数セグメント）、<strong>半径</strong>、<strong>直径</strong>。</li>
         <li><strong>説明：</strong>選んだツールで次にどこをクリックするかを、1 行のテキストで示します。</li>
-        <li><strong>キャリブレーション：</strong>Calibrate Quad では、大きさの分かっている平らな長方形の 4 つの角をクリックし、<strong>平面の幅</strong>、<strong>平面の高さ</strong>、<strong>Units</strong>（単位。例：mm）を入力します。以後、その平面上の計測値は実単位で表示されます。</li>
+        <li><strong>キャリブレーション：</strong>Calibrate Quad では、大きさの分かっている平らな長方形の 4つの角をクリックし、<strong>平面の幅</strong>、<strong>平面の高さ</strong>、<strong>Units</strong>（単位。例：mm）を入力します。以後、その平面上の計測値は実単位で表示されます。</li>
         <li><strong>キャリブレーションの表示チェックボックス：</strong>キャリブレーションの角と遠近のグリッドの表示と非表示を切り替えます。</li>
         <li><strong>計測の一覧：</strong>すべての計測が、値と削除ボタン付きで表示されます。</li>
     </ul>
@@ -546,7 +546,7 @@
     <h3 id="keystone">キーストーン</h3>
     <ul>
         <li><strong>Enable Keystone Warp（台形補正を有効化）：</strong>補正のオンとオフを切り替えます。</li>
-        <li><strong>コーナー：</strong>4 つの角のハンドルのいずれかをドラッグするか、画像をクリックして新しい角を 4 つ配置します。</li>
+        <li><strong>コーナー：</strong>4つの角のハンドルのいずれかをドラッグするか、画像をクリックして新しい角を 4つ配置します。</li>
         <li><strong>Reset Area（領域をリセット）：</strong>角を既定の位置（画像の端から 10% 内側）に戻します。</li>
     </ul>
 
@@ -557,7 +557,7 @@
         <li><strong>リセット：</strong>追跡した点を消去し、すべての設定を既定値に戻します。</li>
         <li><strong>追跡点：</strong><strong>1 Point (Translation)</strong>（1 点：平行移動）と <strong>2 Point (Scale &amp; Rotate / Similarity)</strong>（2 点：拡大縮小と回転／相似変換）。</li>
         <li><strong>ROI サイズ</strong>と<strong>テンプレートサイズ：</strong>各点の周りの探索範囲と、追跡するパッチのサイズ。</li>
-        <li><strong>後方トラッキング</strong>と<strong>前方トラッキング：</strong>点を動画のその方向に追跡します。</li>
+        <li><strong>後方トラッキング</strong>と<strong>前方トラッキング：</strong>動画を後方または前方にたどって点を追跡します。</li>
         <li><strong>タイムライン：</strong>フレームを移動するスライダー、フレーム番号、フレームを指定して移動するキーパッドボタン。</li>
     </ul>
 
@@ -573,18 +573,18 @@
         <li><strong>Orbit チェックボックス：</strong>オフにすると、ビューアーの通常のパンとズームに戻る</li>
     </ul>
     <p>
-        このノードには、<b>深度</b>（depth）出力（ピクセルあたりのシーン単位。何もない場所は 0）と<b>件数</b>（count）出力（シーン内のスプラット数）もあります。<code>up_axis</code> 入力で上方向を選びます（スプラットスタジオで学習したシーンは既定値の -Y を使います）。
+        このノードには、<b>深度</b>（depth）出力（ピクセルあたりのシーン単位。何もない場所は 0）と<b>件数</b>（count）出力（シーン内のスプラット数）もあります。<code>up_axis</code> 入力で上方向を選びます（デジタルツインスタジオ（Splat Studio）で学習したシーンは既定値の -Y を使います）。
     </p>
 
     <h3 id="multiview">マルチビュー</h3>
     <p>
-        マルチビューでは、最大 4 つの画像ソースをリアルタイムに比較します。2 つの場合はワイプまたは分割で、3 つまたは 4 つの場合はタイルで表示します。スロット A には常にメインのビューアーの表示内容が入ります。B、C、D はマルチビューのダイアログで追加・削除するので、フローグラフで別のものを表示しても変わりません。マルチビューはワークフローに何も追加しません。非表示の比較ノードを使い、閉じるとそのノードは削除されます。比較できるのは画像出力だけです（データフレーム、テンソル、そのほかのデータは対象外）。
+        マルチビューでは、最大 4つの画像ソースをリアルタイムに比較します。2つの場合はワイプまたは分割で、3つまたは 4つの場合はタイルで表示します。スロット A には常にメインのビューアーの表示内容が入ります。B、C、D はマルチビューのダイアログで追加・削除するので、フローグラフで別のものを表示しても変わりません。マルチビューはワークフローに何も追加しません。非表示の比較ノードを使い、閉じるとそのノードは削除されます。比較できるのは画像出力だけです（データフレーム、テンソル、そのほかのデータは対象外）。
     </p>
     <ul>
         <li><i class="bi bi-columns-gap"></i> <strong>マルチビューの入口：</strong><strong>その他のツール</strong>の中にあり、いつでも使えます。</li>
-        <li><strong>モードボタン：</strong><strong>ワイプ</strong>（ワイプ矩形の切り替えと同様に、線をドラッグして移動し、丸いハンドルで回転）、<strong>分割表示</strong>（上下に分割、区切り線なし）、<strong>3 View</strong>（上に 1 つ、下に 2 つを横に並べる）、<strong>Quad View</strong>（4 分割）。ソースの数に合ったモードだけが有効になります。ワイプと分割表示は 2 つ、3 View は 3 つ、Quad View は 4 つのソースが必要です。タイル表示のモードでは、レイアウトが変わると各タイルに文字（A／B／C／D）が短く表示されます。</li>
+        <li><strong>モードボタン：</strong><strong>ワイプ</strong>（ワイプ矩形の切り替えと同様に、線をドラッグして移動し、丸いハンドルで回転）、<strong>分割表示</strong>（上下に分割、区切り線なし）、<strong>3 View</strong>（上に 1つ、下に 2つを横に並べる）、<strong>Quad View</strong>（4 分割）。ソースの数に合ったモードだけが有効になります。ワイプと分割表示は 2つ、3 View は 3つ、Quad View は 4つのソースが必要です。タイル表示のモードでは、レイアウトが変わると各タイルに文字（A／B／C／D）が短く表示されます。</li>
         <li><strong>比較リスト：</strong>ソースごとに 1 行で、A／B／C／D のラベルが付きます。スロット A には常に現在のビューが表示されます。<strong>Add source</strong>（ソースを追加）の行で B、C、D を指定します。A 以外の指定済みの行には削除ボタンがあります。行のソースが動画やカメラのノードからのものである場合は、再生／一時停止ボタンも表示されます。マルチビューを閉じると、この方法で一時停止したものはすべて再開します。</li>
-        <li><strong>ソースの選択画面：</strong>2 つのタブがあります。<strong>リスト</strong>では、すべてのノードの画像出力がノード名ごとにまとめられ、検索ボックス（ノード名またはポート名で絞り込み。1 つに絞り込めたら Enter キーで選択）が付いているので、大きなフローグラフで便利です。<strong>Diagram</strong>（ダイアグラム）は、フローグラフそのものを表示する読み取り専用の図で、パンとズームができます（ドラッグでパン、スクロールでズーム）。画像出力のあるノードは強調表示され、そのポートの点をクリックすると直接選択できます。どちらのタブでも、すでに比較に使っているポートの横には緑の A／B／C／D の小さなバッジが表示されるので、使用中のものがひと目で分かります。</li>
+        <li><strong>ソースの選択画面：</strong>2つのタブがあります。<strong>リスト</strong>では、すべてのノードの画像出力がノード名ごとにまとめられ、検索ボックス（ノード名またはポート名で絞り込み。1つに絞り込めたら Enter キーで選択）が付いているので、大きなフローグラフで便利です。<strong>Diagram</strong>（ダイアグラム）は、フローグラフそのものを表示する読み取り専用の図で、パンとズームができます（ドラッグでパン、スクロールでズーム）。画像出力のあるノードは強調表示され、そのポートの点をクリックすると直接選択できます。どちらのタブでも、すでに比較に使っているポートの横には緑の A／B／C／D の小さなバッジが表示されるので、使用中のものがひと目で分かります。</li>
     </ul>
     <p>
         マルチビューはメインのビューアーからだけ使えます。AI ラベルスタジオやビデオセグメンテーションスタジオの表示には含まれません。いくつかを互いに比べるのではなく、多くの出力を同時に監視するには、フローグラフを最大 16 のライブビューのグリッドに置き換える<a href="#LiveTiles">ライブタイル</a>を参照してください。
@@ -593,13 +593,13 @@
 
     <h3 id="LiveTiles">ライブタイル</h3>
     <p>
-        <i class="bi bi-grid-3x3-gap"></i> <strong>ライブタイル</strong>は、<a href="app_menu.html#Menu">アプリメニュー</a>のバーと、その「<strong>窓</strong>」（Windows）メニューにあります。フローグラフを、ノードのライブ出力を並べたグリッド（2×2、3×3、4×4。最大 16 のビューを同時表示）に置き換えます。ウィンドウではなく切り替えです。グリッドの表示中は回路図とツールボックスが脇に退き、閉じると元に戻ります。ライブタイルを開くと、画像ビューアーとパラメーターエディターも閉じるので、グリッドだけが表示された状態から始まります。
+        <i class="bi bi-grid-3x3-gap"></i> <strong>ライブタイル</strong>は、<a href="app_menu.html#Menu">アプリメニュー</a>のバーと、その「<strong>窓</strong>」（Windows）メニューにあります。フローグラフを、ノードのライブ出力を並べたグリッド（2×2、3×3、4×4。最大 16 のビューを同時表示）に置き換えます。ウィンドウではなく切り替えです。グリッドの表示中はフローグラフとツールボックスが脇に退き、閉じると元に戻ります。ライブタイルを開くと、画像ビューアーとパラメーターエディターも閉じるので、グリッドだけが表示された状態から始まります。
     </p>
     <p>
         <a href="#multiview">マルチビュー</a>がいくつかの画像ソースを互いに比較するのに対し、ライブタイルは多くの出力を同時に<em>監視</em>するためのもので、画像に限りません。データフレーム、テンソル、単純な数値を含め、表示可能な出力ポートであれば、どれでもタイルに入れられます。
     </p>
 
-    <div class="mockdlg-caption">例：2×2 のグリッド。上部に操作用のバー、2 つのタイルは割り当て済み、2 つは空</div>
+    <div class="mockdlg-caption">例：2×2 のグリッド。上部に操作用のバー、2つのタイルは割り当て済み、2つは空</div>
     <div class="mockdlg-frame" style="max-width:520px; background:#0a0a0a; margin-left:auto; margin-right:auto;">
         <div style="display:flex; align-items:center; gap:2px; padding:0 10px; height:68px; background:#15151a; border-bottom:1px solid #26262d; color:#9aa4b0; font-size:1.05rem;">
             <i class="bi bi-chevron-bar-left" title="最初のフレーム" style="padding:0 5px;"></i>
@@ -640,15 +640,15 @@
         </div>
     </div>
     <p class="mockdlg-note">
-        タイルモードで表示される操作部は、このバーだけです。<i class="bi bi-calculator"></i> ボタンでタイムラインの表示と非表示を切り替えます。既定では非表示で、非表示の間は何もポーリングしません。タイルの上隅にある 2 つのボタンは、ポインターを合わせると表示されます（ここでは最初のタイルにだけ表示しています）。<i class="bi bi-stack"></i> はそのタイルの<strong>レイヤー</strong>バーを開き、<i class="bi bi-x-lg"></i> はタイルを空にします。各ビューはタイルに収まるように拡大縮小されるため、横長のフレームは切り取られずに上下に余白が入ります。
+        タイルモードで表示される操作部は、このバーだけです。<i class="bi bi-calculator"></i> ボタンでタイムラインの表示と非表示を切り替えます。既定では非表示で、非表示の間は何もポーリングしません。タイルの上隅にある 2つのボタンは、ポインターを合わせると表示されます（ここでは最初のタイルにだけ表示しています）。<i class="bi bi-stack"></i> はそのタイルの<strong>レイヤー</strong>バーを開き、<i class="bi bi-x-lg"></i> はタイルを空にします。各ビューはタイルに収まるように拡大縮小されるため、横長のフレームは切り取られずに上下に余白が入ります。
     </p>
 
     <h4>タイルに出力を割り当てる</h4>
     <ul>
         <li><strong>空のタイルをクリック</strong>すると、ポートの選択画面（パンとズームができるフローグラフの図）が開きます。<strong>ノード</strong>をクリックすると、その出力ポートが選ばれます。出力ポートが複数ある場合は、ノードの上にポートのパイメニューが開き、中央の <i class="bi bi-x-lg"></i> で取り消せます（Esc キーや外側のクリックでも閉じます）。ポートの点を直接クリックして選ぶこともできます。</li>
         <li><strong>ツールボックスからツールをタイルにドラッグします。</strong><em>空</em>のタイルには、ソース（Movie Reader、Webcam、InfiniCam など、画像を入力として接続できないもの）をドロップできます。すでに何かを表示しているタイルには、そのタイルの表示内容を受け取れるツールをドロップでき、ツールは枝分かれとして追加されるのではなく、<strong>チェーンの途中に挿入</strong>されます。ドラッグしているものを受け付けられないタイルには、その理由がタイル上に表示されます（例：<em>"needs image2D, this is matrix2D"</em>）。</li>
-        <li>Movie Reader のように<strong>ファイルが必要なツール</strong>では、すぐにファイルブラウザーが開きます。動画を選ぶとタイルで再生が始まります。作業を仕上げるためにフローグラフに戻される必要はありません。</li>
-        <li><strong>タイルを別のタイルにドラッグ</strong>すると、そのビューが移動します。移動先にすでに何かがある場合は、2 つが入れ替わります。</li>
+        <li>Movie Reader のように<strong>ファイルが必要なツール</strong>では、すぐにファイルブラウザーが開きます。動画を選ぶとタイルで再生が始まります。フローグラフに戻って続きの操作をする必要はありません。</li>
+        <li><strong>タイルを別のタイルにドラッグ</strong>すると、そのビューが移動します。移動先にすでに何かがある場合は、2つが入れ替わります。</li>
         <li><strong>タイルをダブルクリック</strong>するとグリッドを離れ、そのノードを<strong>表示と編集</strong>で開きます。フローグラフでノードをダブルクリックしたときとまったく同じく、ビューアーと<a href="parameter_editor.html#Editor">パラメーターエディター</a>が一緒に開きます。シングルクリックではタイルのノードを選択するだけで、グリッドはそのままです。</li>
     </ul>
 
@@ -657,12 +657,12 @@
         バーの <i class="bi bi-arrow-bar-left"></i> <strong>元に戻す</strong>と <i class="bi bi-arrow-bar-right"></i> <strong>やり直す</strong>は、グリッドから行ったワークフローの編集（ノードの追加、レイヤーの削除、並べ替え）に使えます。これはアプリケーション自体の元に戻す履歴で、<strong>編集</strong>メニューや <kbd>Ctrl</kbd>+<kbd>Z</kbd> と同じ履歴です。そのため、グリッドで行った変更をあとからフローグラフで元に戻すことも、その逆もできます。元に戻す（やり直す）ものがないときは、ボタンが淡色表示になります。
     </p>
     <p class="mockdlg-note">
-        タイルに何を<em>表示しているか</em>は、この履歴には含まれません。タイルへの割り当て、レイアウトの変更、レイヤーバーを開くことは、ワークフローの変更ではなく表示の設定なので、元に戻すではそれらを飛ばして、直前の実際の編集が元に戻ります。
+        タイルに何を<em>表示しているか</em>は、この履歴には含まれません。タイルへの割り当て、レイアウトの変更、レイヤーバーを開くことは、ワークフローの変更ではなく表示の設定なので、「元に戻す」ではそれらを飛ばして、直前の実際の編集が元に戻ります。
     </p>
 
     <h4>レイヤー</h4>
     <p>
-        タイルに表示されるポートは 1 つですが、実際に作業したいのは、たいていそのポートにつながるノードのチェーンです。タイルの <i class="bi bi-stack"></i> ボタンを押すと<strong>レイヤー</strong>バーが開きます。バーはツールボックスの位置にドッキングし、フローグラフと同じく、ソースを先頭に左から右へ並びます。
+        タイルに表示されるポートは 1つですが、実際に作業したいのは、たいていそのポートにつながるノードのチェーンです。タイルの <i class="bi bi-stack"></i> ボタンを押すと<strong>レイヤー</strong>バーが開きます。バーはツールボックスの位置にドッキングし、フローグラフと同じく、ソースを先頭に左から右へ並びます。
     </p>
 
     <div class="mockdlg-caption">例：Movie Reader → キャニーエッジ検出器 → 明るさ を表示しているタイルのレイヤーバー</div>
@@ -705,7 +705,7 @@
         </div>
     </div>
     <p class="mockdlg-note">
-        最初のカードは、タイルの基点となる<em>ソース</em>（斜体で表示）で、ここから移動や削除はできません。強調表示されたカードは、タイルが現在表示しているレイヤーです。<i class="glyphicon glyphicon-eye-open"></i> は表示中のもの、<i class="glyphicon glyphicon-edit"></i> はパラメーターエディターで開いているものを示します。フローグラフでノードに付くのと同じ 2 つの記号です。
+        最初のカードは、タイルの基点となる<em>ソース</em>（斜体で表示）で、ここから移動や削除はできません。強調表示されたカードは、タイルが現在表示しているレイヤーです。<i class="glyphicon glyphicon-eye-open"></i> は表示中のもの、<i class="glyphicon glyphicon-edit"></i> はパラメーターエディターで開いているものを示します。フローグラフでノードに付くのと同じ 2つの記号です。
     </p>
 
     <ul>
@@ -716,7 +716,7 @@
         <li><strong>follow chain</strong>（チェーンをたどる）は、タイルの表示をチェーンの両端の間で切り替えます。基点となるソースと、最終的な出力です。</li>
     </ul>
     <p>
-        チェーンは、タイルにつながるノードの一直線の並びです。分岐点とシンクの手前で止まり、入力が複数あるノード（ブレンドなど）はチェーンを続けるのではなく、チェーンの<em>始点</em>になります。そのようなノードより前にあるものは、すべてその入力の 1 つにしかつながっていないためです。分岐のあるグラフは、引き続きフローグラフで編集します。
+        チェーンは、タイルにつながるノードの一直線の並びです。分岐点とシンクの手前で止まり、入力が複数あるノード（ブレンドなど）はチェーンを続けるのではなく、チェーンの<em>始点</em>になります。そのようなノードより前にあるものは、すべてその入力の 1つにしかつながっていないためです。分岐のあるグラフは、引き続きフローグラフで編集します。
     </p>
 
     <h4>グリッドの負荷と保持される内容</h4>
@@ -725,7 +725,7 @@
         <li><strong>グリッドを閉じると、すべてのビューが削除されます。</strong>非表示になるのではありません。グリッドを閉じたあとは、バックグラウンドでエンコードし続けるものはありません。</li>
         <li><strong>グリッドはワークフローと一緒に保存されます。</strong>どのタイルがどのポートを表示するかとレイアウトはワークフローファイルに保存されるので、アプリケーションを再起動したあとも含め、ワークフローを読み込み直すと元に戻ります。一時的な表示用のノード自体は保存されません。</li>
         <li><strong>ワークフローをインポートすると、グリッドは置き換えられます。</strong>インポートしたワークフローのグリッドが読み込まれ、グリッドがない場合はタイルが空になります。直前まで使っていたワークフローの割り当てが引き継がれることはないので、存在しないノードを指すタイルが残ることはありません。</li>
-        <li><strong>ノードが削除されたタイルは、単に空になります。</strong>一度も割り当てていないタイルと同じ <i class="bi bi-plus"></i> の状態になり、別のものを割り当てられます。ただし、割り当ては忘れられません。元に戻す操作やワークフローの再読み込みでノードが戻ると、タイルは中断したところから表示を再開します。</li>
+        <li><strong>ノードが削除されたタイルは、単に空になります。</strong>一度も割り当てていないタイルと同じ <i class="bi bi-plus"></i> の状態になり、別のものを割り当てられます。ただし、割り当ては記憶されています。元に戻す操作やワークフローの再読み込みでノードが戻ると、タイルは中断したところから表示を再開します。</li>
     </ul>
 
     <h4 id="LiveTilesPublish">グリッドの公開（スマートフォンやほかのコンピューター）</h4>
@@ -748,12 +748,12 @@
 
     <h3 id="NumpyArrays">NumPy 配列</h3>
     <p>
-        <a target="_blank" href="https://numpy.org/">NumPy</a> 配列は、1 次元以上の数値を保持します。<b>マトリックスを設定します</b>（Set Matrix）ツールでは、テキストから配列を作成できます。ビューアーはまず配列に最も適した表示で表示し、<i class="bi bi-arrow-repeat"></i> でほかの表示に切り替えます。スライスのコントロールで配列の一部を表示します。
+        <a target="_blank" href="https://numpy.org/">NumPy</a> 配列は、1 次元以上の数値を保持します。「<b>マトリックスを設定します</b>」（Set Matrix）ツールでは、テキストから配列を作成できます。ビューアーはまず配列に最も適した表示で表示し、<i class="bi bi-arrow-repeat"></i> でほかの表示に切り替えます。スライスのコントロールで配列の一部を表示します。
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_numpy1d.gif" />
-            <div class="gesture-card-caption">1 次元配列（Set Matrix ツール。数値をスペース、カンマ、セミコロン、タブで区切る）：ヒストグラム、ドットプロット、折れ線グラフ、ヒストグラムチャート</div>
+            <div class="gesture-card-caption">1 次元配列（「マトリックスを設定します」ツール。数値をスペース、カンマ、セミコロン、タブで区切る）：ヒストグラム、ドットプロット、折れ線グラフ、ヒストグラムチャート</div>
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_numpy2d.gif" />
@@ -784,7 +784,7 @@
         </li>
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_tensor_image.gif" />
-            <div class="gesture-card-caption">Image to Tensor：3D 画像、3D の高さマップ、3D の色空間プロット、または値の短縮リスト</div>
+            <div class="gesture-card-caption">「画像からテンソルへ」（Image to Tensor）：3D 画像、3D の高さマップ、3D の色空間プロット、または値の短縮リスト</div>
         </li>
     </ul>
 
@@ -803,7 +803,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
@@ -878,5 +878,6 @@
         window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
     })();
 </script>
+<script src="../doc_lang.js"></script>
 </body>
 </html>

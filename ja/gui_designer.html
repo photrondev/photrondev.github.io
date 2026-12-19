@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -414,7 +414,7 @@
         GUI の設定はワークフローファイルに保存されます。ノードを削除して再追加した場合や、同じ種類のノードに置き換えた場合、コントロールは自動的に再接続されます。対応関係がはっきりしない場合は、デザイナーが確認を求めます。デザイナーの <b>GUI 設定をエクスポート</b>と <b>GUI 設定をインポート</b>で、設定をファイルに保存し、別のワークフローにも読み込めます。
     </p>
     <p>
-        <b>アプリ設定をエクスポート...</b>（「ファイル」メニュー）は、開いているワークフローから生成したアプリ用の設定ファイルを、最後に生成した言語で書き出します：<code>&lt;folder&gt;/&lt;name&gt;/&lt;name&gt;.ini</code>。アプリでは「File」&gt;「Load Settings...」で読み込みます。先にアプリに含まれていないノード（たとえば別のモデルとマスクを使う 2 つ目の U-Net）を選択しておくと、その値を、アプリ内の同じ種類のノードの値としてエクスポートできます。そのノードが使うファイルは .ini の隣にコピーされます。これにより、1つのアプリで複数のラインに対応でき、ラインごとに 1つの設定フォルダーを使えます。U-Net のモデルとマスクは設定ファイルに含まれますが、アプリには表示されません。<b>Settings from: Choose package zip...</b>（設定の取得元：パッケージ zip を選択...）では、パッケージ内の学習済みノードから、インポートせずに同じことを行えます。
+        <b>アプリ設定をエクスポート...</b>（「ファイル」メニュー）は、開いているワークフローから生成したアプリ用の設定ファイルを、最後に生成した言語で書き出します：<code>&lt;folder&gt;/&lt;name&gt;/&lt;name&gt;.ini</code>。アプリでは「File」&gt;「Load Settings...」で読み込みます。先にアプリに含まれていないノード（たとえば別のモデルとマスクを使う 2つ目の U-Net）を選択しておくと、その値を、アプリ内の同じ種類のノードの値としてエクスポートできます。そのノードが使うファイルは .ini の隣にコピーされます。これにより、1つのアプリで複数のラインに対応でき、ラインごとに 1つの設定フォルダーを使えます。U-Net のモデルとマスクは設定ファイルに含まれますが、アプリには表示されません。<b>Settings from: Choose package zip...</b>（設定の取得元：パッケージ zip を選択...）では、パッケージ内の学習済みノードから、インポートせずに同じことを行えます。
     </p>
     <h3 id="CodegenDashboards">ダッシュボードタイル：ワークフローのアラート、ダッシュボード、シート、レポートを Python なしのアプリに</h3>
     <p>
@@ -449,7 +449,7 @@
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }

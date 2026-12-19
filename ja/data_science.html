@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -408,7 +408,7 @@
     <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › データサイエンス、Jupyter、Shadertoy</p>
 <h2 id="DataScienceSection">データサイエンス</h2>
     <p>
-        データサイエンスのツールは <b>Datascience</b> カテゴリ（<i class="bi bi-table"></i>）にあります。表（DataFrame）を扱い、<a target="_blank" href="https://pandas.pydata.org/">pandas</a> を使用します。表は「<b>CSVを読んでください</b>」（Read CSV）や「<b>Excelを読む</b>」（Read Excel）で読み込むか、「<b>ランダムテーブル</b>」（Random Table）でテスト用の表を作るか、NumPy 配列やテンソルから変換します。多くのツールには、処理する列を選ぶ<b>列</b>（Column）または<b>コラム</b>（Columns）パラメーターがあります。pandas の追加オプションを指定する <b>args</b> マップを持つツールもあり、そのキーと値のエディターには、その関数の pandas のドキュメントが表示されます。
+        データサイエンスのツールは <b>Datascience</b> カテゴリ（<i class="bi bi-table"></i>）にあります。表（DataFrame）を扱い、<a target="_blank" href="https://pandas.pydata.org/">pandas</a> を使用します。表は「<b>CSVを読んでください</b>」（Read CSV）や「<b>Excelを読む</b>」（Read Excel）で読み込むか、「<b>ランダムテーブル</b>」（Random Table）でテスト用の表を作るか、NumPy 配列やテンソルから変換します。多くのツールには、処理する列を選ぶ<b>列</b>（Column）または「<b>コラム</b>」（Columns：列）パラメーターがあります。pandas の追加オプションを指定する <b>args</b> マップを持つツールもあり、そのキーと値のエディターには、その関数の pandas のドキュメントが表示されます。
     </p>
 
     <p>
@@ -417,7 +417,7 @@
 
         <h3 id="PlotsSection">プロット</h3>
     <p>
-        <b>Plot</b> カテゴリ（<i class="bi bi-bar-chart-fill"></i>）のツールは、表からグラフを描きます。どのプロットツールにも 2 つのタブがあります。<b>データ</b>ではプロットする列を選び、<b>レイアウト</b>ではタイトル、ラベル、外観を設定します。
+        <b>Plot</b> カテゴリ（<i class="bi bi-bar-chart-fill"></i>）のツールは、表からグラフを描きます。どのプロットツールにも 2つのタブがあります。<b>データ</b>ではプロットする列を選び、<b>レイアウト</b>ではタイトル、ラベル、外観を設定します。
     </p>
     <ul class="gesture-grid gesture-grid-3col">
         <li class="gesture-card">
@@ -429,7 +429,7 @@
         <li class="gesture-card">
             <img src="https://photrondev.github.io/iw_packages/assets/ui_lineplot_data2.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a;" />
             <div class="gesture-card-caption gesture-card-caption-full">
-                この例では、2 つの列（sbp と tobacco）を row.names 列に対してプロットしています。
+                この例では、2つの列（sbp と tobacco）を row.names 列に対してプロットしています。
             </div>
         </li>
         <li class="gesture-card">
@@ -472,17 +472,17 @@
 
     <h4 id="LivePlotsSection">ライブプロット（ネイティブ）</h4>
     <p>
-        毎フレーム再描画するグラフ（トラッカーの速度、PIV のプロファイル、センサー値など）には、ライブプロットを使用します。エンジンが Matplotlib を使わずに C++ で描画するため、再描画にかかる時間は 100 ms 以上ではなく約 1 ミリ秒で、メモリ使用量も増えません。静的なレポートには、上記の Matplotlib のプロットを使用します。
+        毎フレーム再描画するグラフ（トラッカーの速度、PIV のプロファイル、センサー値など）には、ライブプロットを使用します。エンジンが Matplotlib を使わずに C++ で描画するため、再描画にかかる時間は 100 ms 以上ではなく約 1 ms で、メモリ使用量も増えません。静的なレポートには、上記の Matplotlib のプロットを使用します。
     </p>
     <ul>
         <li><b>ライブ折れ線グラフ</b>：行列の各列が 1つの系列になります（「Matrix2D ライン プロット」と同様）。1xN のベクトルは 1つの系列になります。<i>x column</i> で X に使う列を選びます。</li>
         <li><b>ライブ散布図</b>：列 0 が X、ほかの列が Y の系列になります。</li>
-        <li><b>ライブヒストグラム</b>：列ごとに 1つのヒストグラムを作成します（最大 8 つ。2D フィールドのように列数の多い行列は全体を 1つとしてビン分割します）。<i>bins</i> でビン数を設定します。</li>
+        <li><b>ライブヒストグラム</b>：列ごとに 1つのヒストグラムを作成します（最大 8つ。2D フィールドのように列数の多い行列は全体を 1つとしてビン分割します）。<i>bins</i> でビン数を設定します。</li>
         <li><b>ライブ棒グラフ</b>：ベクトルは値ごとに 1 本の棒になり、行列は行ごとに 1つのグループ、列ごとに 1 本の棒になります。棒はゼロの基準線から描画されます。</li>
         <li><b>ライブ値グラフ</b>：数値のストリーム（数値を <i>value</i> に接続）または行列の最後の行を、スクロールするグラフで表示します。<i>history</i> で保持するサンプル数を設定します。</li>
     </ul>
     <p>
-        5 種類すべてで同じ Layout パラメーターを使用します：タイトル、x／y のラベル、系列名（カンマ区切り）と凡例、自動範囲または固定範囲、グリッド、線の太さ、画像サイズ（ピクセル単位）。出力は画像なので、ほかの出力と同様にビューアー、サムネイル、ダッシュボードに表示できます。これらは<b>クイックプロット</b>のモード（<i>plot type</i> パラメーター）です。クイックプロット自体は、既定では従来の描画方法のままです。
+        5 種類すべてで同じレイアウトのパラメーターを使用します：タイトル、x／y のラベル、系列名（カンマ区切り）と凡例、自動範囲または固定範囲、グリッド、線の太さ、画像サイズ（ピクセル単位）。出力は画像なので、ほかの出力と同様にビューアー、サムネイル、ダッシュボードに表示できます。これらは<b>クイックプロット</b>のモード（<i>plot type</i> パラメーター）です。クイックプロット自体は、既定では従来の描画方法のままです。
     </p>
 
     <p>
@@ -494,7 +494,7 @@
 
     <h3 id="MLSection">scikit-learn による機械学習</h3>
     <p>
-        機械学習のツールは <b>ML</b> カテゴリ（<i class="bi bi-lightbulb-fill"></i>）にあり、<a target="_blank" href="https://scikit-learn.org/stable/">scikit-learn</a> を使用します。どのモデルツールにも、<b>トレーニング</b>、<b>ハイパーパラメーター</b>、<b>エクスポート</b>の 3 つのタブがあります。トレーニングタブでは <b>X</b> 列と <b>Y</b> 列を選びます。学習には時間がかかることがあるため、<b>train</b>（トレーニング）トリガーが実行されたときにだけ開始します。グリッドサーチでは、このトリガーが自動で実行されます。
+        機械学習のツールは <b>ML</b> カテゴリ（<i class="bi bi-lightbulb-fill"></i>）にあり、<a target="_blank" href="https://scikit-learn.org/stable/">scikit-learn</a> を使用します。どのモデルツールにも、<b>トレーニング</b>、<b>ハイパーパラメーター</b>、<b>エクスポート</b>の 3つのタブがあります。トレーニングタブでは <b>X</b> 列と <b>Y</b> 列を選びます。学習には時間がかかることがあるため、<b>train</b>（トレーニング）トリガーが実行されたときにだけ開始します。グリッドサーチでは、このトリガーが自動で実行されます。
     </p>
     <ul class="gesture-grid gesture-grid-4col">
         <li class="gesture-card">
@@ -528,7 +528,7 @@
     </p>
     <img style="width:100%;" src="https://photrondev.github.io/iw_packages/assets/ui_ml_example.jpg" />
     <p>
-        「<b>CSVを読んでください</b>」（Read CSV）でデータを読み込み、「<b>列車のテストの分割</b>」（Train Test Split）でデータを分割します。学習用のデータはモデルに送られ、<b>「バッチ」（Is Batch）</b>が <b>save</b> を駆動するので、<a href="browser.html#GridSearch">グリッドサーチ</a>でモデルが保存されます。<b>モデル予測</b>（Model Predict）がテスト用のデータでモデルを実行し、予測値を真値と比較します。ここでは混同行列と、<b>R2 スコア</b>などのスコアで比較しています。このスコアはグリッドサーチで最適化することもできます。
+        「<b>CSVを読んでください</b>」（Read CSV）でデータを読み込み、「<b>列車のテストの分割</b>」（Train Test Split）でデータを分割します。学習用のデータはモデルに送られ、<b>「バッチ」（Is Batch）</b>が <b>save</b> をトリガーするので、<a href="browser.html#GridSearch">グリッドサーチ</a>でモデルが保存されます。<b>モデル予測</b>（Model Predict）がテスト用のデータでモデルを実行し、予測値を真値と比較します。ここでは混同行列と、<b>R2 スコア</b>などのスコアで比較しています。このスコアはグリッドサーチで最適化することもできます。
     </p>
 
     <p>
@@ -539,7 +539,7 @@
 
     <h2 id="JupyterNotebook">Jupyter ノートブック</h2>
     <p>
-        <i class="bi bi-journal-code"></i> <strong>Jupyter ノートブック</strong>ノード（ユーティリティ）は、本物の Jupyter カーネルで Python のセルを実行します。カーネルはノードごとに 1つです。セルではノードの入力を読み取り、実行中のワークフローのすべての <a href="#JupyterMCP">MCP ツール</a>を呼び出し、型付きの値をノードから出力できます。ノートブックは手早い実験にも、独自の処理ステップにも、ワークフロー自体を構築・検査するスクリプトにもなります。<strong>notebook</strong> パッケージが必要です（初回使用時にインストールされます。<a href="index.html#FeaturePackages">機能パッケージ</a>を参照）。MCP ツールを呼び出すには <strong>mcp</strong> パッケージも必要です。
+        <i class="bi bi-journal-code"></i> <strong>Jupyter ノートブック</strong>ノード（ユーティリティ）は、実際の Jupyter カーネルで Python のセルを実行します。カーネルはノードごとに 1つです。セルではノードの入力を読み取り、実行中のワークフローのすべての <a href="#JupyterMCP">MCP ツール</a>を呼び出し、型付きの値をノードから出力できます。ノートブックは手早い実験にも、独自の処理ステップにも、ワークフロー自体を構築・検査するスクリプトにもなります。<strong>notebook</strong> パッケージが必要です（初回使用時にインストールされます。<a href="index.html#FeaturePackages">機能パッケージ</a>を参照）。MCP ツールを呼び出すには <strong>mcp</strong> パッケージも必要です。
     </p>
     <p>
         すぐに使える例が <strong>Notebooks</strong> デモフォルダーにあります：MCP Workflow Builder、MCP Inspector、Draw with OpenCV、Image In/Image Out、Pixel Statistics、Pandas Speed Analysis、Matplotlib Chart、NumPy Signal FFT、Camera Config as Map、Typed Multi-Output、Math Chain、Notebook to Notebook、Color Palette Extractor、Edge Density Map、Histogram Equalize、Workflow Report。
@@ -646,7 +646,7 @@ set_output("out 3", {"fps": 20000})</pre>
             var timer = null;
             function go() {
                 var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
             }
             s.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
