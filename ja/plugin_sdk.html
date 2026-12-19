@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
+    <meta charset="utf-8">
+    <meta name="iw-source-sha256" content="92b03361ad26ccc640f85c84d6ea54975a0c2cc98972e8816dee0d3983ed83d9">
+    <meta name="iw-source-sections" content="(top)=3e3e546065,PluginSDK=8baecc11d4,QuickStart=815c500134,CustomizingTools=adaea483eb,JsonSchema=6756ecd30c,PythonSDK=00e556cf6f,CppSDK=4aafebb10e,CreatingPluginsOnMacOrLunux=9528565bd7,ShaderSDK=3a20983d2c,AutomatedTesting=5068e0aeac">
+    <title>プラグイン SDK - INFINIWORKFLOW マニュアル</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
+
+    <link rel="stylesheet" href="../manual_page.css">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- Main Style Sheet for Webpage -->
+    <link rel="stylesheet" href="../manual.css">
+    <link rel="stylesheet" href="../manual_theme.css">
+<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+
+        <!-- TRANSLATION  -->
+
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
+                <ul class="nav navbar-nav">
+
+                    <li class="dropdown menu-start">
+                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#GettingStarted">使い始める</a></li>
+                            <li><a href="editions_guide.html#Editions">エディションとライセンス</a></li>
+                            <li><a href="editions_guide.html#Edition_Home">エディションホーム</a></li>
+                            <li><a href="editions_guide.html#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">インストール</a>
+                                <ul class="dropdown-menu">
+                                    <li class=""><a href="install.html#SystemRequirements">システム要件</a></li>
+                                    <li class=""><a href="install.html#DownloadablePackages">IW の入手先</a></li>
+                                    <li class=""><a href="install.html#InstallationSteps">インストール手順</a></li>
+                                    <li class=""><a href="install.html#FirewallAccess">ファイアウォールの許可</a></li>
+                                    <li class=""><a href="install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
+                                    <li class=""><a href="install.html#AutoRestartService">自動再起動サービス</a></li>
+                                    <li class=""><a href="install.html#InstallPatches">パッチのインストール</a></li>
+                                    <li class=""><a href="install.html#InstallPackages">パッケージのインストール</a></li>
+                                    <li class=""><a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
+                                    <li class=""><a href="install.html#UserAuthentication">ユーザー認証</a></li>
+                                    <li class=""><a href="install.html#Args">コマンドライン引数</a></li>
+                                    <li class=""><a href="install.html#EnvVars">環境変数</a></li>
+                                    <li class=""><a href="install.html#KnownIssues">既知の問題</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editions">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="editions_guide.html#Editions">すべてのエディション</a></li>
+                            <li class="dropdown-header">まずはここから</li>
+                            <li><a href="showcase_edition.html">Showcase</a></li>
+                            <li class="dropdown-header">AI・ビジョン</li>
+                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
+                            <li><a href="../en/cad_edition.html">CAD</a></li>
+                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
+                            <li><a href="../en/motion_edition.html">Motion</a></li>
+                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
+                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
+                            <li><a href="../en/volumetric.html">Volumetric</a></li>
+                            <li class="dropdown-header">製造</li>
+                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
+                            <li class="dropdown-header">材料・安全・航空宇宙</li>
+                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
+                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
+                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
+                            <li class="dropdown-header">流体・熱・エネルギー</li>
+                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
+                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
+                            <li class="dropdown-header">物理科学</li>
+                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
+                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
+                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
+                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
+                            <li class="dropdown-header">ライフサイエンス</li>
+                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
+                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
+                            <li class="dropdown-header">その他</li>
+                            <li><a href="../en/sports_edition.html">Sports</a></li>
+                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
+                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
+                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
+                            <li class="dropdown-header">無料のカメラ向けエディション</li>
+                            <li><a href="../en/infinicam_edition.html">INFINICAM</a></li>
+                            <li><a href="../en/camera_control_edition.html">Photron カメラコントロール</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ai">
+                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="editions_guide.html#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
+                            <li><a href="editions_guide.html#AI_Panel">AI アシスタントパネル</a></li>
+                            <li><a href="editions_guide.html#AI_Stop">停止</a></li>
+                            <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
+                            <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
+                            <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="../en/genai.html">生成 AI</a></li>
+                            <li><a href="../en/mcp.html">MCP：AI エージェントが IW を操作</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-clips">
+                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="clips.html"><b>クリップガイド</b></a></li>
+                            <li><a href="clips.html#import">クリップの取り込み</a></li>
+                            <li><a href="clips.html#index">インデックス作成</a></li>
+                            <li><a href="clips.html#found">IW が見つけたもの</a></li>
+                            <li><a href="clips.html#size">実寸</a></li>
+                            <li><a href="clips.html#tags">タグと AI による物体の命名</a></li>
+                            <li><a href="clips.html#ask">クリップについて質問する</a></li>
+                            <li><a href="clips.html#askai">クリップについて AI に質問</a></li>
+                            <li><a href="clips.html#use">クリップを使う</a></li>
+                            <li class="divider"></li>
+                            <li><a href="../en/motionstudio.html">動きの計測（Motion Studio）</a></li>
+                            <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-dash">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
+                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
+                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
+                            <li><a href="clip_analysis.html#report">解析レポート</a></li>
+                            <li><a href="gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ml">
+                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/motionstudio.html">Motion Studio</a></li>
+                            <li><a href="../en/simstudio.html">Sim Studio</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
+                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
+                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
+                            <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
+                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
+                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
+                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
+                            <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
+                            <li><a href="index.html#SportsCoachPro">Sports Coach Pro</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-cam">
+                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
+                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
+                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
+                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
+                                    <li><a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editor">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ユーザーインターフェース</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="index.html#hub">Hub</a></li>
+                                    <li><a href="../en/app_menu.html#Menu">アプリメニュー</a></li>
+                                    <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
+                                    <li><a href="toolbox.html#Layouts">レイアウト</a></li>
+                                    <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
+                                    <li><a href="browser.html#ImportExport">ブラウザー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ワークフロー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/flowgraph.html#Flowgraph">フローグラフ</a></li>
+
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
+                                            <li><a href="../en/flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../en/flowgraph.html#NodeMenu">ノード</a></li>
+                                            <li><a href="../en/flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
+                                            <li><a href="../en/flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
+                                            <li><a href="../en/flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
+                                            <li><a href="../en/flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
+                                            <li><a href="../en/flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ネットワーク</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
+                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
+                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
+                                    <li><a href="../en/network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
+                                    <li><a href="../en/network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
+                                    <li><a href="../en/network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ビューアー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="viewer.html#Viewer">画像ビューアー</a></li>
+                                    <li><a href="viewer.html#LiveTiles">ライブタイル</a></li>
+                                    <li><a href="viewer.html#orbit">オービットカメラ（3D）</a></li>
+                                    <li><a href="viewer.html#ProjectResolution">プロジェクト解像度</a></li>
+                                    <li><a href="path_editor.html#PathEditor">パスエディター</a></li>
+                                    <li><a href="viewer.html#DataFrame">データフレーム</a></li>
+                                    <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
+                                    <li><a href="viewer.html#Tensors">テンソル</a></li>
+                                    <li><a href="utilities.html#Audio">オーディオ</a></li>
+                                    <li><a href="viewer.html#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">AI と機械学習</a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/aistudio.html">AI ラベリングスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
+                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                                    <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">データサイエンス</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="viewer.html#DataFrame">データフレーム</a></li>
+                            <li><a href="data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
+                            <li><a href="data_science.html#PlotsSection">プロット</a></li>
+                            <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
+                            <li><a href="data_science.html#MLSection">scikit-learn による機械学習</a></li>
+                            <li><a href="data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
+                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
+                            <li><a href="browser.html#Hyperparameters">ハイパーパラメーター</a></li>
+                            <li><a href="browser.html#GridSearch">グリッドサーチ</a></li>
+                        </ul>
+                    </li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">ディープラーニング</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="viewer.html#Tensors">テンソル</a></li>
+                            <li><a href="browser.html#PyTorchTutorial">PyTorch ディープラーニング</a></li>
+                            <li><a href="browser.html#DeepLearningWizard">ディープラーニングウィザード</a></li>
+                            <li><a href="browser.html#CreateMacro">モデルマクロの作成</a></li>
+                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/genai.html">生成 AI</a></li>
+                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
+                                    <li><a href="../en/mcp.html">MCP サーバー</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/codegen.html">コード生成と GUI デザイナー</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-tools">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+
+                            <!-- START OF AUTO GENERATED TOC  -->
+<li><a href="../en/tools.html#Actions">アクション</a></li>
+<li><a href="../en/tools.html#Agents">エージェント</a></li>
+<li><a href="../en/tools.html#AI">AI</a></li>
+<li><a href="../en/tools.html#Audio">オーディオ</a></li>
+<li><a href="../en/tools.html#Color">カラー</a></li>
+<li><a href="../en/tools.html#Composite">合成</a></li>
+<li><a href="../en/tools.html#Database">データベース</a></li>
+<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
+<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
+<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
+<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
+<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
+<li><a href="../en/tools.html#Inputs">入力</a></li>
+<li><a href="../en/tools.html#Live">ライブ</a></li>
+<li><a href="../en/tools.html#Logic">ロジック</a></li>
+<li><a href="../en/tools.html#Math">数学</a></li>
+<li><a href="../en/tools.html#Matrix">行列</a></li>
+<li><a href="../en/tools.html#ML">ML</a></li>
+<li><a href="../en/tools.html#Outputs">出力</a></li>
+<li><a href="../en/tools.html#Photron">Photron</a></li>
+<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
+<li><a href="../en/tools.html#Plot">プロット</a></li>
+<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
+<li><a href="../en/tools.html#Recall">Recall</a></li>
+<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
+<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
+<li><a href="../en/tools.html#Statistics">統計</a></li>
+<li><a href="../en/tools.html#String">文字列</a></li>
+<li><a href="../en/tools.html#Thermal">サーマル</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Transform">変換</a></li>
+<li><a href="../en/tools.html#Triggers">トリガー</a></li>
+<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
+<li><a href="../en/tools.html#Verticals">業種別</a></li>
+<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
+
+                            <!-- END OF AUTO GENERATED TOC -->
+                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
+                            <li class="tools-manual-entry"><a href="#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">トリガーの作成</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">ループトリガー</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
+
+
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-sdk">
+                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
+                        <ul class="dropdown-menu" style="left: auto; right: 0;">
+                            <li><a href="#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li><a href="#JsonSchema">JSON スキーマ</a></li>
+                            <li><a href="#PythonSDK">Python SDK</a></li>
+                            <li><a href="#CppSDK">C++ SDK</a></li>
+                            <li><a href="#ShaderSDK">シェーダー SDK</a></li>
+                            <li><a href="#AutomatedTesting">自動テスト</a></li>
+                            <li><a href="../en/app_sdk.html">アプリ SDK（iw_app）</a></li>
+                            <li><a href="../en/mcp.html">MCP / AI エージェント</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
+                        <form role="search" onsubmit="return false;" style="margin: 0;">
+                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
+                        </form>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › プラグイン SDK</p>
+<h2 id="PluginSDK">プラグイン SDK</h2>
+    <p>プラグインを使うと、独自のツールをツールボックスに追加できます。どのツールも、ツールを記述する JSON ファイル（名前、入力、出力）と、Python、C++、または GLSL シェーダーのコードでできています。既存のツールの設定を変えるだけで、コードを書かずにツールを作ることもできます。</p>
+    <nav class="sdk-toc">
+        <a href="#QuickStart">クイックスタート</a><a href="#CustomizingTools">コード不要のツール </a><a href="#JsonSchema">JSON スキーマ</a><a href="#InputSchema">入力</a><a href="#OutputSchema">出力 </a><a href="#PythonSDK">Python API</a><a href="#CppSDK">C++ API</a><a href="#CreatingPluginsOnMacOrLunux">Mac / Linux でのビルド</a><a href="#ShaderSDK">シェーダー</a><a href="#AutomatedTesting">自動テスト</a>
+    </nav>
+
+    <h3 id="QuickStart">5 分でツールを作る</h3>
+    <ol>
+        <li>JSON（下記）と、その隣にコードを書きます。コードのファイル名は <code>identifier</code> と同じにします。</li>
+        <li>両方のファイルを IW のインストール先の <code>Extensions</code> フォルダーに置きます（サブフォルダーでもかまいません）。</li>
+        <li>IW を再起動します。ツールがツールボックスの、<code>category</code> で指定したタブ（指定がなければ<b>拡張機能</b>）に表示されます。</li>
+    </ol>
+    <div class="sdk-cols">
+        <div><div class="sdk-cap">JSON：画像入力 1 つ、スライダー 1 つ、画像出力 1 つ</div>
+        <pre><code>{
+  "identifier": "my_threshold.py",
+  "title": "My Threshold",
+  "description": "Marks the pixels brighter than a level",
+  "language": "python",
+  "category": { "id": "Extensions" },
+  "inputs": [
+    { "identifier": "source", "name": "source", "type": "image2D",
+      "mandatory": true, "description": "Input image" },
+    { "identifier": "level", "name": "level", "type": "int",
+      "default": "128", "min": "0", "max": "255", "look": "slider",
+      "description": "Brightness level" }
+  ],
+  "outputs": [
+    { "identifier": "out", "name": "out", "type": "image2D",
+      "description": "White where brighter than the level" }
+  ]
+}</code></pre></div>
+        <div><div class="sdk-cap">Python：<code>sdk/examples/day_of_week</code></div>
+        <pre><code>from plugin_api import *
+import datetime
+
+class DayOfWeekNode(PluginApi):
+    def __init__(self):
+        super().__init__()
+        self.value = None
+
+    def execute(self, host):
+        year = host.get_input_int_value(0)
+        month = host.get_input_int_value(1)   # 0 = Jan
+        day = host.get_input_int_value(2)
+        date = datetime.date(year, month + 1, day)
+        self.value = date.strftime('%A')        # e.g. Monday
+        host.set_output_value(0, self.value)
+
+    def view_html(self, host, nth_output):
+        return f"&lt;div class='fullSizeText'&gt;{self.value}&lt;/div&gt;"
+
+    def copy(self, host):
+        return DayOfWeekNode()
+
+result = DayOfWeekNode()   # IW reads this variable</code></pre></div>
+    </div>
+    <div class="sdk-cap">C++：<code>sdk/examples/Canny2</code>（Windows では Visual Studio 2022 のソリューション、Linux と Mac では CMake）</div>
+    <pre><code>// plugin_impl.cpp (Canny2, shortened)
+extern "C" PHOTRON_PLUGIN_API PluginInstanceHandle makePlugin(PluginHost* host)
+{
+    host-&gt;setNumOutputs(PluginImpl::NUM_OUTPUTS);
+    return new PluginImpl(host);
+}
+
+bool PluginImpl::update(PluginHost* host, BlobHandle blob, int inputIndex)
+{
+    switch (inputIndex) {
+    case SOURCE_PARAM:     host-&gt;cloneFromImage(blob, source_); break;
+    case THRESHOLD1_PARAM: threshold1_ = host-&gt;getAsDouble(blob); break;
+    case THRESHOLD2_PARAM: threshold2_ = host-&gt;getAsDouble(blob); break;
+    }
+    return true;
+}
+
+bool PluginImpl::execute(PluginHost* host)
+{
+    if (source_.empty()) return false;
+    BlobHandle out = host-&gt;getOutputBlob(MAIN_OUTPUT);
+    auto&amp; output = host-&gt;getAsImage2D(out);
+    if (!host-&gt;isEnabled()) { output = source_.clone(); return true; }
+    cv::Canny(source_, output, threshold1_, threshold2_);
+    return true;
+}</code></pre>
+    <p>これらのサンプルから始めます。フォルダーをコピーし、ファイル名と識別子を変更してから、コードを書き換えます。SDK のヘッダーと Python モジュールは <code>sdk</code> フォルダーにあります：<code>plugin_api.py</code>、<code>plugin_api.h</code>、<code>plugin_sdk.h</code>。</p>
+
+    <h3 id="CustomizingTools">既存のツールのカスタマイズ（コード不要）</h3>
+    <p>新しい JSON で組み込みツールのコードを再利用し、既定値、名前、表示する設定を変えることができます。例：「Lift」カラーツールより赤みを強めた状態から始まる「Red Lift」ツール。</p>
+    <ol>
+        <li><code>app/catalog/color/lift.json</code> を <code>Extensions</code> フォルダーにコピーし、名前を変更します（例：<code>red_lift.json</code>）。</li>
+        <li>識別子をスペースなしの <code>new_name:base_tool</code> に変更します：<code>"identifier": "red_lift:cv.color_lift"</code>。コロンの後ろは実行するコードを持つツール、コロンの前は識別子を一意にするための部分です。</li>
+        <li><code>title</code> と、変更したい既定値（例：赤の入力の <code>default</code>）を変更します。</li>
+        <li>必要に応じて、タブとアイコンを設定します：<code>"category": { "id": "Color" }, "icon": "bi-palette"</code>。タブの ID は <code>app/catalog/toc.json</code> にあります。新しい ID を指定すると、新しいタブが作られます。</li>
+    </ol>
+    <p>Python プラグインでも同じことができます。<code>result</code> にクラスの代わりに既存ツールの識別子（例：<code>result = "torch.generic_loader"</code>）を指定し、JSON には表示したい入力を記述します。</p>
+
+    <h3 id="JsonSchema">JSON スキーマ</h3>
+    <p>ツール JSON の最上位のキーです。必須なのは <code>identifier</code> と <code>language</code> だけで、そのほかはツールボックスが既定値を使います。</p>
+    <table class="sdk-ref">
+        <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
+        <tbody>
+            <tr><td class="k"><code>identifier</code></td><td class="t">文字列、必須</td><td>ツールが実行するファイル：<code>name.py</code>（Python）、<code>name.plugin</code>（C++）、<code>name.glsl</code>（シェーダー）。既存のツールをカスタマイズする場合は <code>new_name:base_tool_id</code> を使います。</td></tr>
+            <tr><td class="k"><code>language</code></td><td class="t">文字列、必須</td><td><code>python</code>、<code>c++</code>、<code>cuda</code>、または <code>opengl</code>（GLSL シェーダー）。<code>cuda</code> のツールは、CUDA がオフのときは表示されません。</td></tr>
+            <tr><td class="k"><code>title</code></td><td class="t">文字列。既定値：識別子</td><td>ツールボックスに表示されるツール名。テキスト、または言語ごとのテキスト：<code>"title": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">string</td><td>ツールの機能を説明する 1 行。ツールボックスとエディターに表示されます。テキスト、または言語ごとのテキスト：<code>"description": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
+            <tr><td class="k"><code>url</code></td><td class="t">文字列。既定値：photron.com</td><td>ツールの詳しい説明があるページ。パラメーターエディターのタイトルがこのページにリンクします。</td></tr>
+            <tr><td class="k"><code>tags</code></td><td class="t">文字列のリスト</td><td>検索語（例：<code>["opencv", "edges"]</code>）。言語ごとのリストにすることもできます。</td></tr>
+            <tr><td class="k"><code>icon</code></td><td class="t">string</td><td><a href="https://icons.getbootstrap.com/">Bootstrap アイコン</a>の名前（例：<code>"bi-star"</code>）。</td></tr>
+            <tr><td class="k"><code>category</code></td><td class="t">オブジェクト。既定値：Extensions</td><td>ツールボックスのタブ。既存のタブ：<code>{ "id": "Color" }</code>（ID は <code>app/catalog/toc.json</code> にあります）。新しいタブ：<code>description</code> と <code>icon</code> を追加します。</td></tr>
+            <tr><td class="k"><code>gpu</code></td><td class="t">bool。false</td><td>CUDA GPU で最もよく動作するツールであることを示します。</td></tr>
+            <tr><td class="k"><code>os</code></td><td class="t">リスト。すべて</td><td>ツールを特定のシステムに限定します：<code>["windows", "osx", "linux"]</code>。</td></tr>
+            <tr><td class="k"><code>supervise</code></td><td class="t">bool。false</td><td>ユーザーが編集している間に、ツールが入力を非表示または無効にします（<a href="#sdk-supervise">入力の監視</a>を参照）。きっかけとなる入力にも <code>"supervise": true</code> を付けます。</td></tr>
+            <tr><td class="k"><code>supervise_values</code></td><td class="t">リスト。[]</td><td>ユーザーが編集している間に、ツールが値を設定する入力の識別子（例：<code>["color", "opacity"]</code>）。</td></tr>
+            <tr><td class="k"><code>inputs</code></td><td class="t">リスト。[]</td><td>入力（順番どおり）。インデックス 0 が最初の入力です。<a href="#InputSchema">入力</a>を参照してください。</td></tr>
+            <tr><td class="k"><code>outputs</code></td><td class="t">リスト。[]</td><td>出力（順番どおり）。<a href="#OutputSchema">出力</a>を参照してください。</td></tr>
+            <tr><td class="k"><code>overlay</code></td><td class="t">リスト。[]</td><td>ノードを表示したときにビューアー上に描画する SVG 要素。<code>inputs</code> 属性で、点を与える入力を指定します（例：<code>"&lt;polygon stroke='yellow' fill='none' inputs='src[0],src[1],src[2]' /&gt;"</code>）。</td></tr>
+        </tbody>
+    </table>
+
+    <details><summary>例：複数の言語のテキスト</summary>
+        <pre><code>"title": {
+  "en_US": "Canny Edge Detector",
+  "ja-JP": "キャニーエッジ検出器",
+  "es-ES": "Detector de bordes Canny",
+  "de_DE": "Canny Kantendetektor",
+  "zh_CN": "Canny 边缘检测器"
+},
+"tags": { "en_US": ["opencv", "edges"], "ja-JP": ["オープンCV", "エッジ"] }</code></pre>
+    </details>
+
+    <h4 id="InputSchema">入力</h4>
+    <p><code>inputs</code> の各項目は、1 つのパラメーターまたはポートです。<a href="parameter_editor.html">パラメーターエディター</a>は、<code>type</code> と <code>look</code> からコントロールを選びます。</p>
+    <div class="sdk-cap">すべての入力</div>
+    <table class="sdk-ref">
+        <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
+        <tbody>
+            <tr><td class="k"><code>identifier</code></td><td class="t">文字列、必須</td><td>ツール内で一意の入力名。</td></tr>
+            <tr><td class="k"><code>name</code></td><td class="t">string</td><td>エディターとノードに表示されるラベル。テキスト、または言語ごとのテキスト：<code>"name": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">string</td><td>ツールチップ。言語ごとのテキストにすることもできます。</td></tr>
+            <tr><td class="k"><code>type</code></td><td class="t">文字列、必須</td><td>標準の型：<code>int</code>、<code>double</code>、<code>numeric</code>、<code>int2</code>、<code>double2</code>、<code>int3</code>、<code>double3</code>、<code>bool</code>、<code>string</code>、<code>color</code>、<code>image2D</code>、<code>cuda2D</code>、<code>matrix2D</code>、<code>texture2D</code>。または独自の型名（同じ型の出力だけが接続できます）。</td></tr>
+            <tr><td class="k"><code>default</code></td><td class="t">string</td><td>初期値。常に文字列で記述します：<code>"200.0"</code>。画像には不要です。</td></tr>
+            <tr><td class="k"><code>mandatory</code></td><td class="t">bool。false</td><td>ノードを実行する前に、入力を設定または接続する必要があります。</td></tr>
+            <tr><td class="k"><code>private</code></td><td class="t">bool。false</td><td>どこにも表示されない、ツールの固定設定です。</td></tr>
+            <tr><td class="k"><code>hidden</code></td><td class="t">bool。false</td><td>フローグラフのノードにポートを表示しません。</td></tr>
+            <tr><td class="k"><code>editor_hidden</code></td><td class="t">bool。false</td><td>パラメーターエディターに表示しません。</td></tr>
+            <tr><td class="k"><code>editable</code></td><td class="t">bool。true</td><td><code>false</code> にすると、値は表示されますが淡色表示になります。</td></tr>
+            <tr><td class="k"><code>tab</code></td><td class="t">string</td><td>入力をパラメーターエディターの名前付きタブに配置します。</td></tr>
+            <tr><td class="k"><code>supervise</code></td><td class="t">bool。false</td><td>この入力を変更すると、ツールの supervise メソッドが呼ばれます（ツール側にも <code>"supervise": true</code> が必要です）。</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sdk-cap">数値（<code>int</code>、<code>double</code>、<code>numeric</code>、2 値・3 値の型、<code>color</code>）</div>
+    <table class="sdk-ref">
+        <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
+        <tbody>
+            <tr><td class="k"><code>min, max</code></td><td class="t">数値</td><td>範囲。<code>"look": "slider"</code> を指定すると、コントロールはスライダーになります。</td></tr>
+            <tr><td class="k"><code>softmin, softmax</code></td><td class="t">bool。false</td><td>制限はドラッグ時にだけ適用され、入力した値は範囲を超えることができます。</td></tr>
+            <tr><td class="k"><code>step</code></td><td class="t">数値</td><td>矢印とスライダーのステップ。</td></tr>
+            <tr><td class="k"><code>look</code></td><td class="t">string</td><td><code>"slider"</code>。<code>"button"</code>（1 回だけ実行する <code>int</code>。<code>icon</code> は任意）。<code>"point"</code>（2 値の型：ビューアー上で点を選択）。</td></tr>
+            <tr><td class="k"><code>icon</code></td><td class="t">文字列。bi-fire</td><td><code>button</code> 入力のアイコン。</td></tr>
+            <tr><td class="k"><code>random</code></td><td class="t">bool。false</td><td>既定値ではなくランダムな値から始めます（<code>color</code> と数値型）。</td></tr>
+            <tr><td class="k"><code>ganged</code></td><td class="t">bool</td><td>2 値のスライダー：2 つの値を連動させる鍵アイコンを表示します。</td></tr>
+            <tr><td class="k"><code>permitted</code></td><td class="t">リスト</td><td>名前のリストを持つ <code>int</code> はメニューになります。値はインデックスです。</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sdk-cap">テキスト（<code>string</code>）：メニュー、テキストボックス、ファイル、パス、表</div>
+    <table class="sdk-ref">
+        <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
+        <tbody>
+            <tr><td class="k"><code>permitted</code></td><td class="t">リスト</td><td>これらの値のメニュー。言語ごとのリストにすることもできます。</td></tr>
+            <tr><td class="k"><code>multiple</code></td><td class="t">bool。false</td><td><code>permitted</code> と組み合わせると、複数の値を選べます。選んだ値はタグとして表示されます。</td></tr>
+            <tr><td class="k"><code>userOptionAllowed</code></td><td class="t">bool。false</td><td><code>multiple</code> と組み合わせると、一覧にない値をユーザーが入力できます。</td></tr>
+            <tr><td class="k"><code>multiline</code></td><td class="t">bool。false</td><td>1 行のフィールドの代わりにテキストボックスを表示します。サイズは <code>rows</code> と <code>cols</code> で設定します。</td></tr>
+            <tr><td class="k"><code>password</code></td><td class="t">bool。false</td><td>入力中のテキストを隠します。</td></tr>
+            <tr><td class="k"><code>look</code></td><td class="t">string</td><td><code>filebrowser</code>（ファイルを選択）、<code>path</code>（ビューアー上に描画）、<code>curve</code>、<code>map</code>（キーと値の組）、<code>table</code>、<code>html</code>（リッチテキスト）、または日付・時刻：<code>date</code>、<code>time</code>、<code>datetime-local</code>、<code>week</code>、<code>month</code>。</td></tr>
+            <tr><td class="k"><code>maxrows, maxcols</code></td><td class="t">int。100</td><td><code>table</code> の外観：表の最大サイズ。</td></tr>
+            <tr><td class="k"><code>smooth</code></td><td class="t">bool。true</td><td><code>path</code> の外観：ベジェハンドルを使えるようにします。</td></tr>
+            <tr><td class="k"><code>moveonly</code></td><td class="t">bool。false</td><td><code>path</code> の外観：点は移動できますが、追加や削除はできません。</td></tr>
+        </tbody>
+    </table>
+
+    <details><summary>例：Canny2 の入力</summary>
+        <pre><code>"inputs": [
+  { "identifier": "source", "name": "source", "type": "image2D",
+    "mandatory": true, "description": "Input image" },
+  { "identifier": "threshold1", "name": "threshold1", "type": "double",
+    "default": "100.0", "mandatory": true,
+    "description": "First threshold for the hysteresis procedure" },
+  { "identifier": "L2gradient", "name": "L2gradient", "type": "bool",
+    "default": "false", "supervise": true,
+    "description": "Use the more accurate L2 norm" }
+]</code></pre>
+    </details>
+
+    <h4 id="OutputSchema">出力</h4>
+    <table class="sdk-ref">
+        <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
+        <tbody>
+            <tr><td class="k"><code>identifier</code></td><td class="t">文字列、必須</td><td>ツール内で一意の出力名。</td></tr>
+            <tr><td class="k"><code>name</code></td><td class="t">string</td><td>ノードに表示されるラベル。言語ごとのテキストにすることもできます。</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">string</td><td>ツールチップ。</td></tr>
+            <tr><td class="k"><code>type</code></td><td class="t">文字列、必須</td><td>入力と同じ型、および <code>map</code>。</td></tr>
+            <tr><td class="k"><code>hidden</code></td><td class="t">bool。false</td><td>フローグラフのノードにポートを表示しません。</td></tr>
+            <tr><td class="k"><code>column_names</code></td><td class="t">リスト</td><td><code>matrix2D</code>：ビューアーに表示する列名（例：<code>["x", "y"]</code>）。</td></tr>
+            <tr><td class="k"><code>graph</code></td><td class="t">bool。false</td><td><code>matrix2D</code>：既定でグラフとして表示します。</td></tr>
+            <tr><td class="k"><code>look</code></td><td class="t">string</td><td><code>"DataFrame"</code>：<code>string</code> 出力を表として表示します。</td></tr>
+        </tbody>
+    </table>
+
+
+    <h4 id="sdk-supervise">入力の監視</h4>
+    <p>ツールと関係する入力に <code>"supervise": true</code> を指定すると、IW はそれらの入力のいずれかが変わるたびに、どの入力を表示するかをツールに問い合わせます。入力ごとにフラグを 1つ設定します。</p>
+    <table class="sdk-ref sdk-small"><thead><tr><th>フラグ</th><th>値</th><th>効果</th></tr></thead><tbody>
+        <tr><td class="k"><code>SUPERVISE_FLAG_NORMAL</code></td><td>0</td><td>表示され、編集できます。</td></tr>
+        <tr><td class="k"><code>SUPERVISE_FLAG_HIDDEN</code></td><td>1</td><td>非表示。</td></tr>
+        <tr><td class="k"><code>SUPERVISE_FLAG_DISABLED</code></td><td>2</td><td>表示されますが、淡色表示になります。</td></tr>
+    </tbody></table>
+    <p>Canny2 は <code>threshold1</code> を非表示にし、<code>apertureSize</code> を無効にします（<code>L2gradient</code> がオンの間）。<code>supervise_values</code> に記載した入力は、ツールから新しい値を受け取ることもできます（<code>supervise_value</code> / <code>superviseValue</code>）。</p>
+
+    <h3 id="PythonSDK">Python API</h3>
+    <p><code>PluginApi</code> のサブクラスを <code>sdk/plugin_api.py</code> から作り、変数 <code>result</code> にそのインスタンスを設定します。<code>.py</code> ファイルとその JSON を <code>Extensions</code> フォルダーに置きます。どのメソッドも <code>host</code>（入力の読み取りと出力の設定に使う <code>PluginHost</code>）を受け取ります。</p>
+    <div class="sdk-cap">実装するメソッド（<code>PluginApi</code>）</div>
+    <div class="sdk-sigs">
+        <div class="sig"><pre class="sig-code"><code>copy(self, host) -&gt; PluginApi</code></pre><div class="sig-d"><b>必須。</b>ツールの新しいコピーを返します（ノードごとに専用のコピーを持ちます）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>execute(self, host) -&gt; None</code></pre><div class="sig-d"><b>必須。</b>入力が変わったときに実行されます。入力を読み取って計算し、<code>host.set_output_value(...)</code> を呼びます。失敗した場合は <code>host.set_error_message(...)</code> を呼びます。</div></div>
+        <div class="sig"><pre class="sig-code"><code>view_html(self, host, nth_output) -&gt; str</code></pre><div class="sig-d"><b>必須。</b>出力 <code>nth_output</code> を表示したときにビューアーに表示する HTML です。計算は <code>execute</code> で行い、結果を <code>self</code> に保持して、ここで返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>has_dynamic_inputs(self, host) -&gt; bool</code></pre><div class="sig-d"><code>True</code> にすると、ノードの下に入力の + と − ボタンを表示します（<a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。既定値は <code>False</code> です。</div></div>
+        <div class="sig"><pre class="sig-code"><code>has_dynamic_outputs(self, host) -&gt; bool</code></pre><div class="sig-d">出力について同じことを行います。</div></div>
+        <div class="sig"><pre class="sig-code"><code>supervise_inputs(self, inputs_flags) -&gt; bool</code></pre><div class="sig-d"><code>"supervise": true</code> を指定した場合：<code>inputs_flags</code> の各項目（入力ごとに 1 つ）に<a href="#sdk-supervise">監視フラグ</a>を設定し、<code>True</code> を返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>supervise_value(self, nth_index) -&gt; str | None</code></pre><div class="sig-d"><code>supervise_values</code> に記載した入力について：新しい値を文字列で返す（例：<code>"0.0,0.0,1.0"</code>）か、変更しない場合は <code>None</code> を返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>reset_trigger_counters(self, host, nth_index) -&gt; None</code></pre><div class="sig-d"><code>nth_index</code> のトリガー入力がリセットされました。保持しているカウントをすべて消去します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_adornment(self, host, output_port_num, output_type) -&gt; str | None</code></pre><div class="sig-d"><code>"1"</code> を返すと、ビューアーでその出力にスライスのコントロールを表示します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>allows_inference_macro(self, host) -&gt; bool</code></pre><div class="sig-d">ノードから推論マクロを作成できる場合は <code>True</code>（学習ツール）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>update_inference_macro_json(self, host, tool_json) -&gt; None</code></pre><div class="sig-d">作成中の推論マクロのツール JSON を編集します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_macro_identifier(self, host) -&gt; str</code></pre><div class="sig-d">推論マクロのベースとなるツール。</div></div>
+    </div>
+
+    <div class="sdk-cap">呼び出すメソッド（<code>host</code>：<code>PluginHost</code>）。<code>n</code> は 0 から始まる入力または出力のインデックスです</div>
+    <div class="sdk-sigs">
+        <div class="sig"><pre class="sig-code"><code>get_input_value(n)</code></pre><div class="sig-d">入力 <code>n</code> の生の値（0 が最初の入力）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_input_int_value(n), get_input_bool_value(n), get_input_string_value(n)</code></pre><div class="sig-d">値を <code>int</code>、<code>bool</code>、または <code>str</code> として返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_input_numeric_value(n)</code></pre><div class="sig-d">値を <code>float</code>、<code>int</code>、または <code>bool</code> として返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_input_filename_value(n)</code></pre><div class="sig-d"><code>${assets}</code> を実際のフォルダーに置き換えたファイルパス。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_input_map_value(n)</code></pre><div class="sig-d"><code>map</code> 入力を <code>dict</code> として返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_input_bool_list_value(n), get_input_numeric_list_value(n), get_input_string_list_value(n)</code></pre><div class="sig-d">値をリストとして返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>set_output_value(n, value)</code></pre><div class="sig-d">出力 <code>n</code> を設定します。ノードを実行済みにもします（<code>set_dirty</code> を参照）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>set_dirty(flag)</code></pre><div class="sig-d"><code>True</code> でノードを再実行します。出力を設定すると <code>False</code> になります。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_num_inputs(), get_num_outputs()</code></pre><div class="sig-d">ノードの現在の入力数または出力数。</div></div>
+        <div class="sig"><pre class="sig-code"><code>set_error_message(text)</code></pre><div class="sig-d">ノードにエラーを表示します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>is_enabled()</code></pre><div class="sig-d">ユーザーがノードをオフにした場合は <code>False</code>。通常は入力をそのまま出力に渡します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>is_cancel_render()</code></pre><div class="sig-d">ユーザーがキャンセルを押した場合は <code>True</code>。<code>execute</code> から戻ります。</div></div>
+        <div class="sig"><pre class="sig-code"><code>convert_filepath_to_relative_path(path)</code></pre><div class="sig-d">可能な場合は、絶対パスを <code>${assets}</code> で始まるパスに変換します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_source_time(), set_source_time(t)</code></pre><div class="sig-d">上流から渡された現在のフレームの時刻（動画ではフレーム番号、ライブカメラではエポック時刻）。下流のノードのために設定します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>is_triggered(counter, n)</code></pre><div class="sig-d">トリガー入力 <code>n</code> が実行されたかどうか。</div></div>
+        <div class="sig"><pre class="sig-code"><code>get_view_slice()</code></pre><div class="sig-d">ビューアーが表示しているスライス。</div></div>
+    </div>
+
+
+    <h3 id="CppSDK">C++ API</h3>
+    <p>C++ ツールは、名前を <code>.plugin</code> に変えた DLL で、<code>Extensions</code> フォルダーに JSON と並べて置きます。Windows では Visual Studio 2022 でビルドします（x64 のみ）。<code>PluginApi</code> のサブクラスを <code>sdk/plugin_api.h</code> から作り、<code>makePlugin</code> からインスタンスを返します。<code>sdk/entry_points.cpp</code> が IW からの呼び出しをそのインスタンスに転送します。</p>
+    <div class="sdk-cap">実装するメソッド（<code>PluginApi</code>）</div>
+    <div class="sdk-sigs">
+        <div class="sig"><pre class="sig-code"><code>bool setup(PluginHost* host)</code></pre><div class="sig-d">ノードのスレッドが開始するたびに呼ばれます。</div></div>
+        <div class="sig"><pre class="sig-code"><code>bool update(PluginHost* host, BlobHandle blob, int inputIndex)</code></pre><div class="sig-d">入力が変わりました。<code>inputIndex</code> は <code>inputs</code> 内での位置です。値をオブジェクトにコピーします（例：<code>host->getAsDouble(blob)</code>）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>bool execute(PluginHost* host)</code></pre><div class="sig-d">ツールを実行します。<code>host->getOutputBlob(n)</code> で出力を取得して値を入れます。失敗した場合は <code>false</code> を返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>bool superviseInputs(PluginHost* host, int* inputsFlags)</code></pre><div class="sig-d"><code>"supervise": true</code> を指定した場合：入力ごとに<a href="#sdk-supervise">フラグ</a>を 1つ設定し、<code>true</code> を返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>bool superviseValue(PluginHost* host, int index, char* value)</code></pre><div class="sig-d"><code>supervise_values</code> に記載した入力について：新しい値を 512 バイトの <code>value</code> バッファーに書き込んで <code>true</code> を返すか、<code>false</code> を返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>bool isCached(PluginHost* host) const</code></pre><div class="sig-d">入力データのコピーを保持している場合は <code>true</code> を返します。その場合、ホストが <code>flushCache</code> を呼ぶことがあります。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void flushCache(PluginHost* host)</code></pre><div class="sig-d">コピーを解放します（例：<code>source_ = cv::Mat();</code>）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void teardown(PluginHost* host)</code></pre><div class="sig-d">ノードのスレッドが停止するたびに呼ばれます。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void destroy(PluginHost* host)</code></pre><div class="sig-d">ツールを解放します。Canny2 では <code>delete this;</code> を実行します。</div></div>
+    </div>
+
+    <div class="sdk-cap">呼び出すメソッド（<code>PluginHost</code>。<code>sdk/plugin_sdk.h</code> から継承）</div>
+    <div class="sdk-sigs">
+        <div class="sig"><pre class="sig-code"><code>BlobHandle getOutputBlob(int outputNum)</code></pre><div class="sig-d"><code>execute</code> で値を入れる出力。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void setNumOutputs(int numOutputs)</code></pre><div class="sig-d"><code>makePlugin</code> 内で：出力の数（呼ばない場合は 1）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void setErrorMessage(const char* message)</code></pre><div class="sig-d">ノードにエラーを表示します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>bool isEnabled()</code></pre><div class="sig-d">ノードがオフのときは <code>false</code>。入力を出力にコピーします。</div></div>
+        <div class="sig"><pre class="sig-code"><code>bool hasOutputObservers(int outputIndex)</code></pre><div class="sig-d">その出力を何かが使っているかどうか。使われていない出力の処理は省略します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void markDirty()</code></pre><div class="sig-d">ノードを再実行します（独自にフレームを生成するツール向け）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>cv::Mat&amp; getAsImage2D(BlobHandle blob)</code></pre><div class="sig-d">画像（OpenCV Mat）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>cv::Mat&amp; getAsMatrix2D(BlobHandle blob)</code></pre><div class="sig-d">行列（OpenCV Mat）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void cloneFromImage(BlobHandle blob, cv::Mat&amp; dest)</code></pre><div class="sig-d">入力画像のコピー（CPU メモリまたは CUDA メモリから）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>double&amp; getAsDouble(BlobHandle)  int&amp; getAsInt(BlobHandle)  bool&amp; getAsBool(BlobHandle)</code></pre><div class="sig-d">単一の値。</div></div>
+        <div class="sig"><pre class="sig-code"><code>std::string&amp; getAsString(BlobHandle)  std::string&amp; getAsFilename(BlobHandle)</code></pre><div class="sig-d">テキスト。<code>getAsFilename</code> は <code>${assets}</code> を実際のフォルダーに置き換えます。</div></div>
+        <div class="sig"><pre class="sig-code"><code>double* getAsDouble2(BlobHandle)  int* getAsInt2(BlobHandle)  float* getAsColor3f(BlobHandle)</code></pre><div class="sig-d">2 つの値（点）または RGB カラー。</div></div>
+        <div class="sig"><pre class="sig-code"><code>CudaSuite* getCudaSuite()</code></pre><div class="sig-d">下記の CUDA ヘルパー、または CUDA がない場合は <code>nullptr</code>。</div></div>
+    </div>
+
+    <div class="sdk-cap">CUDA ヘルパー（<code>CudaSuite</code>）。<code>sdk/examples/CudaExample</code> を参照</div>
+    <div class="sdk-sigs">
+        <div class="sig"><pre class="sig-code"><code>bool allocateCudaImage(int width, int height, int type, int rowbytes, int numChannels, CudaImage&amp; cudaImage)</code></pre><div class="sig-d">GPU 上に画像を確保します（<code>type</code>。例：<code>CV_8U</code>）。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void freeCudaImage(CudaImage&amp; cudaImage)</code></pre><div class="sig-d">解放します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void setCudaImage(BlobHandle blob, const CudaImage&amp; cudaImage)</code></pre><div class="sig-d">GPU 画像を出力にします。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void cloneCudaImageFromBlob(BlobHandle blob, CudaImage&amp; cudaImage)</code></pre><div class="sig-d">入力画像を GPU にコピーします。</div></div>
+        <div class="sig"><pre class="sig-code"><code>void upload(const cv::Mat mat, CudaImage&amp; cudaImage)  cv::Mat download(CudaImage&amp; cudaImage)</code></pre><div class="sig-d">CPU と GPU の間でコピーします。</div></div>
+    </div>
+
+
+    <h3 id="CreatingPluginsOnMacOrLunux">Mac と Linux でのビルド</h3>
+    <p>Windows と同じく <code>sdk/examples/Canny2</code> から始めます。コピーした <code>CMakeLists.txt</code> の <code>canny2</code> をプラグインの名前に置き換え、そのほかはそのままにします。続いて、プラグインのフォルダーで次を実行します。</p>
+    <div class="sdk-cols">
+        <div><div class="sdk-cap">Linux x64 と Jetson</div><pre><code>cmake -B build . -G "Unix Makefiles"
+cd build
+make</code></pre></div>
+        <div><div class="sdk-cap">Mac（Apple シリコンのみ）</div><pre><code>cmake -DCMAKE_VS_PLATFORM_NAME="arm64" -B build . -G "Unix Makefiles"
+cd build
+make</code></pre></div>
+    </div>
+    <p>ビルドの最後の行に <code>[100%] Built target &lt;name&gt;</code> と表示されます。次に IW を起動すると、ツールがツールボックスに表示されます。</p>
+
+    <h3 id="ShaderSDK">シェーダー SDK（GLSL）</h3>
+    <p>シェーダーツールは、GLSL のフラグメントシェーダーとその JSON でできています。<code>sdk/examples/ShaderExample</code> から始めます。両方のファイルを <code>Extensions</code> フォルダーに置き、<code>.glsl</code> ファイルも <code>assets/shaders</code> にコピーします。</p>
+    <ul>
+        <li>JSON の <code>identifier</code> はシェーダーのファイル名、<code>language</code> は <code>opengl</code> です。</li>
+        <li>最初の入力は非公開の <code>string</code> で、既定値はシェーダーのパスです：<code>${assets}/shaders/example_shader.glsl</code>。</li>
+        <li>続いて、<code>uniform</code> ごとに同じ名前の入力を 1つずつ記述します：<code>texture2D</code>（<code>sampler2D</code> の場合）、<code>double</code>（<code>float</code> の場合）。</li>
+        <li>出力は 1 つで、型は <code>texture2D</code> です。</li>
+    </ul>
+    <div class="sdk-cols">
+        <div><div class="sdk-cap">example_shader.glsl</div><pre><code>#version 150 core
+in vec3 Color;
+in vec2 Texcoord;
+out vec4 outColor;
+uniform sampler2D source;
+uniform float brightness;
+uniform float redBrightness;
+uniform float greenBrightness;
+uniform float blueBrightness;
+
+void main()
+{
+    vec4 pixel = texture(source, Texcoord);
+    outColor = pixel * vec4(brightness + redBrightness,
+                            brightness + greenBrightness,
+                            brightness + blueBrightness, 1.0);
+}</code></pre></div>
+        <div><div class="sdk-cap">example_shader.json（抜粋）</div><pre><code>{
+  "identifier": "example_shader.glsl",
+  "language": "opengl",
+  "title": "Example Shader",
+  "icon": "bi-plugin",
+  "inputs": [
+    { "identifier": "shader", "name": "shader", "type": "string",
+      "private": true,
+      "default": "${assets}/shaders/example_shader.glsl" },
+    { "identifier": "source", "name": "source",
+      "type": "texture2D", "mandatory": true },
+    { "identifier": "brightness", "name": "brightness",
+      "type": "double", "default": "0.0",
+      "min": "-1.0", "max": "4.0", "look": "slider" },
+    ...
+  ],
+  "outputs": [
+    { "identifier": "out", "name": "out", "type": "texture2D" }
+  ]
+}</code></pre></div>
+    </div>
+
+    <h3 id="AutomatedTesting">自動テスト</h3>
+    <p>テストはタスクのリストです。IW はユーザーが操作するのと同じようにタスクを実行し、ノードの出力を保存済みの結果と照合します。</p>
+    <ol>
+        <li>IW のインストールフォルダーに <code>tests/&lt;name&gt;</code> フォルダー（例：<code>tests/assembly_line</code>）を作り、その中にスクリプト <code>tasks.json</code> を置きます。</li>
+        <li>期待される結果を <code>tests/&lt;name&gt;/expected_results</code> に置きます。各 <code>assertEquals</code> は得られた結果を <code>tests/&lt;name&gt;/actuals_results</code>（このつづりのまま）に書き出すので、最初の実行で、コピーして使えるファイルができます。</li>
+        <li><code>app</code> フォルダーから実行します。</li>
+    </ol>
+    <div class="sdk-cols">
+        <div><div class="sdk-cap">Windows</div><pre><code>..\python.exe app.pyc -test assembly_line
+
+rem or, from the installation folder:
+INFINIWORKFLOW.bat -test assembly_line</code></pre></div>
+        <div><div class="sdk-cap">Mac、Linux、Jetson、ソースのチェックアウト</div><pre><code>python3 app.pyc -test assembly_line      # Linux: activate .venv first
+./INFINIWORKFLOW.sh -test assembly_line  # Jetson
+python app.py -test assembly_line        # source checkout</code></pre></div>
+    </div>
+    <p>ターミナルには、失敗した各アサートとまとめが表示されます。</p>
+    <pre><code>assert: YOLO5 Classification:numDetects expected 11 but got 10
+assert: YOLO5 Classification:preview expected rmse 0.1 bit got 0.16262965760694073
+exit_tests...
+test summary: 0 out of 2 pass</code></pre>
+    <div class="sdk-cap">tasks.json</div>
+    <pre><code>{
+  "workflow": "${demos}/Inference/Yolov5/yolov5.json",
+  "on_error": "exit",
+  "verbose": true,
+  "tasks": [
+    { "name": "showMessage", "message": { "en_US": "First, start with the Yolo demo" }, "delay": 1000 },
+    { "name": "assertEquals", "node_name": "YOLO5 Classification", "output_port": "numDetects" },
+    { "name": "assertEquals", "node_name": "YOLO5 Classification", "output_port": "preview", "expected_rmse": 0.1 },
+    { "name": "exitTests" }
+  ]
+}</code></pre>
+    <table class="sdk-ref">
+        <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
+        <tbody>
+            <tr><td class="k"><code>workflow</code></td><td class="t">string</td><td>最初のタスクの前に読み込むワークフロー。</td></tr>
+            <tr><td class="k"><code>on_error</code></td><td class="t">string</td><td><code>"exit"</code> は最初にアサートが失敗した時点で停止し、<code>"continue"</code> はそのまま続行します。</td></tr>
+            <tr><td class="k"><code>verbose</code></td><td class="t">bool</td><td>各タスクと出力をターミナルに表示します。</td></tr>
+            <tr><td class="k"><code>tasks</code></td><td class="t">リスト</td><td>タスク（順番どおり）。最後のタスクは <code>exitTests</code> でなければなりません。</td></tr>
+        </tbody>
+    </table>
+
+    <p>どのタスクにも <code>name</code> があります。どのタスクにも <code>delay</code>（そのタスクのあと、次のタスクまで待つミリ秒数）を指定できます。マウスを動かすタスクには <code>duration</code>（移動にかけるミリ秒数）を指定します。<code>?</code> は省略可能な属性を示します。</p>
+    <table class="sdk-ref sdk-tasks">
+        <thead><tr><th>タスク</th><th>属性</th><th>説明</th></tr></thead>
+        <tbody>
+            <tr><td class="k"><code>showMessage</code></td><td class="t"><code>message</code></td><td>下部のヒントバーにメッセージを表示します。</td></tr>
+            <tr><td class="k"><code>hideMessage</code></td><td class="t">&ndash;</td><td>メッセージを非表示にします。</td></tr>
+            <tr><td class="k"><code>printOutput</code></td><td class="t"><code>node_name</code> <code>output_port</code></td><td>ノードの出力値を情報ダイアログに表示します。</td></tr>
+            <tr><td class="k"><code>assertEquals</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>expected_rmse</code>? <code>prefix</code>?</td><td>出力を <code>actuals_results</code> に保存し、<code>expected_results</code> 内のファイルと比較します。画像は <code>expected_rmse</code> の範囲内で比較します。<code>prefix</code> を指定するとファイルをサブフォルダーに置きます。</td></tr>
+            <tr><td class="k"><code>saveOutputImage</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>path</code></td><td>画像出力をファイルに保存します。</td></tr>
+            <tr><td class="k"><code>saveOutputMatrix</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>path</code></td><td>行列出力をファイルに保存します。</td></tr>
+            <tr><td class="k"><code>exitTests</code></td><td class="t">&ndash;</td><td>テストを終了します。まとめを表示して IW を閉じます。どのテストもこのタスクで終わります。</td></tr>
+            <tr><td class="k"><code>addNode</code></td><td class="t"><code>tool_id</code> <code>node_name</code> <code>mandatory_params</code>?</td><td>ツールボックスからツールを追加します。<code>mandatory_params</code> で必須の入力（例：動画ファイル）を設定します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>delay</code></td><td class="t"><code>amount</code></td><td><code>amount</code> ミリ秒待ちます。</td></tr>
+            <tr><td class="k"><code>addLink</code></td><td class="t"><code>from_name</code> <code>from_port</code> <code>to_name</code> <code>to_port</code></td><td>出力を入力に接続します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>removeLink</code></td><td class="t"><code>from_name</code> <code>from_port</code> <code>to_name</code> <code>to_port</code></td><td>その接続を削除します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>openViewer</code></td><td class="t"><code>node_name</code> <code>output_name</code></td><td>ノードの出力をビューアーに表示します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>closeViewer</code></td><td class="t">&ndash;</td><td>ビューアーを閉じます。</td></tr>
+            <tr><td class="k"><code>insertInput</code></td><td class="t"><code>node_name</code></td><td>ノードに入力ポートを追加します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>removeInput</code></td><td class="t"><code>node_name</code></td><td>入力ポートを削除します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>openEditor</code></td><td class="t"><code>node_name</code></td><td>ノードのパラメーターエディターを開きます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>closeEditor</code></td><td class="t">&ndash;</td><td>パラメーターエディターを閉じます。</td></tr>
+            <tr><td class="k"><code>editParameter</code></td><td class="t"><code>node_name</code> <code>input_name</code> <code>value</code></td><td>開いているエディターで入力に値を設定します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>openPointOverlay</code></td><td class="t"><code>node_name</code> <code>input_name</code></td><td>ビューアー上で点の入力の選択を開始します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>clickTrigger</code></td><td class="t"><code>node_name</code> <code>input_name</code></td><td>トリガー入力のボタンをクリックします。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>openRenderStatus</code></td><td class="t">&ndash;</td><td>レンダリングステータスを開きます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>closeRenderStatus</code></td><td class="t">&ndash;</td><td>レンダリングステータスを閉じます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>abortRenderStatus</code></td><td class="t">&ndash;</td><td>レンダリングを停止します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>nextVisualization</code></td><td class="t">&ndash;</td><td>ビューアーで行列の次のビューを表示します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>importWorkflow</code></td><td class="t"><code>workflow</code></td><td>ワークフローファイルを読み込みます。</td></tr>
+            <tr><td class="k"><code>clearWorkflow</code></td><td class="t">&ndash;</td><td>ワークフローを消去します。</td></tr>
+            <tr><td class="k"><code>zoomFit</code></td><td class="t">&ndash;</td><td>選択したノードが収まるようにフローグラフの表示を合わせます。</td></tr>
+            <tr><td class="k"><code>selectNode</code></td><td class="t"><code>node_name</code> <code>clear</code>?</td><td>ノードを選択します（<code>clear</code> を指定すると、先に選択を解除します）。</td></tr>
+            <tr><td class="k"><code>togglePlay</code></td><td class="t">&ndash;</td><td>再生または一時停止します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>firstFrame</code></td><td class="t">&ndash;</td><td>最初のフレームに移動します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>previousFrame</code></td><td class="t">&ndash;</td><td>1 フレーム戻ります。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>nextFrame</code></td><td class="t">&ndash;</td><td>1 フレーム進みます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>lastFrame</code></td><td class="t">&ndash;</td><td>最後のフレームに移動します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>setCurrentFrame</code></td><td class="t"><code>frame</code></td><td><code>frame</code> に移動します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>click</code></td><td class="t"><code>id</code></td><td>その CSS セレクターに一致するページ要素をクリックします。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>pan</code></td><td class="t"><code>dx</code> <code>dy</code></td><td>フローグラフをパンします。</td></tr>
+            <tr><td class="k"><code>openHyperparameters</code></td><td class="t"><code>node_name</code></td><td>ノードのハイパーパラメータダイアログを開きます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>closeHyperparameters</code></td><td class="t">&ndash;</td><td>ダイアログを閉じます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>startGridSearch</code></td><td class="t"><code>node_name</code></td><td>ノードからグリッドサーチを開始します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>openGridSearch</code></td><td class="t">&ndash;</td><td>グリッドサーチのダイアログを開きます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>closeGridSearch</code></td><td class="t">&ndash;</td><td>ダイアログを閉じます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>optimizeGridSearch</code></td><td class="t">&ndash;</td><td>グリッドサーチのダイアログで Optimize（最適化）を選びます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>openCreateMacro</code></td><td class="t"><code>node_name</code></td><td>ノードの「マクロを作成」を開きます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>setMacroName</code></td><td class="t"><code>macroName</code> <code>macroNotes</code>?</td><td>マクロの名前とメモを設定します。</td></tr>
+            <tr><td class="k"><code>closeCreateMacro</code></td><td class="t">&ndash;</td><td>マクロを作成してダイアログを閉じます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>mergeCpuThreads</code></td><td class="t"><code>node_name</code></td><td>ノードを隣接するノードと同じ CPU スレッドに入れます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>splitCpuThreads</code></td><td class="t"><code>node_name</code></td><td>ノードを別々の CPU スレッドに分けます。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>setCudaDevice</code></td><td class="t"><code>node_name</code></td><td>ノードの CUDA デバイスを設定します。<span class="dim">(+duration)</span></td></tr>
+            <tr><td class="k"><code>escapeToClose</code></td><td class="t">&ndash;</td><td>Esc キーを押して、開いているダイアログを閉じます。</td></tr>
+            <tr><td class="k"><code>showImageUrl</code></td><td class="t"><code>url</code> <code>width</code>? <code>height</code>?</td><td>URL の画像をポップアップで表示します。</td></tr>
+            <tr><td class="k"><code>showWebpage</code></td><td class="t"><code>url</code> <code>width</code>? <code>height</code>?</td><td>Web ページをポップアップで表示します。</td></tr>
+        </tbody>
+    </table>
+    <details><summary>すべてのタスクの例</summary>
+        <pre><code>{ "name": "showMessage", "message": "First, start with the Yolo demo", "delay": 1000 }
+{ "name": "hideMessage", "delay": 1000 }
+{ "name": "printOutput", "node_name": "Yolo", "output_port" : "out", "delay": 1000 }
+{ "name": "assertEquals", "node_name": "Classification", "output_port" : "numDetects", "delay": 1000 }
+{ "name": "saveOutputImage", "node_name": "Yolo", "output_port" : "preview", "path" : "output.png", "delay": 1000 }
+{ "name": "saveOutputMatrix", "node_name": "Yolo", "output_port" : "out", "path" : "output.csv", "delay": 1000 }
+{ "name": "exitTests" }
+{ "name": "addNode", "tool_id": "cv.movie_reader", "mandatory_params": [ "${assets}/city.mp4" ], "node_name": "Movie Reader", "duration": 180, "delay": 1000 }
+{ "name": "delay", "amount": 180, "delay": 1000 }
+{ "name": "addLink", "from_name": "Movie Reader", "from_port": "out", "to_name": "Yolo Classifier", "to_port": "source", "duration": 300, "delay": 1000 }
+{ "name": "removeLink", "from_name": "Movie Reader", "from_port": "out", "to_name": "Yolo Classifier", "to_port": "source", "duration": 300, "delay": 1000 }
+{ "name": "openViewer", "node_name": "Movie Reader", "output_name": "out", "duration": 300, "delay": 1000 }
+{ "name": "closeViewer", "delay": 1000 }
+{ "name": "insertInput", "node_name": "And", "duration": 300, "delay": 1000 }
+{ "name": "removeInput", "node_name": "And", "duration": 300, "delay": 1000 }
+{ "name": "openEditor", "node_name": "Movie Reader", "duration": 300, "delay": 1000 }
+{ "name": "closeEditor", "delay": 1000 }
+{ "name": "editParameter", "node_name": "Yolo Classifier", "input_name": "filter", "value": "car", "duration": 300, "delay": 5000 }
+{ "name": "openPointOverlay", "node_name": "Tracker Inference", "input_name": "center", "duration": 300, "delay": 1000 }
+{ "name": "clickTrigger", "node_name": "Tracker Inference", "input_name": "start_stop", "duration": 200, "delay": 1000 }
+{ "name": "openRenderStatus", "duration": 200, "delay": 1000 }
+{ "name": "closeRenderStatus", "duration": 200, "delay": 1000 }
+{ "name": "abortRenderStatus", "duration": 200, "delay": 1000 }
+{ "name": "nextVisualization", "duration": 200, "delay": 1000 }
+{ "name": "importWorkflow", "workflow": "${demos}/PyTorch/CIFAR Classification/CIFAR Test/cifar test.json", "delay": 1000 }
+{ "name": "clearWorkflow", "delay": 1000 }
+{ "name": "zoomFit", "delay": 1000 }
+{ "name": "selectNode", "node_name" : "Add", "delay": 1000 }
+{ "name": "togglePlay", "duration": 1000, "delay": 2000 }
+{ "name": "firstFrame", "duration": 1000, "delay": 2000 }
+{ "name": "previousFrame", "duration": 1000, "delay": 2000 }
+{ "name": "nextFrame", "duration": 1000, "delay": 2000 }
+{ "name": "lastFrame", "duration": 1000, "delay": 2000 }
+{ "name": "setCurrentFrame", "frame": 10, "duration": 1000, "delay": 2000 }
+{ "name": "click", "id": "#publish-workflow", "duration": 1000, "delay": 2000 }
+{ "name": "pan", "dx": 0, "dy": 200, "delay": 100 }
+{ "name": "openHyperparameters", "node_name" : "Logistic Regression", "duration": 200, "delay": 100 }
+{ "name": "closeHyperparameters", "duration": 200, "delay": 100 }
+{ "name": "startGridSearch", "node_name" : "R2 Score", "duration": 200, "delay": 100 }
+{ "name": "openGridSearch", "duration": 200, "delay": 100 }
+{ "name": "closeGridSearch", "duration": 200, "delay": 100 }
+{ "name": "optimizeGridSearch", "duration": 200, "delay": 100 }
+{ "name": "openCreateMacro", "node_name" : "Sequential", "duration": 200, "delay": 100 }
+{ "name": "setMacroName", "macroName" : "MY CIFAR", "delay": 100 }
+{ "name": "closeCreateMacro", "duration": 200, "delay": 100 }
+{ "name": "mergeCpuThreads", "node_name" : "Canny", "duration": 200, "delay": 100 }
+{ "name": "splitCpuThreads", "node_name" : "Canny", "duration": 200, "delay": 100 }
+{ "name": "setCudaDevice", "node_name" : "Brightness", "duration": 200, "delay": 100 }
+{ "name": "escapeToClose", "delay": 100 }
+{ "name": "showImageUrl", "url": "https://www.mdpi.com/sensors/sensors-19-04933/article_deploy/html/images/sensors-19-04933-g001.png", "duration": 4000, "width": 800, "height": 800, "delay": 1000 }
+{ "name": "showWebpage", "url": "https://docs.opencv.org/4.x/da/d22/tutorial_py_canny.html", "duration": 4000, "width": 800, "height": 800, "delay": 1000 }</code></pre>
+    </details>
+
+
+    <script>
+        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
+        (function () {
+            var s = document.getElementById('node-doc-nav-search');
+            if (!s) return;
+            var timer = null;
+            function go() {
+                var q = s.value.trim();
+                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+            }
+            s.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
+            });
+            s.addEventListener('input', function () {
+                clearTimeout(timer);
+                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
+            });
+        })();
+    </script>
+    <script>
+        /* ─── Phone nav ───
+           The nav menus are hover-only above 768px. Touch devices never fire
+           hover, and no toggle carries data-toggle="dropdown", so below that
+           width nothing opened at all - these handlers do the opening. Desktop
+           returns early everywhere, leaving the hover behaviour untouched. */
+        (function () {
+            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
+
+            function closeAll() {
+                $('.navbar-nav > li.dropdown').removeClass('open');
+                $('.dropdown-submenu').removeClass('open');
+            }
+
+            $(function () {
+                // Top level: Start / Tools / ML / SDK
+                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
+                    if (!phone()) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var item = $(this).parent();
+                    var wasOpen = item.hasClass('open');
+                    closeAll();
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Submenu headings expand in place; only leaf links navigate
+                $('.dropdown-submenu > a').on('click', function (event) {
+                    if (!phone()) return;
+                    var item = $(this).parent();
+                    if (!item.children('.dropdown-menu').length) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var wasOpen = item.hasClass('open');
+                    item.siblings('.dropdown-submenu').removeClass('open');
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Following a link closes the menu behind it
+                $('.navbar-nav .dropdown-menu a').on('click', function () {
+                    if (!phone()) return;
+                    if ($(this).parent().hasClass('dropdown-submenu')) return;
+                    closeAll();
+                    $('#myNavbar').collapse('hide');
+                });
+
+                // Tapping the page outside the bar closes it too
+                $(document).on('click', function (event) {
+                    if (!phone()) return;
+                    if ($(event.target).closest('.navbar').length) return;
+                    closeAll();
+                });
+
+                $('#myNavbar').on('hidden.bs.collapse', closeAll);
+            });
+        })();
+    </script>
+<script>
+    // keep the page below the fixed navbar however many rows it wraps to
+    (function () {
+        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
+        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
+    })();
+</script>
+</body>
+</html>

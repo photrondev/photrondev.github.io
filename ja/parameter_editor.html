@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
+    <meta charset="utf-8">
+    <meta name="iw-source-sha256" content="52378e602a3c3be375721d8c7ab545c2ecf5bbc7f6255c728f4aa9dd672da764">
+    <meta name="iw-source-sections" content="(top)=8ba90ee118,Editor=62472e74c2">
+    <title>パラメーターエディター - INFINIWORKFLOW マニュアル</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
+
+    <link rel="stylesheet" href="../manual_page.css">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- Main Style Sheet for Webpage -->
+    <link rel="stylesheet" href="../manual.css">
+    <link rel="stylesheet" href="../manual_theme.css">
+<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-inverse navbar-fixed-top">
+
+        <!-- TRANSLATION  -->
+
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
+                <ul class="nav navbar-nav">
+
+                    <li class="dropdown menu-start">
+                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#GettingStarted">使い始める</a></li>
+                            <li><a href="editions_guide.html#Editions">エディションとライセンス</a></li>
+                            <li><a href="editions_guide.html#Edition_Home">エディションホーム</a></li>
+                            <li><a href="editions_guide.html#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="install.html#Installation">インストール</a>
+                                <ul class="dropdown-menu">
+                                    <li class=""><a href="install.html#SystemRequirements">システム要件</a></li>
+                                    <li class=""><a href="install.html#DownloadablePackages">IW の入手先</a></li>
+                                    <li class=""><a href="install.html#InstallationSteps">インストール手順</a></li>
+                                    <li class=""><a href="install.html#FirewallAccess">ファイアウォールの許可</a></li>
+                                    <li class=""><a href="install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
+                                    <li class=""><a href="install.html#AutoRestartService">自動再起動サービス</a></li>
+                                    <li class=""><a href="install.html#InstallPatches">パッチのインストール</a></li>
+                                    <li class=""><a href="install.html#InstallPackages">パッケージのインストール</a></li>
+                                    <li class=""><a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
+                                    <li class=""><a href="install.html#UserAuthentication">ユーザー認証</a></li>
+                                    <li class=""><a href="install.html#Args">コマンドライン引数</a></li>
+                                    <li class=""><a href="install.html#EnvVars">環境変数</a></li>
+                                    <li class=""><a href="install.html#KnownIssues">既知の問題</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editions">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="editions_guide.html#Editions">すべてのエディション</a></li>
+                            <li class="dropdown-header">まずはここから</li>
+                            <li><a href="showcase_edition.html">Showcase</a></li>
+                            <li class="dropdown-header">AI・ビジョン</li>
+                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
+                            <li><a href="../en/cad_edition.html">CAD</a></li>
+                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
+                            <li><a href="../en/motion_edition.html">Motion</a></li>
+                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
+                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
+                            <li><a href="../en/volumetric.html">Volumetric</a></li>
+                            <li class="dropdown-header">製造</li>
+                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
+                            <li class="dropdown-header">材料・安全・航空宇宙</li>
+                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
+                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
+                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
+                            <li class="dropdown-header">流体・熱・エネルギー</li>
+                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
+                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
+                            <li class="dropdown-header">物理科学</li>
+                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
+                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
+                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
+                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
+                            <li class="dropdown-header">ライフサイエンス</li>
+                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
+                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
+                            <li class="dropdown-header">その他</li>
+                            <li><a href="../en/sports_edition.html">Sports</a></li>
+                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
+                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
+                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
+                            <li class="dropdown-header">無料のカメラ向けエディション</li>
+                            <li><a href="camera_edition.html">Camera（FASTCAM + INFINICAM）</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ai">
+                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="editions_guide.html#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
+                            <li><a href="editions_guide.html#AI_Panel">AI アシスタントパネル</a></li>
+                            <li><a href="editions_guide.html#AI_Stop">停止</a></li>
+                            <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
+                            <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
+                            <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="../en/genai.html">生成 AI</a></li>
+                            <li><a href="../en/mcp.html">MCP：AI エージェントが IW を操作</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-clips">
+                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="clips.html"><b>クリップガイド</b></a></li>
+                            <li><a href="clips.html#import">クリップの取り込み</a></li>
+                            <li><a href="clips.html#index">インデックス作成</a></li>
+                            <li><a href="clips.html#found">IW が見つけたもの</a></li>
+                            <li><a href="clips.html#size">実寸</a></li>
+                            <li><a href="clips.html#tags">タグと AI による物体の命名</a></li>
+                            <li><a href="clips.html#ask">クリップについて質問する</a></li>
+                            <li><a href="clips.html#askai">クリップについて AI に質問</a></li>
+                            <li><a href="clips.html#use">クリップを使う</a></li>
+                            <li class="divider"></li>
+                            <li><a href="../en/motionstudio.html">動きの計測（Motion Studio）</a></li>
+                            <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-dash">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
+                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
+                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
+                            <li><a href="clip_analysis.html#report">解析レポート</a></li>
+                            <li><a href="gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-ml">
+                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/motionstudio.html">Motion Studio</a></li>
+                            <li><a href="../en/simstudio.html">Sim Studio</a></li>
+                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
+                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
+                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
+                            <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
+                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
+                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
+                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
+                            <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
+                            <li><a href="index.html#SportsCoachPro">Sports Coach Pro</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-cam">
+                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
+                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
+                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
+                            <li><a href="../en/streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
+                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
+                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
+                                    <li><a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-editor">
+                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ユーザーインターフェース</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="index.html#hub">Hub</a></li>
+                                    <li><a href="../en/app_menu.html#Menu">アプリメニュー</a></li>
+                                    <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
+                                    <li><a href="toolbox.html#Layouts">レイアウト</a></li>
+                                    <li><a href="#Editor">パラメーターエディター</a></li>
+                                    <li><a href="browser.html#ImportExport">ブラウザー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ワークフロー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/flowgraph.html#Flowgraph">フローグラフ</a></li>
+
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
+                                            <li><a href="../en/flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
+                                            <li><a href="../en/flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../en/flowgraph.html#NodeMenu">ノード</a></li>
+                                            <li><a href="../en/flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
+                                            <li><a href="../en/flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
+                                            <li><a href="../en/flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
+                                            <li><a href="../en/flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
+                                            <li><a href="../en/flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ネットワーク</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="../en/network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
+                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
+                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
+                                    <li><a href="../en/network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
+                                    <li><a href="../en/network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
+                                    <li><a href="../en/network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">ビューアー</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="viewer.html#Viewer">画像ビューアー</a></li>
+                                    <li><a href="viewer.html#LiveTiles">ライブタイル</a></li>
+                                    <li><a href="viewer.html#orbit">オービットカメラ（3D）</a></li>
+                                    <li><a href="viewer.html#ProjectResolution">プロジェクト解像度</a></li>
+                                    <li><a href="path_editor.html#PathEditor">パスエディター</a></li>
+                                    <li><a href="viewer.html#DataFrame">データフレーム</a></li>
+                                    <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
+                                    <li><a href="viewer.html#Tensors">テンソル</a></li>
+                                    <li><a href="utilities.html#Audio">オーディオ</a></li>
+                                    <li><a href="viewer.html#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">AI と機械学習</a>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../en/aistudio.html">AI ラベリングスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
+                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
+                                    <li><a href="../en/trackingstudio.html">Object Tracking Studio</a></li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">データサイエンス</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="viewer.html#DataFrame">データフレーム</a></li>
+                            <li><a href="data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
+                            <li><a href="data_science.html#PlotsSection">プロット</a></li>
+                            <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
+                            <li><a href="data_science.html#MLSection">scikit-learn による機械学習</a></li>
+                            <li><a href="data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
+                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
+                            <li><a href="browser.html#Hyperparameters">ハイパーパラメーター</a></li>
+                            <li><a href="browser.html#GridSearch">グリッドサーチ</a></li>
+                        </ul>
+                    </li>
+                                    <li class="dropdown-submenu">
+                        <a href="#" class="submenu-title-case">ディープラーニング</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="viewer.html#Tensors">テンソル</a></li>
+                            <li><a href="browser.html#PyTorchTutorial">PyTorch ディープラーニング</a></li>
+                            <li><a href="browser.html#DeepLearningWizard">ディープラーニングウィザード</a></li>
+                            <li><a href="browser.html#CreateMacro">モデルマクロの作成</a></li>
+                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
+                        </ul>
+                    </li>
+                                    <li><a href="../en/genai.html">生成 AI</a></li>
+                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
+                                    <li><a href="../en/mcp.html">MCP サーバー</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="../en/codegen.html">コード生成と GUI デザイナー</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-tools">
+                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+
+                            <!-- START OF AUTO GENERATED TOC  -->
+<li><a href="../en/tools.html#Actions">アクション</a></li>
+<li><a href="../en/tools.html#Agents">エージェント</a></li>
+<li><a href="../en/tools.html#AI">AI</a></li>
+<li><a href="../en/tools.html#Audio">オーディオ</a></li>
+<li><a href="../en/tools.html#Color">カラー</a></li>
+<li><a href="../en/tools.html#Composite">合成</a></li>
+<li><a href="../en/tools.html#Database">データベース</a></li>
+<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
+<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
+<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
+<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
+<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
+<li><a href="../en/tools.html#Inputs">入力</a></li>
+<li><a href="../en/tools.html#Live">ライブ</a></li>
+<li><a href="../en/tools.html#Logic">ロジック</a></li>
+<li><a href="../en/tools.html#Math">数学</a></li>
+<li><a href="../en/tools.html#Matrix">行列</a></li>
+<li><a href="../en/tools.html#ML">ML</a></li>
+<li><a href="../en/tools.html#Outputs">出力</a></li>
+<li><a href="../en/tools.html#Photron">Photron</a></li>
+<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
+<li><a href="../en/tools.html#Plot">プロット</a></li>
+<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
+<li><a href="../en/tools.html#Recall">Recall</a></li>
+<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
+<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
+<li><a href="../en/tools.html#Statistics">統計</a></li>
+<li><a href="../en/tools.html#String">文字列</a></li>
+<li><a href="../en/tools.html#Thermal">サーマル</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
+<li><a href="../en/tools.html#Transform">変換</a></li>
+<li><a href="../en/tools.html#Triggers">トリガー</a></li>
+<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
+<li><a href="../en/tools.html#Verticals">業種別</a></li>
+<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
+
+                            <!-- END OF AUTO GENERATED TOC -->
+                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
+                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">トリガーの作成</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">ループトリガー</a></li>
+                            <li class="tools-manual-entry"><a href="utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
+
+
+                        </ul>
+                    </li>
+
+                    <li class="dropdown menu-sdk">
+                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
+                        <ul class="dropdown-menu" style="left: auto; right: 0;">
+                            <li><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
+                            <li><a href="plugin_sdk.html#JsonSchema">JSON スキーマ</a></li>
+                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
+                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
+                            <li><a href="plugin_sdk.html#ShaderSDK">シェーダー SDK</a></li>
+                            <li><a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></li>
+                            <li><a href="../en/app_sdk.html">アプリ SDK（iw_app）</a></li>
+                            <li><a href="../en/mcp.html">MCP / AI エージェント</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
+                        <form role="search" onsubmit="return false;" style="margin: 0;">
+                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
+                        </form>
+                    </li>
+                    <li class="nav-lang-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
+                        <span id="iw-doc-lang"></span>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › パラメーターエディター</p>
+<h2 id="Editor">パラメーターエディター</h2>
+    <p>パラメーターエディターには、1つのノードの設定が表示されます。ノードをダブルクリックするか、右クリックして<b>編集...</b>または <b>View &amp; Edit...</b>（表示と編集）を選ぶと開きます。</p>
+
+    <div class="mockdlg-caption">例：YOLO8 分類ノードの編集</div>
+    <div class="mockdlg-frame" style="max-width:520px; margin-left:auto; margin-right:auto;">
+        <div class="mockdlg-header" style="justify-content:space-between;">
+            <span><i class="bi bi-cpu-fill"></i> <a href="#" style="color:#4fa3e3; text-decoration:none;">Ultralytics YOLO8 分類</a></span> <i class="bi bi-toggle-on" title="有効" style="color:#76b900; font-size:0.9em;"></i>
+        </div>
+        <div class="mockdlg-tabs">
+            <div class="mockdlg-tab active">メイン</div><div class="mockdlg-tab">詳細設定</div>
+        </div>
+        <div class="mockdlg-body">
+            <div class="mockdlg-field">
+                <label style="display:flex; justify-content:space-between;">model <i class="bi bi-arrow-counterclockwise" style="color:#777; cursor:default;"></i></label>
+                <input class="mockdlg-input" value="${assets}/yolo8/yolov8n.onnx" disabled>
+            </div>
+            <div class="mockdlg-field">
+                <label style="display:flex; justify-content:space-between;">classes <i class="bi bi-arrow-counterclockwise" style="color:#777; cursor:default;"></i></label>
+                <input class="mockdlg-input" value="${assets}/yolo5/classes.txt" disabled>
+            </div>
+            <div class="mockdlg-field">
+                <label style="display:flex; justify-content:space-between;">filter <i class="bi bi-arrow-counterclockwise" style="color:#777; cursor:default;"></i></label>
+                <div style="display:flex; flex-wrap:wrap; gap:4px; background:#1c1c1c; border:1px solid #3a3a3a; border-radius:4px; padding:5px 8px;">
+                    <span style="background:#2a3a4a; color:#8fc7ff; border-radius:10px; padding:1px 8px; font-size:0.85em;">person ×</span> <span style="background:#2a3a4a; color:#8fc7ff; border-radius:10px; padding:1px 8px; font-size:0.85em;">car ×</span> <span style="color:#777; font-size:0.85em; padding:2px 4px;">+ クラスを追加...</span>
+                </div>
+            </div>
+            <div class="mockdlg-field">
+                <label style="display:flex; justify-content:space-between;">confidenceThreshold <span><i class="bi bi-calculator" style="color:#777; margin-right:6px; cursor:default;"></i><i class="bi bi-arrow-counterclockwise" style="color:#777; cursor:default;"></i></span></label>
+                <input class="mockdlg-input" value="0.40" disabled>
+                <input type="range" min="0" max="1" step="0.02" value="0.4" disabled style="width:100%; accent-color:#4fa3e3; margin-top:4px;">
+            </div>
+            <div class="mockdlg-field">
+                <label style="display:flex; justify-content:space-between;">nmsThreshold <span><i class="bi bi-calculator" style="color:#777; margin-right:6px; cursor:default;"></i><i class="bi bi-arrow-counterclockwise" style="color:#777; cursor:default;"></i></span></label>
+                <input class="mockdlg-input" value="0.40" disabled>
+                <input type="range" min="0" max="1" step="0.02" value="0.4" disabled style="width:100%; accent-color:#4fa3e3; margin-top:4px;">
+            </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding:12px 16px; border-top:1px solid #262626;">
+            <div class="mockdlg-btn" style="background:transparent; color:#ff6961; border-color:rgba(255,105,97,0.4); padding:6px 16px;">すべてリセット</div>
+            <div class="mockdlg-btn" style="background:#1e1e1e; color:#f3f4f6; border-color:#2b2b2b; padding:6px 16px;">キャンセル</div>
+            <div class="mockdlg-btn" style="background:#007bff; color:#fff; border-color:#007bff; padding:6px 16px;">OK</div>
+        </div>
+    </div>
+
+    <ul class="ctl-keys">
+        <li>変更はその場で反映されます。<b>OK</b> で変更を確定し、<b>キャンセル</b>で元の値に戻します。<b>すべてリセット</b>を押すと、すべてのパラメーターがツールの既定値に戻ります。</li>
+        <li>パラメーターの横の <i class="bi bi-arrow-counterclockwise"></i> を押すと、そのパラメーターだけをリセットします。<i class="bi bi-calculator"></i>（単一の数値）を押すと電卓が開きます。</li>
+        <li>タイトルにはツールのアイコンと名前が表示されます。名前をクリックすると、ツールのリファレンスページが開きます。右上のスイッチでノードを有効または無効にします。</li>
+        <li>フローグラフで接続されている入力は一覧に表示されません。その値は上流のノードから渡されます。</li>
+        <li>パラメーターにポインターを合わせると、その説明が表示されます：<img class="ctl-inline" src="https://photrondev.github.io/iw_packages/assets/ui_tooltip_control.jpg" alt="ツールチップ"></li>
+    </ul>
+    <p>表示されるコントロールは、ツールの JSON でのパラメーターの型によって決まります。</p>
+
+    <table class="ctl-table">
+        <thead><tr><th>コントロール</th><th>外観</th><th>パラメーターの型（JSON）</th><th>使い方</th></tr></thead>
+        <tbody>
+            <tr id="ctl-numeric"><td class="ctl-name">数値テキストフィールド</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_numeric_control.jpg" alt="数値テキストフィールド"></td><td class="ctl-type"><code>int</code>、<code>double</code>、または <code>numeric</code></td><td class="ctl-use">値を入力するか、増減の矢印を使います。フィールドの下をドラッグするとスライダーとして使えます（Shift キーで細かく、Ctrl キーで大きく変化）。<i class="bi bi-calculator"></i> の電卓では、+ − × ÷ で値を計算できます。</td></tr>
+            <tr id="ctl-numeric2"><td class="ctl-name">Numeric2 テキストフィールド</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_numeric2_control.jpg" alt="Numeric2 テキストフィールド"></td><td class="ctl-type"><code>int2</code>、<code>float2</code>、<code>double2</code>、または <code>numeric2</code></td><td class="ctl-use">2つの値が横に並び、それぞれ同じドラッグ操作とキー操作が使えます。3 値の型（<code>int3</code>、<code>double3</code> など）では 3 つのフィールドが表示されます。</td></tr>
+            <tr id="ctl-slider"><td class="ctl-name">数値スライダー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_slider_control.jpg" alt="数値スライダー"></td><td class="ctl-type">数値型 + <code>"look": "slider"</code>（<code>min</code>、<code>max</code> 付き）</td><td class="ctl-use">最小値と最大値の間でドラッグします。Shift キーで細かく、Ctrl キーで大きく変化します。</td></tr>
+            <tr id="ctl-slider2"><td class="ctl-name">Numeric2 スライダー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_slider2_control.jpg" alt="Numeric2 スライダー"></td><td class="ctl-type">2 値の型 + <code>"look": "slider"</code></td><td class="ctl-use">2 つのスライダー。鍵アイコンで連動させると、両方が一緒に変化します。</td></tr>
+            <tr id="ctl-checkbox"><td class="ctl-name">チェックボックス</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_checkbox_control.jpg" alt="チェックボックス"></td><td class="ctl-type"><code>bool</code></td><td class="ctl-use">オンまたはオフ。</td></tr>
+            <tr id="ctl-select"><td class="ctl-name">選択メニュー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_select_control.jpg" alt="選択メニュー"></td><td class="ctl-type"><code>string</code> または <code>int</code> + <code>permitted</code></td><td class="ctl-use">一覧から値を 1つ選びます。</td></tr>
+            <tr id="ctl-multiselect"><td class="ctl-name">複数選択メニュー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_multi_select_control.jpg" alt="複数選択メニュー"></td><td class="ctl-type"><code>string</code> + <code>permitted</code> + <code>"multiple": true</code></td><td class="ctl-use">複数の値をタグとして表示します。フィールドをクリックすると、選べる値が表示されます。独自の値を入力できるものもあります。</td></tr>
+            <tr id="ctl-text"><td class="ctl-name">テキストフィールド</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_text_control.jpg" alt="テキストフィールド"></td><td class="ctl-type"><code>string</code>（<code>multiline</code> では大きな入力欄）</td><td class="ctl-use">テキスト。</td></tr>
+            <tr id="ctl-point"><td class="ctl-name">点</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_point_control.jpg" alt="点"></td><td class="ctl-type">2 値の型 + <code>"look": "point"</code></td><td class="ctl-use">x と y を入力するか、<i class="bi bi-plus-circle"></i> をクリックしてから<a href="viewer.html#PointViewer">ビューアー</a>上の点をクリックします。</td></tr>
+            <tr id="ctl-color"><td class="ctl-name">色</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_color_control.jpg" alt="色"><img src="https://photrondev.github.io/iw_packages/assets/ui_color_dialog_control.jpg" alt="色"></td><td class="ctl-type"><code>color</code></td><td class="ctl-use">カラーボタンをクリックすると、カラーピッカーが開きます（2 枚目の画像）。</td></tr>
+            <tr id="ctl-curve"><td class="ctl-name">カーブ</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_curve_control.jpg" alt="カーブ"><img src="https://photrondev.github.io/iw_packages/assets/ui_graph_control.jpg" alt="カーブ"></td><td class="ctl-type"><code>string</code> + <code>"look": "curve"</code></td><td class="ctl-use"><i class="bi bi-bezier2"></i> でカーブエディターが開きます（2 枚目の画像）。</td></tr>
+            <tr id="ctl-map"><td class="ctl-name">マップ</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_map_control.jpg" alt="マップ"><img src="https://photrondev.github.io/iw_packages/assets/ui_map_dialog_control.jpg" alt="マップ"></td><td class="ctl-type"><code>string</code> + <code>"look": "map"</code></td><td class="ctl-use">キーと値の組。フィールドをクリックすると、キーとその説明を一覧表示するエディターが開きます。</td></tr>
+            <tr id="ctl-file"><td class="ctl-name">ファイルブラウザー</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_file_control.jpg" alt="ファイルブラウザー"></td><td class="ctl-type"><code>string</code> + <code>"look": "filebrowser"</code></td><td class="ctl-use"><i class="bi bi-folder-fill"></i> でファイルブラウザーが開きます。<code>${assets}</code> で始まるパスは、IW の assets フォルダー内を指します。</td></tr>
+            <tr id="ctl-path"><td class="ctl-name">パス</td><td class="ctl-img">&nbsp;</td><td class="ctl-type"><code>string</code> + <code>"look": "path"</code></td><td class="ctl-use"><a href="path_editor.html">パスエディター</a>でビューアー上に描いた図形。</td></tr>
+            <tr id="ctl-button"><td class="ctl-name">ボタン</td><td class="ctl-img">&nbsp;</td><td class="ctl-type"><code>int</code> + <code>"look": "button"</code></td><td class="ctl-use">パラメーターを 1 回だけ実行するボタンです。たとえばトリガーの開始に使います。</td></tr>
+            <tr id="ctl-tabs"><td class="ctl-name">タブ</td><td class="ctl-img"><img src="https://photrondev.github.io/iw_packages/assets/ui_tabs_control.jpg" alt="タブ"></td><td class="ctl-type">各パラメーターに <code>"tab": "name"</code></td><td class="ctl-use">パラメーターの多いツールでは、パラメーターがタブにまとめられます。</td></tr>
+        </tbody>
+    </table>
+
+
+    <script>
+        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
+        (function () {
+            var s = document.getElementById('node-doc-nav-search');
+            if (!s) return;
+            var timer = null;
+            function go() {
+                var q = s.value.trim();
+                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
+            }
+            s.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
+            });
+            s.addEventListener('input', function () {
+                clearTimeout(timer);
+                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
+            });
+        })();
+    </script>
+    <script>
+        /* ─── Phone nav ───
+           The nav menus are hover-only above 768px. Touch devices never fire
+           hover, and no toggle carries data-toggle="dropdown", so below that
+           width nothing opened at all - these handlers do the opening. Desktop
+           returns early everywhere, leaving the hover behaviour untouched. */
+        (function () {
+            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
+
+            function closeAll() {
+                $('.navbar-nav > li.dropdown').removeClass('open');
+                $('.dropdown-submenu').removeClass('open');
+            }
+
+            $(function () {
+                // Top level: Start / Tools / ML / SDK
+                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
+                    if (!phone()) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var item = $(this).parent();
+                    var wasOpen = item.hasClass('open');
+                    closeAll();
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Submenu headings expand in place; only leaf links navigate
+                $('.dropdown-submenu > a').on('click', function (event) {
+                    if (!phone()) return;
+                    var item = $(this).parent();
+                    if (!item.children('.dropdown-menu').length) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var wasOpen = item.hasClass('open');
+                    item.siblings('.dropdown-submenu').removeClass('open');
+                    item.toggleClass('open', !wasOpen);
+                });
+
+                // Following a link closes the menu behind it
+                $('.navbar-nav .dropdown-menu a').on('click', function () {
+                    if (!phone()) return;
+                    if ($(this).parent().hasClass('dropdown-submenu')) return;
+                    closeAll();
+                    $('#myNavbar').collapse('hide');
+                });
+
+                // Tapping the page outside the bar closes it too
+                $(document).on('click', function (event) {
+                    if (!phone()) return;
+                    if ($(event.target).closest('.navbar').length) return;
+                    closeAll();
+                });
+
+                $('#myNavbar').on('hidden.bs.collapse', closeAll);
+            });
+        })();
+    </script>
+<script>
+    // keep the page below the fixed navbar however many rows it wraps to
+    (function () {
+        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
+        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
+    })();
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>
