@@ -306,13 +306,94 @@
         .api code { font-size: 14px; }
         code { font-family: Consolas,"Courier New",monospace; }
     </style>
+
+    <style>
+        /* Screenshot-led layout: pictures first, compact tables, long text in <details> */
+        .wrap { max-width: 1240px; padding: 22px 20px 60px; }
+        header { padding: 30px max(20px,calc((100% - 1240px)/2)); }
+        header p { max-width: 980px; }
+        section { padding: 22px 24px; margin: 0 0 20px; }
+        h2 { font-size: 24px; margin: 0 0 10px; }
+        h3 { font-size: 18px; margin: 18px 0 8px; }
+        p { margin: 8px 0; }
+        nav { padding: 12px 16px; margin-bottom: 20px; }
+        nav a { margin-right: 14px; font-size: 15px; }
+        figure.shot { margin: 12px 0; }
+        figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #000; }
+        figure.shot figcaption, .cap { font-size: 14px; color: var(--muted); margin-top: 6px; }
+        figure.hero { margin: 0 0 20px; }
+        ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+        ol.steps > li { counter-increment: st; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; min-width: 0; }
+        ol.steps > li > b:first-child::before { content: counter(st); display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; margin-right: 8px; }
+        ol.steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: #000; }
+        ol.steps p { margin: 6px 0 0; font-size: 15px; }
+        .tbl { overflow-x: auto; margin: 8px 0; }
+        table.ref { font-size: 14px; margin: 0; }
+        table.ref th, table.ref td { padding: 6px 9px; }
+        td.sig { width: 52%; } td.sig code { white-space: normal; overflow-wrap: anywhere; color: #e6edf3; } td.sig .args { display: block; font-size: 12px; overflow-wrap: anywhere; }
+        .args { font: 13px/1.45 Consolas,"Courier New",monospace; color: #c3ced8; }
+        .opt { color: var(--muted); }
+        .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; align-items: start; }
+        .tgrid > div { min-width: 0; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+        .tgrid h3 { margin: 4px 0 6px; font-size: 17px; }
+        .tgrid h3 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+        .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+        .cols > * { min-width: 0; }
+        .cols > section { margin: 0; }
+        details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; background: #12161c; }
+        details > summary { cursor: pointer; font-weight: 600; }
+        details[open] > summary { margin-bottom: 8px; }
+        code { overflow-wrap: anywhere; }
+        pre { max-width: 100%; }
+        .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--accent2); color: #cfe6f7; font-size: 13px; }
+        @media (max-width: 700px) {
+            .tgrid { grid-template-columns: 1fr; }
+            ol.steps { grid-template-columns: 1fr; }
+            section { padding: 16px 14px; }
+            table.ref td:first-child code { white-space: normal; }
+            table.ref tr:has(td.sig) td { display: block; width: auto; border: 0; padding: 2px 8px; }
+            table.ref tr:has(td.sig) { display: block; border-bottom: 1px solid var(--line); padding: 4px 0; }
+            table.ref:has(td.sig) tbody { display: block; }
+            td.sig .args { display: inline; margin-left: 4px; }
+            .tgrid table.ref thead { display: none; }
+            .tgrid table.ref, .tgrid table.ref tbody, .tgrid table.ref tr, .tgrid table.ref td { display: block; width: auto; }
+            .tgrid table.ref tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
+            .tgrid table.ref td { border: 0; padding: 2px 8px; }
+            .tgrid table.ref td:first-child code { color: #e6edf3; }
+            nav a { margin-right: 10px; }
+        }
+    </style>
     <link rel="stylesheet" href="../doc_mobile.css">
+    <style>
+        /* Review fixes: room for the Manual home bar, readable code under Copy, zoomable pictures */
+        .cols.stack { grid-template-columns: 1fr; }
+        @media (min-width: 701px) {
+            .tgrid.masonry { display: block; columns: 2; column-gap: 14px; }
+            .tgrid.masonry > div { break-inside: avoid; margin: 0 0 14px; }
+        }
+        nav { position: static; }
+        section, h3[id], [id] { scroll-margin-top: 56px; }
+        .code-block pre { padding: 40px 16px 14px 16px; }
+        .cols .code-block pre, ol.steps .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+        figure.shot img, ol.steps img { cursor: zoom-in; }
+        @media (min-width: 701px) and (max-width: 1099px) {
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) > img { max-width: 560px; }
+        }
+        @media (min-width: 701px) and (max-width: 967px) {
+            .wrap > .cols > :last-child:nth-child(3) { grid-column: 1 / -1; }
+        }
+        #iw-zoom { display: none; position: fixed; inset: 0; z-index: 2147483600; background: rgba(0,0,0,.9); overflow: auto; padding: 16px; cursor: zoom-out; }
+        #iw-zoom.on { display: grid; place-items: safe center; }
+        #iw-zoom img { max-width: 100%; max-height: calc(100vh - 32px); border-radius: 6px; }
+        @media (max-width: 700px) { #iw-zoom img { max-width: none !important; max-height: none; width: auto; height: auto; } }
+    </style>
+
 </head>
 <body>
-
     <header>
         <h1>App SDK (iw_app)</h1>
-        <p>Write a whole InfiniWorkflow app (cameras, detectors, events, notifiers, dashboards and rules) as one Python script. Running it builds the app spec JSON that the App panel, the MCP tools and the compiler already use; only <code>@app.rule</code> functions run as code, inside IW, once you trust the script.</p>
+        <p>A whole IW app (cameras, detectors, events, notifiers, dashboards, rules) as one Python script. Running it builds the app spec JSON that Solution Studio, the AI tools and the compiler use; only <code>@app.rule</code> functions run as code, inside IW, once you trust the script.</p>
     </header>
 
     <div class="wrap">
@@ -320,24 +401,27 @@
             <strong>Contents</strong>
             <a href="#quick-start">Quick start</a>
             <a href="#how-it-fits">How it fits</a>
-            <a href="#api">API reference</a>
-            <a href="#rules">Rules in Python and the trust gate</a>
+            <a href="#api">API</a>
+            <a href="#rules">Rules &amp; trust</a>
             <a href="#cli">Command line</a>
-            <a href="#walkthrough">Walkthrough: the security app</a>
+            <a href="#walkthrough">Walkthrough</a>
             <a href="#troubleshooting">Troubleshooting</a>
-            <a href="mcp.html">MCP / AI Agent</a>
+            <a href="mcp.html">AI Agent</a>
         </nav>
+
+        <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/appsdk2_00_dashboard.jpg" width="1600" height="900" alt="Dashboard built by the quick-start script: live gate camera with a loitering alarm and the Events panel" loading="lazy"><figcaption>The quick-start script below after <code>apply</code> (the screenshots ran this same script under the name "Docs dev gate" instead of "Acme gate"): the camera tile raises a loitering ALARM, the Events panel lists it, "Alerts today" counts it. Demo mode loops a clip.</figcaption></figure>
 
         <section id="quick-start">
             <h2>1. Quick start</h2>
-            <p>Point Python at IW's <code>app</code> folder, write a script, and run it. <code>iw_app</code> needs only the standard library; <code>validate</code>, <code>preview</code>, <code>script</code> and <code>gap</code> also use <code>app_sdk</code> (next to it in <code>app/</code>), which reads the node catalog. <code>apply</code> needs a running IW with its MCP server on (start IW with <code>-mcp</code>, or send a message in the Generative AI chatbox, which starts it).</p>
-            <div class="code-block">
-                <pre id="code-1">set PYTHONPATH=C:\path\to\infini-workflow\app</pre>
-                <button class="copy-btn" data-target="code-1">Copy</button>
-            </div>
-            <p>On Linux, Jetson or macOS: <code>export PYTHONPATH=/path/to/infini-workflow/app</code>. Instead of <code>PYTHONPATH</code> you can put a <code>.pth</code> file with the <code>app</code> path in your Python's <code>site-packages</code>, or keep the four-line <code>try: import iw_app</code> block that <code>security_app.py</code> starts with. A minimal app:</p>
-            <div class="code-block">
-                <pre id="code-2">from iw_app import App, Detect, EVENT_COLUMNS, blocks, notify, rtsp, todo
+            <ol class="steps">
+                <li><b>Point Python at IW</b><p>Standard library only; <code>validate</code>, <code>preview</code>, <code>script</code>, <code>gap</code> also read the node catalog.</p><div class="code-block"><pre id="code-1">set PYTHONPATH=C:\path\to\infini-workflow\app</pre><button class="copy-btn" data-target="code-1">Copy</button></div></li>
+                <li><b>Run it</b><div class="code-block"><pre id="code-3">python acme_gate.py validate
+python acme_gate.py preview
+python acme_gate.py apply --fresh</pre><button class="copy-btn" data-target="code-3">Copy</button></div><p><code>apply</code> needs IW's AI tool server: start IW with <code>-mcp</code>, or send one message in the AI chatbox.</p></li>
+                <li><b>See the result</b><img src="https://photrondev.github.io/iw_packages/assets/manual/appsdk2_02_workflow.jpg" width="840" height="430" alt="Workflow built by apply" loading="lazy"><p><code>apply</code> built this workflow: camera, people detector, loitering, recorder, events node, email.</p></li>
+            </ol>
+            <h3>The script</h3>
+            <div class="code-block"><pre id="code-2">from iw_app import App, Detect, EVENT_COLUMNS, blocks, notify, rtsp, todo
 
 app = App(&quot;acme.gate&quot;, &quot;Acme gate&quot;, mode=&quot;demo&quot;)
 gate = app.camera(&quot;CAM-01 Gate&quot;, live=rtsp(&quot;rtsp://10.0.0.5/stream&quot;), demo=&quot;${assets}/verticals/loitering_example_720p30.mp4&quot;, fps=8)
@@ -357,189 +441,72 @@ db.add(blocks.kpis(blocks.event_count(&quot;alerts_today&quot;, &quot;Alerts tod
        blocks.camera_tile(gate, loiter, at=(0, 1, 6, 4)), blocks.alert_feed(at=(6, 1, 6, 6)))
 
 if __name__ == &quot;__main__&quot;:
-    app.cli()</pre>
-                <button class="copy-btn" data-target="code-2">Copy</button>
-            </div>
-            <div class="code-block">
-                <pre id="code-3">python acme_gate.py validate
-python acme_gate.py preview
-python acme_gate.py apply --fresh</pre>
-                <button class="copy-btn" data-target="code-3">Copy</button>
-            </div>
-            <div class="callout tip">The reference app is <code>app/app_sdk/examples/security_app.py</code> (walkthrough below). In IW, open <b>Analytics &gt; Solution Studio</b> (the App panel); on a workflow with no app yet, <b>Open Python example</b> loads it into the Python tab.</div>
+    app.cli()</pre><button class="copy-btn" data-target="code-2">Copy</button></div>
+            <p class="small">On Linux / macOS: <code>export PYTHONPATH=/path/to/infini-workflow/app</code>. Reference app: <code>app/app_sdk/examples/security_app.py</code>. In IW: <b>Analytics &gt; Solution Studio</b>; on a workflow with no app, <b>Open Python example</b> loads it.</p>
         </section>
+
         <section id="how-it-fits">
             <h2>2. How it fits</h2>
-            <p>Running the script <b>declares</b> the app: it builds the app spec JSON (<code>spec_version 1</code>), the same file the App panel, the MCP tools and the compiler use, plus a <code>source</code> block (the script text, its sha256 and the sha256 of the JSON it built). Everything downstream works on that JSON unchanged: validation, the gap report, the dry run, drift, Apply. Only <code>@app.rule</code> functions run as code later, inside IW, once trusted.</p>
-            <table class="api">
-                <thead><tr><th>Piece</th><th>Relation</th></tr></thead>
-                <tbody>
-                    <tr><td><code>JSON app spec</code></td><td>The compiled artifact. <code>python my_app.py spec</code> prints it; <code>iw_app.codegen.spec_to_python(spec)</code> turns any spec back into a readable script (typed calls where they rebuild the value exactly).</td></tr>
-                    <tr><td><code>App panel</code></td><td>Analytics &gt; Solution Studio. A spec with a Python source gets a <b>Python</b> tab: the editable source, built as you type in a separate process, problems at script lines. JSON and Script become read-only compiled views. JSON-only apps look as before.</td></tr>
-                    <tr><td><code>MCP / LLM</code></td><td><code>app_python_schema</code> (this API, for the model), <code>app_from_python(source, mode, store)</code> (build + validate, errors / todos at lines), <code>app_to_python(spec)</code>, <code>app_examples(name, form="python")</code>. The follow-up questions and todos work as for JSON specs. See the <a href="mcp.html#live-boards">MCP page</a> for the board tools the compiled spec calls.</td></tr>
-                    <tr><td><code>Node plugin SDK</code></td><td><code>sdk/plugin_api.py</code> builds one <b>node</b> (C++ / Python) that runs on every frame. <code>iw_app</code> is one level above: it builds a whole <b>app</b> from existing nodes and boards, and runs only rules later.</td></tr>
-                </tbody>
-            </table>
+            <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/appsdk2_03_solution_studio.jpg" width="1600" height="450" alt="Solution Studio Python tab with Problems and Needs review" loading="lazy"><figcaption><b>Solution Studio</b> (Analytics menu), <b>Python</b> tab after <b>Build</b>: problems at their lines, a <code>todo()</code> listed under <b>Needs review</b>. Tabs: Python, JSON, Script, Drift, Prompts. (Same script as above, named "Docs dev gate".)</figcaption></figure>
+            <div class="tbl"><table class="ref"><thead><tr><th>Piece</th><th>Relation</th></tr></thead><tbody><tr><td>JSON app spec</td><td>The compiled result (<code>spec_version 1</code>) plus a <code>source</code> block (script, its sha256). <code>python my_app.py spec</code> prints it; <code>iw_app.codegen.spec_to_python(spec)</code> turns a spec back into a script.</td></tr><tr><td>Solution Studio</td><td>Python tab: the editable source, built as you type in a separate process. JSON and Script become read-only views.</td></tr><tr><td>AI agent tools</td><td><code>app_python_schema</code>, <code>app_from_python</code>, <code>app_to_python</code>, <code>app_examples(name, form="python")</code>: see <a href="mcp.html#tools">AI agent tools</a>.</td></tr><tr><td>Node plugin SDK</td><td><code>sdk/plugin_api.py</code> builds one node. iw_app builds a whole app from existing nodes and boards.</td></tr></tbody></table></div>
         </section>
+
         <section id="api">
             <h2>3. API reference</h2>
-            <p>Names are the spec's names: a node, camera or block name in Python is the same on the canvas, in the JSON and in error messages. Every call remembers its script line. The MCP tool <code>app_python_schema</code> prints every signature.</p>
-            <h3 id="api-app">App and settings</h3>
-            <table class="api">
-                <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-                <tbody>
-                    <tr><td><code>App(id, name, mode=&quot;demo&quot;, description=, workflow_file=, domain=, status=)</code></td><td>The app. <code>mode</code>: <code>demo</code> (loops the demo clips) or <code>live</code>.</td></tr>
-                    <tr><td><code>app.demo(badge=, allow_notify=, seed_history=)</code></td><td>Demo options: the DEMO badge, whether notifiers really send, seeded history.</td></tr>
-                    <tr><td><code>app.retention(clips_days=, events_days=, audit_days=)</code></td><td>How long evidence clips, event rows and the audit history are kept (0 = keep).</td></tr>
-                    <tr><td><code>app.ui(open=, kiosk=, view_only=)</code></td><td>The dashboard shown on open, and the kiosk / control-room dashboard.</td></tr>
-                    <tr><td><code>app.note(text) / app.set(key, value)</code></td><td>A mapping note; any other top-level section as JSON (e.g. <code>proposed</code>, <code>recall</code>).</td></tr>
-                    <tr><td><code>app.override(name, params=, demo_params=, enabled=)</code></td><td>Changes a node declared above; for a camera: <code>demo=</code>, <code>live_url=</code>, <code>live_params=</code>, <code>zones={name: poly}</code>, <code>lines={name: pts}</code>. The App panel's Drift tab writes these (see <a href="#rules-drift">hand changes</a>).</td></tr>
-                </tbody>
-            </table>
-            <h3 id="api-cameras">Cameras, zones and lines</h3>
-            <table class="api">
-                <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-                <tbody>
-                    <tr><td><code>app.camera(name, live=rtsp(url), demo=&quot;${assets}/clip.mp4&quot;, fps=, why=)</code></td><td>A camera. The name is the source node's name in both modes. <code>fps</code>: a number or <code>{"live": 8, "demo": 10}</code>.</td></tr>
-                    <tr><td><code>cam.zone(name, &quot;x,y,...&quot;, use=[&quot;loitering&quot;], provenance=, why=, feeds=)</code></td><td>A polygon (px or NN%) that loitering / abandoned / crowd detectors on this camera watch. For any other use, <code>feeds={&quot;Bay count&quot;: &quot;mask&quot;}</code> wires it into that node's input.</td></tr>
-                    <tr><td><code>cam.line(name, &quot;x,y,...&quot;, use=[&quot;edge&quot;], feeds=)</code></td><td>A hazard line for edge monitors; <code>feeds=</code> as for zones.</td></tr>
-                    <tr><td><code>cam.add(Detect.x(...))</code></td><td>Places a detector: wires <code>camera.out -&gt; source</code> plus its inputs. Returns the node.</td></tr>
-                    <tr><td><code>cam.record(name, table, col=output, ...)</code></td><td>A Metrics Logger writing the outputs into a store table (declared for you).</td></tr>
-                </tbody>
-            </table>
-            <h3 id="api-detect">Detectors (Detect.*)</h3>
-            <table class="api">
-                <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-                <tbody>
-                    <tr><td><code>Detect.yolo(name, classes=[&quot;person&quot;], confidence=0.35)</code></td><td>Detections of COCO classes (<code>out</code>, <code>numDetects</code>).</td></tr>
-                    <tr><td><code>Detect.loitering(name, people, live_s=120, demo_s=)</code></td><td>A person staying in a loitering zone. <code>live_s</code> is the production threshold, <code>demo_s</code> the short one for demo clips.</td></tr>
-                    <tr><td><code>Detect.abandoned(name, objects, live_s=300, demo_s=)</code></td><td>An object (a bags YOLO) left still in an abandoned zone.</td></tr>
-                    <tr><td><code>Detect.topple(name, people, live_s=10, demo_s=)</code></td><td>A person lying down.</td></tr>
-                    <tr><td><code>Detect.edge_monitor(name, people, trigger_distance_pixels=40)</code></td><td>A person near an edge line.</td></tr>
-                    <tr><td><code>Detect.pose(name) / Detect.fight(name, pose, live_s=2, demo_s=)</code></td><td>Skeletons, and fight / violent movement from them.</td></tr>
-                    <tr><td><code>Detect.crowd_density(name, people)</code></td><td>Its alarm is <code>density_state</code> (0 low, 1 medium, 2 high): events use <code>when=">= 2"</code>.</td></tr>
-                    <tr><td><code>Detect.position_heatmap(name, people, decay=0.998, radius=18)</code></td><td>Occupancy heat map, the C++ <code>cv.position_heatmap</code> node (output <code>heat</code>).</td></tr>
-                    <tr><td><code>Detect.node(name, type, params, inputs=) / app.node(...) / app.wire(...)</code></td><td>Any catalog node. Wiring: <code>node.out</code>, <code>node.alarm</code>, <code>node["port"]</code>.</td></tr>
-                </tbody>
-            </table>
-            <h3 id="api-events">Events and routing</h3>
-            <table class="api">
-                <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-                <tbody>
-                    <tr><td><code>app.alarm_events(name, table=, hold_s=, clip_s=, keep_days=)</code></td><td>The events node (py.alarm_events): alarms become timed events with an evidence clip. <code>.events</code> is its table output. Default name: <code>Security events</code>, or <code>Events</code> when the app's <code>domain</code> is not security.</td></tr>
-                    <tr><td><code>app.event(camera, detector, type=, when=, severity=, hold_s=, merge_s=, label=)</code></td><td>One event per alarm. The type defaults from the detector; the per-type settings apply to every event of that type. <code>camera</code> may be <code>None</code> (a sensor, a table, a whole-site count); <code>detector</code> may also be <code>(&quot;Node&quot;, &quot;port&quot;)</code> or <code>(&quot;Node&quot;, &quot;matrix port&quot;, &quot;column&quot;)</code>.</td></tr>
-                    <tr><td><code>app.event_type(type, severity=, hold_s=, merge_s=, label=)</code></td><td>Per-type settings without an event.</td></tr>
-                    <tr><td><code>app.notify_rule(id, notifier, types=, cameras=, min_severity=, cooldown_s=, include_clip=, message=)</code></td><td>Declarative routing, no code. <code>message</code> may use {type} {camera} {time} {severity} {event_id} {clip}.</td></tr>
-                    <tr><td><code>app.store_table(name, columns, producer=, why=)</code></td><td>Declares a results-store table (e.g. <code>EVENT_COLUMNS</code> for the events table).</td></tr>
-                </tbody>
-            </table>
-            <h3 id="api-notify">Notifiers (notify.*)</h3>
-            <table class="api">
-                <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-                <tbody>
-                    <tr><td><code>notify.email(name, recipients, subject=)</code></td><td>Send Email.</td></tr>
-                    <tr><td><code>notify.slack(name, channel_ids) / notify.discord(name, webhook)</code></td><td>Slack / Discord.</td></tr>
-                    <tr><td><code>notify.webhook(name, url, method=, headers=) / notify.teams(name, url)</code></td><td>Any JSON webhook (py.http_request); <code>teams</code> presets POST + JSON for a Teams Workflows webhook.</td></tr>
-                    <tr><td><code>notify.sns(name, phone_number) / notify.pagerduty(name, routing_key) / notify.mqtt(name, host, topic)</code></td><td>SNS text, a PagerDuty incident, an MQTT message.</td></tr>
-                    <tr><td><code>app.add(notify.x(...))</code></td><td>Places the notifier; the handle is what rules, alerts and reports send through (<code>node.send(text)</code> in a rule).</td></tr>
-                </tbody>
-            </table>
-            <h3 id="api-dashboards">Dashboards, blocks and documents</h3>
-            <table class="api">
-                <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-                <tbody>
-                    <tr><td><code>app.dashboard(name, title=, theme=, refresh_ms=)</code></td><td>A dashboard: <code>.add(blocks...)</code>, <code>.alert(id, block, op, value, for_s=, message=, notify=)</code>, <code>.report(id, notify, daily_at=)</code>.</td></tr>
-                    <tr><td><code>app.board(name) / db.set(title=...) / db.block(id)</code></td><td>A dashboard declared above (to add to it later in the script); change its settings; one of its blocks.</td></tr>
-                    <tr><td><code>blocks.kpis(*tiles, y=, w=) / blocks.event_count(id, title, where=, group_by=, since=)</code></td><td>A row of KPI tiles; a KPI counting events.</td></tr>
-                    <tr><td><code>blocks.camera_wall(blocks.camera_tile(camera, node, at=, enlarge_on_alarm=), ...)</code></td><td>The camera wall; the enlarged tile shows the alarmed camera.</td></tr>
-                    <tr><td><code>blocks.alert_feed(at=, filters=)</code></td><td>Events with Acknowledge / Assign / Escalate / Dismiss and the evidence clip.</td></tr>
-                    <tr><td><code>blocks.per_camera_matrix(id, title, pivot) / blocks.alerts_by_hour(at=)</code></td><td>Alerts per camera by type; alerts per hour, stacked.</td></tr>
-                    <tr><td><code>blocks.occupancy_heatmap(id, title, heat_node, fps=15, every=) / blocks.loitering_durations(at=, live=True) / blocks.health_strip(at=)</code></td><td>Heat map (live at <code>fps</code>, or a thumbnail every <code>every</code> s); loitering durations (with <code>live</code>, an ongoing event's bar grows while it lasts); camera health.</td></tr>
-                    <tr><td><code>blocks.cycle_trainings(node, at=, line=, image=) / blocks.guard_areas(node, at=, line=, image=)</code></td><td>Line jobs: the <b>Good runs</b> panel of a cycle check node (record a good run, select the area, sensitivity, saved runs) and the <b>Guard area</b> panel of a guard zone node (draw or auto area, pause, sensitivity, saved areas). <code>line</code> is the line name kept with each saved run or area.</td></tr>
-                    <tr><td><code>blocks.matrix(id, title, blocks.store(..., agg=&quot;count&quot;, group_by=[rows, cols]))</code></td><td>Counts of two categories with totals (<code>row_label</code>, <code>col_label</code>, <code>normalize=&quot;row&quot;</code>).</td></tr>
-                    <tr><td><code>blocks.kpi / chart / table / image / video / block(id, type, ...)</code></td><td>Generic blocks. Bindings: <code>blocks.store(table, column=, agg=, since=, where=)</code>, <code>blocks.image_of(node, port)</code>, <code>blocks.matrix_of(node, port)</code>. <code>at=(x, y, w, h)</code> on the 12-column grid. Chart kinds: <code>line</code>, <code>bar</code>, <code>stacked</code>, <code>stack</code>, <code>band</code>, <code>path</code>, <code>rose</code>, <code>step</code>.</td></tr>
-                    <tr><td><code>app.document(name, title=) .h1() .h2() .p() .bullet() .ref(&quot;dashboard/block&quot;)</code></td><td>A live document with copies of dashboard blocks.</td></tr>
-                    <tr><td><code>app.sheet(name, title=, tabs=, cells=, styles=, layout=, charts=)</code></td><td>A live sheet, given as its spec dict; cells may hold <code>image={node, port}</code>.</td></tr>
-                </tbody>
-            </table>
-            <h3 id="api-review">todo, assume and review items</h3>
-            <table class="api">
-                <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-                <tbody>
-                    <tr><td><code>todo(&quot;question&quot;)</code></td><td>A value still missing: a warning in demo mode, an error in live mode; listed under Needs review at its line.</td></tr>
-                    <tr><td><code>app.assume(value, why)</code></td><td>Uses the value and records the assumption with its path (inline), or <code>path=</code> to record only.</td></tr>
-                    <tr><td><code>app.question(id, ask, ...) / app.provenance(path, tag)</code></td><td>An open question for the SI; where a value came from (inferred / asked / default / assumed / document).</td></tr>
-                </tbody>
-            </table>
+            <p class="small">Names are the spec's names (same on the canvas, in the JSON, in errors). Every call remembers its script line. <code>app_python_schema</code> prints every signature.</p>
+            <div class="tgrid masonry">
+                <div id="api-app"><h3>App and settings</h3><div class="tbl"><table class="ref"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>App(id, name, mode="demo", ...)</code></td><td>The app. <code>mode</code>: <code>demo</code> (loops clips) or <code>live</code></td></tr><tr><td><code>app.demo(badge=, allow_notify=, seed_history=)</code></td><td>DEMO badge, real sends, seeded history</td></tr><tr><td><code>app.retention(clips_days=, events_days=, audit_days=)</code></td><td>How long evidence is kept (0 = keep)</td></tr><tr><td><code>app.ui(open=, kiosk=, view_only=)</code></td><td>Dashboard on open; kiosk dashboard</td></tr><tr><td><code>app.note(text) / app.set(key, value)</code></td><td>A mapping note; any other top-level section</td></tr><tr><td><code>app.override(name, params=, demo_params=, enabled=)</code></td><td>Changes a node declared above (camera: <code>demo=</code>, <code>live_url=</code>, <code>zones=</code>, <code>lines=</code>)</td></tr></tbody></table></div></div>
+                <div id="api-cameras"><h3>Cameras, zones, lines</h3><div class="tbl"><table class="ref"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>app.camera(name, live=rtsp(url), demo="${assets}/clip.mp4", fps=)</code></td><td>A camera; <code>fps</code> a number or <code>{"live": 8, "demo": 10}</code></td></tr><tr><td><code>cam.zone(name, "x,y,...", use=["loitering"], feeds=)</code></td><td>Polygon (px or %) for loitering / abandoned / crowd; <code>feeds=</code> wires it elsewhere</td></tr><tr><td><code>cam.line(name, "x,y,...", use=["edge"])</code></td><td>Hazard line for edge monitors</td></tr><tr><td><code>cam.add(Detect.x(...))</code></td><td>Places a detector on the camera; returns the node</td></tr><tr><td><code>cam.record(name, table, col=output, ...)</code></td><td>Metrics Logger into a store table</td></tr></tbody></table></div></div>
+                <div id="api-detect"><h3>Detectors (Detect.*)</h3><div class="tbl"><table class="ref"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>Detect.yolo(name, classes=["person"], confidence=0.35)</code></td><td>COCO detections (<code>out</code>, <code>numDetects</code>)</td></tr><tr><td><code>Detect.loitering(name, people, live_s=120, demo_s=)</code></td><td>Someone staying in a zone</td></tr><tr><td><code>Detect.abandoned(name, objects, live_s=300, demo_s=)</code></td><td>An object left still</td></tr><tr><td><code>Detect.topple(name, people, live_s=10, demo_s=)</code></td><td>A person lying down</td></tr><tr><td><code>Detect.edge_monitor(name, people, trigger_distance_pixels=40)</code></td><td>A person near an edge line</td></tr><tr><td><code>Detect.pose(name) / Detect.fight(name, pose, ...)</code></td><td>Skeletons; fight from them</td></tr><tr><td><code>Detect.crowd_density(name, people)</code></td><td><code>density_state</code> 0-2; events use <code>when="&gt;= 2"</code></td></tr><tr><td><code>Detect.position_heatmap(name, people, decay=, radius=)</code></td><td>Occupancy heat map (<code>heat</code>)</td></tr><tr><td><code>Detect.node(name, type, params, inputs=) / app.node / app.wire</code></td><td>Any catalog node; ports: <code>.out</code>, <code>.alarm</code>, <code>["port"]</code></td></tr></tbody></table></div></div>
+                <div id="api-events"><h3>Events and routing</h3><div class="tbl"><table class="ref"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>app.alarm_events(name, table=, hold_s=, clip_s=)</code></td><td>Events node: alarms become timed events with a clip</td></tr><tr><td><code>app.event(camera, detector, type=, when=, severity=, hold_s=, merge_s=)</code></td><td>One event per alarm (camera may be None)</td></tr><tr><td><code>app.event_type(type, severity=, ...)</code></td><td>Per-type settings without an event</td></tr><tr><td><code>app.notify_rule(id, notifier, types=, cameras=, min_severity=, cooldown_s=, message=)</code></td><td>Routing without code; message uses {type} {camera} {time} {severity} {event_id} {clip}</td></tr><tr><td><code>app.store_table(name, columns, producer=)</code></td><td>Declares a results-store table (<code>EVENT_COLUMNS</code>)</td></tr></tbody></table></div></div>
+                <div id="api-notify"><h3>Notifiers (notify.*)</h3><div class="tbl"><table class="ref"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>notify.email(name, recipients, subject=)</code></td><td>Send Email</td></tr><tr><td><code>notify.slack / notify.discord</code></td><td>Slack channels / Discord webhook</td></tr><tr><td><code>notify.webhook(name, url, ...) / notify.teams(name, url)</code></td><td>Any JSON webhook; Teams Workflows</td></tr><tr><td><code>notify.sns / notify.pagerduty / notify.mqtt</code></td><td>SMS, PagerDuty incident, MQTT message</td></tr><tr><td><code>app.add(notify.x(...))</code></td><td>Places it; rules send with <code>node.send(text)</code></td></tr></tbody></table></div></div>
+                <div id="api-dashboards"><h3>Dashboards, blocks, documents</h3><div class="tbl"><table class="ref"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>app.dashboard(name, title=, theme=, refresh_ms=)</code></td><td><code>.add(blocks...)</code>, <code>.alert(...)</code>, <code>.report(id, notify, daily_at=)</code></td></tr><tr><td><code>app.board(name) / db.set(...) / db.block(id)</code></td><td>A dashboard declared above; its settings; a block</td></tr><tr><td><code>blocks.kpis(...) / blocks.event_count(id, title, where=)</code></td><td>KPI row; an event count</td></tr><tr><td><code>blocks.camera_wall(blocks.camera_tile(cam, node, at=, enlarge_on_alarm=))</code></td><td>Camera wall</td></tr><tr><td><code>blocks.alert_feed(at=, filters=)</code></td><td>Events with Acknowledge / Assign / Escalate / Dismiss + clip</td></tr><tr><td><code>blocks.per_camera_matrix / alerts_by_hour / occupancy_heatmap / loitering_durations / health_strip</code></td><td>Ready-made security blocks</td></tr><tr><td><code>blocks.cycle_trainings / blocks.guard_areas</code></td><td>Line jobs: Good runs and Guard area panels</td></tr><tr><td><code>blocks.kpi / chart / table / image / video / block(...)</code></td><td>Generic blocks; bind with <code>blocks.store(...)</code>, <code>image_of</code>, <code>matrix_of</code>; <code>at=(x, y, w, h)</code> on 12 columns</td></tr><tr><td><code>app.document(name).h1() .p() .bullet() .ref("dash/block")</code></td><td>Live document</td></tr><tr><td><code>app.sheet(name, title=, tabs=, cells=, ...)</code></td><td>Live sheet from its spec dict</td></tr></tbody></table></div></div>
+                <div id="api-review"><h3>todo, assume, review</h3><div class="tbl"><table class="ref"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>todo("question")</code></td><td>Missing value: warning in demo, error in live; listed under Needs review</td></tr><tr><td><code>app.assume(value, why)</code></td><td>Uses the value and records the assumption</td></tr><tr><td><code>app.question(id, ask, ...) / app.provenance(path, tag)</code></td><td>Open question; where a value came from</td></tr></tbody></table></div></div>
+            </div>
         </section>
+
         <section id="rules">
             <h2>4. Rules in Python and the trust gate</h2>
-            <div class="code-block">
-                <pre id="code-4">@app.rule(types=[&quot;loitering&quot;], cameras=[gate_road], min_severity=&quot;medium&quot;, cooldown_s=300, timeout_s=5)  # network=True to call a service
+            <div class="code-block"><pre id="code-4">@app.rule(types=[&quot;loitering&quot;], cameras=[gate_road], min_severity=&quot;medium&quot;, cooldown_s=300, timeout_s=5)  # network=True to call a service
 def night_gate_loitering(event):
     if time.localtime(event.start).tm_hour &gt;= 22:
         event.assign(&quot;night-patrol&quot;, note=&quot;after hours&quot;)
         event.escalate(&quot;After-hours loitering&quot;)
-        security_email.send(f&quot;After-hours loitering on {event.camera}&quot;)</pre>
-                <button class="copy-btn" data-target="code-4">Copy</button>
-            </div>
-            <p><code>event</code> gives <code>type</code>, <code>camera</code>, <code>severity</code>, <code>label</code>, <code>event_id</code>, <code>start</code>, <code>value</code>, <code>clip</code>; actions are <code>assign(user)</code>, <code>escalate(note)</code>, <code>note(text)</code> and <code>node.send(text)</code> on any notifier node.</p>
-            <ul>
-                <li><b>Stored with the spec:</b> <code>source.text</code> is the whole script; <code>events.hooks</code> lists each rule. The validator checks every hook names a top-level function of the script.</li>
-                <li><b>Trust gate:</b> a hook runs only if the local user trusted that exact script text (sha256 in <code>${assets}/.live/trusted_python.json</code>, never in the spec or the workflow). Only the App panel's Python tab trusts (<b>Review and trust</b>); MCP tools cannot. Any edit is a new hash and turns the hooks off. An untrusted hook is logged in the event's history as <code>rule_blocked</code>.</li>
-                <li><b>Network off by default:</b> a hook's process has no sockets and cannot start processes (the same best-effort block as a build). <code>@app.rule(..., network=True)</code> opts in, for a hook that calls its own services. The App panel marks it in the Rule hooks list and the Trust dialog (&quot;this rule can use the network&quot;). The opt-in is part of what you trust: turning it on or off, even only in the JSON (<code>events.hooks[].network</code>), turns the hooks off until trusted again.</li>
-                <li><b>Never on the video path:</b> <code>event_rules.fire()</code> only queues. A worker thread (<code>iw-rule-hooks</code>) runs each matching hook in a separate <code>python -I</code> process with a timeout (5 s by default, at most 30 s) that kills it.</li>
-                <li><b>Actions after the fact:</b> they are recorded in that process and applied by IW after it returns; a timeout drops them. Each run is logged (<code>rule_ran</code>, <code>rule_timeout</code>, <code>rule_error</code> with the script line), and the cooldown uses <code>rule_fires</code> per rule and camera.</li>
-            </ul>
-            <div class="callout warning">Trusted code runs with your rights (it can read files; the network only with <code>network=True</code>). The separate process is not an OS sandbox: trust only a script you have read. The App panel builds (validates) scripts in the same kind of process with the network off, and does not build an untrusted script that came with a workflow until you press Build.</div>
+        security_email.send(f&quot;After-hours loitering on {event.camera}&quot;)</pre><button class="copy-btn" data-target="code-4">Copy</button></div>
+            <div class="tbl"><table class="ref"><thead><tr><th>Point</th><th>Detail</th></tr></thead><tbody><tr><td><code>event</code></td><td><code>type</code>, <code>camera</code>, <code>severity</code>, <code>label</code>, <code>event_id</code>, <code>start</code>, <code>value</code>, <code>clip</code>; actions <code>assign</code>, <code>escalate</code>, <code>note</code>, <code>node.send</code></td></tr><tr><td>Trust</td><td>A hook runs only if you trusted that exact script (sha256 in <code>${assets}/.live/trusted_python.json</code>). Only Solution Studio's Python tab trusts (<b>Review and trust</b>); the AI agent tools cannot. Any edit turns hooks off.</td></tr><tr><td>Network</td><td>Off by default (no sockets, no processes). <code>network=True</code> opts in and is part of what you trust.</td></tr><tr><td>Never on the video path</td><td>Hooks run in a separate <code>python -I</code> process with a timeout (5 s default, 30 s max).</td></tr><tr><td>Logged</td><td><code>rule_ran</code>, <code>rule_timeout</code>, <code>rule_error</code>, <code>rule_blocked</code> in the event history</td></tr></tbody></table></div>
+            <p class="small">The separate process is not an OS sandbox: trust only a script you have read.</p>
             <h3 id="rules-drift">Hand changes back into the script (Drift tab)</h3>
-            <p>For a Python app, the App panel's Drift tab shows each change made by hand in the workflow as the iw_app line(s) that record it, with <b>Copy</b> and <b>Insert into script</b>. <b>Insert all into script</b> replaces Pull into spec, which would change only the JSON.</p>
-            <ul>
-                <li>A setting or on / off: <code>app.override(&quot;Lobby loitering&quot;, demo_params={&quot;timeThreshold&quot;: 33})</code>, inserted after the statement that declares the node or camera.</li>
-                <li>A node added by hand: <code>app.node(...)</code> and <code>app.wire(...)</code> by name, after the other nodes.</li>
-                <li>Dashboards: <code>app.board(&quot;security&quot;).add(blocks.kpi(...))</code>, <code>.block(&quot;id&quot;).update({...})</code>, <code>.set(title=...)</code>, <code>.alert(...)</code>, <code>.report(...)</code>, after that dashboard's statements.</li>
-            </ul>
-            <p>Insert edits the Python tab and builds it; the inserted changes stop showing as drift. Removals and edited alerts / reports are left to change by hand (<b>Find in script</b>); what the spec cannot say stays marked with the reason.</p>
+            <div class="cols stack">
+                <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/appsdk2_04_drift.jpg" width="1600" height="290" alt="Drift tab: In sync" loading="lazy"><figcaption><b>Drift</b> tab: "In sync" when the workflow matches the script.</figcaption></figure>
+                <div><div class="tbl"><table class="ref"><thead><tr><th>Hand change</th><th>Inserted as</th></tr></thead><tbody><tr><td>A setting or on / off</td><td><code>app.override("Lobby loitering", demo_params={...})</code></td></tr><tr><td>A node added by hand</td><td><code>app.node(...)</code>, <code>app.wire(...)</code></td></tr><tr><td>Dashboard edits</td><td><code>app.board("security").add(...)</code>, <code>.block(id).update(...)</code></td></tr></tbody></table></div><p class="small"><b>Insert into script</b> / <b>Insert all into script</b> edit the Python tab and build it. Removals: <b>Find in script</b>, then edit by hand.</p></div>
+            </div>
         </section>
+
         <section id="cli">
             <h2>5. Command line</h2>
-            <div class="code-block">
-                <pre id="code-5">python my_app.py validate [--mode demo|live]     errors as file:line: error: message; exit 1 when invalid
+            <div class="code-block"><pre id="code-5">python my_app.py validate [--mode demo|live]     errors as file:line: error: message; exit 1 when invalid
 python my_app.py preview  [--mode ...]           the report, MCP calls per tool, skipped pieces, rule hooks
 python my_app.py spec     [-o app.json] [--no-source]
 python my_app.py script   [-o calls.py]          the equivalent MCP-call script (the App panel&#x27;s Script tab)
 python my_app.py gap                              what the app needs that does not exist yet
-python my_app.py apply    [--mode] [--url http://127.0.0.1:8000/sse] [--fresh | --attach] [--direct]</pre>
-                <button class="copy-btn" data-target="code-5">Copy</button>
-            </div>
-            <p><code>apply</code> calls IW's MCP <code>app_apply</code> tool, so the spec and its Python are stored with the workflow (which is what lets the rules run). <code>--direct</code> runs the compiled calls one by one over SSE and stores nothing.</p>
+python my_app.py apply    [--mode] [--url http://127.0.0.1:8000/sse] [--fresh | --attach] [--direct]</pre><button class="copy-btn" data-target="code-5">Copy</button></div>
+            <p class="small"><code>apply</code> calls the agent tool <code>app_apply</code>, so the spec and its Python are stored with the workflow (that is what lets rules run). <code>--direct</code> sends the calls one by one and stores nothing.</p>
             <h3>Job recipes</h3>
-            <p>The ready-made jobs behind <b>Analytics &gt; Start a job</b> (belt jam, blister check, cap check, cycle check, fill level, gloss check, guard zone, label check, read it) are iw_app recipes in <code>app/iw_app/recipes/</code>. Each names its slots (the questions it asks, with defaults, units and limits) and builds an iw_app App once they are filled; a missing value becomes a <code>todo()</code>.</p>
-            <div class="code-block"><pre>python -m iw_app.recipe list
-python -m iw_app.recipe form cap_check
-python -m iw_app.recipe build cap_check --slots slots.json --mode demo validate|spec|gap|preview|apply</pre></div>
-            <p><code>--strict</code> makes a missing required slot an error instead of a todo.</p>
+            <p class="small">The jobs behind <b>Analytics &gt; Start a job</b> are iw_app recipes in <code>app/iw_app/recipes/</code>: <code>python -m iw_app.recipe list</code>, <code>form cap_check</code>, <code>build cap_check --slots slots.json --mode demo validate|spec|gap|preview|apply</code> (<code>--strict</code>: a missing slot is an error).</p>
         </section>
+
         <section id="walkthrough">
             <h2>6. Walkthrough: the security app</h2>
-            <p>The whole file is <code>app/app_sdk/examples/security_app.py</code>. <code>python security_app.py spec</code> gives <code>security_app.json</code> plus the <code>source</code> block and the one hook (a test checks it).</p>
-            <h3>1. The app and its demo options</h3>
-            <p>The id, name and mode; demo mode loops the clips, uses its own results store and keeps notifiers quiet.</p>
-            <div class="code-block">
-                <pre id="code-6">app = App(
+            <p class="small"><code>app/app_sdk/examples/security_app.py</code>: six cameras, events, routing, dashboard, document and one rule hook. Open each part:</p>
+            <details><summary>1. The app and its demo options</summary><div class="code-block"><pre id="code-6">app = App(
     &quot;hub_north.security&quot;,
     &quot;Hub North - Site security&quot;,
     mode=&quot;demo&quot;,
     description=&quot;Six-camera site security for a logistics hub (mockup 10): a live camera wall that enlarges the alarmed camera, KPI tiles, an alert feed with Acknowledge / Dismiss / Escalate, alerts per camera, alerts by hour, an occupancy heat map and loitering durations. The night shift reviews alerts each morning.&quot;,
     workflow_file=&quot;hub_north_security.json&quot;,
 )
-app.demo(badge=&quot;DEMO&quot;, allow_notify=False)</pre>
-                <button class="copy-btn" data-target="code-6">Copy</button>
-            </div>
-            <h3>2. Cameras (first of six)</h3>
-            <p>Each camera: an IP stream for live, a clip for demo, the analytic fps, and zones / lines drawn on a demo still (<code>provenance="assumed"</code>, so they appear under Needs review).</p>
-            <div class="code-block">
-                <pre id="code-7"># --- Cameras: live source, demo clip, zones and lines ---
+app.demo(badge=&quot;DEMO&quot;, allow_notify=False)</pre><button class="copy-btn" data-target="code-6">Copy</button></div></details>
+            <details><summary>2. Cameras (first of six)</summary><div class="code-block"><pre id="code-7"># --- Cameras: live source, demo clip, zones and lines ---
 lobby = app.camera(
     &quot;CAM-01 Lobby&quot;,
     live=rtsp(&quot;rtsp://10.0.0.21/stream&quot;),
@@ -552,20 +519,10 @@ lobby.zone(
     &quot;5%,45%,95%,45%,95%,98%,5%,98%&quot;,
     provenance=&quot;assumed&quot;,
     why=&quot;Drawn on a still of the demo clip; the SI redraws it on the live camera.&quot;,
-)</pre>
-                <button class="copy-btn" data-target="code-7">Copy</button>
-            </div>
-            <h3>3. The events node</h3>
-            <p>Detector alarms become timed events with a 10 s evidence clip.</p>
-            <div class="code-block">
-                <pre id="code-8"># --- Events: detector alarms become timed events (with an evidence clip) ---
-events = app.alarm_events(name=&quot;Security events&quot;, node_type=&quot;py.alarm_events&quot;, table=&quot;events&quot;, hold_s=2, clip_s=10)</pre>
-                <button class="copy-btn" data-target="code-8">Copy</button>
-            </div>
-            <h3>4. Detectors on the Lobby</h3>
-            <p>People, the occupancy heat map, loitering and crowd density, and a recorder writing the <code>lobby</code> table.</p>
-            <div class="code-block">
-                <pre id="code-9"># --- CAM-01 Lobby ---
+)</pre><button class="copy-btn" data-target="code-7">Copy</button></div></details>
+            <details><summary>3. The events node</summary><div class="code-block"><pre id="code-8"># --- Events: detector alarms become timed events (with an evidence clip) ---
+events = app.alarm_events(name=&quot;Security events&quot;, node_type=&quot;py.alarm_events&quot;, table=&quot;events&quot;, hold_s=2, clip_s=10)</pre><button class="copy-btn" data-target="code-8">Copy</button></div></details>
+            <details><summary>4. Detectors on the Lobby</summary><div class="code-block"><pre id="code-9"># --- CAM-01 Lobby ---
 lobby_people = lobby.add(Detect.yolo(&quot;Lobby people&quot;))
 # Raised view of the concourse: where people stand, fading in a few seconds (walkers move it; groups that stop glow)
 lobby_occupancy_heat = lobby.add(Detect.position_heatmap(&quot;Lobby occupancy heat&quot;, lobby_people, decay=0.995))
@@ -577,13 +534,8 @@ lobby_recorder = lobby.record(
     loitering=lobby_loitering.alarm,
     density=lobby_crowd[&quot;density_ratio&quot;],
     people=lobby_crowd[&quot;current_people_count&quot;],
-)</pre>
-                <button class="copy-btn" data-target="code-9">Copy</button>
-            </div>
-            <h3>5. Pose and fight on the Concourse</h3>
-            <p>Pose skeletons feed the fight / violent movement detector.</p>
-            <div class="code-block">
-                <pre id="code-10"># --- CAM-04 Concourse ---
+)</pre><button class="copy-btn" data-target="code-9">Copy</button></div></details>
+            <details><summary>5. Pose and fight on the Concourse</summary><div class="code-block"><pre id="code-10"># --- CAM-04 Concourse ---
 concourse_people = concourse.add(Detect.yolo(&quot;Concourse people&quot;))
 concourse_pose = concourse.add(Detect.pose(&quot;Concourse pose&quot;))
 concourse_aggression = concourse.add(Detect.fight(&quot;Concourse aggression&quot;, concourse_pose, demo_s=1.5))
@@ -594,13 +546,8 @@ concourse_recorder = concourse.record(
     aggression=concourse_aggression.alarm,
     edge=concourse_edge.alarm,
     people=concourse_people[&quot;numDetects&quot;],
-)</pre>
-                <button class="copy-btn" data-target="code-10">Copy</button>
-            </div>
-            <h3>6. Tables and notifiers</h3>
-            <p>Pivot tables over the events; a Teams webhook whose URL is a <code>todo</code> (so live mode is an error until the SI pastes it) and an email.</p>
-            <div class="code-block">
-                <pre id="code-11"># --- Tables and notifiers ---
+)</pre><button class="copy-btn" data-target="code-10">Copy</button></div></details>
+            <details><summary>6. Tables and notifiers</summary><div class="code-block"><pre id="code-11"># --- Tables and notifiers ---
 alerts_per_camera = app.node(
     &quot;Alerts per camera&quot;,
     &quot;py.pivot_table&quot;,
@@ -609,13 +556,8 @@ alerts_per_camera = app.node(
 )
 alerts_by_type = app.node(&quot;Alerts by type&quot;, &quot;py.group_by_count_table&quot;, params={&quot;columns&quot;: &quot;type&quot;}, inputs={&quot;source&quot;: events.events})
 security_teams_webhook = app.add(notify.teams(&quot;Security Teams webhook&quot;, todo(&quot;Paste the Teams Workflows webhook URL for #hub-north-security&quot;)))
-security_email = app.add(notify.email(&quot;Security email&quot;, recipients=&quot;security-lead@hub-north.example&quot;, subject=&quot;Hub North site security&quot;))</pre>
-                <button class="copy-btn" data-target="code-11">Copy</button>
-            </div>
-            <h3>7. Events and routing</h3>
-            <p>One event per alarm; the first of each type sets severity, hold and merge. Two declarative rules route fights to Teams and high-severity events to email.</p>
-            <div class="code-block">
-                <pre id="code-12"># --- One event per alarm; the first event of a type sets its severity / hold / merge ---
+security_email = app.add(notify.email(&quot;Security email&quot;, recipients=&quot;security-lead@hub-north.example&quot;, subject=&quot;Hub North site security&quot;))</pre><button class="copy-btn" data-target="code-11">Copy</button></div></details>
+            <details><summary>7. Events and routing</summary><div class="code-block"><pre id="code-12"># --- One event per alarm; the first event of a type sets its severity / hold / merge ---
 app.event(lobby, lobby_loitering, severity=&quot;medium&quot;, hold_s=5, merge_s=120)
 app.event(lobby, lobby_crowd, when=&quot;&gt;= 2&quot;, severity=&quot;medium&quot;, hold_s=10, merge_s=300)
 app.event(plaza, plaza_loitering)
@@ -653,13 +595,8 @@ app.notify_rule(
     include_clip=True,
     message=&quot;{severity} {type} on {camera} at {time}&quot;,
     provenance=&quot;default&quot;,
-)</pre>
-                <button class="copy-btn" data-target="code-12">Copy</button>
-            </div>
-            <h3>8. The dashboard</h3>
-            <p>The events table, then the dashboard: KPI row, camera wall (the Loading bay tile grows on alarm), alerts per camera, alerts by hour, alert feed, heat map, health strip, loitering durations, two KPI alerts and a 07:00 report.</p>
-            <div class="code-block">
-                <pre id="code-13"># --- Store tables written by the events node / other nodes ---
+)</pre><button class="copy-btn" data-target="code-12">Copy</button></div></details>
+            <details><summary>8. The dashboard</summary><div class="code-block"><pre id="code-13"># --- Store tables written by the events node / other nodes ---
 app.store_table(
     &quot;events&quot;,
     EVENT_COLUMNS,
@@ -747,13 +684,8 @@ security.alert(
     message=&quot;{value} security alerts still open&quot;,
     notify=security_email,
 )
-security.report(&quot;morning_review&quot;, security_email, daily_at=&quot;07:00&quot;, note=&quot;Hub North night shift review&quot;)</pre>
-                <button class="copy-btn" data-target="code-13">Copy</button>
-            </div>
-            <h3>9. The night-shift document, retention and kiosk</h3>
-            <p>A live document with copies of three blocks; retention; the kiosk view; the mapping notes.</p>
-            <div class="code-block">
-                <pre id="code-14"># --- Document &#x27;night_shift_review&#x27; ---
+security.report(&quot;morning_review&quot;, security_email, daily_at=&quot;07:00&quot;, note=&quot;Hub North night shift review&quot;)</pre><button class="copy-btn" data-target="code-13">Copy</button></div></details>
+            <details><summary>9. Document, retention and kiosk</summary><div class="code-block"><pre id="code-14"># --- Document &#x27;night_shift_review&#x27; ---
 night_shift_review = app.document(&quot;night_shift_review&quot;, title=&quot;Hub North - night shift security review&quot;)
 night_shift_review.h1(&quot;Night shift security review&quot;)
 night_shift_review.p(&quot;Alerts raised on the six Hub North cameras since the last review, by hour and by camera.&quot;)
@@ -770,13 +702,8 @@ app.note(&quot;Zones and lines are drawn on stills of the demo clips (provenance
 app.note(&quot;The Loading bay uses two detectors: people (topple, edge) and bags (abandoned), so a person standing still is never an abandoned object.&quot;)
 app.note(&quot;Loitering, abandoned and topple alarms are output 1 (output 0 is the preview), not port 0 as drawn in the mockup&#x27;s workflow diagram.&quot;)
 app.note(&quot;Evidence clips: demo clips are cut from the movie file around each event; live cameras record post-roll through the &#x27;&lt;camera&gt; evidence&#x27; video writers.&quot;)
-app.note(&quot;Acknowledge / Dismiss / Escalate record the IW session user and time; kiosk and share links are view-only.&quot;)</pre>
-                <button class="copy-btn" data-target="code-14">Copy</button>
-            </div>
-            <h3>10. The rule hook</h3>
-            <p>After hours, a gate-road loiterer is assigned to the night patrol, escalated and mailed. It runs only after the script is trusted.</p>
-            <div class="code-block">
-                <pre id="code-15"># --- Rule hook: Python that runs inside IW when an event opens (only after the SI trusts this script) ---
+app.note(&quot;Acknowledge / Dismiss / Escalate record the IW session user and time; kiosk and share links are view-only.&quot;)</pre><button class="copy-btn" data-target="code-14">Copy</button></div></details>
+            <details><summary>10. The rule hook</summary><div class="code-block"><pre id="code-15"># --- Rule hook: Python that runs inside IW when an event opens (only after the SI trusts this script) ---
 @app.rule(types=[&quot;loitering&quot;], cameras=[gate_road], cooldown_s=300)
 def night_gate_loitering(event):
     &quot;&quot;&quot;After hours (22:00-06:00) a loiterer at the gate is assigned to the night patrol, escalated and mailed.&quot;&quot;&quot;
@@ -788,27 +715,15 @@ def night_gate_loitering(event):
 
 
 if __name__ == &quot;__main__&quot;:
-    app.cli()</pre>
-                <button class="copy-btn" data-target="code-15">Copy</button>
-            </div>
+    app.cli()</pre><button class="copy-btn" data-target="code-15">Copy</button></div></details>
         </section>
+
         <section id="troubleshooting">
             <h2>7. Troubleshooting</h2>
-            <table class="api">
-                <thead><tr><th>Symptom</th><th>What to do</th></tr></thead>
-                <tbody>
-                    <tr><td><code>ModuleNotFoundError: No module named &#x27;iw_app&#x27;</code></td><td>Set <code>PYTHONPATH</code> to IW's <code>app</code> folder (or add a <code>.pth</code> file).</td></tr>
-                    <tr><td><code>security_app.py:202: error: todo at ...</code></td><td>A <code>todo(...)</code> value in live mode. Fill it in, or validate with <code>--mode demo</code> while it is still unknown.</td></tr>
-                    <tr><td><code>BuildError: node &#x27;X&#x27; has no alarm output</code></td><td><code>app.event</code> got a node without an alarm (e.g. a YOLO node). Pass the detector, or <code>node["port"]</code> with <code>type=</code>.</td></tr>
-                    <tr><td><code>... has no output &#x27;numDetect&#x27;; outputs=[...]</code></td><td>A port name typo. The message lists the node's real outputs; the line is the call that wired it.</td></tr>
-                    <tr><td><code>The rule hook does not run</code></td><td>Is the script trusted (App panel &gt; Python: "Rule hooks are on")? Was that exact version applied? Rules run from the applied spec. Check the event's history for <code>rule_blocked</code> / <code>rule_error</code> / <code>rule_timeout</code>.</td></tr>
-                    <tr><td><code>Notifications from a rule say &#x27;notifier node is disabled&#x27;</code></td><td>Demo mode disables notifiers unless <code>app.demo(allow_notify=True)</code>.</td></tr>
-                    <tr><td><code>apply: could not connect</code></td><td>Start IW with its MCP server (<code>-mcp</code>) and check <code>--url</code> (default <code>http://127.0.0.1:8000/sse</code>).</td></tr>
-                    <tr><td><code>The Python tab says the stored JSON changed outside the Python</code></td><td>A JSON edit changed the spec. Building the Python replaces those changes; copy them into the script first. For hand changes in the workflow, use the Drift tab's Insert into script.</td></tr>
-                    <tr><td><code>net: PermissionError</code> (or a socket error) in a rule</td><td>The network is off in a rule's process. Add <code>network=True</code> to its <code>@app.rule(...)</code> and trust the script again.</td></tr>
-                </tbody>
-            </table>
+            <div class="tbl"><table class="ref"><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td><code>No module named 'iw_app'</code></td><td>Set PYTHONPATH to IW's <code>app</code> folder (or a .pth file)</td></tr><tr><td><code>error: todo at ...</code></td><td>A <code>todo()</code> in live mode: fill it in, or <code>--mode demo</code></td></tr><tr><td><code>node 'X' has no alarm output</code></td><td>Pass the detector, or <code>node["port"]</code> with <code>type=</code></td></tr><tr><td><code>has no output 'numDetect'</code></td><td>Port typo; the message lists the real outputs</td></tr><tr><td>The rule hook does not run</td><td>Trusted ("Rule hooks are on")? That version applied? See <code>rule_blocked</code> / <code>rule_error</code> in the event history</td></tr><tr><td><code>notifier node is disabled</code></td><td>Demo mode: <code>app.demo(allow_notify=True)</code></td></tr><tr><td>apply: could not connect</td><td>Start IW with <code>-mcp</code>; check <code>--url</code> (default <code>http://127.0.0.1:8000/sse</code>)</td></tr><tr><td>"stored JSON changed outside the Python"</td><td>Building replaces JSON edits; copy them into the script first</td></tr><tr><td>PermissionError / socket error in a rule</td><td>Add <code>network=True</code> and trust again</td></tr></tbody></table></div>
         </section>
+
+        <p class="small">Related: <a href="mcp.html">AI Agent</a> · <a href="codegen.html">Code generation</a> · <a href="index.html">Manual</a></p>
     </div>
 
     <script>
@@ -820,7 +735,7 @@ if __name__ == &quot;__main__&quot;:
                 btn.classList.add("copied");
                 setTimeout(() => { btn.textContent = original; btn.classList.remove("copied"); }, 1500);
             }).catch(() => {
-                alert("Could not copy automatically - please select and copy manually.");
+                btn.textContent = "Select and copy";
             });
         }
         document.querySelectorAll('.copy-btn[data-target]').forEach(btn => {
@@ -830,6 +745,20 @@ if __name__ == &quot;__main__&quot;:
             });
         });
     </script>
-<script src="../doc_lang.js"></script>
+    <script>
+        // Click a picture to see it full size; click or Esc closes
+        (function () {
+            var o = document.createElement("div"); o.id = "iw-zoom"; o.innerHTML = '<img alt="">';
+            document.body.appendChild(o);
+            function close() { o.classList.remove("on"); }
+            o.addEventListener("click", close);
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+            document.addEventListener("click", function (e) {
+                var t = e.target;
+                if (t.tagName === "IMG" && t.closest("figure.shot, ol.steps")) { o.firstChild.src = t.currentSrc || t.src; o.firstChild.alt = t.alt; o.classList.add("on"); }
+            });
+        })();
+    </script>
+    <script src="../doc_lang.js"></script>
 </body>
 </html>

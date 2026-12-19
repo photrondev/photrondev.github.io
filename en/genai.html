@@ -249,131 +249,165 @@
             align-items: center; justify-content: center; color: #ccc; font-size: 0.85em; flex-shrink: 0;
         }
     </style>
+
+    <style>
+        /* Screenshot-led layout: pictures first, compact tables, long text in <details> */
+        .wrap { max-width: 1240px; padding: 22px 20px 60px; }
+        header { padding: 30px max(20px,calc((100% - 1240px)/2)); }
+        header p { max-width: 980px; }
+        section { padding: 22px 24px; margin: 0 0 20px; }
+        h2 { font-size: 24px; margin: 0 0 10px; }
+        h3 { font-size: 18px; margin: 18px 0 8px; }
+        p { margin: 8px 0; }
+        nav { padding: 12px 16px; margin-bottom: 20px; }
+        nav a { margin-right: 14px; font-size: 15px; }
+        figure.shot { margin: 12px 0; }
+        figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #000; }
+        figure.shot figcaption, .cap { font-size: 14px; color: var(--muted); margin-top: 6px; }
+        figure.hero { margin: 0 0 20px; }
+        ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+        ol.steps > li { counter-increment: st; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; min-width: 0; }
+        ol.steps > li > b:first-child::before { content: counter(st); display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; margin-right: 8px; }
+        ol.steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: #000; }
+        ol.steps p { margin: 6px 0 0; font-size: 15px; }
+        .tbl { overflow-x: auto; margin: 8px 0; }
+        table.ref { font-size: 14px; margin: 0; }
+        table.ref th, table.ref td { padding: 6px 9px; }
+        td.sig { width: 52%; } td.sig code { white-space: normal; overflow-wrap: anywhere; color: #e6edf3; } td.sig .args { display: block; font-size: 12px; overflow-wrap: anywhere; }
+        .args { font: 13px/1.45 Consolas,"Courier New",monospace; color: #c3ced8; }
+        .opt { color: var(--muted); }
+        .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; align-items: start; }
+        .tgrid > div { min-width: 0; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+        .tgrid h3 { margin: 4px 0 6px; font-size: 17px; }
+        .tgrid h3 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+        .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+        .cols > * { min-width: 0; }
+        .cols > section { margin: 0; }
+        details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; background: #12161c; }
+        details > summary { cursor: pointer; font-weight: 600; }
+        details[open] > summary { margin-bottom: 8px; }
+        code { overflow-wrap: anywhere; }
+        pre { max-width: 100%; }
+        .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--accent2); color: #cfe6f7; font-size: 13px; }
+        @media (max-width: 700px) {
+            .tgrid { grid-template-columns: 1fr; }
+            ol.steps { grid-template-columns: 1fr; }
+            section { padding: 16px 14px; }
+            table.ref td:first-child code { white-space: normal; }
+            table.ref tr:has(td.sig) td { display: block; width: auto; border: 0; padding: 2px 8px; }
+            table.ref tr:has(td.sig) { display: block; border-bottom: 1px solid var(--line); padding: 4px 0; }
+            table.ref:has(td.sig) tbody { display: block; }
+            td.sig .args { display: inline; margin-left: 4px; }
+            .tgrid table.ref thead { display: none; }
+            .tgrid table.ref, .tgrid table.ref tbody, .tgrid table.ref tr, .tgrid table.ref td { display: block; width: auto; }
+            .tgrid table.ref tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
+            .tgrid table.ref td { border: 0; padding: 2px 8px; }
+            .tgrid table.ref td:first-child code { color: #e6edf3; }
+            nav a { margin-right: 10px; }
+        }
+    </style>
     <link rel="stylesheet" href="../doc_mobile.css">
+    <style>
+        /* Review fixes: room for the Manual home bar, readable code under Copy, zoomable pictures */
+        @media (min-width: 701px) {
+            #Opening ol.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #Opening ol.steps > li.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.4fr); grid-template-areas: "t i" "p i"; gap: 4px 18px; align-items: center; }
+            #Opening ol.steps > li.wide > b { grid-area: t; align-self: end; }
+            #Opening ol.steps > li.wide > img { grid-area: i; margin: 0; }
+            #Opening ol.steps > li.wide > p { grid-area: p; align-self: start; }
+            #Opening ol.steps > li:last-child { grid-column: auto; }
+            #Opening ol.steps > li:last-child > img { max-width: none; }
+            #Opening ol.steps > li:not(.wide) > img { aspect-ratio: 4 / 3; object-fit: scale-down; background: #0b0d10; }
+        }
+        nav { position: static; }
+        section, h3[id], [id] { scroll-margin-top: 56px; }
+        .code-block pre { padding: 40px 16px 14px 16px; }
+        .cols .code-block pre, ol.steps .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+        figure.shot img, ol.steps img { cursor: zoom-in; }
+        @media (min-width: 701px) and (max-width: 1099px) {
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) > img { max-width: 560px; }
+        }
+        @media (min-width: 701px) and (max-width: 967px) {
+            .wrap > .cols > :last-child:nth-child(3) { grid-column: 1 / -1; }
+        }
+        #iw-zoom { display: none; position: fixed; inset: 0; z-index: 2147483600; background: rgba(0,0,0,.9); overflow: auto; padding: 16px; cursor: zoom-out; }
+        #iw-zoom.on { display: grid; place-items: safe center; }
+        #iw-zoom img { max-width: 100%; max-height: calc(100vh - 32px); border-radius: 6px; }
+        @media (max-width: 700px) { #iw-zoom img { max-width: none !important; max-height: none; width: auto; height: auto; } }
+    </style>
+
 </head>
 <body>
-
-    <!-- TRANSLATION  -->
-
     <header>
         <h1>Generative AI</h1>
-        <p>User guide for the in-app Generative AI chatbox in InfiniWorkflow - an AI coding agent wired directly to the live workflow via the same MCP server an external Claude Code/Desktop session would use.</p>
+        <p>Type what you want in the chatbox; the AI builds or changes the live workflow, writes plugins, runs AI Studio and answers questions about the graph.</p>
     </header>
+
     <div class="wrap">
         <nav>
             <strong>Contents</strong>
             <a href="#Prerequisites">1. Prerequisites</a>
             <a href="#Opening">2. Opening the Chatbox</a>
-            <a href="#SingleConversation">3. A Single Conversation</a>
-            <a href="#History">4. Conversation History</a>
-            <a href="#Execution">5. Message Execution</a>
+            <a href="#SingleConversation">3. One conversation</a>
+            <a href="#History">4. History</a>
+            <a href="#Execution">5. What happens</a>
         </nav>
 
         <section id="overview">
-            <h2>Overview</h2>
-            <p>Chat with an AI coding agent wired to InfiniWorkflow's own MCP server, so it can edit the live workflow graph, generate and compile C++ plugins, drive AI Studio, inspect state, and control playback, all from natural-language requests. Both <strong>Claude</strong> (Anthropic, via the <code>claude</code>/Claude Code CLI) and <strong>ChatGPT (beta)</strong> (OpenAI, via the <code>codex</code> CLI) are supported - pick between them with the chatbox's "CLI" dropdown. This page covers the in-app chatbox specifically; see the full <a href="mcp.html">MCP / AI Agent</a> page for the underlying tool list and for connecting an external agent (Claude Desktop, AnythingLLM, ...) instead.</p>
+            <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/mcp2_01_chat_builds_workflow.jpg" width="1600" height="715" alt="The chatbox next to the canvas: one prompt built Movie Reader to Canny" loading="lazy"><figcaption>One prompt: "Read city.mp4, find its edges with Canny, and put the nodes on the left of the canvas". The AI added both nodes, wired them and checked the graph (12 s).</figcaption></figure>
         </section>
 
         <section id="Prerequisites">
             <h2>1. Prerequisites</h2>
-            <ul>
-                <li>The <code>fastmcp</code> Python package - installed automatically the first time you use the chatbox (or the MCP page's "Launch" button), or manually via <code>python -m pip install fastmcp</code>. See <code>app/packages/mcp.json</code>.</li>
-                <li>The CLI for whichever agent you want to use: <code>claude</code> (<a href="https://docs.claude.com/en/docs/claude-code" target="_blank">Claude Code</a>) for Claude, or <code>codex</code> (OpenAI's Codex CLI) for ChatGPT. Sign in once in a terminal so it has its own authentication configured.</li>
-                <li>No need to start InfiniWorkflow with <code>-mcp</code>: the MCP server starts on the first message you send.</li>
-            </ul>
-            <div class="callout tip">No Google Cloud / Vertex AI setup, API keys, or region selection are needed - the CLI handles its own authentication, the same way it would if you ran it in a terminal yourself.</div>
+            <div class="tbl"><table class="ref"><thead><tr><th>You need</th><th>Notes</th></tr></thead><tbody><tr><td>The AI's command-line tool</td><td><code>claude</code> (Claude Code) for Claude, or <code>codex</code> for ChatGPT (beta). Sign in once in a terminal.</td></tr><tr><td><code>fastmcp</code> Python package</td><td>Installed by itself on first use (or <code>python -m pip install fastmcp</code>).</td></tr><tr><td>Nothing else</td><td>No API keys or cloud setup; the tool uses its own sign-in. No <code>-mcp</code> start option: the connection starts on the first message.</td></tr></tbody></table></div>
         </section>
 
         <section id="Opening">
             <h2>2. Opening the Chatbox</h2>
-            <p>Click the <i class="bi bi-lightbulb"></i> Generative AI icon in the application toolbar. The <strong>Chatbox</strong> window opens. The first time you use it on a machine, an <strong>AI Command</strong> dialog asks which CLI command to run (defaults to <code>claude</code>) before opening the chat. After that, the same setting is in the chatbox's own <strong>Command:</strong> field, next to the <strong>CLI:</strong> dropdown (Claude or ChatGPT (beta)). The command is shared, through the same cookie, with the <a href="mcp.html">MCP page</a>'s "Launch an agent" field; the CLI choice has its own cookie. The <i class="bi bi-info-circle"></i> button in the chatbox title bar opens the MCP page.</p>
-            <p>The <i class="bi bi-mic-fill"></i> button next to Send dictates a prompt (speech recognition in the browser; Chrome or Edge).</p>
-            <div class="callout">The chatbox has its own CLI choice. The other AI prompts in IW (an edition's "What do you want to measure?", Knowledge Studio's Ask, ...) use the separate <b>AI assistant</b> setting instead: the small <b>AI:</b> chip in each prompt bar opens Settings &gt; AI assistant - Claude, ChatGPT, Copilot or Gemini, one choice for all of them.</div>
-
-            <div class="mockdlg-caption">Example: the Generative AI chatbox, mid-conversation</div>
-            <div class="mockdlg-frame">
-                <div class="mockdlg-sidebar">
-                    <div class="mockdlg-sidebar-header"><span><i class="bi bi-clock-history"></i> Conversations</span> <i class="bi bi-plus-lg" style="opacity:0.7;"></i></div>
-                    <div class="mockdlg-history-item active"><span class="mockdlg-history-title">Speed up the contours pipeline</span><span class="mockdlg-history-time">2m</span></div>
-                    <div class="mockdlg-history-item"><span class="mockdlg-history-title">Add a YOLO8 detector node</span><span class="mockdlg-history-time">1h</span></div>
-                    <div class="mockdlg-history-item"><span class="mockdlg-history-title">Generate an OFX plugin</span><span class="mockdlg-history-time">Yesterday</span></div>
-                </div>
-                <div class="mockdlg-main">
-                    <div class="mockdlg-main-header">
-                        <span style="color:#e3e3e3; font-size:0.85em;"><i class="bi bi-justify"></i></span>
-                        <div style="display:flex; gap:8px; flex:1; justify-content:flex-end;">
-                            <select disabled><option>Claude</option></select>
-                            <input value="claude" disabled style="width:90px;">
-                        </div>
-                    </div>
-                    <div class="mockdlg-chat-area">
-                        <div class="mockdlg-bubble user">
-                            <div class="mockdlg-bubble-label">You</div>
-                            <div class="mockdlg-bubble-text">Distribute the edge-detection branch to my GPU server and show me the FPS after</div>
-                        </div>
-                        <div class="mockdlg-bubble assistant">
-                            <div class="mockdlg-bubble-label">Claude</div>
-                            <div class="mockdlg-bubble-text">Found a contiguous 3-node branch (Canny → Find Contours → Draw Contours). Distributing it to 192.168.1.42 now - Profile shows 18fps → 54fps after the move.</div>
-                        </div>
-                        <div class="mockdlg-chips">
-                            <div class="mockdlg-chip">Generate a Python sample app for this workflow</div>
-                            <div class="mockdlg-chip">Add a Telemetry output for the frame rate</div>
-                        </div>
-                    </div>
-                    <div class="mockdlg-input-row">
-                        <div class="mockdlg-input-box">Enter a prompt here</div>
-                        <div class="mockdlg-round-btn"><i class="bi bi-mic-fill"></i></div>
-                        <div class="mockdlg-round-btn"><i class="bi bi-send-fill"></i></div>
-                    </div>
-                </div>
-            </div>
+            <ol class="steps">
+                <li class="wide"><b>Click the lightbulb</b><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_00_toolbar_button.jpg" width="800" height="150" alt="Lightbulb button on the toolbar" loading="lazy"><p>Toolbar: "Chat with an AI agent to build workflows, generate plugins, and more".</p></li>
+                <li><b>First time: AI Command</b><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_01_ai_command.jpg" width="436" height="266" alt="AI Command dialog" loading="lazy"><p>The command to run (default <code>claude</code>). <b>Continue</b>.</p></li>
+                <li><b>Pick an example or type</b><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_02_chatbox_new.jpg" width="868" height="648" alt="New conversation with example prompts" loading="lazy"><p><b>CLI:</b> Claude or ChatGPT (beta). <b>Command:</b> the same setting. Click an example to put it in the box.</p></li>
+            </ol>
+            <p class="small">The <b>i</b> button opens the <a href="mcp.html">AI agent reference</a>; the microphone dictates a prompt (Chrome, Edge). Other AI prompts in IW (edition homes, Knowledge Studio Ask) use <b>Settings &gt; AI assistant</b> instead.</p>
         </section>
 
         <section id="SingleConversation">
-            <h2>3. A Single Conversation, Not Separate Modes</h2>
-            <p>There's no "Workflow" vs. "Plugin" mode anymore - one free-form conversation decides on its own which tools a message calls for (build/edit a graph, generate a plugin, run AI Studio, inspect state, control playback, and more), the same way an external Claude Code session connected via MCP would. A fresh conversation shows a row of example prompts spanning that range - click one to drop it into the input (see the two chips in the mock above).</p>
+            <h2>3. One conversation does everything</h2>
+            <div class="cols">
+                <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_03_working.jpg" width="868" height="648" alt="The AI working, with a Stop button" loading="lazy"><figcaption>Working: the bar runs; <b>Stop</b> ends the job.</figcaption></figure>
+                <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_04_reply.jpg" width="868" height="648" alt="The AI reply and the conversation list" loading="lazy"><figcaption>The reply, and the conversation in the list.</figcaption></figure>
+            </div>
+            <p class="small">No modes: each message decides by itself whether to build a graph, write a plugin, run AI Studio, inspect or play.</p>
         </section>
 
         <section id="History">
-            <h2>4. Real Conversation History</h2>
-            <p>Each conversation is a genuine, persistent multi-turn session, not a one-shot request:</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Feature</th>
-                        <th>Mechanism</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Threads</strong></td>
-                        <td>The sidebar (shown or hidden with the <i class="bi bi-justify"></i> button at the top left) lists past conversations by title and last-updated time - click one to load its full transcript, or the <i class="bi bi-plus-lg"></i> icon to start a new one.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Memory</strong></td>
-                        <td>Each thread keeps its own persistent CLI session, so later messages in the same conversation have full context of earlier ones - reattached via the CLI's own resume mechanism even after an InfiniWorkflow restart. A conversation is kept for 24 hours after its last message, then dropped.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Deletion</strong></td>
-                        <td>Hovering a thread row shows an <i class="bi bi-x-lg"></i> to delete it, closing its session and dropping its saved transcript.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Storage</strong></td>
-                        <td><code>cookies/chatbox_threads.json</code> on disk (moved there from <code>app/</code> automatically on first run).</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2>4. Conversation history</h2>
+            <div class="tbl"><table class="ref"><thead><tr><th>Item</th><th>How</th></tr></thead><tbody><tr><td>Threads</td><td><b>Conversations</b> list (toggle with the ☰ button); <b>+</b> starts a new one</td></tr><tr><td>Memory</td><td>Each thread keeps its own AI session, also after an IW restart</td></tr><tr><td>Kept</td><td>24 hours after the last message</td></tr><tr><td>Delete</td><td>Hover a thread, click its ×</td></tr><tr><td>Stored in</td><td><code>cookies/chatbox_threads.json</code></td></tr></tbody></table></div>
         </section>
 
         <section id="Execution">
-            <h2>5. What Happens When You Send a Message</h2>
-            <ul>
-                <li>The agent calls MCP tools directly against the live, running workflow - graph edits appear on the canvas as they happen (over the same live-update mechanism an external Claude Code/Desktop session would use), so there's no separate "review and import" step for a generated graph.</li>
-                <li>If the agent drafts a new C++ plugin, it opens the same "Generated Plugin Files" viewer as before so you can read the code and click Download or Compile yourself - see <a href="mcp.html#plugin-generation">Plugin Generation</a> on the MCP page for the full flow.</li>
-                <li>The agent's own reply text appears in the chat pane underneath your message.</li>
-            </ul>
+            <h2>5. What happens when you send</h2>
+            <div class="tbl"><table class="ref"><thead><tr><th>You ask for</th><th>You see</th></tr></thead><tbody><tr><td>A graph change</td><td>Nodes and wires change on the canvas as the AI works; no import step</td></tr><tr><td>A plugin</td><td>The <b>Generated Plugin Files</b> window: read the code, then <b>Download</b> or <b>Compile</b> (<a href="mcp.html#plugin-generation">details</a>)</td></tr><tr><td>A question</td><td>The answer in the chat</td></tr></tbody></table></div>
         </section>
+
+        <p class="small">Related: <a href="mcp.html">AI agent reference</a> · <a href="index.html">Manual</a></p>
     </div>
-<script src="../doc_lang.js"></script>
+    <script>
+        // Click a picture to see it full size; click or Esc closes
+        (function () {
+            var o = document.createElement("div"); o.id = "iw-zoom"; o.innerHTML = '<img alt="">';
+            document.body.appendChild(o);
+            function close() { o.classList.remove("on"); }
+            o.addEventListener("click", close);
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+            document.addEventListener("click", function (e) {
+                var t = e.target;
+                if (t.tagName === "IMG" && t.closest("figure.shot, ol.steps")) { o.firstChild.src = t.currentSrc || t.src; o.firstChild.alt = t.alt; o.classList.add("on"); }
+            });
+        })();
+    </script>
+    <script src="../doc_lang.js"></script>
 </body>
 </html>
