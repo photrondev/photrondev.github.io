@@ -628,7 +628,8 @@ mcp.set_parameter(blur, "ksize", "15,15")</pre>
 
     <h3 id="JupyterPorts">Inputs, outputs and types</h3>
     <p>
-        The first output, <strong>out</strong>, is the value of the <strong>last cell</strong> (or what it printed, if it has no value); running the last cell
+        The first output, <strong>done</strong>, counts up each time a run started by <strong>run</strong> ends without an error; connect it to another notebook's <strong>run</strong> to start that one next.
+        The second output, <strong>out</strong>, is the value of the <strong>last cell</strong> (or what it printed, if it has no value); running the last cell
         updates it, and an error leaves the previous value in place. After each run the port <strong>takes the value's type</strong>, and the value itself
         (not a string) goes to the connected nodes. Links the new type cannot feed are removed, and the dialog says so.
     </p>

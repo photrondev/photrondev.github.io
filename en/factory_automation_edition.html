@@ -144,7 +144,7 @@
     <div class="steps">
         <section class="step wide side" id="assembly"><h3 id="Assembly_Lines"><b>1</b>Pick a ready-made job</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_02_assembly_lines.jpg" alt="Assembly lines tiles: each job with what it asks, what it caught, Build it and Tutorial" loading="lazy">
             <div><p>Open the <b>Assembly lines</b> tab. Each tile is one job on factory line footage, with:</p>
-            <ul class="tight"><li>what it asks, in plain words</li><li>what it caught on its footage</li><li><b>Build it</b>: builds the job</li><li><b>Tutorial</b>: its video</li><li><b>Saved runs</b>: the good runs of a cycle check</li></ul>
+            <ul class="tight"><li>what it asks, in plain words</li><li>what it caught on its footage</li><li><b>Build it</b>: builds the job</li><li><b>Tutorial</b>: its video</li><li><b>Saved runs</b> (robot cycle tile): a second video, on a cycle check's good runs</li></ul>
             <p><b>Grid</b> / <b>List</b> switches the view.</p></div></section>
         <section class="step"><h3><b>2</b>Build it: its live dashboard</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_03_fill_level_dashboard.jpg" alt="Fill level dashboard: fill now, under-filled count, the line camera with the fill box and the fill level over time" loading="lazy">
             <p><b>Build it</b> downloads the footage the first time, adds the clip to Clips and builds the workflow and its live dashboard. A job built before opens again.</p></section>
@@ -166,7 +166,7 @@
     <p>Every check has <b>Sensitivity</b>: <b>More sensitive</b>, <b>Standard</b> or <b>Fewer alerts</b>.</p>
 
     <h2 id="prompt">Line jobs by prompt</h2>
-    <p>This edition starts with the MCP server on, so an AI assistant (Claude Desktop, Claude Code) can do the same by prompt: add your clip, pick and build the job, set it up, test it against marked faults and send its alerts to the line as CSV, Modbus, OPC UA, MQTT or serial. It can also render a training clip of your own line and train its model. See <a href="mcp.html#line-jobs">Line jobs</a> and <a href="mcp.html#line-scenes">Line scenes</a>.</p>
+    <p>This edition accepts the <code>-mcp</code> start option (most editions refuse it), and IW's own AI assistant also starts the MCP server on first use. With the server on, an AI assistant (Claude Desktop, Claude Code) can do the same by prompt: add your clip, pick and build the job, set it up, test it against marked faults and send its alerts to the line as CSV, Modbus, OPC UA, MQTT or serial. It can also render a training clip of your own line and train its model. See <a href="mcp.html#line-jobs">Line jobs</a> and <a href="mcp.html#line-scenes">Line scenes</a>.</p>
 
     <h2 id="studios">The studios</h2>
     <figure><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_1col.jpg"><source media="(max-width: 900px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_2col.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row.jpg" alt="The Inspect row of the Studios tab: Inspection Studio, Anomaly Studio, SPC and Quality Studio, Thermal Studio, Road and crack inspection" loading="lazy"></picture><figcaption>The <b>Studios</b> tab, Inspect row. Below it are the Measure, Simulate, Cameras and Tools rows.</figcaption></figure>

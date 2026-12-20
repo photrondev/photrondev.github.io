@@ -138,7 +138,7 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
     <h3 id="FirewallAccess">ファイアウォール（Windows）</h3>
     <div class="pair fit">
         <figure><img src="https://photrondev.github.io/iw_packages/assets/ui_windows_firewall.jpg" alt="Windows の「許可されたアプリ」で python.exe のプライベートとパブリックにチェックが入った状態" loading="lazy"></figure>
-        <p>ルールはセットアップが追加します。手動でインストールしたあとや、ウイルス対策ソフトがファイアウォールを管理していてビューアーに画像が表示されない場合は、<b>設定 &gt; ネットワークとインターネット &gt; Windows セキュリティ &gt; ファイアウォールとネットワーク保護 &gt; ファイアウォールによるアプリケーションの許可</b>で、IW フォルダー内の <code>python.exe</code> を選び、パブリックとプライベートにチェックを入れます（またはウイルス対策ソフトで許可します）。</p>
+        <p>ルールはセットアップが追加します。手動でインストールしたあとや、ウイルス対策ソフトがファイアウォールを管理していてビューアーに画像が表示されない場合は、<b>設定 &gt; プライバシーとセキュリティ &gt; Windows セキュリティ &gt; ファイアウォールとネットワーク保護 &gt; ファイアウォールによるアプリケーションの許可</b>（Windows 10 では「プライバシーとセキュリティ」の代わりに「更新とセキュリティ」）で、IW フォルダー内の <code>python.exe</code> を選び、パブリックとプライベートにチェックを入れます（またはウイルス対策ソフトで許可します）。</p>
     </div>
 
     <h2 id="InstallPatches">アップデート</h2>
@@ -249,7 +249,7 @@ nssm start InfiniWorkflowWatchdog</pre></details>
             <tr><td><code>-multi-instance</code></td><td>実行中の IW を閉じるか尋ねない</td><td></td></tr>
             <tr><td><code>-edition</code></td><td>この起動でそのエディションを開始</td><td><code>-edition motion</code></td></tr>
             <tr><td><code>-editions</code></td><td>エディションの選択画面を開く（InfiniWorkflow Editions ショートカット）</td><td></td></tr>
-            <tr><td><code>-studio, -infinicam, -fastcam, -broadcast</code></td><td>エディターの代わりに AI Studio、INFINICAM Studio、Photron カメラコントロール、Broadcast Studio を開く</td><td></td></tr>
+            <tr><td><code>-studio, -infinicam, -fastcam, -streamcam, -broadcast</code></td><td>エディターの代わりにビデオセグメンテーションスタジオ、INFINICAM Studio、Photron カメラコントロール、Streaming Camera Studio、Broadcast Studio を開く</td><td></td></tr>
             <tr><td><code>-coach [sport]</code></td><td>Sports Coach Pro、または 1つの競技（golf、tennis、soccer...）を開く</td><td><code>-coach golf</code></td></tr>
             <tr id="DistributedListenArg"><td><code>-distributed-listen</code></td><td><a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a>のジョブをポート 5099 で受け付ける（-distributed-token が必要）</td><td><code>-distributed-listen -distributed-token my-secret</code></td></tr>
             <tr><td><code>-distributed-token</code></td><td>双方に必要な共有シークレット</td><td><code>-distributed-token my-secret</code></td></tr>

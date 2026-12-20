@@ -473,7 +473,7 @@
     </div>
 
     <h2 id="EditorSection">ワークフローエディター</h2>
-    <p>IW は Web ページとして動作します。Windows では専用の IW ウィンドウで、それ以外ではブラウザーで開きます（<a href="install.html#PostInstallationSteps">インストール後の作業</a>を参照）。</p>
+    <p>IW は Web ページとして動作し、Windows、Linux、macOS では専用の IW ウィンドウで開きます。ディスプレイのない環境（ssh）では、別のマシンのブラウザーで開きます（<a href="install.html#PostInstallationSteps">初回起動</a>を参照）。</p>
     <div class="hub-cards">
         <div class="hub-card" id="AppMenuPage"><a class="hub-card-title" href="app_menu.html">アプリメニュー</a><p>アプリメニューは、キャンバス上部にドッキングされたフローティングツールバーです。ワークフローのファイル操作（開く、変更点の差分を確認して保存、インポートとエクスポート）と、ウィンドウ、アナリティクス、パフォーマンス、AI、スタジオの各メニューがあります。</p></div>
         <div class="hub-card" id="ToolboxPage"><a class="hub-card-title" href="toolbox.html">ツールボックス</a><p>ツールボックスには、すべてのツールがカテゴリ別に検索ボックス付きで並んでいます。ツールをフローグラフにドラッグするとノードが追加され、ダブルクリックすると選択中のノードの後ろに追加されます。</p><p class="hub-card-links"><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a> · <a href="toolbox.html#Layouts">ツールボックスのレイアウト</a></p></div>
@@ -489,7 +489,7 @@
 
     <h2 id="hub">HUB</h2>
 
-    <p><strong>HUB</strong> は IW の概要画面です。IW でできること、その実証結果、導入形態、追加できる機能を紹介します。ツールボックスの <strong>HUB</strong> <i class="bi bi-infinity"></i> ボタンで開きます（アプリメニューの <b>INFINIWORKFLOW HUB</b> からも開けます）。上部の <b>EN | JP</b> で表示言語を切り替えます。タブは次のとおりです。</p>
+    <p><strong>HUB</strong> は IW の概要画面です。IW でできること、その実証結果、導入形態、追加できる機能を紹介します。アプリメニュー右側の <strong>HUB</strong> <i class="bi bi-infinity"></i> ボタンで開きます（<b>ウィンドウ &gt; INFINIWORKFLOW HUB</b> からも開けます）。上部の <b>EN | JP</b> で表示言語を切り替えます。タブは次のとおりです。</p>
 
     <div class="info-tile-row">
         <div class="info-tile-media">
@@ -510,7 +510,7 @@
 
     <h2 id="CamerasSection">カメラ</h2>
     <div class="hub-cards">
-        <div class="hub-card" id="INFINICAM_SetupPage"><a class="hub-card-title" href="infinicam_quickstart.html">INFINICAM クイックスタート</a><p>INFINICAM の開梱からライブのワークフローまでの 10 ステップ：ハードウェア、IW のインストール、USB ドライバー、INFINICAM Studio、そして INFINICAM ノードと Canny Edge を使った最初のワークフロー。</p></div>
+        <div class="hub-card" id="INFINICAM_SetupPage"><a class="hub-card-title" href="infinicam_quickstart.html">INFINICAM クイックスタート</a><p>INFINICAM の開梱からライブのワークフローまでの 10 ステップ：ハードウェア、IW のインストール、USB ドライバー、INFINICAM Studio、そして INFINICAM ノードと Canny Edge Detector を使った最初のワークフロー。</p></div>
         <div class="hub-card" id="INFINICAM_Studio_Summary"><a class="hub-card-title" href="infinicam.html">INFINICAM Studio</a><p>INFINICAM Studio では、INFINICAM（USB 接続の UC1、GigE 接続の GB2）の設定、表示、撮影を行います。セットアップウィザード、すべてのカメラ設定、撮影と再生の機能があり、カメラがなくてもデモカメラで試せます。</p></div>
         <div class="hub-card" id="FASTCAM_Studio_Summary"><a class="hub-card-title" href="fastcam_guide.html">Photron カメラコントロール（FASTCAM）</a><p>Photron カメラコントロールは、Photron FASTCAM ハイスピードカメラを 1 台でも複数台のグリッドでも検出し、設定、撮影、ダウンロードを行います。カメラがなくてもデモカメラで試せます。</p></div>
         <div class="hub-card" id="Streaming_Camera_Studio_Summary"><a class="hub-card-title" href="streamcam_guide.html">Streaming Camera Studio</a><p>Streaming Camera Studio は、Web カメラと GenTL カメラの映像を表示・撮影します。ライブ表示、カメラ設定、8 ビットまたは 16 ビットの撮影ができ、カメラがなくてもデモカメラで試せます。</p></div>
@@ -558,7 +558,7 @@
 
     <h2 id="InstallSection">インストール、パッケージ、SDK</h2>
     <div class="hub-cards">
-        <div class="hub-card" id="InstallationPage"><a class="hub-card-title" href="install.html">インストール</a><p>システム要件、IW の入手先、インストール手順（Windows、Linux、Jetson、Apple シリコン）、ファイアウォール、サーバーや自動再起動サービスとしての実行、パッチ、ユーザー認証、コマンドライン引数、既知の問題。</p><p class="hub-card-links"><a href="install.html#SystemRequirements">システム要件</a> · <a href="install.html#DownloadablePackages">IW の入手先</a> · <a href="install.html#InstallationSteps">インストール手順</a> · <a href="install.html#PostInstallationSteps">インストール後の作業</a> · <a href="install.html#FirewallAccess">ファイアウォールの許可（Windows のみ）</a> · <a href="install.html#ServerBat">この PC をサーバーにする：INFINIWORKFLOW_SERVER.bat</a> · <a href="install.html#AutoRestartService">自動再起動サービスとして実行</a> · <a href="install.html#InstallPatches">パッチのインストール</a> · <a href="install.html#InstallPackages">パッケージのインストール</a> · <a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a> · <a href="install.html#UserAuthentication">ユーザー認証</a> · <a href="install.html#Args">コマンドライン引数</a></p></div>
+        <div class="hub-card" id="InstallationPage"><a class="hub-card-title" href="install.html">インストール</a><p>システム要件、IW の入手先、インストール手順（Windows、Linux、Jetson、Apple シリコン）、ファイアウォール、サーバーや自動再起動サービスとしての実行、パッチ、ユーザー認証、コマンドライン引数、既知の問題。</p><p class="hub-card-links"><a href="install.html#SystemRequirements">システム要件</a> · <a href="install.html#DownloadablePackages">IW の入手先</a> · <a href="install.html#InstallationSteps">インストール手順</a> · <a href="install.html#PostInstallationSteps">初回起動</a> · <a href="install.html#FirewallAccess">ファイアウォールの許可（Windows のみ）</a> · <a href="install.html#ServerBat">この PC をサーバーにする：INFINIWORKFLOW_SERVER.bat</a> · <a href="install.html#AutoRestartService">自動再起動サービスとして実行</a> · <a href="install.html#InstallPatches">パッチのインストール</a> · <a href="install.html#InstallPackages">パッケージのインストール</a> · <a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a> · <a href="install.html#UserAuthentication">ユーザー認証</a> · <a href="install.html#Args">コマンドライン引数</a></p></div>
         <div class="hub-card" id="PluginSDKPage"><a class="hub-card-title" href="plugin_sdk.html">プラグイン SDK</a><p>Python、C++、GLSL で独自のツールを追加したり、組み込みのツールをコードなしでカスタマイズしたりできます。IW の上にアプリ全体を作る場合は、<a href="app_sdk.html">アプリ SDK（iw_app）</a>を参照してください。</p><p class="hub-card-links"><a href="plugin_sdk.html#QuickStart">5 分でツールを作る</a> · <a href="plugin_sdk.html#CustomizingTools">コード不要のツール</a> · <a href="plugin_sdk.html#JsonSchema">JSON スキーマ</a> · <a href="plugin_sdk.html#PythonSDK">Python API</a> · <a href="plugin_sdk.html#CppSDK">C++ API</a> · <a href="plugin_sdk.html#ShaderSDK">シェーダー</a> · <a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></p></div>
     </div>
 

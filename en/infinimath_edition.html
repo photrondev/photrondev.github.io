@@ -152,7 +152,7 @@
         <tr><td>IW data</td><td><code>clip(path, ...)</code> decodes a clip into the engine; <code>piv</code>, <code>vorticity</code></td></tr>
         <tr><td>Plots, files</td><td><code>plot scatter bar hist imagesc quiver subplot</code>; <code>load save</code> (.mat, .npz, .npy, .csv, .xlsx)</td></tr>
     </table></div>
-    <p>MATLAB names are kept (<code>pwelch</code> = <code>psd</code>, <code>lsqcurvefit</code> = <code>lsqfit</code>); indexing is 0-based. numpy, scipy and pandas work as usual; <code>from infinimath import *</code> is already done.</p></details>
+    <p>Many MATLAB names work as they are (<code>ode45</code>, <code>interp1</code>, <code>fminsearch</code>); MATLAB's <code>pwelch</code> is <code>psd</code> here and <code>lsqcurvefit</code> is <code>lsqfit</code>. Indexing is 0-based. numpy, scipy and pandas work as usual; <code>from infinimath import *</code> is already done.</p></details>
     <details id="InfiniMath_Speed"><summary>Speed</summary>
     <p>On an RTX 3080 Ti Laptop GPU against numpy / scipy on the same PC: FFT of 600 x 256 x 512 values 33x faster, a 4096 x 4096 matrix product 9-33x, a band-pass over 20 000 channels 24x, 1000 ODE trajectories 50x or more, PIV 155x. <b>How it runs &gt; Measure this PC</b> gives yours.</p></details>
     <details id="InfiniMath_Nodes"><summary>InfiniMath nodes</summary>

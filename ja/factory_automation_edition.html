@@ -146,7 +146,7 @@
     <div class="steps">
         <section class="step wide side" id="assembly"><h3 id="Assembly_Lines"><b>1</b>既成のジョブを選ぶ</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_02_assembly_lines.jpg" alt="組立ラインのタイル：各ジョブの問いかけ、検出した内容、Build it（作成）と Tutorial（チュートリアル）" loading="lazy">
             <div><p><b>組立ライン</b>タブを開きます。各タイルが、工場ラインの映像を使う 1つのジョブです。タイルには次のものがあります：</p>
-            <ul class="tight"><li>ジョブが確認する内容（ふだんの言葉で）</li><li>その映像で検出した内容</li><li><b>作成</b>：ジョブを作成します</li><li><b>チュートリアル</b>：ジョブの動画</li><li><b>保存した良品運転</b>：サイクルチェックの正常な運転</li></ul>
+            <ul class="tight"><li>ジョブが確認する内容（ふだんの言葉で）</li><li>その映像で検出した内容</li><li><b>作成</b>：ジョブを作成します</li><li><b>チュートリアル</b>：ジョブの動画</li><li><b>保存した良品運転</b>（ロボットのサイクルのタイル）：サイクルチェックの良品運転についての 2 本目の動画</li></ul>
             <p><b>グリッド</b> / <b>リスト</b>で表示を切り替えます。</p></div></section>
         <section class="step"><h3><b>2</b>作成：ライブダッシュボード</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_03_fill_level_dashboard.jpg" alt="充填レベルのダッシュボード：現在の充填量、充填不足の数、充填ボックス付きのラインカメラ、充填レベルの時間変化" loading="lazy">
             <p><b>作成</b>を押すと、初回は映像をダウンロードしてクリップに追加し、ワークフローとそのライブダッシュボードを作成します。作成済みのジョブは、そのまま再び開きます。</p></section>
@@ -168,7 +168,7 @@
     <p>どのチェックにも<b>感度</b>があります：<b>より敏感</b>、<b>標準</b>、<b>アラートを減らす</b>。</p>
 
     <h2 id="prompt">プロンプトで操作するラインジョブ</h2>
-    <p>このエディションは MCP サーバーがオンの状態で起動するため、AI アシスタント（Claude Desktop、Claude Code）がプロンプトで同じ作業を行えます。クリップを追加し、ジョブを選んで作成・設定し、印を付けた不良でテストし、アラートを CSV、Modbus、OPC UA、MQTT、シリアルでラインに送ります。自社ラインの学習用クリップをレンダリングし、そのモデルを学習させることもできます。<a href="mcp.html#line-jobs">ラインジョブ</a>と<a href="mcp.html#line-scenes">ラインシーン</a>を参照してください。</p>
+    <p>このエディションでは起動オプション <code>-mcp</code> が使えます（ほとんどのエディションでは使えません）。IW の AI アシスタントを初めて使ったときにも MCP サーバーが起動します。サーバーが動いていれば、AI アシスタント（Claude Desktop、Claude Code）がプロンプトで同じ作業を行えます。クリップを追加し、ジョブを選んで作成・設定し、印を付けた不良でテストし、アラートを CSV、Modbus、OPC UA、MQTT、シリアルでラインに送ります。自社ラインの学習用クリップをレンダリングし、そのモデルを学習させることもできます。<a href="mcp.html#line-jobs">ラインジョブ</a>と<a href="mcp.html#line-scenes">ラインシーン</a>を参照してください。</p>
 
     <h2 id="studios">スタジオ</h2>
     <figure><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_1col.jpg"><source media="(max-width: 900px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_2col.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row.jpg" alt="スタジオタブの「検査」の行：Inspection Studio、Anomaly Studio、SPC &amp; Quality Studio、Thermal Studio、道路と亀裂の検査" loading="lazy"></picture><figcaption><b>スタジオ</b>タブの「検査」の行。その下に「測定」「シミュレーション」「カメラ」「ツール」の行があります。</figcaption></figure>

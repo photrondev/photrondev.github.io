@@ -68,7 +68,7 @@
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_03_assembly_loaded.jpg" alt="読み込んだギアボックスのアセンブリ（CAD 表示）：部品は材質ごとにまとめられ、それぞれ「クラス」（Classes）の下に一覧表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">読み込んだギアボックスのアセンブリ（CAD 表示）：部品は材質ごとにまとめられ、それぞれ「クラス」（Classes）の下に一覧表示されます。</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_04_realistic.jpg" alt="Realistic 表示：作業場の照明の下で、アセンブリを GPU でパストレーシングした画像です。学習用のレンダリングもこのように見えます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Realistic 表示：作業場の照明の下で、アセンブリを GPU でパストレーシングした画像です。学習用のレンダリングもこのように見えます。</figcaption></figure>
     <ol>
-        <li><b>3D CAD Studio</b>をクリックします。目的をセグメンテーション、深度、6D 姿勢から選びます（Train ステップで変更することもできます）。</li>
+        <li><b>3D CAD Studio</b>をクリックします。最初はセグメンテーションで開きます。目的（セグメンテーション、深度、6D 姿勢）は Train ステップで選びます。</li>
         <li>モデルを読み込みます（glTF / GLB、OBJ、STL、PLY、3MF、または STEP / IGES）。アセンブリにするには複数のファイルにチェックを入れます。ドラッグで回転、ホイールでズーム、部品をクリックすると選択できます。</li>
         <li><b>クラス</b>（Classes）でクラスに名前を付け、部品を割り当てます。物体全体を見つけるだけなら、クラスは 1つで十分です。</li>
         <li>自分のカメラで撮ったムービーまたは画像フォルダーを背景として指定し、<b>Vary</b>（バリエーション）で色と光をどれだけ変えるかを設定してから、<b>Show 8 training samples</b>（学習サンプルを 8 枚表示）で確認します。</li>

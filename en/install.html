@@ -136,11 +136,11 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
 
     <h2 id="PostInstallationSteps">First start</h2>
     <p>IW opens in its own window (a built-in Chromium) after a splash; the first start takes a few minutes, only once. Closing the window exits IW. If the licence was not accepted during setup, IW asks first.
-        With the IW window switched off, IW opens in your default browser: use Google Chrome 131 or newer. Switch the window off or on in <b>Performance &gt; Settings &gt; Viewer &gt; IW window</b>, or for one run with <code>-nochromium</code> / <code>-chromium</code>.</p>
+        With the IW window switched off, IW opens in your default browser: use Google Chrome 131 or newer. Switch the window off or on in <b>Performance &gt; Settings &gt; Viewer &gt; IW window (Chromium)</b>, or for one run with <code>-nochromium</code> / <code>-chromium</code>.</p>
     <h3 id="FirewallAccess">Firewall (Windows)</h3>
     <div class="pair fit">
         <figure><img src="https://photrondev.github.io/iw_packages/assets/ui_windows_firewall.jpg" alt="Windows Allowed apps with python.exe ticked for Private and Public" loading="lazy"></figure>
-        <p>Setup adds the rules for you. After an install by hand, or if anti-virus controls the firewall and the Viewer shows no images: <b>Settings &gt; Network &amp; Internet &gt; Windows Security &gt; Firewall &amp; network protection &gt; Allow an app through firewall</b>, select the <code>python.exe</code> in the IW folder and tick Public and Private (or allow it in the anti-virus).</p>
+        <p>Setup adds the rules for you. After an install by hand, or if anti-virus controls the firewall and the Viewer shows no images: <b>Settings &gt; Privacy &amp; security &gt; Windows Security &gt; Firewall &amp; network protection &gt; Allow an app through firewall</b> (Windows 10: Update &amp; Security instead of Privacy &amp; security), select the <code>python.exe</code> in the IW folder and tick Public and Private (or allow it in the anti-virus).</p>
     </div>
 
     <h2 id="InstallPatches">Updates</h2>
@@ -253,7 +253,7 @@ nssm start InfiniWorkflowWatchdog</pre></details>
             <tr><td><code>-multi-instance</code></td><td>Do not offer to close an IW already running</td><td></td></tr>
             <tr><td><code>-edition</code></td><td>Start that edition for this run</td><td><code>-edition motion</code></td></tr>
             <tr><td><code>-editions</code></td><td>Open the Editions picker (the InfiniWorkflow Editions shortcut)</td><td></td></tr>
-            <tr><td><code>-studio, -infinicam, -fastcam, -broadcast</code></td><td>Open AI Studio, INFINICAM Studio, Photron Camera Control or Broadcast Studio instead of the editor</td><td></td></tr>
+            <tr><td><code>-studio, -infinicam, -fastcam, -streamcam, -broadcast</code></td><td>Open Video Segmentation Studio, INFINICAM Studio, Photron Camera Control, Streaming Camera Studio or Broadcast Studio instead of the editor</td><td></td></tr>
             <tr><td><code>-coach [sport]</code></td><td>Open Sports Coach Pro, or one sport (golf, tennis, soccer...)</td><td><code>-coach golf</code></td></tr>
             <tr id="DistributedListenArg"><td><code>-distributed-listen</code></td><td>Accept <a href="network_manager.html#DistributionProcessing">Network Manager</a> jobs on port 5099 (needs -distributed-token)</td><td><code>-distributed-listen -distributed-token my-secret</code></td></tr>
             <tr><td><code>-distributed-token</code></td><td>The shared secret both sides need</td><td><code>-distributed-token my-secret</code></td></tr>

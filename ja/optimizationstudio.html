@@ -114,7 +114,7 @@ const fromHash = () => {
     const k = slides.findIndex((s) => s.id === (a ? a.id : h));
     show(k < 0 ? 0 : k);
 };
-const fit = () => { const s = Math.min(innerWidth / 1416, (innerHeight - 54) / 836); stage.style.transform = `translate(-50%, calc(-50% - 22px)) scale(${s})`; };
+const fit = () => { const s = Math.min(innerWidth / 1416, (innerHeight - 110) / 836); stage.style.transform = `translate(-50%, calc(-50% - 3px)) scale(${s})`; };
 const zoom = document.getElementById("zoom");
 stage.addEventListener("click", (e) => { if (e.target.matches(".shot img")) { zoom.querySelector("img").src = e.target.src; zoom.style.display = "grid"; } });
 zoom.addEventListener("click", () => { zoom.style.display = "none"; });

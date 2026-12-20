@@ -18,7 +18,7 @@
 .gesture-grid, .gesture-grid-2col, .gesture-grid-3col, .gesture-grid-4col {
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
 }
-.gesture-grid { align-items: start; }
+.gesture-grid { align-items: stretch; }
 .gesture-card img, .media-row-item img {
     height: auto !important;
     max-height: 420px !important;
@@ -37,6 +37,19 @@
 .gesture-card-blank { display: none !important; }
 .media-row-item { flex: 1 1 340px !important; }
 li > img[style*="scale("] { transform: none !important; }
+/* Tiles in a row are the same height: the picture area grows and the picture stays centred in it */
+.gesture-card > img { flex: 1 1 auto; min-height: 0; }
+
+/* Step pictures are never blown up past their own size (blurry); a smaller picture sits centred */
+.steps > .step > img { width: auto; max-width: 100%; display: block; margin-left: auto; margin-right: auto; }
+
+/* Picture beside text (.pair.fit): a tall screenshot stays within the screen height */
+.pair.fit > figure > img { width: auto; max-width: 100%; max-height: min(80vh, 760px); }
+
+/* Phones: a long path or file name breaks instead of running off the screen */
+@media (max-width: 767px) {
+    p, li, dd, figcaption, td { overflow-wrap: break-word; }
+}
 @media (max-width: 767px) {
     .gesture-grid, .gesture-grid-2col, .gesture-grid-3col, .gesture-grid-4col { grid-template-columns: 1fr !important; }
     .media-row-item { min-width: 0 !important; flex-basis: 100% !important; }

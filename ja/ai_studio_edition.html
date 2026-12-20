@@ -67,13 +67,13 @@
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_03_test_a_model.jpg" alt="「モデルをテスト」：学習済みモデルを選びます。インストール直後は「Sample: YOLO cars and people」（サンプル：YOLO 車と人）が選べます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「モデルをテスト」：学習済みモデルを選びます。インストール直後は「Sample: YOLO cars and people」（サンプル：YOLO 車と人）が選べます。</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_04_anomaly_studio.jpg" alt="タイルから開いた Anomaly Studio：良品の回路基板のサンプルセットが読み込まれ、Vary（バリエーション）と Train（学習）の準備ができた状態。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">タイルから開いた Anomaly Studio：良品の回路基板のサンプルセットが読み込まれ、Vary（バリエーション）と Train（学習）の準備ができた状態。</figcaption></figure>
     <ol>
-        <li><b>ビデオセグメンテーションスタジオ</b>をクリックします。動画がタイルで一覧表示されます。未処理の動画には <b>Process Video</b>（動画を処理）が表示され、フレームを抽出します。1024 フレームより長い動画は、まず Video Splitting Studio（動画分割スタジオ）で残す部分を選びます。
+        <li><b>ビデオセグメンテーションスタジオ</b>をクリックします。動画がタイルで一覧表示されます。未処理の動画の再生アイコン（<b>Process Frames from Video</b>）でフレームを抽出します。1024 フレームより長い動画は、まず Video Splitting Studio（動画分割スタジオ）で残す部分を選びます。
             <a href="aistudio.html#VideoStudio">詳細</a></li>
-        <li>処理済みの動画を開き（<b>Open Workspace</b>）、ラベルを付けます。クラスを選び、ボックスか輪郭を描くか、対象物をクリックして SAM に輪郭を作らせます。
+        <li>処理済みの動画をフォルダーアイコン（<b>AI Labeling Studio...</b>）で開き、フレームの <b>編集</b> からラベルを付けます。クラスを選び、ボックスか輪郭を描くか、対象物をクリックして SAM に輪郭を作らせます。
             <kbd>s</kbd> で保存し、<kbd>a</kbd> / <kbd>d</kbd> でフレームを移動します。<a href="aistudio.html#AiLabeler">詳細</a></li>
         <li>トラッキング：SAM 2 がラベルをほかのフレームに伝播します（AUTO と表示）。<b>Run in Background</b>（バックグラウンドで実行）を使えば、処理中も作業を続けられます。</li>
-        <li>任意：<b>Create Variation</b>（バリエーションを作成）と <b>Apply Preprocessing Workflow</b>（前処理ワークフローを適用）でデータを増やします（ぼかし、明るさなど）。モデルに無視させたい部分を全フレームで黒く塗りつぶすには、動画の処理時にマスクを設定します。<a href="aistudio.html#RegionMask">領域マスク</a></li>
-        <li>ファインチューニング：ベースモデル（Nano～X-Large）、エポック数、画像サイズを選び、ラベル付けした動画を選んで <b>Train Now</b>（今すぐトレーニングする）をクリックします。
+        <li>任意：<b>Create Variation</b>（レイヤーアイコン）と <b>Edit Preprocess Workflow</b>（前処理ワークフローを編集）でデータを増やします（ぼかし、明るさなど）。モデルに無視させたい部分を全フレームで黒く塗りつぶすには、動画の処理時にマスクを設定します。<a href="aistudio.html#RegionMask">領域マスク</a></li>
+        <li>ファインチューニング：ベースモデル（Nano～X-Large）、エポック数、画像サイズを選び、<b>今すぐ学習</b>をクリックし、ラベル付けした動画にチェックを入れて <b>学習</b> をクリックします。
             進捗、損失曲線、ログがリアルタイムで表示されます。<a href="aistudio.html#FineTuning">詳細</a></li>
         <li>ホームの<b>モデルをテスト</b>をクリックします。学習済みモデルを選ぶと、そのプロジェクトの動画でモデルを実行するワークフローが開きます。このタイルにはサンプルモデル（街の動画で車と人を検出する YOLO）も用意されています。</li>
     </ol>

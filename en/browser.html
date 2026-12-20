@@ -119,7 +119,7 @@
     </div>
 
     <h2 id="Synchronize">Synchronize</h2>
-    <p><b>Performance &gt; Synchronize...</b>, when the selected node has 2 or more connected inputs. Every node runs on its own thread, so branches feeding one node can drift apart.
+    <p><b>Performance &gt; Synchronize</b>, when the selected node has 2 or more connected inputs. Every node runs on its own thread, so branches feeding one node can drift apart.
         <b>Measure</b> watches the branches for 1&ndash;15 seconds and lists each one's delay; <b>Apply</b> inserts a <code>cv.delay_balance</code> node on every branch that is ahead, then measures again.
         Each delay node is ordinary (edit <code>delay_ms</code>) and only acts while the graph runs live; export, batch rendering and stabilization tracking pass frames straight through.</p>
 

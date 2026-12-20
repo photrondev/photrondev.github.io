@@ -154,7 +154,7 @@
         <tr><td>IW のデータ</td><td><code>clip(path, ...)</code> でクリップをエンジンにデコード。<code>piv</code>、<code>vorticity</code></td></tr>
         <tr><td>プロット、ファイル</td><td><code>plot scatter bar hist imagesc quiver subplot</code>。<code>load save</code>（.mat、.npz、.npy、.csv、.xlsx）</td></tr>
     </table></div>
-    <p>MATLAB の関数名も使えます（<code>pwelch</code> = <code>psd</code>、<code>lsqcurvefit</code> = <code>lsqfit</code>）。インデックスは 0 始まりです。numpy、scipy、pandas はいつもどおり使えます。<code>from infinimath import *</code> は実行済みです。</p></details>
+    <p>多くの MATLAB の関数名はそのまま使えます（<code>ode45</code>、<code>interp1</code>、<code>fminsearch</code>）。MATLAB の <code>pwelch</code> はここでは <code>psd</code>、<code>lsqcurvefit</code> は <code>lsqfit</code> です。インデックスは 0 始まりです。numpy、scipy、pandas はいつもどおり使えます。<code>from infinimath import *</code> は実行済みです。</p></details>
     <details id="InfiniMath_Speed"><summary>速度</summary>
     <p>RTX 3080 Ti Laptop GPU と、同じ PC 上の numpy / scipy の比較：600 x 256 x 512 個の値の FFT は 33 倍、4096 x 4096 の行列積は 9～33 倍、20 000 チャンネルのバンドパスは 24 倍、1000 本の ODE 軌道は 50 倍以上、PIV は 155 倍高速です。<b>動作のしくみ &gt; この PC を計測</b>で、お使いの PC での値がわかります。</p></details>
     <details id="InfiniMath_Nodes"><summary>InfiniMath のノード</summary>

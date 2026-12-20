@@ -127,7 +127,7 @@
         var cs = t.querySelectorAll("td, th");
         for (var i = 0; i < cs.length; i++) {
             var c = cs[i], b = c.getBoundingClientRect(), fs = parseFloat(getComputedStyle(c).fontSize) || 15;
-            if (b.width < fs * 7 && c.textContent.trim().length > 14 && b.height > fs * 6) return true;
+            if (b.width < fs * 9.5 && c.textContent.trim().length > 14 && b.height > fs * 6) return true;
         }
         return false;
     }

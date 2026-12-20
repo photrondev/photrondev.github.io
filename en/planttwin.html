@@ -146,7 +146,7 @@
         <p><b>Render-and-match</b>: a Splat Pose node renders the scan from the guess, matches features with the live frame, solves the pose from the render's depth and repeats.
             <b>Pose loop</b> adds it for the selected camera; <b>Auto</b> runs it from the placed guess. A camera clip with a lens calibration uses its K instead of the field of view.</p>
         <p><b>Live numbers</b>: <b>Cross-camera handovers</b> is how often an id was kept when an object passed from one camera to the next; <b>Worst position &sigma;</b> is the largest 1&sigma; on the floor now.
-            A person track appears after 4 frames and is kept for 5 frames after it is lost. The alerts lane shows zone entries (yellow) and near misses (red) of the last 5 minutes.</p>
+            A track appears after 3 frames and is kept for 8 frames after it is lost (the Floor Tracker's <code>min_hits</code> and <code>max_missed</code>; the Synthetic hall demo uses 4 and 5 for people). The alerts lane shows zone entries (yellow) and near misses (red) of the last 5 minutes.</p>
     </details>
 
     <h2 id="nodes">Nodes</h2>

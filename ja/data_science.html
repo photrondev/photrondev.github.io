@@ -593,7 +593,7 @@ mcp.set_parameter(blur, "ksize", "15,15")</pre>
 
     <h3 id="JupyterPorts">入力、出力、型</h3>
     <p>
-        最初の出力 <strong>out</strong> は、<strong>最後のセル</strong>の値（値がない場合は print した内容）です。最後のセルを実行すると更新され、エラーの場合は前の値がそのまま残ります。実行のたびに、ポートは<strong>値の型を取り</strong>、文字列ではなく値そのものが接続先のノードに送られます。新しい型を受け付けられないリンクは削除され、ダイアログにその旨が表示されます。
+        最初の出力 <strong>done</strong>（完了）は、<strong>run</strong> で始めた実行がエラーなく終わるたびに 1 増えます。別のノートブックの <strong>run</strong> に接続すると、続けてそのノートブックを実行できます。2番目の出力 <strong>out</strong> は、<strong>最後のセル</strong>の値（値がない場合は print した内容）です。最後のセルを実行すると更新され、エラーの場合は前の値がそのまま残ります。実行のたびに、ポートは<strong>値の型を取り</strong>、文字列ではなく値そのものが接続先のノードに送られます。新しい型を受け付けられないリンクは削除され、ダイアログにその旨が表示されます。
     </p>
     <table class="tables-wide">
         <thead><tr><th>最後のセルの値</th><th>出力の型</th></tr></thead>

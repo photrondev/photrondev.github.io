@@ -150,7 +150,7 @@
     </ul>
     <div class="cards">
         <div class="card" id="speech"><h3>音声の文字起こし</h3><p>ライブラリごとの Whisper モデル：<b>Small</b>（既定）、Medium（雑音が多い場合や英語以外。2～3 倍遅い）、Tiny、Base、Large-v3（GPU 推奨）、またはオフ。言語は自動または固定。モデルは初回使用時にダウンロードされます。<b>再文字起こし</b>で動画と音声を再処理します。</p></div>
-        <div class="card" id="ocr"><h3>文字認識（OCR）</h3><p>CPU でオフライン処理します。<b>Scanned documents and images</b>（スキャンした文書と画像、既定）はページを出典として示し（<code>scan.pdf p.3</code>）、<b>...and footage</b>（…と映像）は 10 秒ごとに 1 フレームを読み取り、時間範囲を出典として示します。各行は <code>ocr</code> テーブルの 1 行にもなります。</p></div>
+        <div class="card" id="ocr"><h3>文字認識（OCR）</h3><p>CPU でオフライン処理します。<b>スキャン文書と画像 (既定)</b>はページを出典として示し（<code>scan.pdf p.3</code>）、<b>スキャン文書、画像、映像 (低速)</b> は映像も 10 秒ごとに 1 フレームを読み取り、時間範囲を出典として示します。各行は <code>ocr</code> テーブルの 1 行にもなります。</p></div>
     </div>
     <p>どちらの設定も、変更後に追加したソースに適用されます。</p>
 

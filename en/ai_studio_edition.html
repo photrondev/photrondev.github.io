@@ -68,15 +68,15 @@
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_03_test_a_model.jpg" alt="Test a model: pick a trained model; a fresh install offers the Sample: YOLO cars and people." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Test a model: pick a trained model; a fresh install offers the Sample: YOLO cars and people.</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_04_anomaly_studio.jpg" alt="Anomaly Studio from its tile: a sample set of good circuit boards loaded, ready to Vary and Train." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Anomaly Studio from its tile: a sample set of good circuit boards loaded, ready to Vary and Train.</figcaption></figure>
     <ol>
-        <li>Click <b>Video Segmentation Studio</b>. Your videos are listed as tiles; a raw video shows <b>Process Video</b>, which extracts its frames.
+        <li>Click <b>Video Segmentation Studio</b>. Your videos are listed as tiles; the play icon on a raw video (<b>Process Frames from Video</b>) extracts its frames.
             A video longer than 1024 frames goes to the Video Splitting Studio first, where you choose the part to keep.
             <a href="aistudio.html#VideoStudio">Details</a></li>
-        <li>Open the processed video (<b>Open Workspace</b>) and label: choose a class, draw a box or an outline, or click the object for SAM to outline it.
+        <li>Open the processed video with the folder icon (<b>AI Labeling Studio...</b>), <b>Edit</b> a frame and label: choose a class, draw a box or an outline, or click the object for SAM to outline it.
             Save with <kbd>s</kbd>; <kbd>a</kbd> / <kbd>d</kbd> step through the frames. <a href="aistudio.html#AiLabeler">Details</a></li>
         <li>Track: SAM 2 carries your labels to the other frames (marked AUTO). <b>Run in Background</b> lets you keep working while it runs.</li>
-        <li>Optional: <b>Create Variation</b> and <b>Apply Preprocessing Workflow</b> expand the data (blur, light and so on). To black out a part of every frame the
+        <li>Optional: <b>Create Variation</b> (layers icon) and <b>Edit Preprocess Workflow</b> expand the data (blur, light and so on). To black out a part of every frame the
             model should ignore, set a mask when you process the video. <a href="aistudio.html#RegionMask">Region mask</a></li>
-        <li>Fine-tune: pick the base model (Nano to X-Large), the epochs and the image size, choose the labelled videos, then <b>Train Now</b>.
+        <li>Fine-tune: pick the base model (Nano to X-Large), the epochs and the image size, click <b>Train Now</b>, tick the labelled videos, then <b>Train</b>.
             Progress, the loss curves and the log show live. <a href="aistudio.html#FineTuning">Details</a></li>
         <li>Click <b>Test a model</b> on the home: pick the trained model and IW opens a workflow that runs it on a video from its project. The tile also offers
             a sample model (YOLO cars and people on a city video).</li>
