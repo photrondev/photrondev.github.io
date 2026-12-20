@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="aa1f1e0de8366931fa54bcc6257888632fa98064e514254339b849889a7ac60b">
+<meta name="iw-source-sections" content="(top)=49477a53ed,h:Astronomy &amp; General Relativity Edition=1601140fa8,for=2255df38bf,start=e42867550e,videos=88a3886d23,use=69611fae47,h:1Open Astronomy Studio=695cf05b9e,h:2Set it up%2C press Measure=0a3a455c96,h:3Compare with the truth=acd01dc312,h:4Your own footage=3e0817c11b,Astronomy_Studio=5d4f60df71,h:Lucky imaging=a99d1f5e98,h:Speckle interferometry=323d82220b,h:Occultation timing=bc912c741c,h:Meteors and flashes=82bbc4df71,h:Seeing monitor=bdd6b46bd2,h:Solar surface flow=0fe98dc663,h:Gravitational lensing=9e9de6f3c6,h:Black hole shadow=fe9c32ff4e,h:Orbit precession=d2bdb6814d,h:Light delay=cdee6098aa,details=e5b1b4070a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天文・一般相対論エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-stars"></i> 天文・一般相対論エディション</h1>
+    <p class="lede">ハイスピードカメラで空と重力を計測します。すべての結果を真値と照合します。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#Astronomy_Studio">10 のアプリ</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a><a id="Astronomy_Edition"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_01_home.jpg" alt="天文・一般相対論エディションのホーム：天文スタジオ、点の追跡、表面の流れ、カメラスタジオ、ワークフローエディター" loading="eager">
+        <figcaption>天文エディションのホーム：真値が正確にわかるシミュレーション記録には天文スタジオ、自分のクリップには Motion Studio の点の追跡と表面の流れを使います。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>天文台、アマチュア天文家、物理教育向けです。<b>天文スタジオ</b>には 10 種類のシミュレーション記録（空に関するもの 6つ、重力に関するもの 4つ）があり、それぞれ正確な真値が付いています。Motion Studio では、自分のクリップで点をトラッキングし、流れを計測できます。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>物理科学（Tomography、Plasma、InfiniMath エディションと共通）。フルライセンスと 90 日間の試用版にも含まれます</div><div class="fact"><b>エディション ID</b><code>astronomy</code></div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>InfiniWorkflow Editions</b>（デスクトップのショートカット）で<b>天文・一般相対論エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_ASTRONOMY_EDITION.bat</code>、または <code>app.py -edition astronomy</code> を実行します。上のホームが開きます。</p><p>ホームはほかのエディションのホームと同じように使えます（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。プロンプトバーに依頼を入力して<b>実行</b>を押すと、AI アシスタントが AI パネルで IW のツールを使って作業します。<b>クリップ</b>はクリップライブラリ、<b>質問</b>ではクリップについて質問できます（<a href="clips.html">マイクリップ</a>）。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids one">
+        <a class="yt" data-id="bTs5cZrRI-E" href="https://youtu.be/bTs5cZrRI-E" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/bTs5cZrRI-E/hqdefault.jpg')"><span>天文・一般相対論エディション：天文スタジオのアプリを順に紹介</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <div class="steps" id="astro_steps">
+        <section class="step wide"><h3><b>1</b>天文スタジオを開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_02_start.jpg" alt="天文スタジオの「スタート」：10 のアプリ" loading="lazy">
+            <p><b>天文スタジオ</b>のタイルを押します。<b>スタート</b>に「何を計測しますか?」と表示されるので、記録をクリックするか、上部のタブを使います。</p></section>
+    </div>
+    <div class="steps duo">
+        <section class="step"><h3><b>2</b>設定して「測定」を押す</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_03_settings_short.jpg" alt="スペックル干渉法のサイドパネル：設定、「測定」、「結果」" loading="lazy">
+            <p>サイドパネルで記録の条件（離角、位置角、明るさ、光など）を変え、<b>測定</b>を押します。<b>結果</b>には、各値が真値とともに、見積もった誤差付きで表示されます。</p></section>
+        <section class="step"><h3><b>3</b>真値と比べる</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_12_occult.jpg" alt="掩蔽の時刻測定：小惑星が横切るときの星の光と、真値に対して当てはめた両方のエッジ" loading="lazy">
+            <p>グラフでは真値が破線、計測値が実線で表示されます。この例では掩蔽の両方のエッジを当てはめ、2つの時刻と小惑星の幅を求めています。</p></section>
+    </div>
+    <div class="steps">
+        <section class="step wide side"><h3><b>4</b>自分の映像</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_04_own_footage.jpg" alt="天文スタジオの「自分の映像で」の行" loading="lazy">
+            <p><b>自分の映像で</b>から、Motion Studio の<a href="motionstudio.html#track">点の追跡</a>（星、人工衛星、黒点など）と<a href="motionstudio.html#piv">表面の流れ</a>（雲、粒状斑）を開けます。</p></section>
+    </div>
+
+    <h2 id="Astronomy_Studio">10 のアプリ</h2>
+    
+    <div class="cards">
+        <section class="card" id="Astronomy_Lucky"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_10_lucky_card.jpg" alt="ラッキーイメージング" loading="lazy"><h3>ラッキーイメージング</h3><p>多数の短時間露光から最もシャープなものを選び、位置を合わせて加算します。望遠鏡の限界に近い解像度が得られます。</p></section>
+        <section class="card" id="Astronomy_Speckle"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_11_speckle_card.jpg" alt="スペックル干渉法" loading="lazy"><h3>スペックル干渉法</h3><p>近すぎて分離して見えない二重星の離角、位置角、明るさの差を求めます。</p></section>
+        <section class="card" id="Astronomy_Occult"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_12_occult_card.jpg" alt="掩蔽の時刻測定" loading="lazy"><h3>掩蔽の時刻測定</h3><p>小惑星が星を隠す現象で、両方のエッジの時刻を約 1 ミリ秒の精度で測り、小惑星の幅を求めます。</p></section>
+        <section class="card" id="Astronomy_Meteor"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_13_meteor_card.jpg" alt="流星と閃光" loading="lazy"><h3>流星と閃光</h3><p>流星、静止した閃光、宇宙線のヒットを見分け、速度と方向を求めます。</p></section>
+        <section class="card" id="Astronomy_Seeing"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_14_seeing_card.jpg" alt="シーイングモニター" loading="lazy"><h3>シーイングモニター</h3><p>1つの星を 2つの小さな開口で観測し、大気によるぼけの大きさ（r0 とシーイング）を求めます。</p></section>
+        <section class="card" id="Astronomy_Solar"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_15_solar_card.jpg" alt="太陽表面の流れ" loading="lazy"><h3>太陽表面の流れ</h3><p>1 時間分の粒状斑から、太陽表面の動きを求めます。</p></section>
+        <section class="card" id="Astronomy_Lens"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_16_lens_card.jpg" alt="重力レンズ" loading="lazy"><h3>重力レンズ</h3><p>手前の質量で曲げられた星の光から、アインシュタイン半径と質量を求めます。</p></section>
+        <section class="card" id="Astronomy_Shadow"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_17_shadow_card.jpg" alt="ブラックホールシャドウ" loading="lazy"><h3>ブラックホールシャドウ</h3><p>回転するブラックホールの周りの光から、シャドウの直径と形を求めます。</p></section>
+        <section class="card" id="Astronomy_Orbit"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_18_orbit_card.jpg" alt="軌道の歳差" loading="lazy"><h3>軌道の歳差</h3><p>重い質量の周りを回る星について、最接近点が 1 周ごとにどれだけ回転するかを求めます。</p></section>
+        <section class="card" id="Astronomy_Delay"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_astronomy_19_delay_card.jpg" alt="光の遅延" loading="lazy"><h3>光の遅延</h3><p>質量の近くを通るエコーは遅れて届きます。その遅延と、アインシュタインの γ を求めます。</p></section>
+    </div>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>タイル</th><th>開くもの</th></tr>
+        <tr><td>天文スタジオ</td><td>上記の 10 のアプリ（エディターでは<b>スタジオ &gt; 追加スタジオ &gt; 天文スタジオ</b>からも開けます）</td></tr>
+        <tr><td>点の追跡、表面の流れ</td><td>そのアプリケーションに設定した Motion Studio を、自分のクリップで開きます（<a href="motionstudio.html#apps">Motion Studio</a>）</td></tr>
+        <tr><td>Camera Studio、INFINICAM Studio、Photron カメラコントロール</td><td>カメラのキャリブレーションとテイクの撮影：<a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM ガイド</a>、<a href="fastcam_guide.html">Photron カメラコントロール ガイド</a></td></tr>
+            <tr><td>ワークフローエディター</td><td>このエディションのノードのみ（<a href="flowgraph.html">ワークフローエディター</a>）</td></tr>
+    </table></div>
+    <p>天文スタジオのアプリはどれも、真値が正確にわかるシミュレーション記録です。実際の記録と同じように、その画像から IW エンジンで計測します。各アプリのサイドパネルに、計測する内容と既知の制約が書かれています。</p>
+
+    <p>関連：<a href="motionstudio.html">Motion Studio</a> · <a href="infinimath_edition.html">InfiniMath エディション</a> · <a href="editions_guide.html">すべてのエディション</a> · <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="2ed4fde6198ab3451eab90eddc3aa5eaa98c668f5adb5ca437659cfa6ab71bf1">
+<meta name="iw-source-sections" content="(top)=89a671ebef,h:Flow%2C Spray &amp; Combustion Edition=c4dc19ed2a,for=d395dc9b9a,start=715071b6ac,videos=522b244658,home=1e745c21dc,use=2b0a358333,h:Measuring your own footage=659055a330,h:Checking a method on a simulated test=655242316b,details=4ad55db04c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流体・噴霧・燃焼エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-wind"></i> 流体・噴霧・燃焼エディション</h1>
+    <p class="lede">ハイスピード映像から速度場、噴霧、火炎、気泡を計測します。すべての数値に不確かさが付き、真値と照合済みです。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム</a><a href="#use">手順</a><a href="#details">詳細</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>流体力学、噴霧、燃焼の研究室向けです。ハイスピード映像から速度場、噴霧、火炎、気泡を計測し、すべての数値に不確かさを付けて真値と照合します。
+        ライセンスエリアは<b>流体・熱・エネルギー</b>または<b>モーション・シミュレーション・3D</b>です。無料ではありません。フルライセンスと 90 日間の試用版にも含まれます。
+        2026-11-21 までは Flow &amp; Strain エディションという名前でした。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>のデスクトップショートカットから IW を起動し、このエディションのタイルを選びます（インストーラーが作るのはエディション用の 1つのショートカットで、エディションごとには作りません）。
+        または IW フォルダーの <code>INFINIWORKFLOW_FLOW_STRAIN_EDITION.bat</code> か <code>app.py -edition flow</code> を実行します。エディションのホームが開きます。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <p>エディションの紹介：PIV、DIC、粒子トラッキング。</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/JQN615YtT88" title="Flow &amp; Strain：PIV、DIC、粒子トラッキング" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <p>新機能：噴霧、キャビテーション、インクジェット、Sim Studio のテンプレート。</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/rZt1ebLdjEw" title="流体・噴霧・燃焼：新機能" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <p>Flow &amp; PIV の詳しい解説（25:27）。Motion Studio ガイドの動画です。</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/FhbpxOyWIZg" title="Flow &amp; PIV の詳しい解説" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <p>3D 粒子追跡（3:33）。</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/y-Uk5l2ArVQ" title="3D 粒子追跡" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>ホームのレイアウトは他のエディションのホームと同じです（マニュアルの<a href="editions_guide.html#Edition_Home">エディションのホーム</a>を参照）。
+        プロンプトバーには<i>何を計測しますか?</i>と表示されます。依頼を入力して<b>実行</b>を押すと、<b>AI:</b> チップに表示された AI アシスタントが IW 自身のツールを使って、
+        AI パネルでライブに作業します（<b>停止</b>、<b>調整</b>、<b>最近の AI との会話</b>付き）。<b>スタジオ | クリップ | 質問</b>：<b>スタジオ</b>には下のタイルがあり、
+        <b>クリップ</b>はクリップライブラリ（各クリップに<b>AIに聞く</b>があります）、<b>質問</b>ではクリップについてふだんの言葉で質問できます。<b>チュートリアル</b>（上部）でエディションの動画を再生します。
+        <b>設定</b>と<b>終了</b>は下部にあります。</p>
+
+    <table>
+        <tr><th>タイル</th><th>機能</th><th>ガイド</th></tr>
+        <tr><td><b>Flow &amp; PIV</b></td><td>トレーサー粒子を混ぜた流れの速度場、渦度、平均と RMS。2 台のカメラによるステレオ PIV。</td><td><a href="motionstudio.html#piv">Flow &amp; PIV</a>、<a href="motionstudio.html#piv-stereo">ステレオ PIV</a></td></tr>
+        <tr><td><b>3D 粒子追跡</b></td><td>4 台のカメラで、トレーサー粒子を混ぜた体積を Shake-the-Box でトラッキングします。</td><td><a href="motionstudio.html#lpt">3D 粒子追跡</a></td></tr>
+        <tr><td><b>噴霧</b></td><td>噴霧の映像から、液滴径（D32、Dv50 / Dv90）、速度、噴霧角、貫徹距離を求めます。</td><td><a href="motionstudio.html#apps">Motion Studio のアプリケーション</a></td></tr>
+        <tr><td><b>燃焼</b></td><td>火炎の映像から、火炎面の速度、着火遅れ、ちらつきを求めます。</td><td><a href="motionstudio.html#combustion">燃焼</a></td></tr>
+        <tr><td><b>気泡とキャビテーション</b></td><td>ハイスピード映像から、気泡の成長、崩壊、大きさを求めます。</td><td><a href="motionstudio.html#cavitation">キャビテーション</a></td></tr>
+        <tr><td><b>インクジェットと液滴</b></td><td>すべてのジェットについて、液滴の速度、体積、サテライト、リガメントをフレームごとに求めます。</td><td><a href="motionstudio.html#inkjet">インクジェット</a></td></tr>
+        <tr><td><b>ひずみ &amp; DIC</b></td><td>スペックルパターンから全視野のひずみを求め、引張特性を不確かさ付きで算出します。ステレオ DIC。</td><td><a href="motionstudio.html#dic">ひずみ &amp; DIC</a></td></tr>
+        <tr><td><b>噴霧と液滴（シミュレーション）</b></td><td>Sim Studio：ノズルからの液滴をシャドウグラフカメラで撮影します。真値は既知です。</td><td><a href="simstudio.html">Sim Studio</a></td></tr>
+        <tr><td><b>容器内燃料噴霧</b></td><td>Sim Studio：インジェクターが定容容器内に噴射し、背面照明のカメラで撮影します。貫徹距離と噴霧角を真値と比較します。</td><td><a href="simstudio.html">Sim Studio</a></td></tr>
+        <tr><td><b>水素火炎（シュリーレン）</b></td><td>Sim Studio：希薄な水素にスパークで着火し、シュリーレンカメラで火炎を撮影します。火炎半径、速度、燃焼速度を求めます。</td><td><a href="simstudio.html">Sim Studio</a></td></tr>
+        <tr><td><b>光学エンジン：ノッキング</b></td><td>Sim Studio：単気筒の光学エンジンをピストン越しに撮影し、筒内圧とあわせてノッキングの開始と火炎の成長を求めます。</td><td><a href="simstudio.html">Sim Studio</a></td></tr>
+        <tr><td><b>Proof Bench</b></td><td>すべての結果を、厳密な真値と公開ベンチマークに対して再計測します。</td><td></td></tr>
+        <tr><td><b>Camera Studio</b></td><td>カメラをキャリブレーションし、各カメラの撮影範囲を確認します。</td><td><a href="camerastudio.html">Camera Studio</a></td></tr>
+        <tr><td><b>INFINICAM Studio</b></td><td>同期した INFINICAM のテイクをディスクに直接撮影します。</td><td><a href="infinicam.html">INFINICAM ガイド</a></td></tr>
+        <tr><td><b>Photron カメラコントロール</b></td><td>FASTCAM のテイクを撮影します。カメラごとに録画待機、トリガー、メモリのダウンロードを行います。</td><td><a href="fastcam_guide.html">Photron カメラコントロール ガイド</a></td></tr>
+        <tr><td><b>ワークフローエディター</b></td><td>このエディションのノードでワークフローを作成・実行します。</td><td><a href="flowgraph.html">ワークフローエディター</a></td></tr>
+    </table>
+
+    <p>Motion Studio、Sim Studio、Camera Studio は他のエディションと共通で、それぞれのページで説明しています。このエディションでは、Motion Studio は上のアプリケーションだけを、
+        Sim Studio は噴霧、容器内燃料噴霧、水素火炎、光学エンジンのテンプレートだけを表示します。</p>
+
+    <h2 id="use">5. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/flow_edition_01_home.jpg" alt="流体・噴霧・燃焼のホーム：Motion Studio のアプリケーション（Flow &amp; PIV、噴霧、燃焼、ひずみ &amp; DIC）、Sim Studio の試験、Proof Bench" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">流体・噴霧・燃焼のホーム：Motion Studio のアプリケーション（Flow &amp; PIV、噴霧、燃焼、ひずみ &amp; DIC）、Sim Studio の試験、Proof Bench。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/flow_edition_02_spray_template.jpg" alt="噴霧と液滴（シミュレーション）を Sim Studio で開いたところ：テンプレートの設定値（ノズル、液滴径、液体と気体、シャドウグラフカメラ）と既知解のチェック" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「Spray &amp; droplets (simulated)」（噴霧と液滴（シミュレーション））は Sim Studio で開きます。テンプレートの設定値（ノズル、液滴径、液体と気体、シャドウグラフカメラ）と既知解のチェックが表示されます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/flow_edition_03_spray_simulated.jpg" alt="シミュレーションの後にクイックレンダー：シャドウグラフカメラによる液滴のプレビューと、シミュレーションの結果（D32、Dv50、Dv90、液滴速度、噴霧角、貫徹距離）" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「Simulate」（シミュレーション）の後に「Quick render」（クイックレンダー）：シャドウグラフカメラによる液滴のプレビューと、シミュレーションの結果（D32、Dv50、Dv90、液滴速度、噴霧角、貫徹距離）。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/flow_edition_04_spray_studio_points.jpg" alt="Motion Studio で開く：噴霧・液滴スタジオがレンダリングしたテイクで開き、ノズルと液滴が配置済みでスケールも設定済み。続いて Track、Results" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「Open in Motion Studio」（Motion Studio で開く）：噴霧・液滴スタジオがレンダリングしたテイクで開きます。ノズルと液滴は配置済みで、スケールも設定済みです。続いて「Track」（トラッキング）、「Results」（結果）へ進みます。</figcaption></figure>
+    <h3>自分の映像を計測する</h3>
+    <ol>
+        <li>ホームの<b>クリップ</b>を開いて撮影データ（MP4、AVI、Photron .cihx / .mraw、INFINICAM .mdat）を取り込むか、先に <b>INFINICAM Studio</b>
+            または <b>Photron カメラコントロール</b>で撮影します。</li>
+        <li>プロンプトバーに依頼を入力すると（例：<i>この噴霧の液滴径</i>。先にクリップの<b>AIに聞く</b>を押してもかまいません）、AI が
+            Motion Studio を設定します。または、アプリケーションのタイルを自分で押します。</li>
+        <li>Motion Studio がそのアプリケーションで開きます。Flow &amp; PIV には独自の手順があります（フレームペアごとのベクトルの格子、平均と RMS の場）。その他のアプリケーションは
+            Source（ソース）、Points（点）、Track（トラッキング）、Results（結果）の手順を使います。各手順は <a href="motionstudio.html">Motion Studio ガイド</a>で説明しています。</li>
+        <li>結果を不確かさとともに確認し、エクスポートします（CSV、Excel、PDF レポート）。</li>
+    </ol>
+    <h3>シミュレーション試験で手法を検証する</h3>
+    <ol>
+        <li>Sim Studio のタイル（<b>噴霧と液滴（シミュレーション）</b>、<b>容器内燃料噴霧</b>、<b>水素火炎（シュリーレン）</b>、<b>光学エンジン：ノッキング</b>）を押します。</li>
+        <li>Sim Studio がそのテンプレートで開きます。値を変えてテイクをレンダリングし、対応するアプリケーションで計測します。真値がわかっているので、誤差もわかります。</li>
+        <li>ホームの <b>Proof Bench</b> には、すべての結果を厳密な真値と公開ベンチマークに対して再計測した結果が表示されます。</li>
+    </ol>
+
+<h2 id="details">7. 詳細</h2>
+    <p>このエディションに専用のスタジオはなく、アプリケーションは Motion Studio と Sim Studio のものです。エディションに含まれるもの（マニュアルのエディション一覧表より）：
+        Motion Studio の Flow &amp; PIV（とステレオ PIV）、3D 粒子追跡、噴霧、燃焼、気泡とキャビテーション、インクジェット、ひずみ &amp; DIC。Sim Studio の噴霧、
+        容器内燃料噴霧、水素火炎、光学エンジンのテンプレート。Camera Studio、INFINICAM Studio、Photron カメラコントロール。Proof Bench（すべての結果を厳密な真値と
+        公開ベンチマークに対して再計測）、このエディションのノードを使うワークフローエディター。</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

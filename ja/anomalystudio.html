@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="7f91c88d01014ecb4b732451213b54e86223b1739996d4f496e9fc2a4a202211">
+<meta name="iw-source-sections" content="(top)=a4b54aeb82,h:Anomaly Studio=e92745e8e2,for=f56a8ed674,open=777538c3a3,videos=6db7b0d28d,h:Anomaly Studio~2=fdff43bab1,steps=39ad6d71bc,h:The Anomaly Detection node=5a26dfa22b,mcp=e6fc0ddd18">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anomaly Studio - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-shield-exclamation"></i> Anomaly Studio</h1>
+    <p class="lede">良品の画像だけから良品の見え方を学習し、それと違うものをヒートマップ付きで検出して、モデルを AI ノードにします。</p>
+    <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>Anomaly Studio は<b>良品の画像だけ</b>から良品の見え方を学習し、それと違うものを、場所を示すヒートマップ付きで検出します。
+        学習に欠陥の例は不要なので、これまで誰も見たことのない欠陥も見つけられます。結果はワークフローで使える AI ノードになります。
+        これは <a href="inspectionstudio.html">Inspection Studio</a> の最初の 2 ステップ（Source と Anomaly）にあたり、Inspection Studio ではさらに計測、読み取り、判定、デプロイができます。</p>
+    <p>INFINIWORKFLOW のフル版と、次のエディションに含まれます（<b>Anomaly Studio</b> タイル）：<a href="ai_studio_edition.html">AI Studio エディション</a>、<a href="cad_edition.html">CAD エディション</a>、<a href="factory_automation_edition.html">Factory Automation エディション</a>。</p>
+
+    <h2 id="open">2. 開き方</h2>
+    <ul>
+        <li>エディションのホームから：<b>Anomaly Studio</b> タイル。</li>
+        <li>ワークフローエディターから：<b>AI &gt; Anomaly Studio</b>。（<b>スタジオ &gt; 追加スタジオ &gt; Inspection Studio</b> で Inspection Studio 全体が開きます。）</li>
+        <li>スタジオはウィンドウ全体に表示されます。閉じるボタンは右上にあり、<b>Esc</b> でも閉じられます。</li>
+        <li>デモ：スタジオの<b>動画</b>ボタンでチュートリアルが再生され、<i>PCB boards - heatmaps from good images</i>（良品画像からのヒートマップ）と <i>PCB boards - scores and threshold</i>（スコアとしきい値）を選べます。
+            どちらも良品の PCB 画像で学習済みのモデルで開きます（学習は不要）。デモは開いているワークフローを置き換えます。</li>
+    </ul>
+
+    <h2 id="videos">3. 動画</h2>
+    <h3>Anomaly Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/0MUlXVLpfkI" title="Anomaly Studio" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="steps">4. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_01_good_images.jpg" alt="Source：「Sample: pcb4」で良品画像 320 枚と既知の欠陥 60 枚が読み込まれ、テストクリップはコンベヤーラインです。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Source：「Sample: pcb4」で良品画像 320 枚と既知の欠陥 60 枚が読み込まれ、テストクリップはコンベヤーラインです。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_02_training.jpg" alt="Train（Quick、This machine）：進捗バー、損失曲線、ログがリアルタイムで表示されます。Stop で終了します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Train（Quick、This machine）：進捗バー、損失曲線、ログがリアルタイムで表示されます。Stop で終了します。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_03_scores.jpg" alt="学習完了後：学習に使わなかった良品画像と欠陥画像の Scores ヒストグラムと、検出できる欠陥数・誤って不合格になる良品数を示すしきい値。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">学習完了後：学習に使わなかった良品画像と欠陥画像の Scores ヒストグラムと、検出できる欠陥数・誤って不合格になる良品数を示すしきい値。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_04_heatmaps.jpg" alt="Heatmaps：学習に使わなかった各画像とそのヒートマップを並べ、スコアとともに REJECT または OK を表示。All、Defects、Good で絞り込めます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Heatmaps：学習に使わなかった各画像とそのヒートマップを並べ、スコアとともに REJECT または OK を表示。All、Defects、Good で絞り込めます。</figcaption></figure>
+    <ol>
+        <li><b>良品画像：</b>ラインのカメラそのもので撮った良品のフォルダーです（ノードが見るのと同じ視野、照明、切り抜き）。</li>
+        <li><b>既知の欠陥とテストクリップ（任意）：</b>学習に使わない欠陥画像とクリップは、性能の評価だけに使われます。学習には一切使われません。</li>
+        <li><b>バリエーション：</b>良品画像を回転、移動、拡大縮小、照明変更したコピーを追加の良品画像として加えます（既定では小さい範囲）。これにより、少しずれて置かれた部品も良品と判定されます。</li>
+        <li><b>学習：</b>「高速」「標準」「最高」のいずれかを選び、<b>このマシン</b>またはネットワークマネージャーのピアで、1 回限りのジョブとして学習します。画像を知っている教師ネットワークと、良品だけを学ぶ生徒ネットワークの判断が食い違う場所に異常があります。モデルは 1つの ONNX ファイルとしてエクスポートされます。学習には CUDA GPU と 8 枚以上の良品画像が必要です。</li>
+        <li><b>結果：</b>学習に使わなかった良品画像と欠陥画像の<b>スコア</b>ヒストグラム、ヒートマップビューアー（矢印キー、すべて / 欠陥 / 良品）、しきい値が表示されます。しきい値をドラッグすると、検出できる欠陥の数と、不合格になる良品の数がわかります（推奨しきい値は 1.0）。
+        <b>ノードを作成</b>でツールを追加し、<b>クリップでテスト</b>でクリップ &rarr; 新しいノードのワークフローを作って再生します。</li>
+    </ol>
+    <h3>「異常検知」ノード（Anomaly Detection）</h3>
+    <p>（<code>cv.anomaly_detection</code>、OpenCV DNN CUDA 上の C++）。入力：<b>source</b> 画像、任意の <b>mask</b>（製品がある場所。ブロブごとに個別に判定）、<b>model</b>（<code>anomaly_model.onnx</code>）、<b>threshold</b>（1.0 は Anomaly Studio の推奨値。下げるほど多く検出）。
+        出力：<b>preview</b>（製品ごとにスコア付きの OK / REJECT の枠、不合格品に重ねたヒートマップ、アラームバナー）、<b>score</b>（製品スコアの最大値）、フレーム単位の <b>pass</b>、<b>alarm</b>、<b>rejects</b>、<b>count</b>、
+        <b>heatmap</b>（1.0 = しきい値）、<b>mask</b>（マップがしきい値に達した場所が 255）、カウントラインの集計 <b>passed</b>、<b>passed rejected</b>、<b>last score</b>、<b>last OK</b>、そして製品ごとに 1 行の行列 <b>products</b>：
+        <code>x</code>、<code>y</code>、<code>w</code>、<code>h</code>、<code>score</code>、<code>pass</code>、<code>crossed</code>。
+        <b>product threshold</b>（0 より大きい値）を設定すると、暗いベルト上の製品を自動で見つけます（マスク不要）。<b>count line</b>（幅に対する 0～1 の位置、0 = オフ）は、通過する製品を 1 回ずつ数え、そのフレームで <code>crossed</code> = 1 になります。</p>
+    <p>学習済みモデルは <a href="inspectionstudio.html#decide">Inspection Studio の Decide ステップ</a>でも使えるので、計測値と AI の判定を 1つの判定にまとめられます。</p>
+    <p><b>anomaly_studio</b> パッケージ（<i>Anomaly Studio sample</i>、<a href="index.html#FeaturePackages">ダウンロード可能なパッケージ</a>を参照）には、回路基板のサンプルセット（VisA、CC BY 4.0）、学習済みモデル、
+        コンベヤーラインのクリップ、<b>PCB Board Anomaly</b> ツール、<i>PCB line quality - control room</i> デモアプリ（アナリティクス）が含まれます。</p>
+
+<h2 id="mcp">5. MCP ツール</h2>
+    <p>スクリプトや AI エージェントは、次のツールで Anomaly Studio を操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
+    <table>
+        <tr><th>ツール</th><th>機能</th></tr>
+        <tr><td><code>anomaly_info()</code></td><td>サンプルセット、サンプルクリップ、学習ジョブ、学習済みモデルの一覧。</td></tr>
+        <tr><td><code>anomaly_scan(folder)</code></td><td>フォルダー内の画像数（学習には良品画像が 8 枚以上必要）。</td></tr>
+        <tr><td><code>anomaly_train(name, good, defects, epochs, img_size, target)</code></td><td>この PC またはネットワークマネージャーのピアで学習を開始します。<code>anomaly_status(name, offset)</code> をポーリングします（状態と <code>offset</code> 以降のログ。返された <code>next_offset</code> を次回に渡します）。</td></tr>
+        <tr><td><code>anomaly_cancel(name)</code></td><td>実行中の学習ジョブをキャンセルします。例：<code>anomaly_cancel("caps")</code>。</td></tr>
+        <tr><td><code>anomaly_finish(name, reopen)</code></td><td>モデルを <code>${assets}/anomaly_models/&lt;name&gt;</code> に公開します：学習に使わなかった画像のスコア、しきい値、ヒートマップのシート（ファイル）。<code>reopen=True</code> で学習済みのモデルを読み込みます。</td></tr>
+        <tr><td><code>anomaly_make_node(name, threshold, title)</code></td><td>モデルを新しい AI ノードにします（C++ の Anomaly Detection ノードのマクロ）。</td></tr>
+    </table>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

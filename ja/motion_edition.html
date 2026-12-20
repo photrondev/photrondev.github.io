@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="88ff3a6ca5f125a0104b5bc118b944a46b8de81f2a1aa965f187f804257f6f7a">
+<meta name="iw-source-sections" content="(top)=ce78202e8e,h:Motion Edition=da7023ca3e,for=bf16db6463,start=0f92389c88,videos=25b0ac630b,h:Motion Studio=5642730646,h:Each application=af4ef4f89b,home=0ac581d6e9,use=b33b9c8483,details=cb3eafc747">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+
+    <h1><i class="bi bi-bullseye"></i> Motion エディション</h1>
+    <p class="lede">ハイスピード映像の動きを計測します。Motion Studio のアプリケーションを選ぶか、計測したい内容を言葉で伝えるだけで、不確かさ付きの実単位で結果が得られます。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム</a><a href="#use">手順</a><a href="#details">詳細</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>ハイスピード映像で動きを計測し、それ以外の機能を必要としない方（試験エンジニア、研究室、大学）向けです。このエディションは
+        <a href="motionstudio.html">Motion Studio</a> 単体に、すべてのアプリケーション、クリップライブラリ、AI アシスタントを加えたものです。ワークフローエディターは表示されません。</p>
+    <p>ライセンス：<b>モーション・シミュレーション・3D</b>（Simulation エディションのライセンスでも開けます）。フルライセンスと 90 日間の試用版にも含まれます。無料ではありません。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <p>このエディション専用のデスクトップショートカットはありません。<b>INFINIWORKFLOW エディション</b>のデスクトップショートカット（タイルを選択）、
+        インストールフォルダーの <code>INFINIWORKFLOW_MOTION_EDITION.bat</code>、または <code>app.py -edition motion</code> で起動します。</p>
+    <p>エディションはホーム画面で開きます。<b>設定</b>（左下）には、エディションとライセンス、アップデートを確認、パッケージ、<b>リモートブラウザー</b>、ユーザーガイドがあります。
+        <b>チュートリアル</b>（上部）でエディションの動画を再生し、<b>終了</b>（右下）は確認のうえ INFINIWORKFLOW を閉じます。エディションのショートカットから起動した場合は、
+        <b>設定</b>の横の<b>エディション</b>ボタンでエディションのタイルに戻れます。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <figure style="margin:10px 0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/RWg5fgy1roI" title="Motion エディションのチュートリアル" allowfullscreen style="max-width:100%;border:0;border-radius:10px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px">Motion エディションのチュートリアル：ホーム、アプリケーション、トラッキング、結果。</figcaption></figure>
+
+    <h3>Motion Studio</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/y0pnjYwMw5Q" title="Motion Studio ツアー" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Motion Studio ツアー</b>：Motion Studio の全体ツアー</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/tWkXkIqWnJ0" title="センサーとイベントファインダー" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Sensors &amp; Event finder</b>（センサーとイベントファインダー）：映像と同期した DAQ チャンネルと、撮影データから見つかったイベント（2:47）</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/FhbpxOyWIZg" title="Flow &amp; PIV の詳細解説" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Flow &amp; PIV の詳細解説</b>：粒子画像流速測定法（PIV）の開始からエクスポートまで（25:27）</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/lP_5vGTnLHg" title="マーカーレスのバイオメカニクス" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>マーカーレスのバイオメカニクス</b>：マーカーなしで 3D キーポイントを計測（3:14）</figcaption></figure>
+    </div>
+
+    <h3>各アプリケーション</h3>
+    <p>同じ動画は、ホームのタイルの<b>動画</b>リンクと、スタジオの<b>使い方を見る</b>からも再生できます。</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/n0bGiUFaPzY" title="材料試験スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>材料試験スタジオ</b>：ひずみ、伸び、ポアソン比</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/-ITpy7_jP9w" title="衝突解析スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>衝突解析スタジオ</b>：ダミーと頭部の運動学、傷害基準</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/G1H3wXp_Dck" title="エアバッグスタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>エアバッグスタジオ</b>：形状、体積、膨張速度</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/gXxwD-jbiqI" title="落下・衝撃スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>落下・衝撃スタジオ</b>：衝突速度、反発、接触時間</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/99VN9QEpi7I" title="バイオメカニクススタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>バイオメカニクススタジオ</b>：関節角度、速度、協調</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/fgEoQBWWQkE" title="振動スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>振動スタジオ</b>：固有振動数、減衰、モード形状</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/fxA6PjXtC4Q" title="回転機械スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>回転機械スタジオ</b>：回転数、振れ、軸軌跡</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/yo5hrzR85vQ" title="弾道スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>弾道スタジオ</b>：速度、抗力、軌道</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Ni2CUhxwNBs" title="噴霧・液滴スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>噴霧・液滴スタジオ</b>：液滴速度、噴霧の成長</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/6AkDd_ONiqU" title="ロボット軌道スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>ロボット軌道スタジオ</b>：軌道精度、繰り返し精度、サイクルタイム</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/To_OZM5xcek" title="物理実験スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>物理実験スタジオ</b>：投射体、振り子、衝突</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/RSKXdqeAN_g" title="ライン品質スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>ライン品質スタジオ</b>：すべてのサイクルを基準動作と比較</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/GfB31iGwk4E" title="爆風スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>爆風スタジオ</b>：衝撃波速度、過圧、破片</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/nWo9W-N9cuk" title="キャビテーション・気泡スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>キャビテーション・気泡スタジオ</b>：気泡の壁を追跡：R(t)、崩壊時間、レイリー当てはめ、リバウンド</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/0Cqa1x42GkE" title="破壊・き裂スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>破壊・き裂スタジオ</b>：き裂先端を追跡：&plusmn; 付きの先端速度、停止、分岐、破片</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/vh99gkgQ6HI" title="インクジェット・液滴スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>インクジェット・液滴スタジオ</b>：液滴とサテライトを追跡：速度、体積、ブレークオフ、合体</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/XkmJZU94MHk" title="燃焼・火炎スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>燃焼・火炎スタジオ</b>：火炎面を追跡：速度、加速度、半径、ノッキング、光量</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/zOo715yCkjM" title="声帯・キモグラフスタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>声帯・キモグラフスタジオ</b>：キモグラム、f0、開放率、左右非対称性</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/SHzBUZcCq5g" title="Flow &amp; PIV スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Flow &amp; PIV スタジオ</b>：シーディングした流れの速度場、渦度、平均、RMS</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/7eTCdNBWuPg" title="ひずみ &amp; DIC スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>ひずみ &amp; DIC スタジオ</b>：スペックルパターンから全視野ひずみ、&plusmn; 付きの引張特性</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/y-Uk5l2ArVQ" title="3D 粒子追跡スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>3D 粒子追跡スタジオ</b>：シード粒子を入れた空間を Shake-the-Box で追跡、4 台のカメラ、v と a に &plusmn;</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Ibk6uOGt4tA" title="Motion Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>Motion Studio</b>：すべてのアプリケーション。または点、手法、ビューを自分で選びます。</figcaption></figure>
+    </div>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>ホームのレイアウトはほかのエディションと同じです。プロンプトバーには <i>何を計測しますか? 例：ダミーの頭部の速度、ブラケットのたわみ量</i> と表示されます。
+        <b>実行</b>を押すと、<b>AI:</b> チップに表示された AI アシスタントに依頼が渡り、AI アシスタントが IW のツールで Motion Studio を開いて設定します。その下に 3つのタブがあります：</p>
+    <ul>
+        <li><b>スタジオ</b>：Motion Studio のアプリケーションごとに 1つのタイル（下表）。タイルを押すと、そのアプリケーションを選んだ状態で Motion Studio が開きます。<b>動画</b>リンクでアプリケーションのチュートリアルを再生します。
+            このエディションでアプリケーションを選ぶ場所はこれらのタイルだけです。Motion Studio のランチャーはここにはありません。</li>
+        <li><b>クリップ</b>：ナレッジスタジオや Showcase と共有のクリップライブラリです。取り込み、サムネイル、再生、タグ付けができます。取り込みの直後に、IW はクリップの
+            <a href="showcase_edition.html#size">実寸</a>を尋ねます（<b>自動測定</b>、<b>定規</b>、<b>床または面の上の長方形</b>、<b>後で</b>、<b>ピクセルのままでよい</b>）。
+            各カードには <b>AIに聞く</b> があり、クリップ名がプロンプトバーに入るので、依頼がそのクリップだけを対象にします。<a href="knowledge_studio.html#myclips">マイクリップ</a>を参照してください。</li>
+        <li><b>質問</b>：1つのクリップ、または<b>すべてのクリップ</b>について、ふだんの言葉で質問できます。各回答には根拠となるフレームが示されます。<a href="knowledge_studio.html#ask">質問</a>を参照してください。</li>
+    </ul>
+    <table>
+        <tr><th>タイル</th><th>計測内容</th><th>ガイド</th></tr>
+        <tr><td><i class="bi bi-grid-3x3"></i> <b>材料試験スタジオ</b></td><td>ひずみ、伸び、ポアソン比</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-car-front-fill"></i> <b>衝突解析スタジオ</b></td><td>ダミーと頭部の運動学、傷害基準</td><td><a href="motionstudio.html#app-crash">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-balloon-fill"></i> <b>エアバッグスタジオ</b></td><td>形状、体積、膨張速度</td><td><a href="motionstudio.html#app-airbag">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-arrow-down-circle"></i> <b>落下・衝撃スタジオ</b></td><td>衝突速度、反発、接触時間</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-person-arms-up"></i> <b>バイオメカニクススタジオ</b></td><td>関節角度、速度、協調</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-soundwave"></i> <b>振動スタジオ</b></td><td>固有振動数、減衰、モード形状</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-gear-wide-connected"></i> <b>回転機械スタジオ</b></td><td>回転数、振れ、軸軌跡</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-bullseye"></i> <b>弾道スタジオ</b></td><td>速度、抗力、軌道</td><td><a href="motionstudio.html#app-ballistics">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-droplet-half"></i> <b>噴霧・液滴スタジオ</b></td><td>液滴速度、噴霧の成長</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-robot"></i> <b>ロボット軌道スタジオ</b></td><td>軌道精度、繰り返し精度、サイクルタイム</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-mortarboard"></i> <b>物理実験スタジオ</b></td><td>投射体、振り子、衝突</td><td><a href="motionstudio.html#app-physics">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-clipboard2-check"></i> <b>ライン品質スタジオ</b></td><td>すべてのサイクルを基準動作と比較</td><td><a href="motionstudio.html#apps">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-asterisk"></i> <b>爆風スタジオ</b></td><td>衝撃波速度、過圧、破片</td><td><a href="motionstudio.html#app-blast">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-fire"></i> <b>溶接・レーザースタジオ</b></td><td>溶融池先端とスパッタを追跡、ビード、キーホール、SPC</td><td><a href="motionstudio.html#welding">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-record-circle"></i> <b>キャビテーション・気泡スタジオ</b></td><td>気泡の壁を追跡：R(t)、崩壊時間、レイリー当てはめ、リバウンド</td><td><a href="motionstudio.html#cavitation">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-lightning"></i> <b>破壊・き裂スタジオ</b></td><td>き裂先端を追跡：&plusmn; 付きの先端速度、停止、分岐、破片</td><td><a href="motionstudio.html#fracture">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-droplet"></i> <b>インクジェット・液滴スタジオ</b></td><td>液滴とサテライトを追跡：速度、体積、ブレークオフ、合体</td><td><a href="motionstudio.html#inkjet">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-dribbble"></i> <b>ボールインパクトスタジオ</b></td><td>ボールとクラブを追跡：&plusmn; 付きの速度、打ち出し角、打撃時間、ボールの変形</td><td><a href="motionstudio.html#ballimpact">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-brightness-alt-high"></i> <b>燃焼・火炎スタジオ</b></td><td>火炎面を追跡：速度、加速度、半径、ノッキング、光量</td><td><a href="motionstudio.html#combustion">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-soundwave"></i> <b>声帯・キモグラフスタジオ</b></td><td>キモグラム、f0、開放率、左右非対称性</td><td><a href="motionstudio.html#kymograph">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-wind"></i> <b>Flow &amp; PIV スタジオ</b></td><td>シーディングした流れの速度場、渦度、平均、RMS</td><td><a href="motionstudio.html#piv">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-grid-3x3-gap"></i> <b>ひずみ &amp; DIC スタジオ</b></td><td>スペックルパターンから全視野ひずみ、&plusmn; 付きの引張特性</td><td><a href="motionstudio.html#dic">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-badge-3d"></i> <b>3D 粒子追跡スタジオ</b></td><td>シード粒子を入れた空間を Shake-the-Box で追跡、4 台のカメラ、v と a に &plusmn;</td><td><a href="motionstudio.html#lpt">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-camera-reels"></i> <b>カメラカバレッジスタジオ</b></td><td>各カメラが対象を捉える範囲：見えているフレーム、死角区間、px/mm、ブレ</td><td><a href="motionstudio.html#coverage">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-sign-stop"></i> <b>交通・ニアミススタジオ</b></td><td>上方から人と車両を追跡：経路、速度、最接近距離</td><td><a href="motionstudio.html#traffic">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-lightbulb"></i> <b>照明・ストロボスタジオ</b></td><td>移動する部品の光量、SNR、均一性、コントラスト、モーションブレ</td><td><a href="motionstudio.html#lighting">Motion Studio ガイド</a></td></tr>
+        <tr><td><i class="bi bi-bullseye"></i> <b>Motion Studio</b></td><td>すべてのアプリケーション。または点、手法、ビューを自分で選びます。</td><td><a href="motionstudio.html#start">Motion Studio ガイド</a></td></tr>
+    </table>
+
+    <h2 id="use">5. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_01_home.jpg" alt="Motion のホーム：プロンプトバーと、その下に Motion Studio のアプリケーションごとのタイル、クリップ、質問。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Motion のホーム：プロンプトバーと、その下に Motion Studio のアプリケーションごとのタイル、クリップ、質問。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_02_points.jpg" alt="付属のランナーのクリップを開いたバイオメカニクススタジオ：フレーム上に置いた 5つの点、入力した撮影レート、スケールに使うクリップのキャリブレーション。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">付属のランナーのクリップを開いたバイオメカニクススタジオ：フレーム上に置いた 5つの点、入力した撮影レート、スケールに使うクリップのキャリブレーション。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_03_track.jpg" alt="Track（トラッキング）：235 フレームすべてを追跡済み。クリップ上の 5つの点とその軌跡、右側に各点の状態と信頼度。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Track（トラッキング）：235 フレームすべてを追跡済み。クリップ上の 5つの点とその軌跡、右側に各点の状態と信頼度。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_04_results.jpg" alt="Results（結果）：クリップ上の速度で色分けした軌跡、不確かさ付きの腰の速度、トラッキング品質、関節角度、セグメント長、スティックフィギュア。CSV、Excel、PDF レポートでエクスポート。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Results（結果）：クリップ上の速度で色分けした軌跡、不確かさ付きの腰の速度、トラッキング品質、関節角度、セグメント長、スティックフィギュア。CSV、Excel、PDF レポートでエクスポートできます。</figcaption></figure>
+    <ol>
+        <li>ホームの<b>クリップ</b>でクリップを取り込み（またはすでにあるクリップを使い）、尋ねられたら実寸を設定します。</li>
+        <li>計測したい内容に合ったアプリケーションのタイルをクリックします。点を自分で決める場合は <b>Motion Studio</b> を選びます。または、プロンプトバーに計測したい内容を入力して
+            <b>実行</b>を押します。AI アシスタントのパネルで AI の作業を確認し、数値を使う前に AI が置いた点を確認してください。</li>
+        <li>Motion Studio では 4つの手順を順に進めます：<a href="motionstudio.html#source">Source</a>（ソース）、<a href="motionstudio.html#points">Points</a>（点。<a href="motionstudio.html#scale">時間とスケール</a>を含む）、<a href="motionstudio.html#track">Track</a>（トラッキング）、
+            <a href="motionstudio.html#results">Results</a>（結果）。上部バーの<a href="motionstudio.html#prompt">AIに測定を依頼</a>では、文章 1つで設定を変更できます。CSV、Excel、PDF レポートにエクスポートできます（<a href="motionstudio.html#export">エクスポート</a>）。</li>
+        <li>Motion Studio の <i class="bi bi-grid-3x3-gap"></i> ボタンを押すと、クリップを保持したままホームの<b>スタジオ</b>タブに戻るので、次に押したタイルもそのクリップで開きます。</li>
+    </ol>
+    <p>AI の作業中は、<b>AI アシスタント</b>のパネル（右下）に、依頼、AI が呼び出した IW の各ツール、回答が表示されます。<b>停止</b>で作業をすぐに終了します。
+        <b>実行</b>の横の時計ボタンで<b>最近の AI との会話</b>を一覧できます（再起動後も残ります）。完了したパネルの末尾には<b>調整</b>ボックスがあり、同じ会話を続けられます。</p>
+
+<h2 id="details">7. 詳細</h2>
+    <p>Motion Studio だけのエディションです：アプリケーション、その例題、トラッキング、結果。ホームのレイアウトはほかのエディションと同じで、
+        プロンプトバー（「何を計測しますか?」）の下に<b>スタジオ</b>（アプリケーションごとに 1つのタイル） | <b>クリップ</b> | <b>質問</b>が並びます。エディターは表示されません。
+        各アプリケーションの再生ボタンで使い方を確認し、例題を開けます。Motion Studio そのものについては、すべて <a href="motionstudio.html">Motion Studio ガイド</a>にあります。</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

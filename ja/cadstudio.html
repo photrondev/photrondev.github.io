@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="881e648ccfea7c10ee17961babc16bf1958f9dbf714f310c47ae69c512004750">
+<meta name="iw-source-sections" content="(top)=c2e47db922,h:3D CAD Studio=6ae4665c95,for=31c9d1c2b1,open=94b427c595,videos=6db7b0d28d,h:3D CAD Studio~2=4852a4e2fb,h:3D CAD Studio: drill 6D pose and depth=2a9ee7032e,h:CAD Edition tour=0eaf6a92df,steps=0693b541e7,pose=93bb3e41c6,samples=c070543ea3,mcp=b953f5ad8f">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D CAD スタジオ - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-box"></i> 3D CAD スタジオ</h1>
+    <p class="lede">製品の 3D モデルから直接 AI モデルを学習します：セグメンテーション、深度、6D 姿勢。写真の撮影もラベル付けも不要です。</p>
+    <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>3D CAD スタジオは、製品の 3D モデルから直接モデルを学習します。写真の撮影もラベル付けも不要です。部品をさまざまな部屋、照明、角度で正確なマスク付きでレンダリングし、セグメンテーション、深度、6D 姿勢のモデルを学習して、AI ノードとしてツールボックスに追加します。</p>
+    <p>INFINIWORKFLOW のフル版と、<a href="cad_edition.html">CAD エディション</a>、<a href="ai_studio_edition.html">AI Studio エディション</a>に含まれます（<b>3D CAD スタジオ</b>タイル）。</p>
+
+    <h2 id="open">2. 開き方</h2>
+    <ul>
+        <li>エディションのホームから：<b>3D CAD スタジオ</b>タイル。</li>
+        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b>、グループ <i>AI と検査</i> &gt; <b>3D CAD スタジオ</b>。どの目的で開くかを尋ねられます：
+            <b>セグメンテーション</b>（部品をピクセル単位で見つける。ボックスも同じマスクから求まります）、<b>深度</b>（部品上の画素ごとの距離）、
+            <b>6D姿勢</b>（各部品の位置と回転。姿勢ノードに必要な小さな部品検出器も学習します）。目的は後から Train ステップで変更できます。</li>
+        <li>デモ：スタジオの<b>動画</b>ボタンでチュートリアルが再生され、<i>Drill - 6D pose (trained)</i>（ドリル：6D 姿勢、学習済み）と <i>Drill - segmentation (trained)</i>（ドリル：セグメンテーション、学習済み）を選べます。どちらもドリルのモデルを学習済みの結果とともに開きます（学習は不要）。デモは開いているワークフローを置き換えます。</li>
+    </ul>
+
+    <h2 id="videos">3. 動画</h2>
+    <h3>3D CAD スタジオ</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Q0BVeSPC2r8" title="3D CAD スタジオ" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>3D CAD スタジオ：ドリルの 6D 姿勢と深度</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/u25dEq1eFLc" title="3D CAD スタジオ：ドリルの 6D 姿勢と深度" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>CAD エディションの紹介</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/HC8bk04cSx4" title="CAD エディションの紹介" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="steps">4. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_01_model_loaded.jpg" alt="drill/drill.obj にチェックを入れて Load（読み込み）：CAD 表示のモデル（ドラッグで回転、ホイールでズーム）。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">drill/drill.obj にチェックを入れて Load（読み込み）：CAD 表示のモデル（ドラッグで回転、ホイールでズーム）。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_02_classes.jpg" alt="Classes：+ でクラス drill を追加し、部品にそのクラスを割り当てます。Classes 表示ではクラスの色で表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Classes：+ でクラス drill を追加し、部品にそのクラスを割り当てます。Classes 表示ではクラスの色で表示されます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_03_training_samples.jpg" alt="Show 8 training samples：新しい部屋、照明、角度でパストレーシングしたレンダリング画像。それぞれに正確なマスクが付きます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Show 8 training samples：新しい部屋、照明、角度でパストレーシングしたレンダリング画像。それぞれに正確なマスクが付きます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_04_result.jpg" alt="Generate &amp; train：Done（完了）になると、Result に新しいレンダリング画像でのモデルの予測、Create node、Test detection on new footage が表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Generate &amp; train：Done（完了）になると、Result に新しいレンダリング画像でのモデルの予測、Create node、Test detection on new footage が表示されます。</figcaption></figure>
+    <ol>
+        <li><b>モデルの読み込み：</b>glTF / GLB、OBJ、STL、PLY、3MF、または <b>cad_studio</b> パッケージを使ってネイティブ CAD の STEP / IGES を読み込みます。複数のファイルにチェックを入れるとアセンブリになります。大きなアセンブリは材質ごとにまとめられ、部品数が少なく保たれます。モデルはインタラクティブな 3D ビューに表示されます：ドラッグで回転、ホイールでズーム、部品をクリックすると選択できます。</li>
+        <li><b>表示：</b><b>Realistic</b> は実際の作業場の照明の下で GPU によるパストレーシング（Mitsuba 3）を行うため、レンダリング画像がカメラで撮った写真のように見えます。<b>CAD</b> はエッジ線付きの高速なシェーディング表示です。<b>Classes</b> は各部品をクラスの色で表示します。</li>
+        <li><b>クラス：</b>クラス名を追加し、部品を割り当てます（割り当てのない部品は背景になります）。ドリルなど物体全体を見つけるだけなら、クラスは 1つで十分です。<b>Classes</b> 表示では、まだクラスが割り当てられていないモデルにはその旨が表示されます。</li>
+        <li><b>学習データ：</b>どの画像も、部屋の照明、カメラの角度、距離、フレーム内の位置がそれぞれ異なり、正確なマスクが付きます。実際の動画でも動作するよう、自分のカメラで撮ったムービーまたは画像フォルダーを背景として指定します。<b>Show 8 training samples</b> でプレビューのグリッドをレンダリングします。</li>
+        <li><b>Vary（バリエーション）：</b>部品の色（色相）、彩度、明度、照明の露出、光の色をレンダリングごとに変えるので、モデルは特定の塗装や照明ではなく形状を学習します。既定値は小さめです。色で部品を区別する場合は、色の範囲を小さくしておきます。</li>
+        <li><b>学習：</b>「高速」「標準」「最高」（画像数とエポック数）のいずれかを選び、<b>このマシン</b>またはネットワークマネージャーのピアで、1 回限りのジョブとして実行します（レンダリングしてから、目的に応じたモデルを学習）。戻ってくるのは学習済みモデルだけです。進捗、損失のグラフ、ログがスタジオに表示されます。</li>
+        <li><b>結果：</b>新しいレンダリング画像でのモデル自身の予測が表示されます。<b>ノードを作成</b>で、モデルを推論ノードとしてツールボックス（AI カテゴリ）に追加します。<b>Test detection on new footage</b> は、モデルが見たことのない部屋でクリップをレンダリングし、ムービーリーダー &rarr; 新しいノード &rarr; 外接矩形のワークフローをビューアーで開くので、物体が見つかり枠で囲まれることを確認できます（深度：映像 &rarr; 深度ノード。6D 姿勢：部品検出器と姿勢ノードで、各部品に 3D の軸を表示）。</li>
+    </ol>
+    <h3 id="pose">「6D姿勢推定」ノード（6D Pose）</h3>
+    <p>（<code>cv.pose_6d</code>、OpenCV DNN CUDA 上の C++）：映像を受け取り、<b>mask</b> 入力（たとえば部品検出器のマスク）から部品を見つけるか、<b>segmentation model</b> に姿勢モデルと一緒に学習した部品検出器を設定した場合は自分で部品を見つけます（その場合、マスクや別のセグメンテーションノードは不要です）。各部品のキーポイントを見つけ、カメラの画角（または fx、fy、cx、cy）を使って姿勢を解きます。
+        出力：<b>preview</b>（各部品に X / Y / Z 軸、ボックス、キーポイントを表示。部品が許容範囲外のときは赤くなり、アラームバナーを表示）、<b>pose</b>（部品ごとに 1 行の行列：4x4 の姿勢（<code>r00</code>..<code>tz</code>、行優先）、角度誤差（度）、ok、crossed、guessed（見失っている間に前回の姿勢から予測した値）、回転 rx ry rz、信頼度）、
+        <b>summary</b>（1 行：視野内の部品数、現在許容範囲外の部品数、アラーム、カウントした部品数、そのうち許容範囲外の数、最後にカウントした部品の誤差と ok）、<b>alarm</b>。<b>expected rotation</b>（x、y、z、単位は度）と <b>tolerance</b> を設定すると、向きを間違えた部品を検出できます。<b>count line</b>（幅に対する 0～1 の位置）は、通過する部品を 1 回ずつ数え、そのフレームで crossed = 1 になります。<b>smoothing</b> はフレーム間で回転を安定させます。フレームの端で切れている部品は、全体が写るまでスキップされます。</p>
+    <h3 id="samples">サンプルとパッケージ</h3>
+    <p><code>${assets}/cad</code> にあるサンプルモデル：コードレスドリル、ギアボックスのアセンブリ、NIST のパブリックドメインの機械加工部品（STEP）。HDR の部屋は Poly Haven の CC0 素材です。
+        パッケージには、学習済みのドリル姿勢モデル、<b>Drill Segmentation</b> と <b>Drill Pose</b> ツール、ロボット投入部のクリップ付きの <i>Robot cell</i> デモアプリ（アナリティクス）も含まれます。このデモは、ロボットの投入部で 20 度以上回転したドリルを検出します。CUDA GPU と、<b>pyrender</b>（<i>PyRender</i>）および <b>cad_studio</b>（<i>3D CAD Studio libraries (Mitsuba renderer, STEP / IGES import)</i>）パッケージが必要です
+        （<a href="index.html#FeaturePackages">ダウンロード可能なパッケージ</a>を参照）。</p>
+
+<h2 id="mcp">5. MCP ツール</h2>
+    <p>スクリプトや AI エージェントは、次のツールで 3D CAD スタジオを操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
+    <table>
+        <tr><th>ツール</th><th>機能</th></tr>
+        <tr><td><code>cad_info()</code></td><td><code>${assets}/cad</code> にあるモデル、フォトリアル表示への対応状況、学習ジョブ。</td></tr>
+        <tr><td><code>cad_load(files)</code></td><td>モデルまたはアセンブリを、名前付きの部品として読み込みます。</td></tr>
+        <tr><td><code>cad_preview(yaw, pitch, distance, mode, classes, class_names)</code></td><td>レンダリング画像（cad、mask、real）を JPEG ファイルで出力します。<code>cad_samples(classes, class_names, background, look, seed)</code>：ランダムに生成した学習サンプル 8 枚。</td></tr>
+        <tr><td><code>cad_train(name, classes, class_names, goal, count, epochs, img_size, background, look, files, target)</code></td><td>セグメンテーション / 深度 / 姿勢の学習ジョブを開始します（<code>background</code>：実際のシーンのムービーまたは画像フォルダー。<code>target</code>：この PC またはピア）。<code>cad_status(name, offset)</code> をポーリングします（返された <code>next_offset</code> を次回に渡します）。例：<code>cad_train("drill", {"body": "drill"}, ["drill"])</code>。</td></tr>
+        <tr><td><code>cad_finish(name, reopen)</code></td><td>学習済みモデルの統計とシート（ファイル）。<code>cad_make_node(name, title)</code> で AI ノードにし、<code>cad_test_clip(name, frames)</code> でカメラが動くテストクリップを作ります（既定値 120 フレーム）。</td></tr>
+    </table>
+
+
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

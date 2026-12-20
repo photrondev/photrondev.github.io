@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="ebea1b0731274db6d9833ed18ee52ecee58256320d24beb1687999acbf81a4b3">
+<meta name="iw-source-sections" content="(top)=3be1c60fda,h:AI Studio Edition=6ae023ef02,for=29a7489eb0,start=c8ce36141c,videos=c87383aa04,home=3ddad9c4cd,use=ba9d91e25d,details=f8f3fcaef3,h:The AI Studio Edition row of the edition=c04b00387f">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Studio エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+    .vid { margin: 16px 0; } .vid p { margin: 4px 0 0; color: #8b95a5; font-size: 13px; }
+    iframe { max-width: 100%; border: 0; border-radius: 10px; }
+    kbd { background: #161c26; border: 1px solid #222a36; border-radius: 4px; padding: 0 5px; font-size: 13px; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-bookmark"></i> AI Studio エディション</h1>
+    <p class="lede">自分の映像にラベルを付け、検出器やセグメンテーションモデルを学習して、そのまま実行します。AIスタジオとビデオセグメンテーションスタジオを 1つのホームから使えます。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム</a><a href="#use">手順</a><a href="#details">詳細</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>AI Studio エディションは、自分の対象物を IW に見つけさせたい人のためのエディションです。画像や映像にラベルを付け、検出器またはセグメンテーションモデルを学習し、動画で実行します。ここまでワークフローエディターは不要ですが、必要になればタイル 1つで開けます。</p>
+    <p><b>AI・ビジョン</b>ライセンス（CAD エディションも使えるようになります）、INFINIWORKFLOW のフルライセンス、または 90 日間の試用版が必要です。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <p>セットアップは必ず、デスクトップとスタートメニューにショートカット <b>AI Studio Edition</b> を作成します。<b>InfiniWorkflow Editions</b>（エディション一覧）にもタイルがあります。<code>INFINIWORKFLOW_AI_STUDIO_EDITION.bat</code> または <code>app.py -edition ai</code> でも起動できます。ビデオセグメンテーションスタジオを開いたまま IW を終了した場合は、次回の起動時もそこから始まります。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <div class="vid">
+        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/heiJ9RfPdIQ" title="AI Studio エディション" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p>AI Studio エディションのチュートリアル：動画の処理、ラベリング、SAM 2 によるトラッキング、学習。</p>
+    </div>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>プロンプトバーには <i>What do you want to teach IW?</i>（IW に何を教えますか?）と表示されます（例：<i>これらの写真のき裂を見つけて</i>）。AI アシスタントが映像を探し、フレームに変換し、ラベルを付けて学習し、何が準備できたか、何を確認すべきかを知らせます。プロンプトの下には<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>のタブがあります。</p>
+    <table>
+        <tr><th>タイル</th><th>機能</th><th>ガイド</th></tr>
+        <tr><td><b>AIスタジオ</b></td><td>画像にラベルを付け、YOLO の検出またはインスタンスセグメンテーションをファインチューニングし、モデルを実行します。</td><td><a href="aistudio.html#AiLabeler">AIスタジオガイド：AI Labeling Studio</a></td></tr>
+        <tr><td><b>ビデオセグメンテーションスタジオ</b></td><td>動画を分割・処理し、SAM 2 で対象物にラベルを付けてトラッキングし、データを増やしてファインチューニングします。</td><td><a href="aistudio.html#VideoStudio">AIスタジオガイド：ビデオセグメンテーションスタジオ</a></td></tr>
+        <tr><td><b>3D CAD スタジオ</b></td><td>CAD モデルから合成レンダリング画像とマスクを作り、学習済みモデルとその推論ノードまで生成します。</td><td><a href="cadstudio.html">3D CAD スタジオ（マニュアル）</a></td></tr>
+        <tr><td><b>Anomaly Studio</b></td><td>良品だけで学習し、それと違って見えるものをすべて見つけます。</td><td><a href="anomalystudio.html">Anomaly Studio（マニュアル）</a></td></tr>
+        <tr><td><b>ナレッジスタジオ</b></td><td>文書、映像、表に質問できます。すべての回答に出典が表示されます。</td><td><a href="knowledge_studio.html">ナレッジスタジオガイド</a></td></tr>
+        <tr><td><b>モデルをテスト</b></td><td>学習済みモデルを動画で実行し、結果を確認します。</td><td><a href="editions_guide.html#Edition_Home">エディションのホーム（マニュアル）</a></td></tr>
+        <tr><td><b>ワークフローエディター</b></td><td>このエディションのノードでワークフローを作成・実行します。</td><td><a href="parameter_editor.html#Editor">ワークフローエディター（マニュアル）</a></td></tr>
+    </table>
+
+    <h2 id="use">5. 手順：動画から学習済みモデルまで</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_01_home.jpg" alt="AI Studio エディションのホーム：各スタジオ、「モデルをテスト」、ワークフローエディターのタイル。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">AI Studio エディションのホーム：各スタジオ、「モデルをテスト」、ワークフローエディターのタイル。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_02_labeling_type.jpg" alt="AIスタジオは最初にラベリングの種類を尋ねます：Detection（検出）、Instance Segmentation（インスタンスセグメンテーション）、Detection Darknet (YOLO)。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">AIスタジオは最初にラベリングの種類を尋ねます：Detection（検出）、Instance Segmentation（インスタンスセグメンテーション）、Detection Darknet (YOLO)。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_03_test_a_model.jpg" alt="「モデルをテスト」：学習済みモデルを選びます。インストール直後は「Sample: YOLO cars and people」（サンプル：YOLO 車と人）が選べます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「モデルをテスト」：学習済みモデルを選びます。インストール直後は「Sample: YOLO cars and people」（サンプル：YOLO 車と人）が選べます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_04_anomaly_studio.jpg" alt="タイルから開いた Anomaly Studio：良品の回路基板のサンプルセットが読み込まれ、Vary（バリエーション）と Train（学習）の準備ができた状態。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">タイルから開いた Anomaly Studio：良品の回路基板のサンプルセットが読み込まれ、Vary（バリエーション）と Train（学習）の準備ができた状態。</figcaption></figure>
+    <ol>
+        <li><b>ビデオセグメンテーションスタジオ</b>をクリックします。動画がタイルで一覧表示されます。未処理の動画には <b>Process Video</b>（動画を処理）が表示され、フレームを抽出します。1024 フレームより長い動画は、まず Video Splitting Studio（動画分割スタジオ）で残す部分を選びます。
+            <a href="aistudio.html#VideoStudio">詳細</a></li>
+        <li>処理済みの動画を開き（<b>Open Workspace</b>）、ラベルを付けます。クラスを選び、ボックスか輪郭を描くか、対象物をクリックして SAM に輪郭を作らせます。
+            <kbd>s</kbd> で保存し、<kbd>a</kbd> / <kbd>d</kbd> でフレームを移動します。<a href="aistudio.html#AiLabeler">詳細</a></li>
+        <li>トラッキング：SAM 2 がラベルをほかのフレームに伝播します（AUTO と表示）。<b>Run in Background</b>（バックグラウンドで実行）を使えば、処理中も作業を続けられます。</li>
+        <li>任意：<b>Create Variation</b>（バリエーションを作成）と <b>Apply Preprocessing Workflow</b>（前処理ワークフローを適用）でデータを増やします（ぼかし、明るさなど）。モデルに無視させたい部分を全フレームで黒く塗りつぶすには、動画の処理時にマスクを設定します。<a href="aistudio.html#RegionMask">領域マスク</a></li>
+        <li>ファインチューニング：ベースモデル（Nano～X-Large）、エポック数、画像サイズを選び、ラベル付けした動画を選んで <b>Train Now</b>（今すぐトレーニングする）をクリックします。
+            進捗、損失曲線、ログがリアルタイムで表示されます。<a href="aistudio.html#FineTuning">詳細</a></li>
+        <li>ホームの<b>モデルをテスト</b>をクリックします。学習済みモデルを選ぶと、そのプロジェクトの動画でモデルを実行するワークフローが開きます。このタイルにはサンプルモデル（街の動画で車と人を検出する YOLO）も用意されています。</li>
+    </ol>
+    <p>CAD モデルがある製品なら、<a href="cadstudio.html">3D CAD スタジオ</a>が学習用画像を自動で作ります（<a href="cad_edition.html">CAD エディション</a>を参照）。ラベルがまったくない表面欠陥には、<a href="anomalystudio.html">Anomaly Studio</a> で良品だけを使って学習します。</p>
+
+<h2 id="details">7. 詳細</h2>
+    <h3>エディション一覧表の AI Studio エディションの行</h3>
+    <p>AIスタジオ（ラベリング、SAM、YOLO の検出またはインスタンスセグメンテーションのファインチューニング、推論）、ビデオセグメンテーションスタジオ（動画の分割・処理、SAM 2 によるラベリングとトラッキング、データ拡張、ファインチューニング）、3D CAD スタジオ、Anomaly Studio、ナレッジスタジオ、<b>モデルをテスト</b>、このエディションのノードを使うワークフローエディターをまとめたホームです。エディターには「アナリティクス」「パフォーマンス」「スタジオ」メニューはありません。</p>
+    <p>各スタジオの詳しい説明は<a href="aistudio.html">AIスタジオガイド</a>にあります。</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

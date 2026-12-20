@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="dd4dc2b42c6b297c4d307612d04c912ffb48d6a5bdd2271429f5fe86d180b429">
+<meta name="iw-source-sections" content="(top)=caa2b4c2c5,h:Road Inspection Edition=5bfe5c5277,for=ba64f7bdf7,start=c6aecaf5b5,videos=73b0ccc6cd,home=0477d28fcf,use=b39dd6ee34,h:Simulate a drive=26d01e9c50,h:Find and measure cracks=0d41dcf22f,h:Road depth demo=bfe2e3e5d2,details=f8f3fcaef3,Road_Inspection_Edition=98cb577fa3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Inspection エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-cone-striped"></i> Road Inspection エディション</h1>
+    <p class="lede">走行をシミュレーションし、路面のひび割れやポットホールを見つけて、その深さを計測します。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム</a><a href="#use">手順</a><a href="#details">詳細</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>車両の下に取り付けたハイスピードカメラによる道路点検向けです。走行をシミュレーションし、路面のひび割れやポットホールを見つけて、その深さを計測します。
+        ライセンス領域は<b>インフラ・環境</b>です。無料ではありません。フルライセンスと 90 日間の試用版にも含まれます。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>のデスクトップショートカットから IW を起動し、このエディションのタイルを選びます（インストーラーが作るのはエディション用のショートカット 1つだけで、エディションごとには作りません）。
+        または、IW フォルダーの <code>INFINIWORKFLOW_ROAD_EDITION.bat</code> か <code>app.py -edition road</code> を実行します。エディションのホーム画面が開きます。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <p>Road Inspection エディション：シミュレーション、ひび割れの 3D 計測、路面深度デモ。</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/6h_xfx5MpHg" title="Road Inspection エディション" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>ホームのレイアウトは、ほかのエディションのホームと同じです（マニュアルの<a href="editions_guide.html#Edition_Home">エディションのホーム</a>を参照）。
+        プロンプトバーには <i>どの道路を検査しますか？</i> と表示されます。依頼を入力して<b>実行</b>を押すと、<b>AI:</b> チップに表示された AI アシスタントが IW のツールを使って作業し、
+        その様子が AI パネルにライブで表示されます（<b>停止</b>、<b>調整</b>、<b>最近の AI との会話</b>付き）。<b>スタジオ | クリップ | 質問</b>：<b>スタジオ</b>には下表のタイルが並び、
+        <b>クリップ</b>はクリップライブラリ（各クリップに <b>AIに聞く</b> があります）、<b>質問</b>ではクリップについてふだんの言葉で質問できます。<b>チュートリアル</b>（上部）でエディションの動画を再生します。
+        <b>設定</b>と<b>終了</b>は下部にあります。</p>
+
+    <table>
+        <tr><th>タイル</th><th>機能</th><th>ガイド</th></tr>
+        <tr><td><b>道路シミュレーション</b></td><td>Sim Studio の道路テンプレート：車両の下の INFINICAM で撮影する、路面と深さのある路面欠陥。</td><td><a href="simstudio.html">Sim Studio</a></td></tr>
+        <tr><td><b>道路解析</b></td><td>路面欠陥のテイクに対する Motion Studio の路面ひび割れ：AI で見つけたひび割れを 3D で計測し、路面からの深さを求めます。</td><td><a href="motionstudio.html#multicam-road">Motion Studio：路面ひび割れ</a></td></tr>
+        <tr><td><b>Camera Studio</b></td><td>車両の下のカメラをキャリブレーションし、各カメラの撮影範囲を確認します。</td><td><a href="camerastudio.html">Camera Studio</a></td></tr>
+        <tr><td><b>INFINICAM Studio</b></td><td>同期した INFINICAM のテイクをディスクに直接撮影します。</td><td><a href="infinicam.html">INFINICAM ガイド</a></td></tr>
+        <tr><td><b>ワークフローエディター</b></td><td>このエディションのノードでワークフローを作成して実行します。</td><td><a href="flowgraph.html">ワークフローエディター</a></td></tr>
+        <tr><td><b>路面深度デモ</b></td><td>時速 80 km で 3 台のカメラ：時間的に離れた 3つのフレームから路面からの深さを求め、ひび割れとポットホールを路面ストリップ上に赤で表示します。ワークフローエディターで開きます。</td><td><a href="#details">下記</a></td></tr>
+    </table>
+
+    <p>Sim Studio、Motion Studio、Camera Studio はほかのエディションと共通です。このエディションでは、Sim Studio には道路テンプレート（路面、深さのある路面欠陥）だけがあり、
+        Motion Studio はマルチカメラのテイクに対する<b>路面ひび割れ</b>ツールに使います。</p>
+
+    <h2 id="use">5. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/road_edition_01_home.jpg" alt="Road Inspection のホーム：道路シミュレーション、道路解析、路面深度デモ、ワークフローエディター。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Road Inspection のホーム：道路シミュレーション、道路解析、路面深度デモ、ワークフローエディター。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/road_edition_02_template.jpg" alt="Sim Studio での道路シミュレーション：車両、カメラリグ、路面欠陥を含む道路テンプレート。開いてシミュレーションできる状態。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Sim Studio での道路シミュレーション：車両、カメラリグ、路面欠陥を含む道路テンプレート。開いてシミュレーションできる状態です。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/road_edition_03_road_simulated.jpg" alt="シミュレーション後：3 台のカメラの撮影範囲を示した上から見た路面、シミュレーションのフレームで学習した AI モデル、リグの数値（路面上の解像度、カバー幅、オーバーラップ、深さ分解能、欠陥）。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">シミュレーション後：3 台のカメラの撮影範囲を示した上から見た路面、シミュレーションのフレームで学習した AI モデル、リグの数値（路面上の解像度、カバー幅、オーバーラップ、深さ分解能、欠陥）。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/road_edition_04_depth_demo.jpg" alt="ワークフローエディターの路面深度デモ：3つの INFINICAM のテイクと車速を、カメラごとの「速度による路面深度」ノードに入力。Road strips aligned（位置合わせしたストリップ）ノードが深さのストリップをつなぎ、ひび割れとポットホールを赤で表示。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ワークフローエディターの路面深度デモ：3つの INFINICAM のテイクと車速を、カメラごとの「速度による路面深度」ノードに入力します。Road strips aligned（位置合わせしたストリップ）ノードが深さのストリップをつなぎ、ひび割れとポットホールを赤で表示します。</figcaption></figure>
+    <h3>走行をシミュレーションする</h3>
+    <ol>
+        <li><b>道路シミュレーション</b>を押します。Sim Studio が道路テンプレートで開きます。車両の下に 3 台の INFINICAM があり、既知の欠陥がある路面を見下ろしています。</li>
+        <li><b>シミュレーション</b>を押します。IW が路面を生成し、リグの数値（路面上の解像度、カバー幅、中央カメラとのオーバーラップ、深さ分解能、
+            1 フレームあたりの路面長、深さのある欠陥と紛らわしい模様）を表示します。ビューには<b>上から見た路面</b>または<b>3D の路面</b>と、<b>カメラ B プレビュー</b>が表示されます。</li>
+        <li><b>クイックレンダー</b>でカメラ B を再生します。<b>フルレンダー</b>は 3つのテイクと、各カメラのキャリブレーション用クリップを書き出します。</li>
+        <li><b>Camera Studio でキャリブレーション</b>（ワンドから 3D リグを求めます）を行い、次に <b>Motion Studio で開く</b>（3D 路面）を押します。</li>
+    </ol>
+    <h3>ひび割れを見つけて計測する</h3>
+    <ol>
+        <li><b>道路解析</b>（または上の <b>Motion Studio で開く</b>）を押します。マルチカメラの Points（点）の手順で、<b>3D 路面</b>は高密度の路面を開き、
+            <b>路面ひび割れ</b>は検査パネルを開きます。</li>
+        <li>AI モデルが中央カメラで候補をマークし、3D 路面で各候補の路面からの深さを計測します。路面に沿った位置を求めるには<b>車速</b>を設定します。</li>
+        <li>一覧（フレーム、クラス、長さ、幅、深さ）を確認し、ビュー（<b>2D AI のみ</b>、<b>AI + 3D</b>、<b>路面からの深さ</b>）を切り替え、<i>CSV</i> で書き出します。シミュレーションの
+            テイクでは<i>シミュレーションと比較</i>も使えます。すべてのオプションは、Motion Studio ガイドの<a href="motionstudio.html#multicam-road">路面ひび割れ</a>にあります。</li>
+    </ol>
+    <h3>路面深度デモ</h3>
+    <p><b>路面深度デモ</b>を押すと、ワークフローエディターで時速 80 km の 3 カメラのワークフローが開き、路面からの深さと、路面ストリップ上に赤で示したひび割れとポットホールが表示されます
+        （詳細は下記）。</p>
+
+<h2 id="details">7. 詳細</h2>
+    <h3 id="Road_Inspection_Edition">Road Inspection エディション</h3>
+    <p>ライセンス<b>インフラ・環境</b>（<code>-edition road</code>、<code>INFINIWORKFLOW_ROAD_EDITION.bat</code>）。ホームから開けるもの：<b>道路シミュレーション</b>
+        （道路テンプレートだけの Sim Studio）、<b>道路解析</b>（マルチカメラのテイクに対する Motion Studio の路面ひび割れ）、Camera Studio、
+        INFINICAM Studio、このエディションのノード（路面ひび割れ検査、速度による路面深度、路面ひび割れのモデル、
+        カメラとファイルのリーダー、ビューアー、レコーダー）を使えるワークフローエディター、そして<b>路面深度デモ</b>です。デモでは、道路を横切る方向に並べた 3 台のカメラで時速 80 km の走行を撮影し、
+        各カメラのフレーム t - k、t、t + k から、テレメトリの速度を基線長として路面からの深さを求めます。ひび割れとポットホールは路面ストリップ上に赤で表示し、
+        3本のストリップを<b>ロードストリップ結合</b>で 1本にまとめます（路面上の位置で位置合わせするので、道路を横切るひび割れが継ぎ目でずれません）。デモはエディターで開きます（<b>demos/Analytics/road_temporal_stereo_3cam_demo.json</b>。1 カメラ版は
+        <b>road_temporal_stereo_demo.json</b>）。
+        フルライセンスと 90 日間の試用版にも含まれます。チュートリアル：
+        <a href="https://youtu.be/6h_xfx5MpHg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Road Inspection エディション</a>。</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

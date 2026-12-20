@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="e1e3eec150f7bd73627c5b877f7790308cda0bf1b135b475090719b2eab9c175">
+<meta name="iw-source-sections" content="(top)=d1593a4226,h:Materials &amp; Stress Edition=bea58c1c20,for=af000c0f71,start=67c2749a32,videos=d44e8076bb,use=529184c13e,h:1Open Materials Studio=5117102b10,h:2Set it up%2C press Measure=9448c2dca6,h:3Compare with the truth=e8c50d1e2d,h:4Your own footage=27c405445c,Materials_Studio=5c1ac58849,h:Fringe projection=f85fe9b0f1,h:Photoelasticity=76e899d780,h:Video vibration=14524740bc,h:Hopkinson bar=17794a3c1b,h:Board drop=ca36ea4822,details=731642fd6b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材料・応力エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-bricks"></i> 材料・応力エディション</h1>
+    <p class="lede">ハイスピード映像からひずみ、応力、振動、衝撃を計測します。すべての結果は真値と照合済みです。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#Materials_Studio">5つの試験</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a><a id="Materials_Edition"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_01_home.jpg" alt="材料・応力エディションのホーム：材料スタジオ、Motion Studio の材料系アプリケーション、産業用 CT、カメラ用のスタジオ、ワークフローエディター" loading="eager">
+        <figcaption>材料・応力のホーム：真値が厳密にわかるシミュレーション試験用の材料スタジオ、自分の映像を解析する Motion Studio のアプリケーション、産業用 CT。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>材料・構造の研究室向けです。<b>材料スタジオ</b>には、厳密な真値付きの 5つのシミュレーション試験（縞投影、光弾性、映像振動解析、ホプキンソン棒、基板落下）があります。Motion Studio では、自分のクリップからひずみ、振動、破壊、衝撃を計測できます。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>材料・安全・航空宇宙。フルライセンスと 90 日間の試用版にも含まれます</div><div class="fact"><b>エディション ID</b><code>materials</code></div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で<b>材料・応力エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_MATERIALS_EDITION.bat</code>、または <code>app.py -edition materials</code> を実行します。上のホーム画面が開きます。</p><p>ホームの使い方は、ほかのエディションのホームと同じです（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。プロンプトバーに依頼を入力して<b>実行</b>を押すと、AI アシスタントが IW のツールを使って AI パネルで作業します。<b>クリップ</b>はクリップライブラリ、<b>質問</b>はクリップについて質問する機能です（<a href="clips.html">マイクリップ</a>）。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids one">
+        <a class="yt" data-id="YfWk7ieibps" href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/YfWk7ieibps/hqdefault.jpg')"><span>材料・応力エディション：材料スタジオの試験を 1つずつ紹介</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <div class="steps" id="materials_steps">
+        <section class="step wide"><h3><b>1</b>材料スタジオを開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_02_start.jpg" alt="材料スタジオの Start 画面：5つの試験" loading="lazy">
+            <p><b>材料スタジオ</b>のタイルを押します。<b>スタート</b>画面に <i>何を試験しますか？</i> と表示されるので、試験をクリックするか、上部のタブを使います。</p></section>
+    </div>
+    <div class="steps duo">
+        <section class="step"><h3><b>2</b>設定して「測定」を押す</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_03_settings_short.jpg" alt="光弾性のサイドパネル：設定、Measure（測定）、Result（結果）" loading="lazy">
+            <p>サイドパネルで試験の条件（荷重、画像、ノイズなど）を変え、<b>測定</b>を押します。<b>結果</b>に真値とどれだけ近いかが表示され、緑なら良好です。<b>表示する荷重</b>または<b>カメラ</b>で画像を切り替えます。</p></section>
+        <section class="step"><h3><b>3</b>真値と比較する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_13_hopkinson.jpg" alt="ホプキンソン棒：試験片を撮影するハイスピードカメラ、ひずみゲージとカメラから求めた応力-ひずみ曲線と真値の比較、棒のゲージ" loading="lazy">
+            <p>グラフでは真値を破線、計測値を実線で表示します。この例のホプキンソン棒では、ひずみゲージとカメラの両方から応力-ひずみ曲線を求めています。</p></section>
+    </div>
+    <div class="steps">
+        <section class="step wide"><h3><b>4</b>自分の映像で</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_04_own_footage.jpg" alt="材料スタジオの On your own footage（自分の映像で）の行" loading="lazy">
+            <p><b>自分の映像で</b>から、Motion Studio の<a href="motionstudio.html#apps">材料系アプリケーション</a>（材料試験、<a href="motionstudio.html#dic">ひずみ &amp; DIC</a>、振動、破壊、<a href="motionstudio.html#app-drop">落下</a>、<a href="motionstudio.html#app-ballistics">弾道</a>、<a href="motionstudio.html#app-blast">爆発</a>）と、<a href="tomographystudio.html">トモグラフィー スタジオ</a>の産業用 CT を開けます。</p></section>
+    </div>
+
+    <h2 id="Materials_Studio">5つの試験</h2>
+    
+    <div class="cards">
+        <section class="card" id="Materials_Fringe"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_10_fringe_card.jpg" alt="縞投影" loading="lazy"><h3>縞投影</h3><p>部品に縞を投影し、画像ごとに縞をずらします。3D 形状、または荷重による変位を、100 mm の範囲で約 0.05 mm RMS の精度で求めます。</p></section>
+        <section class="card" id="Materials_Photoelasticity"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_11_photoelastic_card.jpg" alt="光弾性" loading="lazy"><h3>光弾性</h3><p>直交させた偏光板の間に透明な円板を置き、荷重を上げながら撮影します。全域の応力を求め、荷重を 0.1 % 以内で逆算します。</p></section>
+        <section class="card" id="Materials_Vibration"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_12_vibration_card.jpg" alt="映像振動解析" loading="lazy"><h3>映像振動解析</h3><p>打撃した梁をマーカーなしで撮影します。3つの固有振動数を 0.1 % 以内で求め、モード形状と減衰も得られます。</p></section>
+        <section class="card" id="Materials_Hopkinson"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_13_hopkinson_card.jpg" alt="ホプキンソン棒" loading="lazy"><h3>ホプキンソン棒</h3><p>2本の棒の間で試験片を 0.1 ミリ秒で圧縮します。ゲージとカメラの両方から応力-ひずみ曲線を求め、ひずみ 5 % で誤差 3 % 以内です。</p></section>
+        <section class="card" id="Materials_Board_Drop"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_14_boarddrop_card.jpg" alt="基板落下" loading="lazy"><h3>基板落下</h3><p>回路基板を硬いストッパーに落下させ、横から撮影します。基板のたわみとチップ直下のひずみを DIC で求め、厳密解と比較します。</p></section>
+    </div>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>タイル</th><th>開くもの</th></tr>
+        <tr><td>材料スタジオ</td><td>上の 5つの試験（エディターでは <b>スタジオ &gt; 追加スタジオ &gt; 材料スタジオ</b> からも開けます）</td></tr>
+        <tr><td>材料試験、ひずみ &amp; DIC、振動、回転機械、破壊・き裂、<a href="motionstudio.html#app-drop">落下・衝撃</a>、<a href="motionstudio.html#app-ballistics">弾道</a>、<a href="motionstudio.html#app-blast">爆発</a></td><td>そのアプリケーションを選んだ状態の Motion Studio で、自分のクリップを解析します（<a href="motionstudio.html#apps">Motion Studio</a>、<a href="motionstudio.html#dic">ひずみ &amp; DIC</a>）</td></tr>
+        <tr><td>産業用 CT</td><td>そのアプリだけを表示したトモグラフィー スタジオ：気孔の検出とサイズ計測、最小肉厚（<a href="tomographystudio.html">トモグラフィー スタジオ</a>）</td></tr>
+        <tr><td>Camera Studio、INFINICAM Studio、Photron カメラコントロール</td><td>カメラのキャリブレーションとテイクの撮影：<a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM ガイド</a>、<a href="fastcam_guide.html">Photron カメラコントロール ガイド</a></td></tr>
+            <tr><td>ワークフローエディター</td><td>このエディションのノードだけを表示します（<a href="flowgraph.html">ワークフローエディター</a>）</td></tr>
+    </table></div>
+    <p>材料スタジオの試験はすべて、厳密な真値付きでシミュレーションし、実際の試験と同じように画像から IW エンジンで計測しています。</p>
+
+    <p>関連：<a href="motionstudio.html">Motion Studio</a> &middot; <a href="tomographystudio.html">トモグラフィー スタジオ</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

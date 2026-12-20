@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="d597f7eb08344a44e205460ba108f1f6715ff42604f8c13eb077d71f55628986">
+<meta name="iw-source-sections" content="(top)=074b081cf6,h:Camera Studio=cde0fea2a7,for=288f64028f,open=7b38d6a93d,videos=6db7b0d28d,h:Camera Studio~2=957a622671,h:Camera Studio: three INFINICAMs under a =4196839f3f,steps=318414c5f9,setup=20b39a84e2,lens=437735a56a,plane=704dd6b43c,stitch=988ababbea,rig3d=d06c6c1813,capture=6085d3541a,mcp=a649d49766">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Studio - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-camera"></i> Camera Studio</h1>
+    <p class="lede">ピクセルをミリメートルに変換します。セットアップの確認、レンズと平面のキャリブレーション、複数カメラのスティッチ、3D リグのキャリブレーション、複数カメラでの同期テイクの撮影を行えます。</p>
+    <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>Camera Studio はピクセルをミリメートルに変換します。セットアップと照明を確認し、カメラのレンズと計測する平面をキャリブレーションし、複数のカメラを 1 枚の画像にスティッチし、
+        2 台以上のカメラのリグを実際の 3D 計測用にキャリブレーションし、1 回のトリガーで複数のカメラから同期したテイクを撮影します。結果はクリップと一緒に（またはファイルとして）保存され、
+        <a href="motionstudio.html">Motion Studio</a>、<a href="knowledge_studio.html">ナレッジスタジオ</a>、<a href="simstudio.html">Sim Studio</a>、
+        <a href="inspectionstudio.html">Inspection Studio</a>、計測ノードで使われます。</p>
+    <p>フル版の INFINIWORKFLOW と、次のエディションに含まれています（<b>Camera Studio</b> タイル、またはワークフローエディターから利用）：<a href="astronomy_edition.html">天文・一般相対論エディション</a>、<a href="biological_sciences_edition.html">生物科学エディション</a>、<a href="cardiac_edition.html">心臓・興奮性組織エディション</a>、<a href="crash_edition.html">Crash &amp; Safety エディション</a>、<a href="education_edition.html">Education エディション</a>、<a href="flow_edition.html">流体・噴霧・燃焼エディション</a>、<a href="impact_edition.html">Impact &amp; Ballistics エディション</a>、<a href="infinimath_edition.html">InfiniMath エディション</a>、<a href="factory_automation_edition.html">Factory Automation エディション</a>、<a href="materials_edition.html">材料・応力エディション</a>、<a href="plasma_edition.html">Plasma エディション</a>、<a href="road_edition.html">Road Inspection エディション</a>、<a href="thermal_edition.html">Thermal Edition</a>、<a href="tomography_edition.html">Tomography エディション</a>、<a href="infinicam_edition.html">Infinicam エディション</a>、<a href="camera_control_edition.html">Photron カメラコントロール エディション</a>。</p>
+
+    <h2 id="open">2. 開き方</h2>
+    <ul>
+        <li>エディションのホームから：<b>Camera Studio</b> タイル。</li>
+        <li>ワークフローエディターから：<b>「窓」（Windows）&gt; Camera Studio</b>。ソースの選択画面が開きます。開いているワークフローのカメラノードまたはムービーノード、Trio、デモ Trio から選びます。</li>
+        <li><a href="simstudio.html">Sim Studio</a> の道路テンプレートから：<b>Camera Studio でキャリブレーション</b>。</li>
+        <li>タブは <b>リグ</b>、<b>設定と照明</b>、<b>レンズ</b>、<b>平面</b>、<b>スティッチ</b>（Trio のみ）、<b>色</b>、<b>確認と保存</b> です。各タブに
+            <i>未完了</i>、<i>完了</i>、<i>要再確認</i> のいずれかが表示されます（平面やスティッチを解いた後にレンズを変更すると、それらは要再確認になります）。</li>
+        <li>デモ：スタジオの<b>動画</b>ボタンでチュートリアルを再生でき、<i>Drill drop - 3-camera rig calibrated (rendered)</i>、<i>Trio stitch - simulated lens and colour flaws</i>、
+            <i>Road surface - 3 INFINICAMs calibrated (rendered)</i> を開けます。デモを開くと、開いているワークフローは置き換えられます。</li>
+    </ul>
+
+    <h2 id="videos">3. 動画</h2>
+    <h3>Camera Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/LZjGozuH1cg" title="Camera Studio" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>Camera Studio：車の下に 3 台の INFINICAM</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/WQdvhd7bBeI" title="Camera Studio：車の下に 3 台の INFINICAM" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="steps">4. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_01_choose_source.jpg" alt="Camera Studio は「Choose a source」（ソースを選択）で開く：ワークフローのカメラ、またはデモのいずれか" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Camera Studio は「Choose a source」（ソースを選択）の画面で開きます。ワークフローのカメラか、デモのいずれかを選びます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_02_rig_demo.jpg" alt="デモ 3D リグ：Rig（リグ）の手順に 3 台のレンダリングされたカメラ。左側に Lens、Sync、Wand、Check &amp; save の手順" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">デモ 3D リグ：「Rig」（リグ）の手順に、レンダリングされた 3 台のカメラが表示されます。左側に「Lens」「Sync」「Wand」「Check &amp; save」の各手順が並びます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_03_wand_solved.jpg" alt="Wand（ワンド）の手順：3 台すべてのカメラでワンドをマークして追跡し、リグを解く" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「Wand」（ワンド）の手順：3 台すべてのカメラでワンドをマークしてトラッキングし、リグを解きます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/camerastudio_04_accuracy_report.jpg" alt="Check &amp; save（確認と保存）：精度レポート（ワンド長の誤差、ピクセルノイズ、整合性、カメラごとの再投影誤差）と Save rig（リグを保存）" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「Check &amp; save」（確認と保存）：精度レポート（ワンド長の誤差、ピクセルノイズ、整合性、カメラごとの再投影誤差）と「Save rig」（リグを保存）。</figcaption></figure>
+    <h3 id="setup">設定と照明</h3>
+    <p>白飛びした（飽和した）領域が赤で表示され、現在のシャッターでのモーションブラーをプレビューできます。
+        計測の前に、撮影条件が正しいかを確かめられます。</p>
+    <h3 id="lens">レンズ</h3>
+    <p>チェッカーボードの撮影画像（またはシミュレーションのボード）から、レンズ歪みとその RMS（0.5 ピクセル未満なら良好）、
+        ボードのカバー範囲を求めます。<b>確認と保存</b>で <code>.calib</code> ファイルに書き出します。</p>
+    <h3 id="plane">平面</h3>
+    <p>面上で距離が既知の点をクリックすると（4&times; のルーペが便利です）、床面のすべてのピクセルが、透視も含めてミリメートルに対応付けられます。</p>
+    <h3 id="stitch">スティッチ（Trio）</h3>
+    <p>カメラごとにレンズを補正し、3 台のカメラをスティッチと色合わせで 1 枚の画像にします。継ぎ目は PSNR で評価され、
+        スティッチは GPU 上でフレームごとに実行されます。<b>色</b>でカメラ間のホワイトバランスを合わせます。</p>
+    <h3 id="rig3d">3D リグ</h3>
+    <p>（2 台以上のカメラ）：各カメラのレンズ、LED ストロボ（またはトリガーやイベント）による時刻同期、そして計測空間の中で振る、長さが既知のワンドを使います。
+        解くと、すべてのカメラの姿勢と精度レポートが得られます。レポートには、ワンド長の誤差（mm、&plusmn; 付き）、ワンド上で計測したピクセルノイズ、
+        整合性比（1.25 以下なら良好）、カメラごとの再投影誤差が含まれ、レンズの誤りや同期の不良は警告されます。リグは <code>.rig</code> ファイルとして保存され、
+        Motion Studio の <b>マルチカメラ (3D)</b> ソースで使われます。ラボでの運用と同じく、カメラごとのキャリブレーション（ワンド）クリップは計測用クリップと別に用意できます。</p>
+    <p><b>真値が厳密にわかっているデモ：</b><b>デモ 3D リグ</b>（LED の発光、ワンド、投げたボール）と <b>Demo: drill drop test</b>（デモ：ドリル落下試験）
+        （1,000 fps でレンダリングした 3 台のハイスピードカメラ、ターゲットを印刷したコードレスドリルを 1 m の高さからコンクリートに落下、ワンドのクリップは別）。</p>
+    <h3 id="capture">撮影</h3>
+    <p>（最大 8 台のカメラ、1 回のトリガー）：<b>カメラ</b>（グラフ上のライブカメラノード、またはデモのシミュレーションカメラ）、
+        <b>設定</b>（全カメラ共通の撮影レート、シャッター、撮影ウィンドウ、トリガー前の区間、LED チェック、3D 用のリグ）、
+        <b>待機とトリガー</b>（全カメラを録画待機にして 1 回トリガー。各カメラは自身のメモリに記録し、イベント区間はカメラごとに個別にダウンロードされます）、
+        <b>保存と確認</b>（カメラごとに：フレーム数、トリガーフレーム t0、フレームのタイムスタンプから求めた同期ずれ（&plusmn; 付き）、LED 発光によるサブフレーム精度の独立した確認、
+        フレームカウンターから求めた欠落フレーム。テイクライブラリ）、<b>スタジオへ送る</b>（Motion Studio 3D が、リグのカメラ、テイクのクリップ、オフセット、t0、撮影レートを設定した状態で開きます）。
+        テイクは <code>assets/takes</code> 内のフォルダーで、カメラごとに 1 本のクリップ、<code>run.json</code>、<code>frames.json</code> を含みます。INFINICAM、Web カメラ、RTSP はエンジンの
+        フレームリングを通して撮影します。FASTCAM はそのノードを通して録画待機とトリガーを行います（メモリはカメラからダウンロードされます）。</p>
+
+<h2 id="mcp">5. MCP ツール</h2>
+    <p>スクリプトや AI エージェントは、次のツールで Camera Studio を操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）：</p>
+    <table>
+        <tr><th>ツール</th><th>機能</th></tr>
+        <tr><td><code>camera_studio_open(node, demo, clip)</code></td><td>開いているワークフローのカメラノード / ムービーノード、またはデモモードでセッションを開きます。<code>camera_studio_state()</code>：その状態。</td></tr>
+        <tr><td><code>camera_studio_lens(action, cam, count)</code></td><td>レンズのキャリブレーション：view、demo_boards、solve（焦点距離、歪み、シグマ付きの rms）、truth、clear。</td></tr>
+        <tr><td><code>camera_studio_plane(cam, points)</code></td><td>4 点以上のマークした点から、平面上の 1 ピクセルあたりの mm を求めます。</td></tr>
+        <tr><td><code>camera_studio_stitch(seam, blend_px, devignette)</code></td><td>カメラをスティッチします。継ぎ目の誤差と画像（ファイル）を返します。</td></tr>
+        <tr><td><code>camera_studio_setup(check, cam, fps, exposure_s, speed_mm_s, mm_per_px)</code></td><td>view、flicker、motion blur、INFINICAM の撮影計画。<code>camera_studio_save()</code> はカメラプロファイルを書き出します。</td></tr>
+        <tr><td><code>camera_rig3d(action, demo, clips, names, cam, wand_mm, name, auto)</code></td><td>ワンドを使った複数カメラの 3D リグ：open、state、sync、track、solve、save。<code>camera_capture(action, name, rig, demo, cameras, settings)</code>：cameras、takes、take、rigs、send。セッション操作：setup、arm、trigger、status、download。</td></tr>
+    </table>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="15de881f03f6476902486f05ce7091fc87677e9d3f34a92cfd3b5571273ed617">
+<meta name="iw-source-sections" content="(top)=5843c72964,overview=8c6cda9b7f,uc-segment=ca60db0742,h:1Import the movie=be33939575,h:2Turn it into frames=27c4888fd9,h:3Name your labels=9f55ea96e3,h:4Label one frame by name=9faf559323,h:5Or click on the object=2fb8bea516,h:6Track with SAM 2=254a2b3e55,h:7Fine-tune=862a97a115,h:8Use the model=5f778d0f54,uc-detect=02b7b67e8e,h:1Pick Detection=11f22c079a,h:2Label boxes=d8832a1aad,h:3Test it=5af84561a1,Reference=4b95340cf3,h:AI Labeling Studio=21a56e56ff,h:Video Segmentation Studio=a2005a82a2,h:Tracking (SAM 2)=3488b95840,h:Video Splitting Studio=0a5f7b5a4f,h:Variations=1e16dc94a0,h:Batch Preprocess=fcd8ac1d2f,h:Fine Tuning=aedddddb6e,h:Region Mask=4d181586e7,Videos=1cf1279183,Related=3e91261354">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIスタジオ - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #3987e5; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    [id] { scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    .hero figcaption { font-size: 14px; color: #c3cad6; text-align: center; max-width: 800px; margin: 8px auto 0; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 300px; width: auto; max-width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    .wide img { max-width: min(860px, 100%); }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .card details { background: none; border: 0; padding: 0; margin: 6px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .card details summary { font-weight: 400; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    details p { margin: 6px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; max-width: 560px; }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } .step img { max-height: 230px; } .cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p, .card details { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+    }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+    <!-- TRANSLATION  -->
+<div class="wrap">
+    <h1 id="overview"><i class="bi bi-bookmark"></i> AIスタジオ</h1>
+    <p class="lede">動画の中から自分の対象物を見つけるよう IW に教えます。1 フレームを AI で数回クリックしてラベル付けし、残りは SAM 2 に任せ、この PC でモデルを学習してノードとして実行します。エディションについては <a href="ai_studio_edition.html">AI Studio エディション</a>を参照してください。</p>
+    <nav><a href="#uc-segment">動画のセグメンテーション</a><a href="#uc-detect">検出器の学習</a><a href="#Reference">スタジオ</a><a href="#Videos">動画</a><a href="#Related">関連ページ</a></nav>
+
+    <figure class="hero" id="start">
+        <img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_01_hero.jpg" alt="ムービーの 4 フレームでトラッキングされたフォークリフト（緑）と人（赤）" loading="eager">
+        <figcaption>AI で 2 回クリックして 1 フレームにラベルを付け、残りの 375 フレームは SAM 2 がラベル付け：フォークリフトは緑、人は赤。6 分の学習でマスクがモデルになります。</figcaption>
+    </figure>
+
+    <div id="VideoStudio"></div>
+    <h2 id="uc-segment">8つの手順で動画をセグメンテーション</h2>
+    <p class="cap">使用するムービーは IW に付属の <code>forklift_worker.mp4</code>（376 フレーム）です。</p>
+    <div class="steps">
+        <section class="step" id="seg-import"><h3><b>1</b>ムービーを取り込む</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_02_import.jpg" alt="ムービーのタイルが表示されたビデオセグメンテーションスタジオ" loading="lazy">
+            <p><b>ビデオセグメンテーションスタジオ</b>を開き、<b>New Project</b>（新規プロジェクト）を作成して <b>Import Media</b>（メディアをインポート）をクリックします。ムービーのタイルが追加されます。</p></section>
+        <section class="step" id="seg-process"><h3><b>2</b>フレームに変換する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_03_process.jpg" alt="Process Movies ダイアログ" loading="lazy">
+            <p>タイルの再生アイコンをクリックし、<b>Process</b>（処理）をクリックします。<b>Mask...</b> で無視する部分を黒く塗りつぶせます（<a href="#RegionMask">Region Mask</a>）。</p></section>
+        <section class="step" id="seg-labels"><span id="AiLabeler" class="anchor"></span><h3><b>3</b>ラベル名を付ける</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_04_setup.jpg" alt="ラベル forklift と person を設定した「セットアップ」" loading="lazy">
+            <p>タイルの <b>AI Labeling Studio</b> をクリックします。<b>セットアップ</b>で、対象物の種類ごとに<b>追加</b>でラベルを 1つずつ作ります。ダブルクリックで名前を変更できます。</p></section>
+        <section class="step" id="seg-prompt"><h3><b>4</b>名前で 1 フレームにラベルを付ける</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_05_smart_segment.jpg" alt="フレーム上に開いた AI Smart Segment ダイアログ" loading="lazy">
+            <p>フレームの<b>編集</b>をクリックします。<b>AI Smart Segment</b>（吹き出しアイコン）に <i>forklift</i> と入力し、<b>Segment</b> をクリックします。</p></section>
+        <section class="step" id="seg-point"><h3><b>5</b>または対象物をクリックする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_07_point_segment.jpg" alt="AI Point Segment：人を 2 回クリックすると青いマスクができる" loading="lazy">
+            <p><b>AI Point Segment</b>（ターゲットアイコン）：対象物をクリックし、輪郭が外れたところにクリックを追加してから <b>Segment</b> をクリックします。<b>s</b> キーでフレームを保存します。</p></section>
+        <section class="step" id="seg-track"><h3><b>6</b>SAM 2 でトラッキングする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_08_tracking.jpg" alt="376 フレーム中 141 フレーム目の Video Tracking ウィンドウ" loading="lazy">
+            <p>ビューアーを閉じて「追跡」（Track）をクリックします。SAM 2 がマスクをムービー全体に伝播し、トラッキングされたフレームには <b>AUTO</b> と表示されます。<b>Spot Check</b>（抜き取り確認）で再生して確認できます。</p></section>
+        <section class="step" id="seg-train"><span id="FineTuning" class="anchor"></span><h3><b>7</b>ファインチューニング</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_10_finetune_bar.jpg" alt="Fine Tuning バー：Base Model Small、Epochs 6、Train Now" loading="lazy">
+            <p><b>ベースモデル</b>と<b>エポック</b>を選び、<b>今すぐトレーニングする</b>をクリックし、ムービーにチェックを入れて<b>学習</b>をクリックします。セグメンテーションのラベルからは U-Net が学習されます。</p></section>
+        <section class="step" id="seg-use"><h3><b>8</b>モデルを使う</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_13_model_node.jpg" alt="出力 mask、preview、echo、classes を持つ新しいモデルノード" loading="lazy">
+            <p>学習が終わると、モデルは<b>エクスポート名</b>（上記）の名前の新しいノードになります。ムービーリーダーやカメラの後ろにつなぎ、<b>mask</b> または <b>preview</b> を表示します。</p></section>
+    </div>
+    <p class="tip" id="seg-check"><b>フレームの修正：</b><b>編集</b>で開き、点をドラッグして輪郭を動かします。<b>Del</b> で図形を削除します。保存してから、そのフレームから再度「追跡」（Track）を実行します。</p>
+
+    <figure id="AiPrompt">
+        <img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_15_ai_prompt.jpg" alt="AI Studio エディションのホームにあるプロンプト入力欄" loading="lazy">
+        <figcaption><b>入力でも指示できます：</b>エディションのホームで、IW に何を教えるかを入力します。AI が処理、ラベリング、トラッキング、学習を行い、各手順で確認を求めます。AI クライアントは MCP ツール <code>run_ai_studio_pipeline</code> と <code>run_ai_studio_finetune</code> で同じ処理を実行できます（<a href="mcp.html">MCP</a>）。</figcaption>
+    </figure>
+
+    <h2 id="uc-detect">検出器（ボックス）を学習する</h2>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>Detection を選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_16_label_type.jpg" alt="「ラベルの種類を選択」：Detection (YOLO)" loading="lazy">
+            <p>エディションのホームで <b>AIスタジオ</b>をクリックし、<b>Detection (YOLO)</b>（検出）を選んでから画像フォルダーを選びます。</p></section>
+        <section class="step"><h3><b>2</b>ボックスでラベルを付ける</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_17_detect_frames.jpg" alt="ラベル car と街のフレームが表示された AI Labeling Studio" loading="lazy">
+            <p>ラベル（<i>car</i>、<i>person</i>）を追加します。ビューアーでボックスを描くか、<b>AI Smart Find</b> に描かせてから、<b>今すぐトレーニングする</b>をクリックします。</p></section>
+        <section class="step wide"><h3><b>3</b>テストする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_18_test_model.jpg" alt="「モデルをテスト」ダイアログ" loading="lazy">
+            <p>エディションのホームで<b>モデルをテスト</b>をクリックすると、そのプロジェクトの動画でモデルを実行するワークフローが開きます。</p></section>
+    </div>
+
+    <h2 id="Reference">スタジオ</h2>
+    <div class="cards">
+        <div class="card" id="AiLabeler-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_04_labels.jpg" style="object-position: right top" alt="Track と Spot Check がある AI Labeling Studio のフレーム一覧" loading="lazy"><h3>AI Labeling Studio</h3><p>ラベル、フレーム一覧、Track、Spot Check。フレームを編集すると、ビューアーでラベルを付けられます。</p><details><summary>詳しく</summary><p>ビューアーのキー：<b>s</b> 保存、<b>d</b> 次の画像、<b>r</b> 矩形。ツール：「インサート形状」（Insert Shape）、Freehand（フリーハンド）、Lasso（なげなわ）、AI Smart Segment / Smart Find、AI Point Segment、Go to Frame（フレームへ移動）。<b>AUTO</b> はトラッキングで付いたラベルを削除し、<b>ALL</b> はすべてのラベルを削除します。マスクは PNG ファイルとして <code>.labels/segmentation</code>（キーフレーム）と <code>.labels/auto</code>（トラッキング結果）に保存されます。</p></details></div>
+        <div class="card" id="VideoStudio-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_02_import.jpg" alt="ビデオセグメンテーションスタジオ" loading="lazy"><h3>ビデオセグメンテーションスタジオ</h3><p>ムービーをまとめたプロジェクトフォルダーです。各タイルから処理、ラベリングの起動、バリエーションの表示ができます。</p><details><summary>詳しく</summary><p>ツールバー：<b>New Project</b>（新規プロジェクト）、<b>Open Project</b>（プロジェクトを開く）、<b>Import Media</b>（メディアをインポート）、<b>レポート</b>（ムービーごとのフレーム数とラベル数）、<b>設定</b>、<b>Batch Preprocess</b>（一括前処理）、<b>Extract</b>（抽出）、<b>Archive</b>（フレームとマスクを zip にまとめる）。</p></details></div>
+        <div class="card" id="Tracking"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_08_tracking.jpg" alt="トラッキング（SAM 2）" loading="lazy"><h3>トラッキング（SAM 2）</h3><p>キーフレームのマスクをムービーの最後まで伝播します。</p><details><summary>詳しく</summary><p><b>Run in Background</b>（バックグラウンドで実行）でウィンドウが閉じ、バナーに進捗と <b>Cancel Tracking</b>（トラッキングを中止）が表示されます。途中から画面に入ってくる対象物には、別にキーフレームが必要です。</p></details></div>
+        <div class="card" id="SplittingStudio"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_19_splitter.jpg" alt="Video Splitting Studio" loading="lazy"><h3>Video Splitting Studio</h3><p>1024 フレームを超えるムービーで自動的に開き、短いパートに分けて書き出します。</p><details><summary>詳しく</summary><p>開始と終了のピン、<b>Chunk Size</b>（パートあたりのフレーム数、既定値 240）、<b>Frame Skip</b>（N フレームごとに 1 フレームを残す）を設定し、<b>分割</b>をクリックします。各パートがそれぞれタイルになります。</p></details></div>
+        <div class="card" id="Variations"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_09_variations.jpg" alt="バリエーションパネル" loading="lazy"><h3>バリエーション</h3><p>同じラベルから、明るさ、ぼかし、ノイズを変えた学習データを増やします。</p><details><summary>詳しく</summary><p>タイルのレイヤーアイコンをクリックし、コピーの前処理ワークフロー（無限大アイコン）を編集して<b>適用</b>します。続いて入力ごとに値をカンマ区切りで並べ、<b>生成</b>をクリックします。<b>Process</b>（処理）でレンダリングし、<b>複製</b>で同じ設定をほかのムービーにコピーします。</p></details></div>
+        <div class="card" id="BatchPreprocess"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_20_batch_preprocess.jpg" alt="Batch Preprocess" loading="lazy"><h3>Batch Preprocess</h3><p>すべてのムービーのバリエーションを、この PC または別の PC で一括してレンダリングします。</p></div>
+        <div class="card" id="FineTuning-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_12_training_log.jpg" alt="Fine Tuning のログ" loading="lazy"><h3>ファインチューニング</h3><p>ラベルから U-Net（セグメンテーション）または YOLO（検出）を学習します。ログにはエポックと損失が表示されます。</p><details><summary>詳しく</summary><p><b>ベースモデル</b>のサイズ、<b>エクスポート名</b>（ノードの名前）、<b>学習データの割合 %</b>（既定値 80）、<b>エポック</b>（既定値 50）、<b>オプティマイザ</b>、<b>画像サイズ</b>（既定値 640）。<b>Batch Train</b>（一括学習）は IW のウィンドウの外で学習します。<b>中止</b>で学習を止めます。モデルは ONNX で保存されます。</p></details></div>
+        <div class="card" id="RegionMask"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_14_region_mask.jpg" alt="Region Mask" loading="lazy"><h3>Region Mask</h3><p>モデルに無視させたい部分を、すべてのフレームで黒く塗りつぶします。</p><details><summary>詳しく</summary><p><b>Process</b>（処理）で <b>Mask...</b> をクリックし、最初のフレームに線、矩形、楕円を描いて<b>保存</b>します。このフォルダーで学習した U-Net は、同じマスクを自動で適用します。</p></details></div>
+    </div>
+
+    <details id="Troubleshooting"><summary>トラブルシューティング</summary>
+        <p><b>マスクが対象物からずれる：</b>そのフレームを修正して保存し、再度「追跡」（Track）を実行します。</p>
+        <p><b>学習中に GPU メモリが不足する：</b>小さいベースモデルか画像サイズを使います。</p>
+        <p><b>スタジオにパッケージのバーが表示される：</b><b>ラベリングとファインチューニング</b>をインストールし、求められたら再起動します。</p>
+    </details>
+
+    <h2 id="Videos">動画</h2>
+    <div class="vids">
+        <a class="yt" data-id="heiJ9RfPdIQ" href="https://youtu.be/heiJ9RfPdIQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/heiJ9RfPdIQ/hqdefault.jpg')"><span>AI Studio エディション：処理、ラベリング、SAM 2 によるトラッキング、学習</span></a>
+    </div>
+
+    <h2 id="Related">関連ページ</h2>
+    <p><a href="ai_studio_edition.html">AI Studio エディション</a> · <a href="cadstudio.html">3D CAD スタジオ</a>（CAD モデルから学習用画像を作成） · <a href="anomalystudio.html">Anomaly Studio</a>（良品だけで学習） ·
+        <a href="trackingstudio.html">Object Tracking Studio</a> · <a href="clips.html">マイクリップ</a> · <a href="tools.html">ツール</a> · <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

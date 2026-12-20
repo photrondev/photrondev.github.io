@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="224228f640969bfe2b61de97767f2a213fe5f87cc551b602eab4ea08d6fb919a">
+<meta name="iw-source-sections" content="(top)=a09e21d824,h:Factory Automation Edition=c222d45da4,for=d433e781bd,start=7b462b872d,videos=f16a78d031,use=3ff37aee5f,Assembly_Lines=ef16128e34,h:2Build it: its live dashboard=e941c94a35,h:3Inspect a part=6824203bad,h:4Learn what good looks like=59fdab5bea,h:5Chart the results=eabf5a2b8c,setup=4e88a24d68,prompt=8801745013,studios=61385c83b6,details=9775caacc8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Automation エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .vids.small .yt::after { width: 40px; height: 28px; margin: -26px 0 0 -20px; background-size: 20px; border-radius: 8px; }
+    details.morevids { background: none; border: 0; padding: 0; margin: 18px 0 10px; }
+    details.morevids summary { font-size: 16px; color: var(--txt); }
+    .step.side ul.tight { font-size: 14px; color: #c9d1dc; }
+    .step.side > div { align-self: center; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-gear-wide-connected"></i> Factory Automation エディション</h1>
+    <p class="lede">カメラで部品を検査し、機械を計測し、ライン全体を監視します。既成のラインジョブ、合否判定の検査、異常検出、SPC を備えています。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#setup">ジョブの設定</a><a href="#prompt">プロンプトで操作</a><a href="#studios">スタジオ</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_01_home.jpg" alt="「組立ライン」タブを開いた Factory Automation のホーム：11 個の既成ラインジョブ。それぞれに Build it（作成）と Tutorial（チュートリアル）がある" loading="eager">
+        <figcaption>Factory Automation のホーム。<b>組立ライン</b>には工場ラインの映像を使う既成のジョブが、<b>スタジオ</b>には検査、計測、シミュレーションのスタジオがあります。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>品質エンジニア、ライン・保全チーム、システムインテグレーター向けです。ラインのカメラから、部品ごとの合否、異常、SPC の管理図、ロボットや機械のサイクル、ガードゾーン、キャップ、ブリスターのポケットを監視します。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>製造、フルライセンス、または 90 日間の試用版</div><div class="fact"><b>Edition id</b>（エディション ID）<code>inspection</code>（旧称 Inspection Edition）</div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>Factory Automation エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_INSPECTION_EDITION.bat</code> を実行するか、<code>app.py -edition inspection</code> を実行します。上のホーム画面が開きます。このエディション用のインストールには、専用の <b>Factory Automation Edition</b> ショートカットもあります。</p><p>初回起動時に<b>このエディションに必要なものをすべてインストール</b>が表示されます（Motion Studio、Sim Studio、ナレッジスタジオ、ラインシーンのパッケージ）。ホームのプロンプトには <i>What do you want to check on the line?</i>（ラインで何を確認しますか?）と表示されます。タブは<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>、<b>組立ライン</b>です（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids">
+        <a class="yt" data-id="bU3yEZFp6W4" href="https://youtu.be/bU3yEZFp6W4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/bU3yEZFp6W4/hqdefault.jpg')"><span>Factory Automation エディションの紹介</span></a>
+        <a class="yt" data-id="oR3BZoYhANw" href="https://youtu.be/oR3BZoYhANw" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/oR3BZoYhANw/hqdefault.jpg')"><span>「組立ライン」タブ</span></a>
+        <a class="yt" data-id="y0pnjYwMw5Q" href="https://youtu.be/y0pnjYwMw5Q" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/y0pnjYwMw5Q/hqdefault.jpg')"><span>Motion Studio の紹介（測定のタイル）</span></a>
+    </div>
+    <details class="morevids" id="jobvids" open><summary>既成のジョブごとの動画（12 本）</summary>
+    <div class="vids small">
+        <a class="yt" data-id="Tbx32bjK4gk" href="https://youtu.be/Tbx32bjK4gk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Tbx32bjK4gk/hqdefault.jpg')"><span>ベルト上の詰まり</span></a>
+        <a class="yt" data-id="GQ6ne1a_BpE" href="https://youtu.be/GQ6ne1a_BpE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/GQ6ne1a_BpE/hqdefault.jpg')"><span>全カップの日付コード</span></a>
+        <a class="yt" data-id="nZTU_goGwOk" href="https://youtu.be/nZTU_goGwOk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/nZTU_goGwOk/hqdefault.jpg')"><span>充填レベル</span></a>
+        <a class="yt" data-id="8tRH3-HygmE" href="https://youtu.be/8tRH3-HygmE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/8tRH3-HygmE/hqdefault.jpg')"><span>バーコードとラベル</span></a>
+        <a class="yt" data-id="99MOemtp3Nc" href="https://youtu.be/99MOemtp3Nc" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/99MOemtp3Nc/hqdefault.jpg')"><span>ロボットのサイクルチェック</span></a>
+        <a class="yt" data-id="rDnBFm61nu8" href="https://youtu.be/rDnBFm61nu8" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/rDnBFm61nu8/hqdefault.jpg')"><span>ロボットのサイクル：保存した良品運転</span></a>
+        <a class="yt" data-id="R9H6Eu65hKo" href="https://youtu.be/R9H6Eu65hKo" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/R9H6Eu65hKo/hqdefault.jpg')"><span>熱間鍛造のサイクルチェック</span></a>
+        <a class="yt" data-id="5ZQ2DWW8XvY" href="https://youtu.be/5ZQ2DWW8XvY" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/5ZQ2DWW8XvY/hqdefault.jpg')"><span>ブロー成形機のサイクルチェック</span></a>
+        <a class="yt" data-id="evL0QDNG3K4" href="https://youtu.be/evL0QDNG3K4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/evL0QDNG3K4/hqdefault.jpg')"><span>エアゾールのガードゾーン</span></a>
+        <a class="yt" data-id="S94KHs2bWqw" href="https://youtu.be/S94KHs2bWqw" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/S94KHs2bWqw/hqdefault.jpg')"><span>キャッパー：すべてのキャップ</span></a>
+        <a class="yt" data-id="-flaB_UDx7Y" href="https://youtu.be/-flaB_UDx7Y" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/-flaB_UDx7Y/hqdefault.jpg')"><span>リップグロスの異常チェック</span></a>
+        <a class="yt" data-id="J2cFnJLvNXU" href="https://youtu.be/J2cFnJLvNXU" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/J2cFnJLvNXU/hqdefault.jpg')"><span>1000 fps のブリスターライン</span></a>
+    </div></details>
+
+    <h2 id="use">手順</h2>
+    <div class="steps">
+        <section class="step wide side" id="assembly"><h3 id="Assembly_Lines"><b>1</b>既成のジョブを選ぶ</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_02_assembly_lines.jpg" alt="組立ラインのタイル：各ジョブの問いかけ、検出した内容、Build it（作成）と Tutorial（チュートリアル）" loading="lazy">
+            <div><p><b>組立ライン</b>タブを開きます。各タイルが、工場ラインの映像を使う 1つのジョブです。タイルには次のものがあります：</p>
+            <ul class="tight"><li>ジョブが確認する内容（ふだんの言葉で）</li><li>その映像で検出した内容</li><li><b>作成</b>：ジョブを作成します</li><li><b>チュートリアル</b>：ジョブの動画</li><li><b>保存した良品運転</b>：サイクルチェックの正常な運転</li></ul>
+            <p><b>グリッド</b> / <b>リスト</b>で表示を切り替えます。</p></div></section>
+        <section class="step"><h3><b>2</b>作成：ライブダッシュボード</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_03_fill_level_dashboard.jpg" alt="充填レベルのダッシュボード：現在の充填量、充填不足の数、充填ボックス付きのラインカメラ、充填レベルの時間変化" loading="lazy">
+            <p><b>作成</b>を押すと、初回は映像をダウンロードしてクリップに追加し、ワークフローとそのライブダッシュボードを作成します。作成済みのジョブは、そのまま再び開きます。</p></section>
+        <section class="step"><h3><b>3</b>部品を検査する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_04_inspection_measure.jpg" alt="Inspection Studio：金属ナットを位置決めし、穴と先端を不確かさ付きで計測して PASS と判定" loading="lazy">
+            <p><a href="inspectionstudio.html">Inspection Studio</a>：部品ごとのレシピで、すべてのフレームについて位置決め、寸法計測、合否判定を行い、監査証跡を残します。</p></section>
+        <section class="step"><h3><b>4</b>良品の状態を学習する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_06_anomaly.jpg" alt="Anomaly Studio の Source（ソース）の手順：良品画像、任意の既知の欠陥、テストクリップ、バリエーション生成と学習" loading="lazy">
+            <p><a href="anomalystudio.html">Anomaly Studio</a> は良品だけで学習し、それと違って見えるものをすべて検出します。サンプルが組み込まれています。</p></section>
+        <section class="step"><h3><b>5</b>結果をグラフにする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_05_spc.jpg" alt="SPC &amp; Quality Studio の Data（データ）の手順：検査からの特徴量、参照データ、ライブフィード。グラフ化の準備完了" loading="lazy">
+            <p><a href="spcstudio.html">SPC &amp; Quality Studio</a> は、すべての結果を管理図と工程能力に変換し、不良品が出る前にドリフトを捉えます。</p></section>
+    </div>
+
+    <h2 id="setup">ジョブの設定</h2>
+    <div class="facts">
+        <div class="fact" id="goodruns"><b>Cycle check</b>（サイクルチェック）ロボット、熱間鍛造、ブロー成形機：ダッシュボードの<b>正常な運転</b>パネルで<b>正常な運転を記録</b>を押して正常なサイクルを 3 回以上記録し、<b>停止</b>を押します。<b>範囲を選択</b>または<b>自動</b>で、機械が動作する範囲を設定します。</div>
+        <div class="fact" id="guard"><b>Guard zone</b>（ガードゾーン）エアゾール用カルーセル：物が動いてよい範囲を<b>エリアを描く</b>で描き（または<b>自動</b>）、<b>適用</b>、<b>エリアを保存</b>を押します。その範囲の外に現れて留まるものがあるとアラームになります。</div>
+        <div class="fact" id="cap"><b>Cap and pocket checks</b>（キャップとポケットの確認）キャッパーはすべてのボトルを 1 回ずつ判定し（キャップあり、欠落、傾き、浮き）、ブリスターラインはすべてのポケットを確認します（空、割れ、色違い）。設定は不要です。</div>
+    </div>
+    <p>どのチェックにも<b>感度</b>があります：<b>より敏感</b>、<b>標準</b>、<b>アラートを減らす</b>。</p>
+
+    <h2 id="prompt">プロンプトでラインジョブ</h2>
+    <p>このエディションは MCP サーバーがオンの状態で起動するため、AI アシスタント（Claude Desktop、Claude Code）がプロンプトで同じ作業を行えます。クリップを追加し、ジョブを選んで作成・設定し、印を付けた不良でテストし、アラートを CSV、Modbus、OPC UA、MQTT、シリアルでラインに送ります。自社ラインの学習用クリップをレンダリングし、そのモデルを学習させることもできます。<a href="mcp.html#line-jobs">ラインジョブ</a>と<a href="mcp.html#line-scenes">ラインシーン</a>を参照してください。</p>
+
+    <h2 id="studios">スタジオ</h2>
+    <figure><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_1col.jpg"><source media="(max-width: 900px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_2col.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row.jpg" alt="スタジオタブの「検査」の行：Inspection Studio、Anomaly Studio、SPC &amp; Quality Studio、Thermal Studio、道路と亀裂の検査" loading="lazy"></picture><figcaption><b>スタジオ</b>タブの「検査」の行。その下に「測定」「シミュレーション」「カメラ」「ツール」の行があります。</figcaption></figure>
+
+
+    <h2 id="details">詳細</h2>
+
+    <div class="scroll"><table class="t">
+        <tr><th>行</th><th>タイル</th></tr>
+        <tr><td>検査</td><td><a href="inspectionstudio.html">Inspection Studio</a>、<a href="anomalystudio.html">Anomaly Studio</a>、<a href="spcstudio.html">SPC &amp; Quality Studio</a>、<a href="thermalstudio.html">Thermal Studio</a>、道路と亀裂の検査（<a href="motionstudio.html#multicam-road">Motion Studio</a>）</td></tr>
+        <tr><td>測定</td><td>Motion Studio の工場向けアプリケーション：生産ラインの品質保証、ロボットと機構、振動、回転機械など（<a href="motionstudio.html#apps">Motion Studio</a>）</td></tr>
+        <tr><td>シミュレーション</td><td>Sim Studio のロボットセルとコンベヤー検査。このエディションでは工場向けテンプレートのみ（<a href="simstudio.html">Sim Studio</a>）</td></tr>
+        <tr><td>カメラ</td><td><a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM Studio</a>、<a href="fastcam_guide.html">Photron カメラコントロール</a></td></tr>
+        <tr><td>ツール</td><td><a href="knowledge_studio.html">ナレッジスタジオ</a>、モデルをテスト（Anomaly Studio で学習したモデル）、このエディションのノードを使う<a href="flowgraph.html">ワークフローエディター</a></td></tr>
+    </table></div>
+    <details id="CycleCheckTrainings"><summary>サイクルチェック：正常な運転、範囲、感度</summary>
+        <p>保存した運転は<b>正常な運転</b>に新しい順に 1 行ずつ並び、正常なサイクルの画像、日付、サイクル長、コメントが表示されます。使用中のものには<i>使用中</i>と表示されます。<b>使用</b>で別の運転（それぞれ独自の範囲と感度を持つ）に切り替え、<b>詳細を編集</b>で名前を変更し、<b>消去</b>は確認のうえ削除します。新しい範囲は古い運転に合わないため、範囲を変えたら正常な運転を記録し直してください。1つの不良は 1つの不良サイクルになり、1 サイクルより長い詰まりはサイクルごとに 1 回数えられます。運転は <code>${assets}/.live/trainings/&lt;workflow&gt;/&lt;node&gt;</code> に保存されます。</p></details>
+    <details id="LineJobsMcp"><summary>MCP によるラインジョブとラインシーン</summary>
+        <p><code>line_*</code> ツールで、クリップの追加、ジョブの選択と作成、設定、印を付けた不良でのテスト（検出、見逃し、誤報、遅延）、出力の追加を行います。<code>line_scene_*</code> は、テンプレートから、またはゼロから、顧客の機械に不良を仕込んだループする学習用クリップをレンダリングし、<code>line_model_train</code> はその U-Net を学習させます。書き出すものは <code>${assets}/line_jobs/user</code> に保存されます。すべてのツールは <a href="mcp.html#line-jobs">MCP のページ</a>にあります。</p></details>
+    <details id="RecipeStart"><summary>ジョブを開始（フル版 INFINIWORKFLOW）</summary>
+        <p>フル版のエディターでは、<b>アナリティクス &gt; ジョブを開始</b>を選びます。やりたいことを自分の言葉で入力し（<i>ベルトが詰まったら知らせて</i>）、合うジョブをクリックして、いくつかの質問に答えます。必要なら<b>自分の動画を使う…</b>を選び、<b>作成して実行</b>を押すと、ワークフロー、ダッシュボード、シート、レポートが約 2 秒で作成されます。</p></details>
+
+
+
+    <p>関連：<a href="showcase_edition.html">Showcase エディション</a> &middot; <a href="motionstudio.html">Motion Studio</a> &middot; <a href="mcp.html#mcp">MCP</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script>
+// phone: the 12 job videos start folded; a link to a folded section opens it
+if (window.matchMedia("(max-width: 600px)").matches) document.getElementById("jobvids").removeAttribute("open");
+function openHash() { var e = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e && e.tagName === "DETAILS") { e.open = true; e.scrollIntoView(); } }
+window.addEventListener("hashchange", openHash); openHash();
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

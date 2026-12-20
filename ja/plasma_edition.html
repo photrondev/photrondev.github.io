@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="6241da20be581264c6f40a9bb1282feaf0b87c492e07c8e7793f574c21c2c29a">
+<meta name="iw-source-sections" content="(top)=e0c61e2489,h:Plasma Edition=733e1f69ce,for=795d7cf987,start=81472ef4e7,videos=bdaa6c30ca,use=ec598e8d57,h:1Open the plasma template=93cdbb337e,h:2Simulate: n read back=ba4c0d8a03,h:3See the cameras=f763c9c413,plasma_steps=59994ed8b0,real=6a290aa2aa,details=7b11191d61">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasma エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-circle-half"></i> Plasma エディション</h1>
+    <p class="lede">プラズマの周辺モードのモード数を読み取り、複数のハイスピードカメラからプラズマの断面を再構成します。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#real">実際の映像で</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a><a id="Plasma_Edition"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_plasma_01_home.jpg" alt="Plasma のホーム：プラズマモード数、プラズマ断面、Camera Studio、INFINICAM Studio、Photron カメラコントロール、ワークフローエディター" loading="eager">
+        <figcaption>Plasma のホーム：<b>プラズマモード数</b>（Sim Studio）、<b>プラズマ断面</b>（トモグラフィー スタジオ）、カメラ用のスタジオ、ワークフローエディター。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>複数のハイスピードカメラを使う核融合研究向けです。回転する周辺モードのトロイダルモード数 n を読み取り、カメラの視線からプラズマの断面を再構成します。どちらもシミュレーションの厳密な真値と照合済みです。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>物理科学。フルライセンスと 90 日間の試用版にも含まれます</div><div class="fact"><b>エディション ID</b><code>plasma</code></div><div class="fact"><b>状態</b>現時点ではシミュレーションデータのみで検証済み。実際のプラズマで検証するには実機のショットが必要です</div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>Plasma エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_PLASMA_EDITION.bat</code>、または <code>app.py -edition plasma</code> を実行します。上のホーム画面が開きます。</p><p>ホームのプロンプトには <i>どのプラズマモードを解析しますか？</i> と表示されます（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。このエディションでは、Sim Studio にはプラズマのテンプレートだけがあり、トモグラフィー スタジオはプラズマのアプリだけを表示して開きます。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids">
+        <a class="yt" data-id="CJPW_xacX88" href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/CJPW_xacX88/hqdefault.jpg')"><span>Plasma エディション：モード数と断面</span></a>
+        <a class="yt" data-id="k5ooNhmKyRs" href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/k5ooNhmKyRs/hqdefault.jpg')"><span>トモグラフィー スタジオのアプリ紹介（プラズマ断面の章）</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <div class="steps">
+        <section class="step wide"><h3><b>1</b>プラズマのテンプレートを開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_plasma_02_template.jpg" alt="Sim Studio のプラズマモード数テンプレート：モードとカメラの設定値、既知の答えに対するチェック 17 件中 17 件合格" loading="lazy">
+            <p><b>プラズマモード数</b>のタイルを押すと、6 台のハイスピードカメラで撮影した回転する周辺モードを題材に Sim Studio が開きます。モード（n、m、kHz）、ノイズ、カメラを設定します。</p></section>
+        <section class="step wide"><h3><b>2</b>シミュレーション：n を読み取る</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_plasma_03_mode_number.jpg" alt="シミュレーション後のモード解析：6 台のカメラを配置したトーラス、各 n のスコア（n = 3 を検出、真値 3、信頼度 0.99）、カメラ角度に対するクロス位相" loading="lazy">
+            <p><b>シミュレーション</b>：各 n のスコア、カメラ角度に対するクロス位相（傾き n の直線）、<b>判定</b>が表示されます。この例では n = 3 を検出（真値 3、信頼度 0.99）。</p></section>
+        <section class="step wide"><h3><b>3</b>カメラの映像を見る</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_plasma_04_quick_render.jpg" alt="カメラのプレビュー：6 台のカメラを 1つのモザイクにまとめ、4 フレームごとに表示、モードをスロー再生" loading="lazy">
+            <p><b>クイックレンダー</b>は 6 台のカメラを 1つのモザイクにまとめ、4 フレームごとに再生します。<b>フルレンダー</b>はカメラごとに 1 本のムービーを書き出し、そのままワークフローで使えます。</p></section>
+        <section class="step wide" id="cross"><h3 id="plasma_steps"><b>4</b>断面を再構成する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_04_cross_section.jpg" alt="トモグラフィー スタジオのプラズマ断面：視線付きの真値、再構成した断面、その差" loading="lazy">
+            <p><b>プラズマ断面</b>で<a href="tomographystudio.html#plasma_cross_section">トモグラフィー スタジオ</a>が開きます。ビュー、視線、手法を選んで<b>再構成</b>を押すと、<b>結果</b>に真値との誤差が表示されます。</p></section>
+    </div>
+
+    <h2 id="real">実際の映像で</h2>
+    <p><a href="flowgraph.html">ワークフローエディター</a>で、2～8 台分のカメラのリーダーまたはライブカメラを<b>プラズマモード数</b>ノードに接続し、トーラスを囲む各カメラの角度を入力します。n、信頼度、回転方向、モードの周波数が得られます。</p>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>タイル</th><th>開くもの</th></tr>
+        <tr><td>プラズマモード数</td><td>プラズマのテンプレートを開いた Sim Studio（<a href="simstudio.html">Sim Studio</a>）</td></tr>
+        <tr><td>プラズマ断面</td><td>そのアプリだけを表示したトモグラフィー スタジオ（<a href="tomographystudio.html#plasma_cross_section">プラズマ断面</a>）</td></tr>
+        <tr><td>Camera Studio、INFINICAM Studio、Photron カメラコントロール</td><td>カメラのキャリブレーションとテイクの撮影（<a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM ガイド</a>、<a href="fastcam_guide.html">Photron カメラコントロール</a>）</td></tr>
+        <tr><td>ワークフローエディター</td><td>プラズマモード数ノードと、カメラ、リーダー、ライターの基本ノード（<a href="flowgraph.html">ワークフローエディター</a>）</td></tr>
+    </table></div>
+    <details id="Plasma_Mode_Number"><summary>モード数の読み取り方</summary>
+        <p>各カメラはトーラスの周りを回転させた同じ視野を見ているので、ある画素でのちらつきは、2 台のカメラ間で「n × 角度差」だけずれます。これはポロイダルモード数 m によりません。IW はモードの周波数を求め、そのずれを全カメラで比較し、n = 1～5 を両方の回転方向で試して最も当てはまるものを採用します。当てはまりの良さが信頼度（0～1）、向きが回転方向（+1 / -1）です。0.45 未満ではモードなしと報告します。トモグラフィーは必要ありません。</p>
+        <p>ノードの入力：2～8 台のカメラとその角度（既定値 0、40、95、150、210、290 度）、1 回の解析に使うフレーム数（256）、最大の n（5、最大 12）、モードなしのしきい値、解析幅。GPU があれば GPU で動作します。n = 1～5、両方のカメラ配置、モードなし、逆回転について真値と照合済みです。</p></details>
+
+    <p>関連：<a href="simstudio.html">Sim Studio</a> &middot; <a href="tomographystudio.html">トモグラフィー スタジオ</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="9bab7f74f963ae0f6cef5674ca57f68cfaf7e73de816320f2fbb8bd1dd4ecf32">
+<meta name="iw-source-sections" content="(top)=000ef8e05a,h:SPC &amp; Quality Studio=42bc72a0e2,for=9e8c648497,open=dcfdf15b4a,videos=6db7b0d28d,h:SPC &amp; Quality Studio~2=0415740f03,steps=edb99a0ca7,plant=e9556d2380,data=127dadb670,chart=c87066a7b8,capability=a5470fa631,grr=c3a6d41b6f,pareto=bee4aff648,alerts=fc67424095,export=ba11179f2b,mcp=1e09246ab2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPC &amp; Quality Studio - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-graph-up-arrow"></i> SPC &amp; Quality Studio</h1>
+    <p class="lede">IW の計測値に対する統計的工程管理（SPC）です。管理図、信頼区間付きの工程能力、各値の不確かさを使うゲージ R&amp;R、根本原因のヒント、アラートを備え、すべての点の背後にあるフレームを確認できます。</p>
+    <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>SPC &amp; Quality Studio は、&plusmn; を持つ IW のあらゆる結果を統計的工程管理に使えるようにします。全部品の管理図、信頼区間付きの工程能力、
+        各計測値の不確かさを使うゲージ R&amp;R、パレート図と根本原因のヒント、アラート、そしてすべての点の背後にあるフレーム。各特性は
+        <code>${assets}/spc/&lt;name&gt;.json</code>（単位、規格、ソース、クリップ）と <code>&lt;name&gt;.npz</code>（点：値、シグマ、フレーム、時刻、状態）として保存されます。扱うのはデータだけで、フレームが LLM に送られることはありません。</p>
+    <p>フル版の INFINIWORKFLOW と <a href="factory_automation_edition.html">Factory Automation エディション</a>（<b>SPC &amp; Quality Studio</b> タイル）に含まれます。</p>
+
+    <h2 id="open">2. 開き方</h2>
+    <ul>
+        <li>Factory Automation のホームから：<b>SPC &amp; Quality Studio</b> タイル。</li>
+        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b>、グループ <i>AI と検査</i> &gt; <b>SPC &amp; Quality Studio</b>。</li>
+        <li><a href="inspectionstudio.html#decide">Inspection Studio の Decide（判定）手順</a>から：<b>SPC で開く</b>。</li>
+        <li>上部のレールに 7つの手順があります：<b>工場</b>、<b>データ</b>、<b>管理図</b>、<b>工程能力</b>、<b>ゲージ R&amp;R</b>、<b>パレート</b>、<b>アラート</b>。</li>
+        <li>デモ：スタジオの<b>動画</b>ボタンでチュートリアルを再生でき、<i>Piston rings - X-bar R chart (Montgomery 6.1)</i>（ピストンリング：X&#772;-R 管理図）と <i>Root cause from the MES log (synthetic)</i>（MES ログからの根本原因、合成データ）を選べます。
+            それぞれ特性を作り直し、管理図または根本原因のヒントを表示した状態で開きます。デモを開くと、開いているワークフローは置き換えられます。</li>
+    </ul>
+
+    <h2 id="videos">3. 動画</h2>
+    <h3>SPC &amp; Quality Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/bVBhYJ7717g" title="SPC &amp; Quality Studio" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="steps">4. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/spcstudio_01_plant.jpg" alt="Plant（工場）：すべての特性を拠点、ライン、ステーションに配置し、Cpk、管理状態、サンプリング状況を表示。Needs attention（要注意）に管理外れの項目が並びます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Plant（工場）：すべての特性を拠点、ライン、ステーションに配置し、Cpk、管理状態、サンプリング状況を表示。Needs attention（要注意）に管理外れの項目が並びます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/spcstudio_02_control_chart.jpg" alt="検査実行から得た金属ナットの穴の管理図（I-MR）。各点に不確かさが付き、選択した点には証拠として部品のフレームと計測値が表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">検査実行から得た金属ナットの穴の管理図（I-MR）。各点に不確かさが付き、選択した点には証拠として部品のフレームと計測値が表示されます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/spcstudio_03_capability.jpg" alt="Capability（工程能力）：規格限界に対する穴のヒストグラムと群内・全体の当てはめ、95 % 信頼区間付きの Cp、Cpk、Pp、Ppk、Cpm、計測の不確かさを除いた工程の Cpk。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Capability（工程能力）：規格限界に対する穴のヒストグラムと群内・全体の当てはめ、95 % 信頼区間付きの Cp、Cpk、Pp、Ppk、Cpm、計測の不確かさを除いた工程の Cpk。</figcaption></figure>
+    <h3 id="plant">工場</h3>
+    <p>最初の手順では、すべての特性を拠点 &rarr; ライン &rarr; ステーションに配置して表示します（<b>データ</b>の特性の下で設定します。ラインの既定はバッチ、ステーションの既定はレシピです）。
+        直近 500 点の Cpk、管理状態かどうか、サンプリングの状態も表示されます。<b>要注意</b>には、管理外れ、工程能力不足、サンプリング期限の項目が並びます。
+        <b>サンプリング計画</b>（アラートの手順で設定：T 秒ごと、N 個ごと、またはその両方。猶予時間付き）は、同じイベントルールを通じて
+        <code>spc_sample_due</code> / <code>spc_sample_overdue</code> のイベントを発行します。特性の下の<b>サンプル</b>で、計測したサンプルを手動で記録できます。</p>
+    <h3 id="data">データ</h3>
+    <p><b>Inspection Studio のバッチ</b>は、クリップに対してレシピを実行し、ゲージごと（と異常スコア）に 1つの特性を作ります。各点には値 &plusmn; &sigma; とフレームが付き、規格はレシピから取得します。
+        <b>Motion Studio の追跡</b>は、現在のトラッキング結果から点の速度、加速度、変位をフレームごとにシグマ付きで取り込みます。<b>結果ストア／CSV</b>は、任意の数値列とそのシグマ列を取り込みます。
+        <b>公開参照データ</b>は、Montgomery のデータセットと AIAG のゲージスタディを（公表済みの結果とともに）読み込みます。<b>.dfq</b> は Q-DAS AQDEF ファイル（K フィールド形式または値行形式）を、特性ごとに 1つの特性としてインポートします。
+        LSL、目標値、USL は特性の下で設定します。</p>
+    <h3 id="chart">管理図</h3>
+    <p>X&#772;&ndash;R、X&#772;&ndash;S、I&ndash;MR、EWMA、CUSUM、移動平均、計数値用の p、np、c、u、および Laney
+        p&prime; / u&prime;（通常の管理限界ではすべての点が外れと判定される大きなサンプル向け）。<b>限界の基準</b>でフェーズ I（その統計量で管理限界を決める点。空欄はすべての点）を設定します。
+        Western Electric（WE1&ndash;WE4）と Nelson（N1&ndash;N8）のルールを個別にオン／オフできます。違反はルールごとに色分けされ、右側に一覧表示されます（クリックするとその位置に拡大）。各点には U（k = 2）がバーで表示されます。
+        マウスホイールで拡大、ドラッグで移動、ダブルクリックで全体表示。100 万点でもピクセル列ごとの最小・最大の包絡線として描くので、情報は失われません。
+        点をクリックすると、その部品のフレームが下に表示され、最初のフレームはレシピで再計測されてゲージの輪郭が重ねて描かれます。選択した点に<b>特定原因</b>（工具交換、材料ロットなど）とコメントを付けたり
+        （旗ボタン：特性とともに保存され、管理図上に印が付きます）、そこから新しい<b>段階</b>を始めたりできます（段階ごとに管理限界を再計算。たとえば工具交換のあと。<b>段階の開始</b>に一覧が出ます）。</p>
+    <p><b>More charts</b>（その他の管理図。管理図の一覧にある T&sup2;、Z-MR、G、T）：同じ部品で計測した複数の特性に対する Hotelling の T&sup2;（フェーズ I の限界は Tracy、Mason &amp; Young による）、
+        バッチの特性に対する少量生産向けの Z-MR（各特性を自身の平均と MR&#772;/d2 で標準化）、まれな事象のための G 管理図（不良間の部品数、幾何分布による確率限界）と T 管理図（不良間の時間、Weibull 当てはめ）。</p>
+    <h3 id="capability">工程能力</h3>
+    <p>Cp、Cpk、Cpm（群内：サブグループの R&#772;/d2、または移動範囲）と Pp、Ppk（全体）を、それぞれ 95&nbsp;% 区間付きで求めます。規格外の期待 ppm と実測 ppm、両方の正規曲線を重ねたヒストグラムも表示します。
+        IW の計測値はすべて不確かさを持つので、計測の分散を点ごとに取り除きます（&sigma;p&sup2; = s&sup2; &minus; mean u&sup2;）。
+        <b>Process Cpk</b>（工程の Cpk）は部品そのものの工程能力で、ゲージを通して見た値ではありません。Anderson-Darling 検定でデータが正規分布かどうかを判定します。
+        <b>分布</b>で Box-Cox（&lambda; は最尤推定）や当てはめた分布（対数正規、Weibull、ガンマなど。<b>Best fit</b>（最適な当てはめ）は AIC が最小のものを選びます）に切り替えると、ISO 22514-2 のパーセンタイル法による Pp / Ppk と規格外の期待 ppm を求めます。</p>
+    <p><b>時間モデル：</b>ISO 22514-2 のモデルを自動で選びます。位置が一定／ランダム／系統的か（X&#772; 管理図、一元配置分散分析、サブグループ平均の傾向）、ばらつきが一定か変動するか（S 管理図、Brown-Forsythe 検定）、
+        瞬間的な形状と結果としての形状（1&nbsp;% 水準の Anderson-Darling）。A1：正規分布の &plusmn;3&sigma;。A2、B、C2：当てはめた分布の 0.135 / 50 / 99.865&nbsp;% 分位点。C1：全値に対する正規分布。
+        C3、C4：位置の範囲（最小のサブグループ平均 &minus; 群内 3&sigma; から、最大 + 群内 3&sigma; まで）。D：経験分位点。これは Q-DAS の自動評価の考え方に沿った IW 独自の戦略であり、Q-DAS のルールセットそのものではありません。</p>
+    <h3 id="grr">ゲージ R&amp;R</h3>
+    <p>AIAG MSA 第 4 版に沿ったガイド付きのスタディです。<b>プラン</b>（部品数 &times; 評価者数 &times; 試行回数と公差）、
+        <b>Collect</b>（収集：シートに値を入力する、AIAG の参照スタディを読み込む、または<b>治具スタディを実行</b>。エンジンがクリップの 10 個の部品を、3種類のテンプレート治具とそれぞれ 3 回のゲージ再実行で計測します。
+        これは人の評価者ではなく、ビジョンゲージの治具スタディです）、<b>分析</b>（分散分析。Minitab と同様に p &gt; 0.05 で部品 &times; 評価者の交互作用をプールします。Xbar-R 法も併用。
+        分散成分、%寄与率、%研究変動、%公差、ndc、判定）、<b>レポート</b>（Minitab 形式でエクスポート）。U チェックでは、スタディで測った繰り返し性と、各計測値の &sigma; から予測される繰り返し性を比較します。
+        <b>タイプ 1（Cg、Cgk）</b>：1つの部品とその基準値を 25 回以上計測します（手入力、または<b>25 回測定</b>：エンジンが治具とゲージの設定に摂動を加えながら、実際の 1つの部品でレシピを再実行します）。
+        Cg、Cgk、偏りの t 検定、基準値 &plusmn; K/2 公差に対するランチャート。<b>直線性と偏り</b>：基準部品を繰り返し計測します（または AIAG の参照スタディ）。
+        基準値に対する偏りの回帰、%直線性、%偏り、基準値ごとの偏り。</p>
+    <p><b>More studies</b>（その他のスタディ。ゲージ R&amp;R 手順のタブ）：<b>枝分かれ</b>（破壊試験。部品が評価者の中にネストする）、<b>拡張</b>
+        （任意の交差要因とその 2 因子交互作用。治具スタディは部品 &times; 治具 &times; ゲージ設定として扱います）、
+        <b>属性一致性</b>（評価者内、各評価者対標準、評価者間、全体対標準を厳密な 95&nbsp;% 区間付きで。カテゴリごとの Fleiss の &kappa; と Kendall の W。
+        <b>各部品を 6 回判定</b>は、テストクリップに対して 3種類の治具 &times; 2種類の設定でレシピを実行し、クリップの正解ラベルと比較します）、<b>VDA 5</b>（u<sub>MS</sub> と u<sub>MP</sub> を成分から求めるか、
+        タイプ 1、直線性、GR&amp;R の各スタディから入力。Q<sub>MS</sub> &le; 15&nbsp;%、Q<sub>MP</sub> &le; 30&nbsp;%、適合ゾーン）。</p>
+    <h3 id="pareto">パレート</h3>
+    <p>特性ごと、理由ごと、ルールごとの不良数を累積線とともに表示します。<b>根本原因のヒント</b>は、MES やデータベースのログ（Database ノードと同じ SQLAlchemy の接続文字列とクエリ、CSV、または結果ストアのテーブル。
+        行には時刻列 <code>t</code> が必要です）を点と結び付けます。平均のシフトとその開始位置、その直前のイベント、同じイベントのあとにシフトが起きた頻度、ばらつきを説明する MES の列を求めます。
+        ヒントはこれらの事実から組み立てられます。<b>LLM</b> を使うと、行と数値だけをもとに LLM が文章にします。<b>デモ MES（合成）</b>は、合成の特性に対して合成と明記したログを作ります。</p>
+    <h3 id="alerts">アラート</h3>
+    <p>ルール違反のたびに、結果ストアにイベント（種類 <code>spc_&lt;rule&gt;</code>）が発行されます。イベントはイベントルールによって、Alarm Events と同じように
+        Send Email / Slack / Discord / MQTT / HTTP / PagerDuty ノードに送られます。<b>アラート経路をテスト</b>は、特性の固定した管理限界に 3&sigma; を超える点を与え、
+        イベントまでの時間と通知先を表示します。<b>SPC 管理図ノードを追加</b>は、この管理限界とルールを設定したライブの <b>SPC管理図</b>（<code>py.spc</code>）ノードをワークフローに追加します
+        （必要に応じて Inspection のレシピのノードも追加し、ゲージを接続します）。到着した部品は 1つずつ管理図に描かれ、特性に保存され、チェックされます。</p>
+    <h3 id="export">エクスポート</h3>
+    <p><b>Minitab</b> はワークシート CSV（ゲージスタディでは Part / Operator / Response）を、<b>Q-DAS</b> は
+        AQDEF の <code>.dfq</code>（K1001 部品、K2001 / K2002 特性、K2101 / K2110 / K2111 公称値と限界、K2142 単位、部品ごとの K0001 /
+        K0004 / K0014 値レコード、&sigma; は K0009）を書き出します。どちらも <code>${assets}/spc/exports/</code> に保存されます。</p>
+
+<h2 id="mcp">5. MCP ツール</h2>
+    <p>スクリプトや AI エージェントは、次のツールで SPC &amp; Quality Studio を操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
+    <table>
+        <tr><th>ツール</th><th>機能</th></tr>
+        <tr><td><code>spc_info()</code></td><td>読み込み済みの特性、参照データセット、管理図の種類とルール。</td></tr>
+        <tr><td><code>spc_load(csv_path, csv_text, column, dataset, name, unit, lsl, usl, sigma_column, part_column, op_column)</code></td><td>CSV の列（規格限界。ゲージスタディでは部品／評価者の列）または参照データセットから特性を作り、その名前を返します。</td></tr>
+        <tr><td><code>spc_feature(name)</code> / <code>spc_chart(name, kind, n, rules, width)</code></td><td>特性の概要と、その管理図（管理限界、ルールごとの違反、間引いた点）。種類：xbar_r、xbar_s、imr、ewma、cusum、ma、t2、p、np、c、u など</td></tr>
+        <tr><td><code>spc_capability(name, lsl, usl, n, last, dist)</code></td><td>信頼区間付きの Cp、Cpk、Pp、Ppk、PPM、正規性、不確かさを補正した指数、非正規分布の手法。</td></tr>
+        <tr><td><code>spc_grr(name)</code> / <code>spc_pareto(name, kind)</code> / <code>spc_rootcause(name, mes)</code></td><td>ゲージ R&amp;R（分散分析 + Xbar-R）、違反と不良理由のパレート、根本原因のヒント。</td></tr>
+        <tr><td><code>spc_export(name, format)</code></td><td>Minitab CSV または AQDEF（.dfq）。</td></tr>
+    </table>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

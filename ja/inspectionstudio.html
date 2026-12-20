@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="d01884a3b140324368a8a1c031dbb228fbe80fa01e64f5005056977faaea0adf">
+<meta name="iw-source-sections" content="(top)=e2deb04c1d,h:Inspection Studio=f6b9f6c095,for=02c6c94735,open=bbb7daf803,videos=6db7b0d28d,h:Inspection Studio~2=66641049d8,h:Factory Automation Edition tour=3fe091c0c1,steps=b07750a17f,source=f57a727e8c,measure=7f8944f7d4,read=593cfbfd12,decide=b80071c8e4,deploy=1db19bc672,run=859be3f13a,mcp=49e8770293">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspection Studio - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-clipboard-check"></i> Inspection Studio</h1>
+    <p class="lede">検査ステーション一式です。部品を見つけ、不確かさ付きで計測し、コードを読み取り、AI のチェックを加え、PASS / FAIL / UNCERTAIN を判定して PLC に応答します。</p>
+    <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>Inspection Studio は、生産ライン向けの検査ステーション一式です。部品を見つけ、ゲージで計測し（すべての値に不確かさが付きます）、
+        コードや印字を読み取り、AI による異常チェックを加え、理由とともに PASS / FAIL / UNCERTAIN を判定します。結果はワークフローのノードとしてデプロイし、
+        OPC UA で PLC に応答できます。<b>レシピ</b>（テンプレート、ゲージ、コード領域、規格）は <code>${assets}/inspection_studio/&lt;name&gt;.json</code> に保存されます。</p>
+    <p>フル版の INFINIWORKFLOW と <a href="factory_automation_edition.html">Factory Automation エディション</a>（<b>Inspection Studio</b> のタイル）に含まれます。結果は <a href="spcstudio.html">SPC &amp; Quality Studio</a> に渡せます。
+        最初の 2つの手順は <a href="anomalystudio.html">Anomaly Studio</a> と同じです。</p>
+
+    <h2 id="open">2. 開き方</h2>
+    <ul>
+        <li>Factory Automation のホームから：<b>Inspection Studio</b> のタイル。</li>
+        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b> の <i>AI と検査</i> グループ &gt; <b>Inspection Studio</b>。</li>
+        <li>上部のレールに 6つの手順が並びます：<b>ソース</b>と<b>異常</b>（<b>AI</b> の印付き：Anomaly Studio の画面）、<b>測定</b>、<b>読取</b>、<b>判定</b>（&plusmn; の印付き：
+            すべての値に不確かさが付きます）、<b>展開</b>。<b>実行</b>はオペレーター用の画面です。</li>
+        <li>デモ：スタジオの<b>動画</b>ボタンでチュートリアルを再生し、<i>Metal nut - measure and AI check</i>（計測と AI チェック）と <i>Metal nut - decide on the MVTec test clip</i>（MVTec テストクリップで判定）を選べます。
+            どちらも Metal nut のレシピを開き、前者は計測済みの部品 1つで、後者は MVTec のテストクリップ全体（短いバッチ）で実行します。デモは開いているワークフローを置き換えます。新規インストールでは、レシピ、クリップ、
+            真値、AI モデルをダウンロードします。</li>
+    </ul>
+
+    <h2 id="videos">3. 動画</h2>
+    <h3>Inspection Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/cUxjv8LCu9M" title="Inspection Studio" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>Factory Automation エディションのツアー</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/bU3yEZFp6W4" title="Factory Automation エディションのツアー" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="steps">4. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_01_source.jpg" alt="Source（ソース）：金属ナットのサンプルの良品画像、任意の既知の欠陥とテストクリップ、異常モデルの Vary と Train の設定。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Source（ソース）：金属ナットのサンプルの良品画像、任意の既知の欠陥とテストクリップ、異常モデルの Vary（バリエーション）と Train（学習）の設定。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_02_measure.jpg" alt="Metal nut のレシピでの Measure（測定）：任意の角度で位置決めされた部品、値と不確かさ付きの穴と先端の円ゲージ、異常スコア、規格に対する結果（PASS）。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Metal nut のレシピでの Measure（測定）：任意の角度で位置決めされた部品、値と不確かさ付きの穴と先端の円ゲージ、異常スコア、規格に対する結果（PASS）。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_03_decide.jpg" alt="Decide（判定）でクリップ全体を実行：すべての部品を位置決め、計測、判定。特徴量ごとの管理限界付きのランチャート、PASS / FAIL / UNCERTAIN の件数、95 % 下限付きの Cpk。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Decide（判定）でクリップ全体を実行：すべての部品を位置決め、計測、判定します。特徴量ごとの限界線付きのランチャート、PASS / FAIL / UNCERTAIN の件数、95 % 下限付きの Cpk。</figcaption></figure>
+    <h3 id="source">ソースと異常</h3>
+    <p>クリップを選び、必要に応じて良品画像から異常モデルを学習するか選択します。詳しくは <a href="anomalystudio.html#steps">Anomaly Studio</a> を参照してください。</p>
+    <h3 id="measure">測定</h3>
+    <p>まず<b>形状マッチ</b>：良品のフレームで部品を囲むように矩形をドラッグします。これがテンプレートになり、
+        任意の角度の部品をすべて見つけ（<code>cv.shape_match</code>）、各ゲージを部品に固定します。次にフレーム上でゲージをドラッグします：
+        <b>円フィット</b>（中心から縁へ）、<b>エッジペア</b>（スロットやバーを横切る方向：幅）、<b>直線フィット</b>（エッジに沿う方向：角度）、
+        <b>距離</b>、<b>キャリパー</b>（<code>cv.edge_gauge</code>）。それぞれ、値 &plusmn; &sigma;、使ったエッジ点、
+        当てはめた直線や円を表示します。ツール一覧には各ツールの処理時間が表示されます。円はエッジから自分で中心を求めるので、結果はテンプレートの矩形を描いた位置に左右されません。円のエッジの規則
+        （ツール一覧で設定）：面取りやねじの内側にある穴には<b>内側包絡</b>（最も内側の
+        エッジの平坦部を通る円）、タブや歯には<b>外側包絡</b>（最も外側。歯面やすき間に引っ張られません）、<b>単一リング</b>（各レイで当てはめた円に最も近い
+        エッジ）、または従来の<b>最強エッジ</b>。金属ナットでの治具 GR&amp;R：穴は公差の 9.2&nbsp;%（ndc 7）、
+        先端円は 2.3&nbsp;%（ndc 5）。デプロイしたワークフローの再生中は、判定、SPC チャート、OPC UA の結果のいずれも、1つの部品の値を
+        1つのフレームだけから取ります（値がそろわないフレームはスキップされ、件数に数えられます）。単位はピクセル、または Camera Studio の平面
+        キャリブレーションによるミリメートルです。矢印キーで部品を切り替え、Del で選択中のゲージを削除します。
+        領域ツール（<code>cv.region_tool</code>、部品に追従する矩形）：<b>ブロブ</b>は中のブロブを数えます（有無、
+        面積、位置）。<b>輝度</b>は平均の明るさとばらつき、<b>色</b>は良品で色を教示し、各部品を
+        CIEDE2000 の &Delta;E で確認します。<b>部品 / フレーム</b>は 1つのフレーム（トレイ）の中から複数の部品を見つけ、部品ごとに 1 行で検査します。
+        期待する個数も指定できます。</p>
+    <h3 id="read">読取</h3>
+    <p>DataMatrix や Code128 のコードを囲むように<b>コード領域</b>をドラッグします（<code>cv.code_reader</code>）。テキストと
+        印字品質のグレード（A-F）が、合格となる最低グレードとともに表示されます。領域は部品の座標系で定義されるため、
+        見つかった部品に追従します。デプロイしたワークフローでも同じです（形状マッチの姿勢がコードリーダーの <b>pose</b>（姿勢）入力に入ります）。
+        <b>テキスト (OCR)</b> は、部品に追従する矩形内の印字行を読み取り（<code>cv.text_spotting</code> の領域モード）、信頼度を
+        A-F で評価し、最初の部品から教示した期待テキストと照合（OCV）します。<code>#</code> は数字、
+        <code>@</code> は英字、<code>?</code> は任意の文字を表します。</p>
+    <h3 id="decide">判定</h3>
+    <p>特徴量ごとの規格（<code>50.00 +-0.05</code>、<code>7.9..8.1</code>、<code>&gt;= 12</code>）、k と
+        判定規則、そして Anomaly Studio のモデル（規格の下で選択）による<b>異常</b>スコアとその上限を設定します（円と直線には<b>真円度</b> / <b>真直度</b>の上限も設定できます：すべてのエッジ点から求めた形状誤差で、キャリブレーション済みなら mm 単位）。1.0 は、
+        学習に使わなかったすべての良品画像のスコアをわずかに上回る値です。これにより、寸法、コードのグレード、AI の判定を 1つの判定にまとめられます。<b>Guard band</b>（ガードバンド、ISO 14253-1）：値 &plusmn; U（U = k &sigma;）が公差内に収まる場合だけ合格とし、
+        U が限界をまたぐ場合は UNCERTAIN とします。<b>クリップ全体で実行</b>ですべての部品を検査します：PASS / FAIL / UNCERTAIN の件数、特徴量ごとの
+        95&nbsp;% 下限付きの Cpk、特徴量ごとの限界線付きのランチャート、部品ごとの行。行をクリックすると表の横にヒートマップ、異常スコア、判定が表示され、ダブルクリックすると
+        測定の画面で開きます（フレーム上に同じヒートマップの小窓が表示されます）。
+        クリップに真値ファイルがあれば、結果をそれと照合して評価します。<b>CSV</b> で部品ごとの表を書き出します。<b>SPC で開く</b>は特徴量を <a href="spcstudio.html">SPC &amp; Quality Studio</a> に送ります。</p>
+    <h3 id="deploy">展開</h3>
+    <p>レシピが変換されるノードの連鎖（ソース &rarr; 位置決め &rarr; ツールごとに 1つのゲージ &rarr; コードリーダー &rarr;
+        <b>公差判定</b> &rarr; <b>OPC UA サーバー</b>）、それを接続済みで追加する<b>ワークフローを作成</b>、OPC UA のエンドポイントとタグ
+        （Pass、Status、Parts、Rejects）、そして<b>排出レイテンシを測定</b>があります。最後のものは、結果がサブスクライバー（PLC 側）に届くまでの時間を
+        この PC で測り、部品 1つあたりの処理時間に加えて示します。デプロイした判定はスタジオと同じ数値を読み取ります：各ゲージの <b>form</b>（形状誤差）出力（真円度 / 真直度）、領域ツール、異常スコア、形状マッチの検出数（見つからない部品は不合格）。そのため、スタジオ、バッチ、ライン、デプロイしたワークフローのどれでも、すべての部品が同じように判定されます。各ツールは形状マッチの<b>フレーム</b>出力を姿勢と一緒に読み取るので、ワークフローの再生中（各ノードが別スレッドで動き、リーダーが先行していても）姿勢が後のフレームの画素と組み合わされることはなく、ライブチャートでは各値に計測したフレームが表示されます。部品の判定理由には、その状態の原因となったすべての特徴量が、最も悪いものから順に示されます。</p>
+    <h3 id="run">実行</h3>
+    <p>オペレーター用の画面です：大きな PASS / FAIL、件数、歩留まり、サイクルタイム、最後に排出した部品のフレーム。
+        <b>クリップで連続実行</b>、または<b>PLC からトリガー（OPC UA）</b>を選べます。PLC は <code>Trigger</code>（部品が到着）と
+        <code>Recipe</code>（レシピ名による段取り替え）を書き込み、スタジオは <code>PartID</code>、<code>Pass</code>、<code>Status</code>、
+        <code>Parts</code>、<code>Rejects</code>、<code>CycleMs</code>、<code>ActiveRecipe</code> を返します。ストップウォッチのボタンは、
+        PLC から見たトリガーから結果までの時間を計測します（40 回のトリガー、200 ms ごとに部品 1つ。ラインが準備完了を報告する前に最初の部品を検査するので、モデルの読み込みで PLC を待たせることはありません）。排出した部品はすべて、フレームとデータとともに（UNCERTAIN の部品も任意で）
+        <code>${assets}/inspection_studio/archive/&lt;recipe&gt;</code> に保存されます。保存数の上限を超えると古いものから削除され、一覧は検索できます。
+        <b>監査証跡</b>タブには、レシピに保存したすべての変更が、誰が、いつ、どの項目を、変更前と変更後で一覧表示されます
+        （<code>&lt;recipe&gt;.audit.jsonl</code>）。</p>
+    <p>ゲージが捉えるのは、寸法や輪郭が変わる不良です（金属ナットのテストクリップでは、裏返ったナットをすべて検出）。傷や色などの表面欠陥は、異常の手順の役割です。
+        <i>Metal nut</i> のサンプルは両方を組み合わせています。その異常モデルは、Anomaly Studio で <code>${assets}/anomaly_studio/metal_nut</code> の
+        良品画像 32 枚（うち 8 枚は上限の設定用に学習から除外）で学習したもので、テストクリップは一切使っていません。OPC UA のノードには <b>OPC UA</b> パッケージが必要です（「設定」&gt;「パッケージ」）。</p>
+
+<h2 id="mcp">5. MCP ツール</h2>
+    <p>スクリプトや AI エージェントは、次のツールで Inspection Studio を操作できます（<a href="mcp.html#tools">MCP のページ</a>を参照）：</p>
+    <table>
+        <tr><th>ツール</th><th>機能</th></tr>
+        <tr><td><code>inspection_info()</code></td><td>保存済みのレシピ、サンプル部品のクリップ（真値付き）、Camera Studio のスケール、レシピで使える Anomaly Studio のモデル。</td></tr>
+        <tr><td><code>inspection_recipe(name, recipe, audit)</code></td><td>保存済みのレシピを読み込む、新規または変更したレシピを保存する（変更はすべて監査記録されます）、または変更履歴を返します。</td></tr>
+        <tr><td><code>inspection_run(recipe, frame, clip, archive)</code></td><td>エンジンで部品 1つを検査します：PASS / FAIL / UNCERTAIN、理由、ゲージ / コード / 異常の各値とその sigma、JPEG ファイルとしてのフレーム。例：<code>inspection_run("Metal nut", 12)</code>。</td></tr>
+        <tr><td><code>inspection_batch(recipe, job, start, end, step, csv)</code></td><td>クリップ全体をバックグラウンドでバッチ処理します：件数、特徴量ごとの 95 % 下限付き Cpk、真値との比較表、全部品の CSV。</td></tr>
+        <tr><td><code>inspection_archive(recipe, status, query, id)</code></td><td>排出品のアーカイブ、またはフレームとヒートマップ付きの排出品 1つ。</td></tr>
+        <tr><td><code>inspection_deploy(recipe, plan_only)</code></td><td>レシピを、公差判定と OPC UA サーバーで終わるワークフローのノードとして返します（開いているワークフローを変更します）。</td></tr>
+    </table>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

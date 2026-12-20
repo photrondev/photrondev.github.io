@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="c3b00306e8eea14120db87d517ebbae535bd177d52a8e2d8e2d52a447f012ccd">
+<meta name="iw-source-sections" content="(top)=1bdb937f3f,h:Tomography Edition=a7dd265fe9,for=9476cd2fd3,start=910f0c3dda,videos=f868684c25,home=0ce6485a4d,use=60b614d2f8,details=f8f3fcaef3,Tomography_Edition=002b364616">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomography エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-layers"></i> Tomography エディション</h1>
+    <p class="lede">GPU でボリュームの内部を見ます：脳の MRI と CT、再構成、流れ、火炎、工業部品。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム</a><a href="#use">手順</a><a href="#details">詳細</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>ボリュームの内部を見るためのエディションです：医学研究（脳の MRI、CT、fMRI）、産業用 CT、再構成手法、高速カメラによる 3D の流れと火炎、X 線による動きの計測。
+        研究用であり、診断用ではありません。ライセンス領域は<b>物理科学</b>です。無料ではなく、フルライセンスと 90 日間の試用版に含まれます。
+        プラズマモード数は、2026-11-17 に独立した <a href="plasma_edition.html">Plasma エディション</a>に移りました。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <p>デスクトップの <b>INFINIWORKFLOW エディション</b>ショートカットから IW を起動し、このエディションのタイルを選びます（インストーラーが作るのはエディションごとのショートカットではなく、エディション用のショートカット 1つだけです）。
+        または、IW フォルダーの <code>INFINIWORKFLOW_TOMOGRAPHY_EDITION.bat</code>、もしくは <code>app.py -edition tomography</code> を実行します。エディションのホームが開きます。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <p>Tomography エディションとトモグラフィー スタジオの詳しい解説です。アプリごとに 1 章あります。</p>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/k5ooNhmKyRs" title="Tomography エディション" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>ホームのレイアウトは、ほかのエディションのホームと同じです（マニュアルの<a href="editions_guide.html#Edition_Home">エディションのホーム</a>を参照）。
+        プロンプトバーには <i>何の内部を見ますか？</i> と表示されます。依頼を入力して<b>実行</b>を押すと、<b>AI:</b> チップに表示された AI アシスタントが IW 自身のツールを使って作業し、
+        その様子が AI パネルにライブで表示されます（<b>停止</b>、<b>調整</b>、<b>最近の AI との会話</b>付き）。<b>スタジオ | クリップ | 質問</b>：<b>スタジオ</b>には下のタイルがあり、
+        <b>クリップ</b>はクリップライブラリ（各クリップに<b>AIに聞く</b>があります）、<b>質問</b>ではクリップについてふだんの言葉で質問できます。<b>チュートリアル</b>（上部）でエディションの動画を再生します。
+        <b>設定</b>と<b>終了</b>は下部にあります。</p>
+
+    <table>
+        <tr><th>タイル</th><th>機能</th><th>ガイド</th></tr>
+        <tr><td><b>トモグラフィー スタジオ</b></td><td>GPU でボリュームの断面と 3D を表示します：脳の MRI、DICOM の CT / MR シリーズ、NIfTI、Shepp-Logan ファントム。</td><td><a href="tomographystudio.html">トモグラフィー スタジオ</a></td></tr>
+        <tr><td><b>Camera Studio</b></td><td>容器の周りのカメラをキャリブレーションし、各カメラの撮影範囲を確認します。</td><td><a href="camerastudio.html">Camera Studio</a></td></tr>
+        <tr><td><b>INFINICAM Studio</b></td><td>同期した INFINICAM のテイクをディスクに直接撮影します。</td><td><a href="infinicam.html">INFINICAM ガイド</a></td></tr>
+        <tr><td><b>Photron カメラコントロール</b></td><td>FASTCAM のテイクを撮影します：カメラごとの録画待機、トリガー、メモリのダウンロード。</td><td><a href="fastcam_guide.html">Photron カメラコントロール ガイド</a></td></tr>
+        <tr><td><b>ワークフローエディター</b></td><td>このエディションのノードでワークフローを作成して実行します。</td><td><a href="flowgraph.html">ワークフローエディター</a></td></tr>
+    </table>
+
+    <p>トモグラフィー スタジオはほかのエディションと共有されています（Plasma と材料・応力はそのアプリを 1つだけ開きます）。このエディションではすべてを使えます。詳しくは専用のページ、
+        マニュアルの<a href="tomographystudio.html">トモグラフィー スタジオ</a>で説明しています。</p>
+
+    <h2 id="use">5. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/tomography_edition_01_home.jpg" alt="Tomography のホーム：すべてのアプリを備えたトモグラフィー スタジオ、カメラスタジオ、ワークフローエディター。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Tomography のホーム：すべてのアプリを備えたトモグラフィー スタジオ、カメラスタジオ、ワークフローエディター。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/tomography_edition_02_studio_start.jpg" alt="トモグラフィー スタジオの Start（スタート）：ボリュームまたは DICOM シリーズを開くか、Apps（アプリ。それぞれ既知の真値で検証済み）や Example（例）を選びます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">トモグラフィー スタジオの Start（スタート）：ボリュームまたは DICOM シリーズを開くか、Apps（アプリ。それぞれ既知の真値で検証済み）や Example（例）を選びます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/tomography_edition_03_industrial_ct_scan.jpg" alt="産業用 CT：鋳造部品を 1 回転でスキャン（シミュレーション、厳密な真値付き）。Scan and inspect（スキャンして検査）で、すべての気孔、最も薄い肉厚、CAD に対する余肉を検出します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">産業用 CT：鋳造部品を 1 回転でスキャン（シミュレーション、厳密な真値付き）。Scan and inspect（スキャンして検査）で、すべての気孔、最も薄い肉厚、CAD に対する余肉を検出します。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/tomography_edition_04_industrial_ct_pores.jpg" alt="Show（表示）を Pores（ポア）に：断面と 3D ビューで気孔が光り、気孔ごとのサイズが一覧表示されます。クリックするとその気孔に移動します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Show（表示）を Pores（ポア）に：断面と 3D ビューで気孔が光り、気孔ごとのサイズが一覧表示されます。クリックするとその気孔に移動します。</figcaption></figure>
+    <ol>
+        <li><b>トモグラフィー スタジオ</b>タイルを押します。<b>スタート</b>画面に <i>何の内部を見ますか？</i> と表示されます。</li>
+        <li>データを開きます：<b>ボリュームを開く</b>（NIfTI、MetaImage、NRRD、NumPy）、<b>DICOM シリーズを開く</b>（CT または MR の断面画像のフォルダー）、または<b>またはパスを貼り付け</b>に入力して<b>開く</b>。
+            <b>例</b>（脳 MRI、頭部の CT と MRI、脳 fMRI、Shepp-Logan ファントム。最初のクリックでダウンロード）や<b>最近</b>のボリュームから選ぶこともできます。</li>
+        <li><b>ビュー</b>：1つの十字線で連動する体軸断、冠状断、矢状断と、3D ビュー（<b>MIP</b>、<b>ボリューム</b>、<b>面</b>、<b>十字線の位置で切り取る</b>）。
+            ウィンドウとレベルは実単位（CT では HU）で設定します。定規、領域、角度のツールで計測し、STL やフライスルー動画を保存できます。</li>
+        <li><b>再構成</b>：開いているボリュームのスキャンをシミュレーションし（<b>ビュー</b>、<b>線量</b>）、<b>方法</b>を選んで<b>再構成</b>を押します。<b>表示</b>で
+            <b>元の画像</b>、<b>再構成</b>、<b>差</b>を切り替え、<b>実行結果</b>に直近の結果が残るので比較できます。</li>
+        <li>または、スタート画面の<b>アプリ</b>から 1つを選びます。それぞれ既知の真値または公開データで検証済みです：
+            <a href="tomographystudio.html">高速カメラによる 3D 流れ</a>、<a href="tomographystudio.html">プラズマ断面</a>、<a href="tomographystudio.html">産業用 CT</a>、<a href="tomographystudio.html">脳の解析</a>、<a href="tomographystudio.html">光音響と超音波</a>、<a href="tomographystudio.html">火炎トモグラフィー</a>、<a href="tomographystudio.html">X 線による骨の動き</a>、<a href="tomographystudio.html">実CTスキャン：クルミ</a>。</li>
+        <li><b>ホーム</b>でエディションのホームに戻ります。</li>
+    </ol>
+
+<h2 id="details">7. 詳細</h2>
+    <h3 id="Tomography_Edition">Tomography エディション</h3>
+    <p>ライセンスは<b>物理科学</b>です（<code>-edition tomography</code>、<code>INFINIWORKFLOW_TOMOGRAPHY_EDITION.bat</code>）。ホームからは、
+        すべてのアプリを備えた<a href="tomographystudio.html">トモグラフィー スタジオ</a>、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディターを開けます。
+        プラズマモード数は、2026-11-17 に独立した Plasma エディションに移りました。フルライセンスと 90 日間の試用版に含まれます。
+        チュートリアル：<a href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tomography エディション</a>。</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

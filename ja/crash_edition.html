@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="a82a95f150be6636c05078ff2b227036ac383b35898bf1606a43e53f18b55a61">
+<meta name="iw-source-sections" content="(top)=60660ca217,h:Crash &amp; Safety Edition=1317939f47,for=3209ed6a91,start=59fb335c50,videos=62c2c98df0,home=8da6b155bc,use=ba92cbfed5,h:A real crash film=20f5f5c3b9,h:A simulated sled or airbag=8cb266baff,details=3788e78656">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash &amp; Safety エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-car-front-fill"></i> Crash &amp; Safety エディション</h1>
+    <p class="lede">ハイスピード映像から衝突試験とエアバッグを計測し、真値と照合したシミュレーション試験も行えます。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム</a><a href="#use">手順</a><a href="#details">詳細</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>衝突試験・安全試験の研究室向けです。試験フィルムからダミーと頭部のキネマティクスを傷害値（HIC、BrIC）とともに求め、エアバッグの形状、容積、展開速度を計測できます。
+        さらに、真値が厳密にわかっている衝突スレッド試験とエアバッグ試験をシミュレーションできます。このエディションに専用のスタジオはありません。Motion Studio の<b>衝突</b>
+        （Crash 6DoF とセンサーのオーバーレイ付き）と<b>エアバッグ</b>のアプリケーション、Sim Studio の衝突スレッドとエアバッグ展開のテンプレート、2つのエアバッグダッシュボード、
+        カメラスタジオ、このエディションのノードを使うワークフローエディターを利用します。</p>
+    <p>ライセンス：<b>材料・安全・航空宇宙</b>または<b>モーション・シミュレーション・3D</b>。フルライセンスと 90 日間の試用版にも含まれます。無料ではありません。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <p>このエディションには専用のデスクトップショートカットがありません。<b>INFINIWORKFLOW エディション</b>のデスクトップショートカット（タイルを選択）、
+        インストールフォルダーの <code>INFINIWORKFLOW_CRASH_EDITION.bat</code>、または <code>app.py -edition crash</code> で起動します。</p>
+    <p>エディションはホームで開きます。<b>設定</b>（左下）には、エディションとライセンス、アップデートを確認、パッケージ、<b>リモートブラウザー</b>、ユーザーガイドがあります。
+        <b>チュートリアル</b>（上部）でエディションの動画を再生します。<b>終了</b>（右下）は確認のうえ INFINIWORKFLOW を閉じます。エディションのショートカットから起動した場合は、
+        <b>設定</b>の横の<b>エディション</b>ボタンでエディションのタイル一覧に戻れます。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <figure style="margin:10px 0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/4YWElBJUI_4" title="Crash &amp; Safety エディションのチュートリアル" allowfullscreen style="max-width:100%;border:0;border-radius:10px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px">Crash &amp; Safety エディションのチュートリアル。</figcaption></figure>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/-ITpy7_jP9w" title="衝突解析スタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>衝突解析スタジオ</b>：ダミーと頭部のキネマティクス、傷害値（衝突タイルの動画）</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/G1H3wXp_Dck" title="エアバッグスタジオ" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>エアバッグスタジオ</b>：形状、容積、展開速度（エアバッグタイルの動画）</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Pr6jQqp-GqA" title="シミュレーションテンプレート：エアバッグを最初から最後まで" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>シミュレーションテンプレート：エアバッグを最初から最後まで</b>：プロンプトから Motion Studio まで、エアバッグのテンプレートを通しで紹介（3:58）</figcaption></figure>
+    </div>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>プロンプトバーには<i>何を計測しますか? 例：ダミーの頭部のキネマティクス、エアバッグが膨らむ速さ</i>と表示されます。<b>実行</b>を押すと依頼が AI アシスタントに渡され、
+        AI アシスタントが適切なアプリケーションで Motion Studio を開いて設定します。その下に<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>があります。</p>
+    <ul>
+        <li><b>衝突解析スタジオ</b>：ダミーと頭部のキネマティクス、傷害値。Motion Studio の衝突アプリケーションを開きます（<a href="motionstudio.html#app-crash">衝突解析スタジオ</a>）。</li>
+        <li><b>エアバッグスタジオ</b>：形状、容積、展開速度。Motion Studio のエアバッグアプリケーションを開きます（<a href="motionstudio.html#app-airbag">エアバッグ</a>、「More applications」（その他のアプリケーション）内）。</li>
+        <li><b>衝突スレッド（シミュレーション）</b>：Sim Studio の衝突スレッドテンプレート。シートベルトを締めた乗員をスレッドの加速度パルスにかけ、頭部のピーク g、HIC15、移動量、首の角度を、真値がわかった状態で求めます（<a href="simstudio.html">Sim Studio</a>）。</li>
+        <li><b>エアバッグ展開（シミュレーション）</b>：Sim Studio で、ステアリングから膨らむ運転席エアバッグをハイスピードカメラで撮影します。容積、タイミング、前面の速度を、厳密な 3D の真値と比較できます。</li>
+        <li><b>運転席エアバッグのダッシュボード</b>と<b>助手席エアバッグのダッシュボード</b>：AI がエアバッグの輪郭を抽出し、その形状をフレームごとに計測してライブダッシュボードに表示します
+            （デモのワークフローがダッシュボード付きで開きます。<a href="live_boards.html#dashboards">ダッシュボード</a>を参照）。</li>
+        <li><b>Camera Studio</b>：カメラをキャリブレーションし、各カメラの撮影範囲を確認します（<a href="camerastudio.html">Camera Studio</a>）。</li>
+        <li><b>INFINICAM Studio</b>：同期した INFINICAM のテイクをディスクに直接撮影します（<a href="infinicam.html">INFINICAM Studio ガイド</a>）。</li>
+        <li><b>Photron カメラコントロール</b>：FASTCAM のテイクを撮影します。カメラごとに録画待機、トリガー、メモリのダウンロードを行います（<a href="fastcam_guide.html">Photron カメラコントロール ガイド</a>）。</li>
+        <li><b>ワークフローエディター</b>：このエディションのノードだけでワークフローを作成・実行します（<a href="flowgraph.html">フローグラフ</a>）。</li>
+        <li><b>クリップ</b>：ナレッジスタジオや Showcase と共有のクリップライブラリです。取り込み、サムネイル、再生、タグ付けができます。取り込んだ直後に、IW がクリップの
+            <a href="showcase_edition.html#size">実寸</a>を尋ねます（<b>自動測定</b>、<b>定規</b>、<b>床または面の上の長方形</b>、<b>後で</b>、<b>ピクセルのままでよい</b>）。
+            各カードには<b>AIに聞く</b>があり、クリップ名がプロンプトバーに入るので、そのクリップを対象に依頼できます。<a href="knowledge_studio.html#myclips">マイクリップ</a>を参照してください。</li>
+        <li><b>質問</b>：1つのクリップ、または<b>すべてのクリップ</b>について、ふだんの言葉で質問できます。各回答には根拠となるフレームが示されます。<a href="knowledge_studio.html#ask">質問</a>を参照してください。</li>
+    </ul>
+
+    <h2 id="use">5. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_01_home.jpg" alt="Crash &amp; Safety のホーム：衝突解析スタジオとエアバッグスタジオ、シミュレーションのスレッドとエアバッグ、エアバッグのダッシュボード、カメラツール" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Crash &amp; Safety のホーム：衝突解析スタジオとエアバッグスタジオ、シミュレーションのスレッドとエアバッグ、エアバッグのダッシュボード、カメラツール。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_02_crash_studio.jpg" alt="衝突解析スタジオは Source（ソース）の手順で開く：衝突試験フィルムをマイクリップに取り込むか開き、続いて Points、Track、Results" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">衝突解析スタジオは「Source」（ソース）の手順で開きます。衝突試験のフィルムをマイクリップに取り込むか開き、続いて「Points」（点）、「Track」（トラッキング）、「Results」（結果）へ進みます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_03_crash_sled_template.jpg" alt="衝突スレッド（シミュレーション）：Sim Studio がテンプレートのフォームで開く。値を変更し、既知解を実行してからシミュレーションを作成" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">衝突スレッド（シミュレーション）：Sim Studio がテンプレートのフォームで開きます。値を変更して「Run known answer」（既知解を実行）を行い、シミュレーションを作成します。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_04_airbag_dashboard.jpg" alt="運転席エアバッグのダッシュボード：AI が全フレームでエアバッグの輪郭を抽出。完全展開までの時間、バッグの面積とその変化速度、イベント" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">運転席エアバッグのダッシュボード：AI がすべてのフレームでエアバッグの輪郭を抽出し、完全展開までの時間、バッグの面積とその変化速度をイベントとともに表示します。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_05_crash_points.jpg" alt="衝突解析スタジオの Points（点）：Frontal テンプレートの部位（Head、Chest、Vehicle reference）と、象限ターゲット上の点、撮影レート、スケール（このマニュアル用に作成した合成スレッドクリップ）" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">衝突解析スタジオの「Points」（点）：「Frontal」（前面衝突）テンプレートの部位（Head、Chest、Vehicle reference）と、各部位の象限ターゲット上の点、撮影レート、スケール（このマニュアル用に作成した合成のスレッドクリップ）。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_06_crash_results.jpg" alt="トラッキング後の衝突解析スタジオの Results（結果）：頭部のピーク加速度、スレッドに対する移動量と回転、スレッドのピーク減速度。いずれも ± 付きでテンプレートの CFC フィルターを適用。グラフは加速度、移動量、回転、頭部の軌跡" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">トラッキング後の衝突解析スタジオの「Results」（結果）：頭部のピーク加速度、スレッドに対する移動量と回転、スレッドのピーク減速度。いずれも ± 付きで、テンプレートの CFC フィルターを適用しています。グラフには加速度、移動量、回転、頭部の軌跡が表示されます。</figcaption></figure>
+    <h3>実際の衝突試験フィルム</h3>
+    <ol>
+        <li><b>クリップ</b>でフィルムを取り込んで実寸を設定するか、Motion Studio の Source（ソース）の手順で開きます。</li>
+        <li><b>衝突解析スタジオ</b>を開きます。Points（点）の手順で衝突テンプレート（<b>Frontal</b>（前面衝突）、<b>側面衝突</b>、<b>歩行者頭部インパクタ</b>、<b>落下タワー</b>）を選びます。
+            各部位（頭部、胸部、骨盤、車両基準など）に SAE J211 のフィルタークラスと、点を置く位置のヒントが設定されます。</li>
+        <li><b>車両基準</b>の点 4～6 個を、ダミーの両側の剛な構造物に置きます。これで車載カメラの揺れが除去されます。トラッキングを実行します。</li>
+        <li>Results（結果）を確認します。各部位の位置、回転、加速度、HIC が &plusmn; 付きで表示されます。<b>センサー...</b>で加速度計の CSV と映像を比較できます。
+            6DoF カードでは、レンズのキャリブレーションを使って単一カメラでの 6DoF と BrIC を求めます。</li>
+    </ol>
+    <p>すべての設定：<a href="motionstudio.html#app-crash">衝突解析スタジオ</a>、<a href="motionstudio.html#sensors">センサーとイベント</a>、<a href="motionstudio.html#multicam-6dof">剛体 (6DoF)</a>。</p>
+    <h3>シミュレーションのスレッドまたはエアバッグ</h3>
+    <ol>
+        <li><b>衝突スレッド（シミュレーション）</b>または<b>エアバッグ展開（シミュレーション）</b>を開くと、Sim Studio がテンプレートのフォームで開きます。値を変更し、<i>既知解を実行</i>してから<i>シミュレーションを作成</i>します。</li>
+        <li>レンダリングして <i>Motion Studio で開く</i>を押すと、ターゲットが配置された状態で、テイクが衝突またはエアバッグのアプリケーションで開きます。トラッキングを実行すると、
+            <a href="motionstudio.html#vs-sim">シミュレーションとの比較</a>カードが、すべての結果を真値と照合して評価します。</li>
+    </ol>
+    <p>AI が作業している間、<b>AI アシスタント</b>パネル（右下）に、依頼、AI が呼び出した IW ツール、回答が表示されます。<b>停止</b>を押すと作業がすぐに終わります。
+        <b>実行</b>の横の時計ボタンで<b>最近の AI との会話</b>を一覧できます（再起動後も残ります）。完了したパネルの最後には<b>調整</b>ボックスがあり、同じ会話の続きとして依頼できます。</p>
+
+<h2 id="details">7. 詳細</h2>
+    <p>ホームから開けるもの：Motion Studio の<b>衝突解析スタジオ</b>（ダミーと頭部のキネマティクス、傷害値、Crash 6DoF、センサーのオーバーレイ）と<b>エアバッグスタジオ</b>（形状、容積、
+        展開速度）、Sim Studio の衝突スレッドとエアバッグ展開のテンプレート（真値が既知）、2つのエアバッグダッシュボード（運転席と助手席。AI がエアバッグの輪郭を抽出し、形状を
+        フレームごとに計測）、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使うワークフローエディター。Motion Studio では衝突、エアバッグ、
+        カスタムのアプリケーションだけが、Sim Studio ではこの 2つのテンプレートだけが表示されます。Sports Coach Pro はこのエディションには含まれません。</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

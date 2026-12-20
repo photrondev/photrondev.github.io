@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="16a088591c41d58d6064dd832088ed1c845d8b0c5020bc73d288ecd71bdb9408">
+<meta name="iw-source-sections" content="(top)=6cc427a4ee,h:Splat Studio=10dd5aaa60,for=ca6f1d479a,open=9bcacd98ba,videos=6db7b0d28d,h:Splat Studio~2=ef74411c46,h:Digital Twin Edition tour=bbb43ef4d1,steps=80860f123f,tiles=1ac91136c3,mcp=8a98fc48fa">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デジタルツインスタジオ（Splat Studio） - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-badge-3d"></i> デジタルツインスタジオ（Splat Studio）</h1>
+    <p class="lede">写真や周囲を歩いて撮った動画から、デジタルツインの土台となる 3D ガウシアンスプラットのシーンを作り、ダッシュボードにライブで表示します。</p>
+    <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>デジタルツインスタジオ（Splat Studio）は、写真や周囲を歩いて撮った動画を 3D ガウシアンスプラットのシーンに変換し、<b>ガウシアンスプラット レンダリング</b>ノード（<code>cuda.gaussian_splat_render</code>）でビューアーに表示します。
+        このシーンはデジタルツインの土台になります：<a href="planttwin.html">プラントツイン</a>、<a href="simstudio.html">Sim Studio</a> の背景、ダッシュボードの
+        <a href="#tiles">デジタルツインのタイル</a>。</p>
+    <p>フル版の INFINIWORKFLOW と <a href="digital_twin_edition.html">Digital Twin エディション</a>（<b>デジタルツインスタジオ</b>タイル）に含まれます。</p>
+
+    <h2 id="open">2. 開き方</h2>
+    <ul>
+        <li>Digital Twin のホームから：<b>デジタルツインスタジオ</b>タイル。</li>
+        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b>、グループ <i>3D、メディア、ソリューション</i> &gt; <b>デジタルツインスタジオ</b>。</li>
+        <li>スタジオはウィンドウ全体に表示され、閉じるまでツールボックスは隠れます。</li>
+        <li>デモ：スタジオの<b>動画</b>ボタンでチュートリアルを再生でき、<i>Train yard - splat from a rendered walk-around movie</i>（操車場：レンダリングした周回動画からのスプラット）を選べます（この動画はスプラットのシーンを周回してレンダリングしたもので、カメラで撮影した映像ではありません）。
+            学習済みのシーン（プレビュー、スプラット数、PSNR）を、学習せずにそのまま開きます。デモを開くと、開いているワークフローは置き換えられます。</li>
+    </ul>
+
+    <h2 id="videos">3. 動画</h2>
+    <h3>デジタルツインスタジオ（Splat Studio）</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/LHq0ESXhZfM" title="デジタルツインスタジオ（Splat Studio）" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>Digital Twin エディションのツアー</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/1mpteauaJTM" title="Digital Twin エディションのツアー" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    <h2 id="steps">4. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/splatstudio_01_main.jpg" alt="デジタルツインスタジオ：Source（動画または画像フォルダー）、Quality（Draft、Standard、Best）、Train on を選び、Train splat を押します。完成したシーンは Scenes に並びます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">デジタルツインスタジオ：Source（動画または画像フォルダー）、Quality（Draft、Standard、Best）、Train on を選び、Train splat を押します。完成したシーンは Scenes に並びます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/splatstudio_02_scene_3d.jpg" alt="完成したスプラットのシーン（列車のサンプル）をガウシアンスプラット レンダリングノードで 3D 表示したところ。ここではプラントツインの 3D（オービット）ビューです。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">完成したスプラットのシーン（列車のサンプル）をガウシアンスプラット レンダリングノードで 3D 表示したところ。ここではプラントツインの 3D（オービット）ビューです。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/splatstudio_03_training_preview.jpg" alt="周回動画で Train splat を実行中（Draft）：カメラの姿勢を求めてから、スプラットを学習します。ライブプレビューには、レンダリングしたスプラットと実際のフレームが並び、段階、ステップ、スプラット数、損失のグラフ、残り時間が表示されます（このマニュアル用に作った合成の周回動画）。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">周回動画で Train splat を実行中（Draft）：カメラの姿勢を求めてから、スプラットを学習します。ライブプレビューには、レンダリングしたスプラットと実際のフレームが並び、段階、ステップ、スプラット数、損失のグラフ、残り時間が表示されます（このマニュアル用に作った合成の周回動画）。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/splatstudio_04_training_done.jpg" alt="学習完了：新しいシーンがスプラット数、PSNR、視点数、所要時間とともに Scenes に並び、${assets}/splats/&lt;name&gt;.ply に保存されます。Open in viewer または Save .ply as... を選べます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">学習完了：新しいシーンがスプラット数、PSNR、視点数、所要時間とともに Scenes に並び、${assets}/splats/&lt;name&gt;.ply に保存されます。Open in viewer または Save .ply as... を選べます。</figcaption></figure>
+    <ol>
+        <li>動画または画像のフォルダーを選びます。撮影のコツ：被写体の周りをゆっくり移動し、ピントを合わせて常に画面内に収め、動く人や反射は避けます。</li>
+        <li>品質（<b>Draft</b>（ドラフト）、<b>Standard</b>（標準）、<b>Best</b>（最高品質））と学習するマシンを選びます：<b>このマシン</b>、またはネットワークマネージャーの任意のピア（AIスタジオのファインチューニングと同じ）。</li>
+        <li>学習します。1 回限りのジョブとして実行され、まずフレームからカメラの姿勢を求め（COLMAP）、次にスプラットを学習します（gsplat）。スタジオには段階、ライブプレビュー
+            （ローカルのジョブのみ）、損失のグラフ、残り時間が表示されます。実行のたびにネットワークマネージャーのジョブ一覧に表示されます。スタジオを閉じている間に終わったジョブは、
+            次にスタジオを開いたときに取り込まれます。ピアで学習した場合に戻ってくるのはシーン（<code>scene.ply</code>、初期視点、カメラ位置）だけで、フレームは戻りません。</li>
+        <li>完了すると、シーンは <code>${assets}/splats/&lt;name&gt;.ply</code> に保存されます。<b>Open in viewer</b>（ビューアーで開く）は、最初のカメラと同じ向きのレンダリングノードを追加します。ドラッグで回転、
+            ホイールで拡大縮小、右ドラッグで移動、ダブルクリックでリセットします。<b>Save .ply as...</b>（.ply を名前を付けて保存）で任意の場所にコピーできます。</li>
+    </ol>
+    <p><b>digital_twin</b> パッケージ（<i>Splat Studio libraries (gsplat, pycolmap)</i>。<a href="index.html#FeaturePackages">ダウンロード可能なパッケージ</a>を参照）と CUDA 対応 GPU が必要です。</p>
+
+    <h3 id="tiles">デジタルツインのタイル</h3>
+    <p>2つのダッシュボードタイルが、デジタルツインスタジオで作ったスキャンを現場のライブビューにします。どちらも<b>ガウシアンスプラット レンダリング</b>ノードに結び付けます。</p>
+    <ul>
+        <li><b>3D view</b>（3D ビュー、<code>splat_view</code>）：ノードのライブ画像です。ドラッグで周回、ホイールで拡大縮小、家のボタンでリセットします。</li>
+        <li><b>Site map</b>（サイトマップ、<code>splat_map</code>）：スキャンから作った真上からの地図です（<code>.ply</code> の隣にキャッシュされます）。撮影時に歩いた経路、3D タイルの視野を示す円錐、
+            ライブカメラごとの番号付きピンとその向きが表示されます。地図をクリックすると 3D ビューがその地点に移動し（カメラは、スキャンが鮮明に見える、撮影でカバーした最も近い地点から入ります）、
+            ドラッグで向きを選べます。カメラのピンまたはそのチップをクリックすると、そのカメラのライブ映像が開き、3D ビューがそのカメラ自身の視点に向きます。
+            <b>Overview</b>（全体表示）で初期視点に戻ります。</li>
+    </ul>
+    <p>2つのタイルは 1つのカメラを共有するので、3D で周回すると地図上の円錐も動きます。カメラのピンを表示するには、スキャン内でのそのカメラの姿勢（その画像に一致する視点）が必要です。姿勢がないカメラにも、
+        それぞれのライブタイルはあります。依頼の中でスキャンとカメラを指定すると、ソリューションスタジオがこれらのタイルを作ります（例：<i>アナリティクス &gt; 開く &gt; Packaging line digital twin</i>）。
+        <a href="live_boards.html">シート、ダッシュボード、ドキュメントのガイド</a>も参照してください。</p>
+
+<h2 id="mcp">5. MCP ツール</h2>
+    <p>スクリプトや AI エージェントは、次のツールでデジタルツインスタジオを操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
+    <table>
+        <tr><th>ツール</th><th>機能</th></tr>
+        <tr><td><code>splat_info()</code></td><td>この PC で学習できるか（CUDA、gsplat、pycolmap）と、これまでに作ったシーン。</td></tr>
+        <tr><td><code>splat_probe(source)</code></td><td>動画のフレーム数、fps、サイズ、または画像フォルダーの枚数とサイズ。</td></tr>
+        <tr><td><code>splat_train(name, source, iterations, max_frames, max_size, target)</code></td><td>学習を開始します（GPU で 5～20 分）。<code>splat_status(name, offset)</code> は、状態、<code>offset</code> 以降のログ（返された <code>next_offset</code> を次に渡します）、プレビューファイルを返します。</td></tr>
+        <tr><td><code>splat_finish(name, reopen)</code></td><td>ガウシアンスプラット レンダリングノード用に <code>${assets}/splats/&lt;name&gt;.ply</code> を公開します。</td></tr>
+        <tr><td><code>splat_save_as(name, dest)</code> / <code>splat_cancel(name)</code></td><td>完成したシーンの .ply をフォルダーまたは .ply のパスにコピーします。実行中の学習ジョブを取り消します。例：<code>splat_save_as("hall", "D:/scans")</code>。</td></tr>
+    </table>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

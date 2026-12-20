@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="79d260ae3622068e9af53416ed3410ce29fcdad4cbe954f435684ddbde0f1eaa">
+<meta name="iw-source-sections" content="(top)=31f17ca052,h:InfiniMath Edition=15fffd3c9a,for=30dcb5f54c,start=a99f56309a,videos=56b9ea27e2,use=d7c6c1dddc,h:1Start a notebook=73cb870865,h:2Write cells%2C run them on the GPU=2f79e4b262,h:3Read the answer=c3ac27aa25,paper_steps=bcec29da75,h:1Pick a template or a notebook=6a3687b8c8,h:2Write%2C typeset as you type=168c599083,prompt=a7b0329405,details=9aad6a30f8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfiniMath エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-calculator"></i> InfiniMath エディション</h1>
+    <p class="lede">日常の技術計算を GPU で。配列、スペクトル、フィルター、フィッティング、常微分方程式をノートブックで扱い、ハイスピード映像のクリップにそのまま適用して、最後は論文にまとめます。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">InfiniMath Studio</a><a href="#paper_steps">Paper Studio</a><a href="#prompt">プロンプトで操作</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a><a id="InfiniMath_Edition"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_infinimath_01_home.jpg" alt="InfiniMath のホーム：InfiniMath Studio、信号、フィルター、フィッティング、ODE スイープ、データの取り込み、流れ場、Paper Studio、PIV、振動、トラッキング、カメラのタイル" loading="eager">
+        <figcaption>InfiniMath のホーム：InfiniMath Studio とその例題、Paper Studio、自分のクリップを解析する Motion Studio、カメラ用のスタジオが並びます。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>計測データを numpy、scipy、MATLAB のコードで処理しているエンジニアや研究者向けです。<b>InfiniMath Studio</b> は、配列を GPU 上に置くノートブックで、使い慣れた関数名がそのまま使えます。<b>Paper Studio</b> は結果から論文を作成し、すべての図と数値がノートブックにリンクされます。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>物理科学（Tomography、Plasma、天文・一般相対論の各エディションと共通）。フルライセンスと 90 日間の試用版にも含まれます</div><div class="fact"><b>エディション ID</b><code>infinimath</code></div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>InfiniMath エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_INFINIMATH_EDITION.bat</code>、または <code>app.py -edition infinimath</code> を実行します。上のホーム画面が開きます。</p><p>ホームのプロンプトには <i>何を計算しますか？</i> と表示されます（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。フル版の INFINIWORKFLOW では、どちらのスタジオも <b>スタジオ &gt; 追加スタジオ</b> にあります。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids">
+        <a class="yt" data-id="ZLoFQ3wL2EA" href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ZLoFQ3wL2EA/hqdefault.jpg')"><span>InfiniMath エディションのチュートリアル</span></a>
+        <a class="yt" data-id="EgsCBf9y6Ig" href="https://youtu.be/EgsCBf9y6Ig" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/EgsCBf9y6Ig/hqdefault.jpg')"><span>Paper Studio のチュートリアル</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <div class="steps" id="im_steps">
+        <section class="step wide"><h3><b>1</b>ノートブックを始める</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_infinimath_02_start.jpg" alt="InfiniMath Studio の Start 画面：新しいノートブック、5つの例題、自分のノートブック、自分の映像用の Motion Studio" loading="lazy">
+            <p><b>新しいノートブック</b>を選ぶか、例題をクリックします。例題は開くとすべてのセルを実行します（必要ならクリップを先にダウンロード）。<b>自分の映像で</b>からは、Motion Studio の <a href="motionstudio.html#piv">PIV</a>、振動、<a href="motionstudio.html#track">トラッキング</a>を開けます。</p></section>
+        <section class="step wide"><h3><b>2</b>セルを書いて GPU で実行</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_infinimath_03_notebook.jpg" alt="円柱後流のノートブック：10 000 fps のクリップをエンジンに読み込み、すべてのフレームペアで PIV を行い、渦度をプロット。右側にワークスペース" loading="lazy">
+            <p>Shift+Enter でセルを実行します。各セルには <b>自動 / GPU / CPU</b> の切り替えがあり、実行時間が表示されます。緑は GPU で実行されたことを示します。サイドパネルには、すべての変数とそのサイズ、デバイスが一覧表示されます。</p></section>
+        <section class="step wide"><h3><b>3</b>答えを読む</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_infinimath_04_spectrum.jpg" alt="円柱の後方のプローブ点でのスペクトル：放出周波数 197.1 Hz、ストローハル数 0.2102（真値 0.210）" loading="lazy">
+            <p>例は 10 000 fps で撮影した円柱後流です。スペクトルから求めた渦放出周波数は 197.1 Hz、ストローハル数は 0.2102（真値 0.210）です。<code>set_output("St", St)</code> で、ワークフローのどのノードからも使えるポートを作れます。</p></section>
+    </div>
+
+    <h2 id="paper_steps">Paper Studio：論文にまとめる</h2>
+    <section class="steps">
+        <div class="step"><h3><b>1</b>テンプレートかノートブックを選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_infinimath_05_paper_start.jpg" alt="Paper Studio の Start 画面：5つのテンプレート、実行済みのノートブックから始める、自分の論文" loading="lazy"><p>5つのテンプレート（学術誌論文、レポート、学位論文の章、拡張アブストラクト、実験レポート）から選ぶか、<b>ノートブックから始める</b>を選びます。後者では、ノートブックの図が Results の下に入り、Methods の下書きが作られます。</p></div>
+        <div class="step"><h3><b>2</b>入力しながら組版</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_infinimath_06_paper.jpg" alt="Paper Studio の Write 画面：左にブロック、中央に組版済みのページ、右にノートブックの図と値" loading="lazy"><p><b>結果</b>から図、値、表をドラッグします。ノートブックを再実行すると、変わった項目がオレンジ色になり、<b>すべて更新</b>で取り込めます。<b>PDFを書き出す</b>か、LaTeX で書き出します。</p></div>
+    </section>
+
+    <h2 id="prompt">プロンプトで操作</h2>
+    <p>ホームのプロンプトバーにやりたいことを入力し、<b>実行</b>を押します。AI アシスタントがノートブックを開いて実行するか、クリップを指定して Motion Studio を開き、結果から論文を書き始めることもできます。AI パネルに各ステップが表示され、<b>停止</b>で終了します。「設定」で AI アシスタントを選んでおく必要があります（<a href="showcase_edition.html#aipanel">AI アシスタントのパネル</a>）。</p>
+
+    <h2 id="details">詳細</h2>
+    <div id="InfiniMath_Studio"></div>
+    <details id="InfiniMath_Verbs"><summary>関数</summary>
+    <div class="scroll"><table class="t">
+        <tr><th>分野</th><th>関数</th></tr>
+        <tr><td>配列</td><td><code>array zeros ones linspace arange rand randn stack concatenate</code>、numpy と同じインデックスと演算（0 始まり）。<code>.np()</code> で numpy のコピーを取得</td></tr>
+        <tr><td>スペクトル</td><td><code>fft ifft rfft irfft psd spectrogram peakfreq hann detrend db</code>、任意の軸に沿ってバッチ処理</td></tr>
+        <tr><td>フィルター</td><td><code>butter cheby1 filtfilt sosfilt savgol medfilt fir</code></td></tr>
+        <tr><td>補間</td><td><code>interp1</code>（linear、nearest、pchip、spline）、<code>interp2</code></td></tr>
+        <tr><td>フィッティング</td><td><code>lsqfit fminsearch fzero fminbnd</code>。モデル式を与えると行ごとのフィットを一度に実行し、95 % 区間も求めます</td></tr>
+        <tr><td>常微分方程式</td><td><code>ode45</code>。パラメーターに配列を渡すと、すべての軌道を一度にスイープします</td></tr>
+        <tr><td>線形代数</td><td><code>@ solve pod inv det eig svd lstsq norm</code></td></tr>
+        <tr><td>IW のデータ</td><td><code>clip(path, ...)</code> でクリップをエンジンにデコード。<code>piv</code>、<code>vorticity</code></td></tr>
+        <tr><td>プロット、ファイル</td><td><code>plot scatter bar hist imagesc quiver subplot</code>。<code>load save</code>（.mat、.npz、.npy、.csv、.xlsx）</td></tr>
+    </table></div>
+    <p>MATLAB の関数名も使えます（<code>pwelch</code> = <code>psd</code>、<code>lsqcurvefit</code> = <code>lsqfit</code>）。インデックスは 0 始まりです。numpy、scipy、pandas はいつもどおり使えます。<code>from infinimath import *</code> は実行済みです。</p></details>
+    <details id="InfiniMath_Speed"><summary>速度</summary>
+    <p>RTX 3080 Ti Laptop GPU と、同じ PC 上の numpy / scipy の比較：600 x 256 x 512 個の値の FFT は 33 倍、4096 x 4096 の行列積は 9～33 倍、20 000 チャンネルのバンドパスは 24 倍、1000 本の ODE 軌道は 50 倍以上、PIV は 155 倍高速です。<b>動作のしくみ &gt; この PC を計測</b>で、お使いの PC での値がわかります。</p></details>
+    <details id="InfiniMath_Nodes"><summary>InfiniMath のノード</summary>
+    <p>ノートブックを使わないワークフロー向けに、行列ファミリーには主要な関数がノードとして用意されています：スペクトル、ゼロ位相フィルター、モデルフィット、常微分方程式を解く、1 次元補間。各ノートブック自体も Jupyter ノートブックのノードです（<a href="data_science.html#JupyterNotebook">データサイエンス</a>）。</p></details>
+    <details id="Paper_Studio"><summary>Paper Studio の詳細</summary>
+    <p>ブロック：タイトルとアブストラクト、見出し、本文、図、表、数式、LaTeX ソース、参考文献（BibTeX）。本文はどこでも LaTeX で書けます（<code>$\frac{fD}{U}$</code>、<code>\cite{key}</code>、<code>\ref{fig:name}</code>）。<b>ブロック / LaTeX</b> で論文全体を編集可能な LaTeX として表示します。<b>方法を自動作成</b>は、実行した内容から Methods の下書きを作ります。書き出し前には、古くなった結果、欠けている参考文献やラベルを一覧表示します。プレビューと PDF にはオプションの Typst パッケージを使い、初回使用時にインストールを案内します。LaTeX の書き出しには何も必要ありません。</p></details>
+
+    <p>関連：<a href="motionstudio.html#MotionStudio">Motion Studio</a> &middot; <a href="showcase_edition.html#import">データの取り込み</a> &middot; <a href="showcase_edition.html#ask">質問</a> &middot; <a href="motionstudio.html#apps">Motion Studio のアプリ</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

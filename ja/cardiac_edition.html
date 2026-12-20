@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="a6f8d3f5ffd7e9821210a1ea4204b071b3c8d8363bf2ed4690ea69acaaeb56cf">
+<meta name="iw-source-sections" content="(top)=92e2aab161,h:Cardiac &amp; Excitable Tissue Edition=4988b7b663,for=bb808a2f70,start=6f51367cf6,videos=32545c2012,use=271bd0029b,h:1Open Cardiac Studio=fdbedbb822,h:2Set it up%2C press Measure=e4418c0cc5,h:3Compare with the truth=5faade7396,h:4Your own footage=90a70b91f4,Cardiac_Studio=31b9eadae8,h:Activation and conduction=b70510866a,h:Action potential duration=7fe0152e80,h:Rotors and re-entry=dea2fc68c9,h:Dominant frequency=1d6386c7b9,h:Cell contraction=6fce8f8ccd,h:Beating heart=5888338303,dashboard=26632e379e,details=9efc0ec0f1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心臓・興奮性組織エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-heart-pulse"></i> 心臓・興奮性組織エディション</h1>
+    <p class="lede">ハイスピードカメラで心臓組織の電気的興奮波、リズム、拍動を計測します。すべての結果は真値と照合済みです。研究用であり、診断用ではありません。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#Cardiac_Studio">6つのアプリ</a><a href="#dashboard">ダッシュボード</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a><a id="Cardiac_Edition"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_01_home.jpg" alt="心臓・興奮性組織エディションのホーム：心臓スタジオ、Motion Studio のアプリケーション、ゼブラフィッシュの血流ダッシュボード、カメラスタジオ、ワークフローエディター" loading="eager">
+        <figcaption>Cardiac のホーム：真値が厳密にわかっているシミュレーション撮影データ用の心臓スタジオ、自分のクリップ用の Motion Studio、ゼブラフィッシュの血流のライブダッシュボード。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>心臓電気生理学や細胞の研究室向けです。<b>心臓スタジオ</b>には、真値が厳密にわかっている 6つのシミュレーション撮影データ（興奮伝播、活動電位持続時間、ローター、卓越周波数、細胞の収縮、拍動する心臓）があります。自分のクリップは Motion Studio で計測します。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>ライフサイエンス（<a href="biological_sciences_edition.html">生物科学エディション</a>も開けます）。フルライセンスと 90 日間の試用版にも含まれます</div><div class="fact"><b>Edition id</b>（エディション ID）<code>cardiac</code></div><div class="fact"><b>使用</b>研究用、診断用ではありません</div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で<b>心臓・興奮性組織エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_CARDIAC_EDITION.bat</code> を実行するか、<code>app.py -edition cardiac</code> を実行します。上のホーム画面が開きます。</p><p>ホームは他のエディションのホームと同じように使えます（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。プロンプトバーに依頼を入力して<b>実行</b>を押すと、AI アシスタントが IW 自身のツールを使って AI パネルで作業します。<b>クリップ</b>はクリップライブラリ、<b>質問</b>ではクリップについて質問できます（<a href="clips.html">マイクリップ</a>）。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids one">
+        <a class="yt" data-id="bBAgqMjLof8" href="https://youtu.be/bBAgqMjLof8" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/bBAgqMjLof8/hqdefault.jpg')"><span>心臓・興奮性組織エディション：心臓スタジオのアプリを 1つずつ紹介</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <div class="steps" id="cardiac_steps">
+        <section class="step wide"><h3><b>1</b>心臓スタジオを開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_02_start.jpg" alt="心臓スタジオの Start 画面：6つのアプリ" loading="lazy">
+            <p><b>心臓スタジオ</b>のタイルを押します。<b>スタート</b>画面に<i>何を計測しますか?</i>と表示されるので、撮影データをクリックするか、上部のタブを使います。</p></section>
+    </div>
+    <div class="steps duo">
+        <section class="step"><h3><b>2</b>設定して「測定」を押す</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_03_settings_short.jpg" alt="興奮伝播と伝導のサイドパネル：設定、Measure（測定）、Result（結果）" loading="lazy">
+            <p>サイドパネルで撮影データの条件（線維方向の伝導速度、線維の向き、照明、フレームレートなど）を変えてから、<b>測定</b>を押します。<b>結果</b>には各値が真値と並べて表示され、<b>再生</b>で動画を進められます。</p></section>
+        <section class="step"><h3><b>3</b>真値と比べる</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_15_heart.jpg" alt="拍動する心臓：壁を検出したゼブラフィッシュの心室、心室容積の時間変化、拍ごとの駆出率を真値と比較" loading="lazy">
+            <p>グラフでは真値が破線、計測値が実線で表示されます。この例では、すべてのフレームで心室の壁を検出し、心拍数、1 回拍出量、駆出率を求めています。</p></section>
+    </div>
+    <div class="steps">
+        <section class="step wide side"><h3><b>4</b>自分の映像で</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_04_own_footage.jpg" alt="心臓スタジオの On your own footage（自分の映像で）の行" loading="lazy">
+            <p><b>自分の映像で</b>から、Motion Studio の<a href="motionstudio.html#dic">組織ひずみ（DIC）</a>、拍動と周期運動（キモグラフ）、<a href="motionstudio.html#piv">血液や培地の流れ（PIV）</a>を開けます。</p></section>
+    </div>
+
+    <h2 id="Cardiac_Studio">6つのアプリ</h2>
+    
+    <div class="cards">
+        <section class="card" id="Cardiac_Act"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_10_act_card.jpg" alt="興奮伝播と伝導" loading="lazy"><h3>興奮伝播と伝導</h3><p>ペーシングした組織シートの光学マッピング：興奮到達時間マップと、線維方向および線維に垂直な方向の伝導速度（この例では 60.4 / 60.0 cm/s）。</p></section>
+        <section class="card" id="Cardiac_Apd"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_11_apd_card.jpg" alt="活動電位持続時間" loading="lazy"><h3>活動電位持続時間</h3><p>各点が興奮している時間（APD80）と、持続時間が 1 拍ごとに交互に変動（オルタナンス）する場所。</p></section>
+        <section class="card" id="Cardiac_Rotor"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_12_rotor_card.jpg" alt="ローターとリエントリー" loading="lazy"><h3>ローターとリエントリー</h3><p>位相から検出したスパイラル波：すべての画像で中心を追跡し、回転周期を求めます。</p></section>
+        <section class="card" id="Cardiac_Freq"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_13_freq_card.jpg" alt="卓越周波数" loading="lazy"><h3>卓越周波数</h3><p>細動中に各領域が興奮する速さとその規則性、そして最も速い領域の位置。</p></section>
+        <section class="card" id="Cardiac_Contract"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_14_contract_card.jpg" alt="細胞の収縮" loading="lazy"><h3>細胞の収縮</h3><p>明視野で撮影した拍動する細胞シート：拍動数、リズム、短縮の大きさと速さ。</p></section>
+        <section class="card" id="Cardiac_Heart"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_cardiac_15_heart_card.jpg" alt="拍動する心臓" loading="lazy"><h3>拍動する心臓</h3><p>ゼブラフィッシュの心室：心拍数、1 回拍出量、駆出率を 1 拍ごとに求めます。</p></section>
+    </div>
+    <h2 id="dashboard">ゼブラフィッシュの血流</h2>
+    <div class="pair fit">
+        <figure class="mid"><img src="https://photrondev.github.io/iw_packages/assets/manual/cardiac_edition_05_zebrafish_dashboard.jpg" alt="ゼブラフィッシュ尾静脈のダッシュボード：血流速度のゲージ、PIV の流跡、追跡した赤血球、血管セグメントごとの流量" loading="lazy"></figure>
+        <div><p><b>ゼブラフィッシュの血流</b>タイルを押すと、ゼブラフィッシュの尾静脈を撮影した実際のハイスピード映像でライブダッシュボードが開きます。PIV による血流速度、追跡した赤血球、通過数、血管セグメントごとの流量を表示します。</p></div>
+    </div>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>タイル</th><th>開くもの</th></tr>
+        <tr><td>心臓スタジオ</td><td>上の 6つのアプリ（エディターでは <b>スタジオ &gt; 追加スタジオ &gt; 心臓スタジオ</b> からも開けます）</td></tr>
+        <tr><td>組織ひずみとDIC、拍動と周期運動、Flow &amp; PIV</td><td>そのアプリケーションを選んだ Motion Studio を、自分のクリップで開きます（<a href="motionstudio.html#apps">Motion Studio</a>）</td></tr>
+        <tr><td>ゼブラフィッシュの血流</td><td>デモ映像でのライブダッシュボード（<a href="#dashboard">上記</a>）</td></tr>
+        <tr><td>Camera Studio、INFINICAM Studio、Photron カメラコントロール</td><td>カメラのキャリブレーションとテイクの撮影：<a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM ガイド</a>、<a href="fastcam_guide.html">Photron カメラコントロール ガイド</a></td></tr>
+            <tr><td>ワークフローエディター</td><td>このエディションのノードのみ（<a href="flowgraph.html">ワークフローエディター</a>）</td></tr>
+    </table></div>
+    <p>心臓スタジオのアプリはどれも、真値が厳密にわかっているシミュレーション撮影データです。実際の撮影データと同じように、その画像から IW エンジンで計測します。各アプリのサイドパネルに、計測する内容と既知の制約が書かれています。</p>
+
+    <p>関連：<a href="biological_sciences_edition.html">生物科学エディション</a> &middot; <a href="motionstudio.html">Motion Studio</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

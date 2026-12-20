@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="2f7aba9d4f1156c34a925a6e4bc5a3631f829137644101f0cfd6b622079f3178">
+<meta name="iw-source-sections" content="(top)=a88c247f7a,h:Thermal Edition=0b796842e5,for=9dc4dd67dc,start=8bddab39e6,videos=385f3f81c6,use=3f90c38675,h:1Open Heat Studio=6dffc40c2e,h:2Set it up%2C press Measure=605ea08d72,h:3Compare with the truth=8f6e237947,h:4Your own footage=cc948f8726,Heat_Studio=bb8d98598a,h:Two-colour pyrometry=d7aca97c08,h:Multi-wavelength pyrometry=b268e51325,h:Heat flux=c20d314f7d,h:Temperature on the 3D model=7d03db60d0,h:Boiling and critical heat flux=f27c52f04c,details=847632c290">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Edition - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-thermometer-half"></i> Thermal Edition</h1>
+    <p class="lede">温度、熱流束、沸騰危機をカメラで計測し、すべての結果を真値と照合します。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#Heat_Studio">5つの試験</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a><a id="Thermal_Edition"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_01_home.jpg" alt="Thermal Edition のホーム：Heat Studio、Thermal Studio、熱関連の Motion Studio アプリケーション、バッテリーのシミュレーション、カメラスタジオ、ワークフローエディター" loading="eager">
+        <figcaption>Thermal のホーム：真値が厳密にわかるシミュレーション試験の Heat Studio、手持ちの赤外線ファイル用の Thermal Studio、自分の映像用の Motion Studio と Sim Studio。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>熱計測・伝熱の研究室向けです。<b>Heat Studio</b> には、厳密な真値を持つ 5つのシミュレーション試験（放射温度計測、熱流束、3D モデル上の温度、沸騰）があり、各手法がどこまで真値に近づくかを確認できます。<b>Thermal Studio</b> は、手持ちのラジオメトリック赤外線ファイルを読み込みます。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>流体・熱・エネルギー。フルライセンスと 90 日間の試用版に含まれます</div><div class="fact"><b>エディション ID</b><code>thermal</code></div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>Thermal Edition</b> タイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_THERMAL_EDITION.bat</code>、または <code>app.py -edition thermal</code> を実行します。上の図のホームが開きます。</p><p>ホームの使い方はほかのエディションのホームと同じです（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。プロンプトバーに依頼を入力して<b>実行</b>を押すと、AI アシスタントが IW 自身のツールを使って作業し、その様子が AI パネルに表示されます。<b>クリップ</b>はクリップライブラリ、<b>質問</b>ではクリップについて質問できます（<a href="clips.html">マイクリップ</a>）。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids one">
+        <a class="yt" data-id="3hP1NznYqH4" href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/3hP1NznYqH4/hqdefault.jpg')"><span>Thermal Edition：Heat Studio の試験を 1つずつ</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <div class="steps" id="heat_steps">
+        <section class="step wide"><h3><b>1</b>Heat Studio を開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_02_start.jpg" alt="Heat Studio のスタート画面：5つの試験" loading="lazy">
+            <p><b>Heat Studio</b> タイルを押します。<b>スタート</b>画面に <i>何を計測しますか?</i> と表示されるので、試験をクリックするか、上部のタブを使います。</p></section>
+    </div>
+    <div class="steps duo">
+        <section class="step"><h3><b>2</b>設定して「測定」を押す</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_03_settings_short.jpg" alt="2色パイロメトリのサイドパネル：設定、測定、結果" loading="lazy">
+            <p>サイドパネルで試験の条件（波長帯、表面、ノイズなど）を変え、<b>測定</b>を押します。<b>結果</b>に真値にどこまで近づいたかが表示され、緑なら良好です。</p></section>
+        <section class="step"><h3><b>3</b>真値と比較する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_14_boiling.jpg" alt="沸騰と限界熱流束：赤外線カメラ、警告レベルを超えるドライスポットの寿命、乾き面積、最高温度点" loading="lazy">
+            <p>画像はサーマルカラーマップで、グラフは真値を破線、計測値を実線で表示します。この例では、沸騰の警告が危機の 211 ms 前に出ています。</p></section>
+    </div>
+    <div class="steps">
+        <section class="step wide"><h3><b>4</b>自分の映像で</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_04_own_footage.jpg" alt="Heat Studio の「自分の映像で」の行" loading="lazy">
+            <p><b>自分の映像で</b>からは、ラジオメトリックファイル用の <a href="thermalstudio.html">Thermal Studio</a>、Motion Studio の<a href="motionstudio.html#apps">溶接、燃焼、気泡</a>アプリケーション、Sim Studio のバッテリーテンプレートを開けます。</p></section>
+    </div>
+
+    <h2 id="Heat_Studio">5つの試験</h2>
+    
+    <div class="cards">
+        <section class="card" id="Heat_Two_Colour"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_10_twocolour_card.jpg" alt="2色パイロメトリ" loading="lazy"><h3>2色パイロメトリ</h3><p>酸化膜がまだらに付いた赤熱部品を 2つの波長帯で撮影します。比をとることで未知の放射率が打ち消され、誤差は約 9 K RMS（1 波長帯では 43 K）です。</p></section>
+        <section class="card" id="Heat_Multi"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_11_multi_card.jpg" alt="多波長パイロメトリ" loading="lazy"><h3>多波長パイロメトリ</h3><p>2.2 &micro;m までの 3～8 波長帯。画素ごとに温度と放射率を同時に当てはめ、誤差は約 46 K RMS（灰色体の当てはめでは 78 K）です。</p></section>
+        <section class="card" id="Heat_Flux"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_12_flux_card.jpg" alt="熱流束" loading="lazy"><h3>熱流束</h3><p>板に当たる高温噴流を赤外線カメラで撮影します。各画素の熱流束をその温度履歴から求め、中心では誤差 0.1 % 以内です。</p></section>
+        <section class="card" id="Heat_3D"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_13_model3d_card.jpg" alt="3Dモデル上の温度" loading="lazy"><h3>3Dモデル上の温度</h3><p>1～4 台の赤外線カメラの画像を、視野角を補正しながら加熱部品に投影します。3 台で 0.1 K RMS、補正なしでは約 8 K です。</p></section>
+        <section class="card" id="Heat_Boiling"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_14_boiling_card.jpg" alt="沸騰と限界熱流束" loading="lazy"><h3>沸騰と限界熱流束</h3><p>出力が限界熱流束を超えていくヒーターを下から撮影します。危機の約 210 ms 前に警告し、バーンアウトを約 65 ms 後に捉えます。</p></section>
+    </div>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>タイル</th><th>開くもの</th></tr>
+        <tr><td>Heat Studio</td><td>上の 5つの試験（エディターでは<b>スタジオ &gt; 追加スタジオ &gt; Heat Studio</b> からも開けます）</td></tr>
+        <tr><td>Thermal Studio</td><td>すべての数値に不確かさが付くラジオメトリック赤外線ファイル、ロックインとパルスサーモグラフィ（<a href="thermalstudio.html">Thermal Studio ガイド</a>）</td></tr>
+        <tr><td>溶接、燃焼、気泡とキャビテーション</td><td>そのアプリケーションを選んだ状態の Motion Studio で、手持ちのクリップを解析（<a href="motionstudio.html#apps">Motion Studio</a>）</td></tr>
+        <tr><td>電池の熱暴走</td><td>Sim Studio のバッテリーテンプレート。このエディションにはレーザー溶接テンプレートもあります（<a href="simstudio.html">Sim Studio</a>）</td></tr>
+        <tr><td>Camera Studio、INFINICAM Studio、Photron カメラコントロール</td><td>カメラのキャリブレーションとテイクの撮影：<a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM ガイド</a>、<a href="fastcam_guide.html">Photron カメラコントロール ガイド</a></td></tr>
+            <tr><td>ワークフローエディター</td><td>このエディションのノードのみ（<a href="flowgraph.html">ワークフローエディター</a>）</td></tr>
+    </table></div>
+    <p>Heat Studio の試験はすべて厳密な真値を持つシミュレーションで、実際の試験と同じように画像から IW エンジンで計測します。スタジオのヘッダーの<b>チュートリアル</b>で上の動画を再生し、<b>ホーム</b>でエディションのホームに戻ります。</p>
+
+    <p>関連：<a href="thermalstudio.html">Thermal Studio</a> &middot; <a href="motionstudio.html">Motion Studio</a> &middot; <a href="simstudio.html">Sim Studio</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="3d233daadcb975e1c0ede2bed90d295f62988201419df60476bf8ae9fc924179">
+<meta name="iw-source-sections" content="(top)=3f4e5ab199,h:Volumetric Edition=9e4c4a115a,for=8d83c90116,start=bb05278ad2,videos=b90a224712,use=8bbf1de5de,h:1Start: a take%2C a rig or a demo=866341a29b,h:2Calibrate%2C live=a6e0467678,h:3See it vibrate=b81f5795d9,steps23=1b1b94716e,rig=9688414883,Ansys_Link=3ee9011fdf,details=d468d0f1a8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volumetric Edition - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-boxes"></i> Volumetric Edition</h1>
+    <p class="lede">マルチカメラのリグを画素単位の精度でキャリブレーションし、部品の動き、たわみ、振動を 3D で確認します。</p>
+    <p><a class="openbtn" href="/volumetric_studio.html"><i class="bi bi-boxes"></i> Volumetric Capture Studio を開く</a></p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#rig">リグとターゲット</a><a href="#Ansys_Link">Ansys</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="vg-lang"></a><a id="home"></a><a id="Volumetric_Edition"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_volumetric_01_home.jpg" alt="Volumetric Edition のホーム：Volumetric Capture Studio、エディションガイド、Photron カメラコントロール、INFINICAM Studio、ワークフローエディター" loading="eager">
+        <figcaption>Volumetric のホーム：スタジオ、このガイド、テイクを撮影するカメラスタジオ、ワークフローエディター。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>部品の周りに複数のハイスピードカメラを置く振動・変形の研究室向けです。リグを画素単位の精度でキャリブレーションし、部品の動き、たわみ、振動を 3D で確認して、Ansys と比較します。<b>Record first, process offline</b>（先に撮影し、処理はオフラインで）：ライブビューはセットアップ用です。キャリブレーション、フィット、振動解析は、保存して同期したテイクに対して実行するので、1,000 fps 以上でも何も失われません。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>モーション・シミュレーション・3D。フルライセンスと 90 日間の試用版に含まれます</div><div class="fact"><b>エディション ID</b><code>volumetric</code></div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>Volumetric</b> タイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_VOLUMETRIC_EDITION.bat</code>、または <code>app.py -edition volumetric</code> を実行します。上の図のホームが開きます。</p><p>初回起動時に<b>このエディションに必要なものをすべてインストール</b>が表示されます：STEP / IGES のインポートと、キャリブレーションと L 字ブラケットのデモ（約 2 GB）。たわむ部品のライブラリ（約 14 GB）と 12 台のカメラを使う自動車のデモ（約 10 GB）は、<b>設定 &gt; パッケージ</b>にあります。ホームのプロンプトには <i>何を計測しますか?</i> と表示されます（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids one">
+        <a class="yt" data-id="6ulRG8z0J2Q" href="https://youtu.be/6ulRG8z0J2Q" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/6ulRG8z0J2Q/hqdefault.jpg')"><span>Volumetric Edition：キャリブレーション、撮影、モデルフィット、振動</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <div class="steps">
+        <section class="step wide" id="Volumetric_Home"><h3><b>1</b>スタート：テイク、リグ、またはデモ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_volumetric_02_start.jpg" alt="Volumetric Capture Studio のスタート画面：新しい計測、リグを再校正、テイクを開く。ピークたわみ付きのテイク、精度付きのリグ、デモライブラリ" loading="lazy">
+            <p><b>新しい計測</b>、<b>リグを再校正</b>、<b>テイクを開く</b>のいずれかを選びます。テイクにはピークたわみが、リグには精度が表示されます。デモはすべて厳密な真値を持つシミュレーションのリグです。</p></section>
+        <section class="step wide" id="Volumetric_Calibrate"><h3><b>2</b>ライブでキャリブレーション</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_03_calibrate.jpg" alt="ChArUco の直方体でのライブキャリブレーション：コーナーを検出した 6 台のカメラのサムネイル、カメラごとのカバー率、3D のリグ、収束曲線、Calibration ready（校正完了）" loading="lazy">
+            <p>リグの前でターゲットを回します。数フレームごとにリグが解き直され、カメラごとのコーナー、カバー率、3D のリグ、誤差曲線が表示されます。0.35 px、カバー率 70 %、3D で 0.5 mm に達すると準備完了です。<b>リグを保存</b>を押します。</p></section>
+        <section class="step wide" id="Volumetric_Vibration"><h3><b>3</b>振動を見る</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_volumetric_04_vibration.jpg" alt="4 ポスト加振機に載せた自動車の振動：3D モデル上の変位のヒートマップ、周波数、減衰、真値との照合" loading="lazy">
+            <p><a href="#steps23">撮影とモデルフィット</a>のあと、各フレームでマーカーをトラッキングして三角測量し、剛体運動を除去します。変位、局所回転、ひずみ、速度、モード形状をヒートマップで表示し、周波数、減衰、真値との照合も示します。</p></section>
+    </div>
+
+    <h2 id="steps23">撮影とモデルフィット</h2>
+    <div class="facts">
+        <div class="fact" id="Volumetric_Capture"><b>撮影</b>INFINICAM Studio からの INFINICAM のテイク、<a href="fastcam_guide.html">Photron カメラコントロール</a>からの FASTCAM のテイク（そちらで撮影し、<b>Use in ...</b>（～で使う）を押します）、または任意のカメラの動画。カメラはシリアル番号、名前、順番で対応付け、トリガー、メタデータ、または映像に映るイベントで同期します。</div>
+        <div class="fact" id="Volumetric_Fit"><b>モデルフィット</b>部品の CAD（STEP、IGES、STL、OBJ）：おおまかな姿勢を決めてから、三角測量したマーカーに当てはめます。部品から外れたマーカーは別に報告され、3D ビューでは各マーカーが偏差に応じて色分けされます。</div>
+        <div class="fact"><b>レビュー動画</b>各カメラの撮影データ上での高速プレビュー、またはバックグラウンドでのレンダリング：カメラごとにその視点からのヒートマップを重ねた動画と、全カメラを並べたグリッド動画を作ります。</div>
+    </div>
+
+    <h2 id="rig">リグとターゲット</h2>
+    <p>部品を囲むリング状に 6 台以上の INFINICAM または FASTCAM カメラを置き、キャリブレーションの前にレンズを固定します。ターゲットは ChArUco パネルを貼った大きな凹型の直方体で、辺の長さが不揃いで段差の切り欠きがあります。CAD は不要で、印刷したレイアウトだけで使えます。1 マスあたり約 30 px を目安にします。CAD 上に位置を対応付けた印刷マーカーを持つ部品なら、その部品自体をターゲットにできます。</p>
+
+    <h2 id="Ansys_Link">Ansys</h2>
+    <p>テイクを Ansys に送り（形状、材料、FE メッシュ、計測したベースの動き、MAPDL と LS-DYNA の入力）、モーダル、調和、過渡、または LS-DYNA の衝撃解析を実行し、その結果をインポートして計測と比較します。</p>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>タイル</th><th>開くもの</th></tr>
+        <tr><td>Volumetric Capture Studio</td><td>上の手順</td></tr>
+        <tr><td>エディションガイド</td><td>このページ</td></tr>
+        <tr><td>Photron カメラコントロール、INFINICAM Studio</td><td>テイクの撮影（<a href="fastcam_guide.html">Photron カメラコントロール</a>、<a href="infinicam.html">INFINICAM ガイド</a>）</td></tr>
+        <tr><td>ワークフローエディター</td><td>このエディションのノード（<a href="flowgraph.html#Flowgraph">ワークフローエディター</a>）</td></tr>
+    </table></div>
+    <details id="new"><summary>2026-11-01 以降の変更点</summary>
+        <p>11-04：エディションを新設。Ansys 連携と、自動車および FE のデモ。たわみの滑らかな再生と 1 周期分のレンダリング。11-08：スタジオのヘッダーに<b>ホーム</b>を追加。11-21：AI アシスタントがプロンプトでスタジオを操作できるように。11-22：インストール版でも提供。12-01：Capture（撮影）の手順から Photron カメラコントロールで撮影できるように。12-10：AI の履歴、調整、停止。</p></details>
+
+    <p>関連：<a href="/volumetric_studio.html">Volumetric Capture Studio</a> &middot; <a href="editions_guide.html#Volumetric_Capture_Studio">エディション一覧の項目</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

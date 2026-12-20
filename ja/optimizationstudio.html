@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="0deda71d9c71d14602566ccd16b470dcbb764237556c8f043ee8d5a7df2aaec5">
+<meta name="iw-source-sections" content="(top)=00a83292b1,h:${s.title}=d059a91f08">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最適化スタジオ - ガイド</title>
+<style>
+    :root { --bg: #07090c; --slide: #0d1117; --line: #1f2937; --txt: #e6e9ef; --muted: #8b95a5; --acc: #4ade80; --red: #ef4444; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt); font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+    #stage { position: absolute; left: 50%; top: 50%; width: 1400px; height: 820px; transform-origin: center; }
+    .slide { position: absolute; inset: 0; background: var(--slide); border: 1px solid var(--line); border-radius: 14px; padding: 20px 28px 34px; display: none; flex-direction: column; }
+    .slide.on { display: flex; }
+    .kick { color: var(--acc); font: 600 13px "Segoe UI"; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { font-size: 24px; margin: 2px 0 10px; }
+    .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+    .shot { flex: 0 0 1080px; display: flex; flex-direction: column; }
+    .shot img { width: 1080px; height: 675px; object-fit: contain; border: 1px solid #2a3341; border-radius: 8px; background: #000; cursor: zoom-in; }
+    .shot .cap { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.38; }
+    .blk .lbl { display: block; font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; color: var(--muted); }
+    .blk.click { border: 2px solid var(--red); border-radius: 8px; padding: 7px 10px; } .blk.click .lbl { color: #fca5a5; }
+    .blk.why { background: #0a1d12; border: 1px solid #166534; border-radius: 8px; padding: 7px 10px; color: #dcfce7; } .blk.why .lbl { color: var(--acc); }
+    code { background: #161d27; border-radius: 5px; padding: 0 6px; color: #cbd5e1; font: 12.5px Consolas, monospace; }
+    .foot { position: absolute; left: 28px; right: 28px; bottom: 10px; display: flex; color: var(--muted); font-size: 13px; } .foot span:first-child { flex: 1; }
+    #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    #bar button { background: #161b24; color: #e6e9ec; border: 1px solid #3a3f4a; border-radius: 8px; width: 38px; height: 34px; font-size: 22px; line-height: 1; cursor: pointer; }
+    #bar button:hover { border-color: var(--acc); }
+    #dots { display: flex; gap: 6px; } #dots a { width: 10px; height: 10px; border-radius: 50%; background: #2a3341; display: block; } #dots a.on { background: var(--acc); }
+    #count { color: var(--muted); font-size: 13px; min-width: 52px; text-align: center; }
+    #zoom { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; place-items: center; z-index: 5; cursor: zoom-out; } #zoom img { max-width: 98vw; max-height: 96vh; }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+    <span class="old-anchors"><a id="OptimizationStudio"></a><a id="OptimizationInt8"></a></span>
+
+<div id="stage"></div>
+<div id="bar"><button id="prev" title="前へ (←)">&#8249;</button><div id="dots"></div><span id="count"></span><button id="next" title="次へ (→)">&#8250;</button></div>
+<div id="zoom"><img alt=""></div>
+<script>
+// One slide per screen of the studio: what is on screen, the outlined control and what clicking it does, and why.
+// ids are the anchors the studio's (i) links open (optimization_int8.js guideLink); "alias" lists extra anchors for the same slide.
+const IMG = "https://photrondev.github.io/assets/optimizationstudio_";  // screenshots live on github.io, not in the repo
+const SLIDES = [
+    { id: "measure", alias: ["measured", "quality", "apply"], kick: "手順 1-3 · 測定、品質、適用", title: "まず確実な高速化：FP16 / TensorRT", img: "04_apply",
+      on: "「パフォーマンス」メニューから開きます。<b>測定</b>は、このワークフローのフレームを使い、各 AI ノードの処理時間をバックエンドごと（CPU リファレンス、OpenCV FP32 / FP16、TensorRT FP16 エンジン）に計測します。エンジンのビルド進捗（%）と経過時間も表示されます。Darknet の YOLO モデルは一度 ONNX に変換し、ほかのモデルと同じように計測します。<b>品質</b>（<b>品質を確認</b>）では、各バックエンドが CPU リファレンスと同じ答えを出すかを確認します。AI ノードをクリックすると、対象に含めるか外すかを切り替えられます。TensorRT が提案されるのは、より高速で<i>かつ</i>確認に合格した場合だけです。<b>適用</b>は、TensorRT に設定したノードにはエンジンを残し、それ以外のノードからは削除します（読み込むには INFINIWORKFLOW を再起動します）。<b>すべての最適化を解除</b>で元のモデルに戻ります。",
+      click: "<b>4 INT8</b>：さらに先へ。浮動小数点の代わりに 8 ビット整数を使い、キャリブレーションしたうえで学習に使わないフレームで確認します。",
+      why: "FP16 と TensorRT はほぼ常に安全です。INT8 は理論上は高速ですが、数値の変化がずっと大きいため、キャリブレーション、ビルド、確認の専用の手順があります。TensorRT がない場合は、この GPU 用のダウンロードを提案するか、OpenCV の FP32 と FP16 だけを比較します。" },
+    { id: "frames", alias: ["int8"], kick: "手順 4 · INT8 · 1 フレーム", title: "ノード自身のクリップからキャリブレーション用フレームを作る", img: "05_frames",
+      on: "INT8 はテンソルごとに 255 段階しかないため、すべての活性化に、実データから学習したクリップ範囲が必要です。プレーヤーで範囲とフレーム数（ここでは 150）を選びます。",
+      click: "<b>フレームを抽出</b>は、ノードとまったく同じ前処理をフレームに施して保存します。最初の 80 % をキャリブレーションに使い、最後の 20 % は検証用に取っておきます。",
+      why: "範囲の質はデータの質で決まります。本番に近いフレームでキャリブレーションしてください。検証用フレームはキャリブレーションに一切使わないので、後の精度確認は公正です。" },
+    { id: "extracted", kick: "INT8 · 1 フレーム", title: "120 フレームでキャリブレーション、30 フレームは検証用", img: "06_frames_extracted",
+      on: "抽出したフレームと、その入力の統計（内部のしくみ）。",
+      click: "<b>2 スクリプト</b>でキャリブレーションのスクリプトを開きます。",
+      why: "すべての手順が見えます。キャリブレーションに入るのは、ノードが見るものとまったく同じデータです。" },
+    { id: "script", kick: "INT8 · 2 スクリプト", title: "Auto を選ぶ：レイヤーごとにキャリブレーション手法を選択", img: "07_script_auto",
+      on: "読みやすい Python のキャリブレーションスクリプトです（onnxruntime の <code>quantize_static</code>、TensorRT 用の Q/DQ）。引数の表とコードは同じものを表していて、変更した行が強調表示されます。",
+      click: "<b>CALIBRATE_METHOD = Auto</b>。モデル全体で 1つの手法（MinMax、Percentile、Entropy）を使う代わりに、レイヤーごとに量子化誤差が最も小さい手法を選びます。",
+      why: "レイヤーによって性質が違います。裾の長い活性化には狭いクリップが、値域が有界な活性化（sigmoid）には MinMax が適しています。全体で 1つの手法を選ぶと、どこかで合わなくなります。" },
+    { id: "auto-code", kick: "INT8 · 2 スクリプト · 説明", title: "Auto の選び方", img: "08_explain_auto",
+      on: "スクリプトのブロック <b>[4b]</b>。<b>すべて</b>のキャリブレーション用フレームに対して 1 回キャリブレーションを行い、活性化ごとにヒストグラムを作ります。各手法のクリップしきい値を、推定 SQNR で評価します：クリップ範囲内の丸めノイズ（step² / 12）と、クリップされた値の誤差の和です。",
+      click: "説明カードにマウスを重ねると、対応するコードが強調表示されます。",
+      why: "追加のコストはかかりません。ヒストグラムはすでにあり、評価は単なる計算です。すべての組み合わせを実際のエンジンで試すと、3<sup>レイヤー数</sup> 回のビルドが必要になります。" },
+    { id: "run", kick: "INT8 · 2 スクリプト · 実行", title: "スクリプトを実行", img: "10_script_ran",
+      on: "ログ：<code>Auto: 51 INT8 inputs -&gt; MinMax 0, Percentile 46, Entropy 5</code> のあと、Q/DQ モデルが書き出されます。",
+      click: "<b>レイヤー別 Auto</b> で各レイヤーの選択結果を表示します。",
+      why: "実行したスクリプトそのものがモデルの横に保存され、アプリの外でも再実行できます。隠れた処理はありません。" },
+    { id: "auto", kick: "INT8 · 2 スクリプト · レイヤー別 Auto", title: "全レイヤー、全手法、そして採用した手法", img: "11_auto_per_layer",
+      on: "INT8 の各レイヤーでの各手法の SQNR（dB、高いほど良い）、採用した手法、Entropy に対する改善量。平均 SQNR：MinMax 29.7、Entropy 30.0、Percentile と Auto 32.8 dB。",
+      click: "<b>量子化の計算</b>で 1つのレイヤーを詳しく表示します。",
+      why: "選択はレイヤーごとに、全フレームをまとめて行います。これは局所的な評価で、最終的な判断は検証用フレームでの結果の確認で行います。" },
+    { id: "math", alias: ["weights"], kick: "INT8 · 2 スクリプト · 量子化の計算", title: "実際の活性化 1つと重みテンソル 1つ", img: "12_quant_math",
+      on: "最初の INT8 レイヤーのヒストグラムと 3本のクリップ線（● が Auto の選択）、そしてその重み：テンソル単位とチャンネル単位のスケールの比較。",
+      click: "<b>3 TensorRT ビルド</b>。",
+      why: "活性化にはキャリブレーション手法を使います。重みは常にそれ自身の絶対値の最大値を使い、出力チャンネルごとに 1つのスケールです（定数が厳密にわかっているので、推定するものはありません）。" },
+    { id: "build", kick: "INT8 · 3 TensorRT ビルド", title: "強い型付けの INT8 エンジン、レイヤーごとに", img: "14_built",
+      on: "<code>trtexec</code> 形式のコマンドでエンジンをビルドします：Q/DQ レイヤーは INT8、残りは FP16 で動きます。続いて全レイヤーを遅い順に表示します：精度、時間、融合。",
+      click: "<b>4 結果</b>。",
+      why: "リフォーマットレイヤーや FP16 のまま残る部分を見ると、INT8 が FP16 より速くならない理由と、何を変えればよいかがわかります。" },
+    { id: "results", kick: "INT8 · 4 結果", title: "正確で、しかも速い？ 検証用フレームで確認", img: "16_results",
+      on: "30 枚の検証用フレームでの FP32（onnxruntime）、TensorRT FP16、INT8 の比較：この例では FP16 が 2.4 ms、INT8 が 2.9 ms。ボックスは IoU で対応付け、消えたボックスと増えたボックスを数えます。<b>INT8 を使用</b>でノードにエンジンを設定し（再起動後に有効）、<b>FP16 に戻す</b>で元に戻します。",
+      click: "<b>5 グリッドサーチ</b>で、実際のエンジンを使って手法を比較します。",
+      why: "INT8 は 2つの条件を満たす必要があります：同じ答え（消えたボックスも増えたボックスも 0、IoU ≥ 0.9）と、FP16 より 15 % 以上高速であること。YOLOv8n では INT8 のほうが遅いため、FP16 のままにするのが正解です。" },
+    { id: "grid", kick: "INT8 · 5 グリッドサーチ", title: "推測せずに計測する", img: "17_grid_settings",
+      on: "手法 × フレーム数 × 重み × 浮動小数点のまま残すレイヤー のすべての組み合わせを、それぞれキャリブレーション、ビルド、確認します。このマシンとレンダーサーバーで実行します。",
+      click: "<b>3 個の構成を実行</b>：120 フレームでの MinMax、Entropy、Auto。",
+      why: "全体の設定を少し変えるだけなら、エンジンは数十個で済むので、計測する価値があります。レイヤーごとの選択は Auto に任せます。グリッドにすると組み合わせが爆発するからです。" },
+];
+
+const stage = document.getElementById("stage");
+stage.innerHTML = SLIDES.map((s) => `<section class="slide" id="${s.id}" data-title="${s.kick}">
+        <div class="kick">${s.kick}</div><h2>${s.title}</h2>
+        <div class="row"><div class="shot"><img src="${IMG}${s.img}.png" alt="${s.title}"></div>
+        <div class="txt"><div class="blk"><span class="lbl">画面</span>${s.on}</div><div class="blk click"><span class="lbl">クリック（赤枠）</span>${s.click}</div><div class="blk why"><span class="lbl">理由</span>${s.why}</div></div></div></section>`).join("");
+
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+slides.forEach((s, i) => s.insertAdjacentHTML("beforeend", `<div class="foot"><span>最適化スタジオ · スクリーンショットをクリックすると原寸で表示します</span><span>${i + 1} / ${slides.length}</span></div>`));
+document.getElementById("dots").innerHTML = slides.map((s) => `<a href="#${s.id}" title="${s.dataset.title}"></a>`).join("");
+const dots = [...document.querySelectorAll("#dots a")];
+const show = (i) => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+    dots.forEach((d, k) => d.classList.toggle("on", k === cur));
+    document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+    if (location.hash.slice(1) !== slides[cur].id) history.replaceState(null, "", "#" + slides[cur].id);
+};
+const fromHash = () => {
+    const h = location.hash.slice(1), a = SLIDES.find((s) => (s.alias || []).includes(h));
+    const k = slides.findIndex((s) => s.id === (a ? a.id : h));
+    show(k < 0 ? 0 : k);
+};
+const fit = () => { const s = Math.min(innerWidth / 1416, (innerHeight - 54) / 836); stage.style.transform = `translate(-50%, calc(-50% - 22px)) scale(${s})`; };
+const zoom = document.getElementById("zoom");
+stage.addEventListener("click", (e) => { if (e.target.matches(".shot img")) { zoom.querySelector("img").src = e.target.src; zoom.style.display = "grid"; } });
+zoom.addEventListener("click", () => { zoom.style.display = "none"; });
+addEventListener("hashchange", fromHash);
+addEventListener("resize", fit);
+addEventListener("keydown", (e) => {
+    if (zoom.style.display === "grid") { if (e.key === "Escape") { zoom.style.display = "none"; e.stopImmediatePropagation(); } return; }
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(slides.length - 1);
+});
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+fit();
+fromHash();
+</script>
+<script src="../doc_lang.js"></script>
+</body></html>

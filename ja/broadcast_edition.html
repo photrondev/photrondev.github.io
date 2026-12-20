@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="bc24391c476bc28814457919dd703c8ca460035e77d87821b5f6bc6f8c374594">
+<meta name="iw-source-sections" content="(top)=11388de588,h:Broadcast Edition=9bb3b345f1,for=d86063f0aa,start=431b5faf51,videos=57f4b34bba,use=d54fcb1edd,h:1Watch one stream (Broadcast Anomaly)=5ec8e19196,h:2Open a bad frame=6db2b69d6b,h:3Cut a program (Live Director)=17477d1e47,Broadcast_Studio=a3b3d6763f,details=541586eec3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcast エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-broadcast"></i> Broadcast エディション</h1>
+    <p class="lede">任意の数のライブストリームをフレーム単位で監視し、手動または Gemma AI ディレクターで番組をスイッチングして送出し、すべてを記録します。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#use">手順</a><a href="#Broadcast_Studio">Broadcast Studio</a><a href="#details">詳細</a></nav>
+    <span class="old-anchors"><a id="home"></a></span>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_broadcast_01_home.jpg" alt="Broadcast エディションのホーム：ライブディレクター、放送異常監視、ワークフローエディター。各スタジオのタイルにデモ付き" loading="eager">
+        <figcaption>Broadcast エディションのホーム：<b>ライブディレクター</b>（複数カメラから 1つの番組）、<b>放送異常監視</b>（1 本のストリームをフレーム単位で監視）、ワークフローエディター。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <p>ライブ制作向けです：マスターコントロール、中継、配信のチーム。SRT / RTP / UDP のライブストリームをフレーム単位でチェックし、ブロックノイズ、フリーズ、黒画面、信号断を検出します。それらのストリームから手動または Gemma AI ディレクターで番組をスイッチングし、送出して記録します。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>INFINIWORKFLOW のフルライセンスまたは 90 日間の試用版。IW の機能はすべて表示されます</div><div class="fact"><b>必要なもの</b>CUDA GPU（NVDEC / NVENC）</div><div class="fact"><b>エディション ID</b><code>broadcast</code></div></div>
+
+    <h2 id="start">起動</h2>
+    <p><b>InfiniWorkflow Editions</b>（デスクトップのショートカット）で <b>Broadcast エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code>、または <code>app.py -edition broadcast</code> を実行します。上のホームが開きます。このエディション用にインストールした場合は、専用の <b>Broadcast Edition</b> ショートカットもあります。</p><p>Broadcast Studio は <code>app.py -broadcast</code> や、フル版エディターの<b>スタジオ &gt; Broadcast Studio</b> からも開けます。ホームのプロンプトには <i>What do you want to watch for?</i>（何を監視しますか?）と表示されます。たとえば <i>カメラ 2 が 2 秒以上黒画面になったら知らせて</i> と入力すると、AI アシスタントがスタジオのワークフローを変更します（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids one">
+        <a class="yt" data-id="F4zqx2S4BLI" href="https://youtu.be/F4zqx2S4BLI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/F4zqx2S4BLI/hqdefault.jpg')"><span>Broadcast エディション：ライブディレクターと放送異常監視</span></a>
+    </div>
+
+    <h2 id="use">手順</h2>
+    <p id="try"><b>カメラがない場合：</b>タイルの下の<b>デモ</b>、またはスタジオのヘッダーの<b>デモ</b>をクリックすると、サンプルのストリームがループ再生されます（インストール直後は、先に FFmpeg とデモクリップがダウンロードされます）。</p>
+    <div class="steps">
+        <section class="step wide" id="watch"><h3><b>1</b>1 本のストリームを監視する（放送異常監視）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_02_anomaly_demo.jpg" alt="放送異常監視のデモ：レイテンシのオーバーレイ付きのライブチャンネル、4つのメーター、Bad frames のタイムライン、アラート、不良フレームのギャラリー" loading="lazy">
+            <p><b>入力</b>にストリームを入力して<b>適用</b>を押します。例：<code>srt://:9001?mode=listener&amp;latency=80</code>。オーバーレイにレイテンシが、4つのメーターに輝度、動き、ブロック感、回線の状態が表示されます。チェックごとに<b>感度</b>を設定します。</p></section>
+        <section class="step wide" id="Broadcast_Alerts"><h3><b>2</b>不良フレームを開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_broadcast_03_bad_frame.jpg" alt="CH1 の Block noise イベント：種類、重大度、開始、フレーム、継続時間、前後の不良フレーム、Acknowledge が表示された不良フレーム" loading="lazy">
+            <p>アラート、または<b>不良フレーム</b>のタイムライン上の印をクリックすると、不良フレームが種類、重大度、継続時間とともに表示されます。前後のフレームを確認してから<b>確認</b>を押します。アラートになったものだけでなく、すべてのフレームの判定がログに記録されます。</p></section>
+        <section class="step wide" id="direct"><h3><b>3</b>番組をスイッチングする（ライブディレクター）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_04_live_director.jpg" alt="ライブディレクターのデモ：メーター付きの 4つの入力、赤いタリーの付いた番組、AI のルールを設定した Director パネル" loading="lazy">
+            <p>カメラごとに<b>ストリームを追加</b>します（最大 16）。入力をクリックするとカット、Shift+クリックでプレビューに送り、<b>カット</b>または<b>ミックス</b>で切り替えます。キー 1～9、0 も使えます。AI ディレクターを使うには、最大 6つの入力にチェックを入れ、<b>ルール</b>を書き、<b>ディレクター</b>を選んで<b>適用</b>します。手動のカットが常に優先されます。</p></section>
+    </div>
+
+    <h2 id="Broadcast_Studio">Broadcast Studio</h2>
+    <p>ページの裏側は、エンジンのノード（SRT ストリームリーダー、「信号異常」、番組スイッチャー、番組出力、レート制限、Gemma Vision）からなる通常のワークフローです。<b>ワークフローを開く</b>で、実行中のグラフをエディターに表示します。ヘッダーで 2つのレイアウトを切り替えます。</p>
+    <div class="facts">
+        <div class="fact" id="Broadcast_Single"><b>シングルチャンネル</b>1 本のストリームを NVDEC でデコードしてすぐに表示し、同じ GPU 上のフレームで解析します（1080p で 1 ms 未満）。入力：SRT のリスナーまたはコーラー、UDP / RTP MPEG-TS、RTP 上の生の H.264 / HEVC。</div>
+        <div class="fact" id="Broadcast_Multi"><b>マルチカメラ</b>最大 16 の入力（それぞれメーターとタリー付き）、実測レイテンシ付きの番組、UDP / RTP、SRT（AES 暗号化は任意）、RTMP（YouTube、Twitch、Facebook、カスタム）への<b>番組出力</b>。</div>
+        <div class="fact"><b>ディレクター（Gemma）</b><b>手動</b>は提案だけを行います。<b>ディレクター</b>は、入力がアラーム状態か、ショットが短すぎる場合を除いてカットします。<b>ディレクター + 保護</b>は、アラーム状態になった入力から別の入力に切り替えることもします。<b>プロンプト</b>に組み込みのプロンプトが 6つあります。</div>
+    </div>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll" id="Broadcast_Checks"><table class="t">
+        <tr><th>バッジ</th><th>チェック内容</th><th>既定値</th></tr>
+        <tr><td>BLOCKY</td><td>8 px の符号化グリッド上のブロックノイズ、エラー補間されたスライス</td><td>警告 1.35（0.5 秒継続）、アラーム 1.6</td></tr>
+        <tr><td>FROZEN</td><td>フレームは届くが、何も変化しない</td><td>2 秒</td></tr>
+        <tr><td>BLACK / FLAT</td><td>黒フレーム、単色の画面</td><td>0.5 秒 / 1 秒</td></tr>
+        <tr><td>NO SIGNAL</td><td>500 ms 間、新しいフレームがない</td><td>即時</td></tr>
+        <tr><td>LOSS / FPS / BITRATE</td><td>パケットロス、フレームレートやビットレートの低下</td><td>ロス 0.5 % 超</td></tr>
+        <tr><td>UNUSUAL</td><td>任意の AI チェック：このフィードらしくない映像</td><td>「標準」でスコア 1.00</td></tr>
+    </table></div>
+    <p>チェックごとの<b>感度</b>「下限」/「標準」/「上限」（Low / Normal / High：低・標準・高）で、これらの値が変わり（ブロックノイズは低で 1.6、高で 1.2）、ワークフローと一緒に保存されます。</p>
+    <details id="Broadcast_AI"><summary>AI チェック</summary>
+        <p>シングルチャンネルのみで、既定ではオフです。映像が正常なうちに<b>このフィードを学習</b>を押し（約 200 フレーム、<a href="anomalystudio.html">Anomaly Studio</a> と同じ方式で学習）、<b>AI チェック</b>にチェックを入れます。約 1 秒間フィードらしくないフレームが続くと、ヒートマップ付きで<b>いつもと違う映像</b>が出ます。<b>学習済みモデル</b>にすべてのモデルが保存されます。デモストリームには専用のモデルがあります。</p></details>
+    <details id="Broadcast_Recording"><summary>記録</summary>
+        <p><b>記録</b>（または R キー）で <code>assets/recordings/broadcast/&lt;date_time&gt;/</code> に書き出します：すべての入力を受信したそのままの形で（<code>.ts</code> + インデックス、音声を含む）、そして番組。すべてのカット、ディレクターの判断、アラーム、フレームごとの判定、静止画は常に書き出されます。NVENC を使うのは番組だけです。</p></details>
+    <details id="Broadcast_Latency"><summary>レイテンシ</summary>
+        <p>オーバーレイには、受信から画面表示までの実測値が表示されます。RTX 3080 Ti Laptop GPU、720p60 の SRT 入力で、スイッチャーと番組出力による増加は約 4 ms です。1080p30 の入力 8 本をチェック付きで処理すると、CPU 約 4 %、GPU 約 28 %、NVDEC 約 60 % を使います。送信側の推奨：B フレームなし、短い GOP。SRT のレイテンシは LAN で 80 ms、WAN で 250 ms 以上（<a href="install.html#EnvVars">IW_POLL_MODE</a>）。</p></details>
+    <details id="Broadcast_Limits"><summary>制限事項</summary>
+        <p>SRT 入力は暗号化なしのみ対応です（パスフレーズ付きのストリームは検出して報告しますが、デコードしません）。番組の音声は短いフェードでカットに追従します。Gemma が使えるカメラは最大 6 台で、応答に約 1 秒かかるため、カットは数秒ごとになり、フレーム単位の精度はありません。感度と AI チェックはシングルチャンネルのみです。</p></details>
+
+    <p>関連：<a href="anomalystudio.html">Anomaly Studio</a> · <a href="editions_guide.html">すべてのエディション</a> · <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

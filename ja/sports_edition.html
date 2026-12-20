@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="41a9664d30c7b0bdba7a1addf0906d64afc1212b627b582f87000070a0493499">
+<meta name="iw-source-sections" content="(top)=d21f43d7f8,h:Sports Edition=0cc4ce8ea3,for=79f8783fca,start=fe0cef1933,videos=d299fab221,home=06a4b4817b,use=ce3020025f,details=89c2346cfc">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-person-arms-up"></i> Sports エディション</h1>
+    <p class="lede">Sports Coach Pro：競技とカメラを選ぶと、その解析が全画面で開きます。最大 1000 fps で全フレームを解析します。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#videos">動画</a><a href="#home">ホーム</a><a href="#use">手順</a><a href="#details">詳細</a></nav>
+
+    <h2 id="for">1. 用途</h2>
+    <p>コーチと選手向けです。競技の動きを INFINICAM で最大 1000 fps で撮影し（Web カメラやデモ映像も使えます）、全画面のダッシュボードでフレームごとに解析します。
+        テイクは撮影して、あとから開き直せます。中身は <b>Sports Coach Pro</b>、質問機能付きのクリップライブラリ、体のキーポイントを確認するための Motion Studio のマーカーレス アプリケーションです。
+        ウィンドウのタイトルは <i>INFINIWORKFLOW - Sports Coach Pro</i> です。</p>
+    <p>ライセンス：<b>スポーツ・ヒューマンパフォーマンス</b>。フルライセンスと 90 日間の試用版に含まれます。無料ではありません。</p>
+
+    <h2 id="start">2. 起動</h2>
+    <p>このエディション専用のデスクトップショートカットはありません。デスクトップの <b>INFINIWORKFLOW エディション</b>ショートカットから起動してタイルを選ぶか、
+        インストールフォルダーの <code>INFINIWORKFLOW_SPORTS_EDITION.bat</code>、または <code>app.py -edition sports</code> で起動します。このエディションでは、起動オプションの <code>-studio</code>、<code>-infinicam</code>、<code>-mcp</code> は受け付けません。</p>
+    <p>エディションはホーム画面で開きます。<b>設定</b>（左下）には、エディションとライセンス、アップデートを確認、パッケージ、<b>リモートブラウザー</b>、ユーザーガイドがあります。
+        <b>チュートリアル</b>（上部）でエディションの動画を再生します。<b>終了</b>（右下）は確認のうえで INFINIWORKFLOW を閉じます。エディションのショートカットから起動した場合は、
+        <b>設定</b>の横の<b>エディション</b>ボタンでエディションのタイル一覧に戻れます。</p>
+
+    <h2 id="videos">3. 動画</h2>
+    <figure style="margin:10px 0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/ZjKjAS6sWJY" title="Sports エディションのチュートリアル" allowfullscreen style="max-width:100%;border:0;border-radius:10px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px">Sports エディションのチュートリアル：競技のタイル、ライブカメラ、テイクとその解析。</figcaption></figure>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/99VN9QEpi7I" title="スポーツのための Motion Studio" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>スポーツのための Motion Studio</b>：Motion Studio タイルの動画</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/lP_5vGTnLHg" title="マーカーレス バイオメカニクス" allowfullscreen style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption style="color:#8b95a5;font-size:13px"><b>マーカーレス バイオメカニクス</b>：マーカーなしで求める 3D キーポイント（3:14）</figcaption></figure>
+    </div>
+
+    <h2 id="home">4. ホーム</h2>
+    <p>ホームは共通のレイアウトです：タイトル、<b>実行</b>付きのプロンプトバー、その下に<b>スタジオ</b> | <b>クリップ</b> | <b>質問</b>。Sports だけにあるものは次のとおりです。</p>
+    <ul>
+        <li><b>左上</b>：<b>開始方法</b>（<b>デモ映像</b>、<b>INFINICAM</b>、<b>Webカメラ</b>）、見つかったカメラ（ない場合は <i>高速度カメラが見つかりません</i>。
+            GigE 接続の INFINICAM GB2 または USB 接続の UC1）、その<b>フレームレート</b>（<b>競技の既定値</b>、250、500、1000 fps）、<b>なぜ1000 fpsなのか?</b>。</li>
+        <li><b>プロンプト</b>には <i>何を分析しますか? 例: 自分のテニスのサーブ、横から見たゴルフスイング</i> と表示されます。<b>分析</b>は入力した言葉から競技を選び
+            （言葉だけで決まらないときは AI アシスタントが手伝います。<b>停止</b>でその処理を終了します）、その競技のダッシュボードを全画面で開きます。</li>
+        <li><b>競技ごとのタイル</b>：ゴルフスイング、野球の投球、バスケットボールのフリースロー、走り幅跳び、スプリントスタート、スクワット、テニスのサーブ、バレーボールのスパイク、クリケットのボウリング、
+            サッカーのキック、QB のスロー。タイルを押すと、大きな画像、計測する内容、ソース（<b>INFINICAM</b>、<b>Webカメラ</b>、<b>デモ映像</b>）、その<b>テイク</b>を示すダイアログが開きます。
+            <b>デモ映像</b>のリンクでデモ映像をすぐに開始します。<b>テイク (n)</b> で撮影済みのテイクを一覧できます。</li>
+        <li><b>Motion Studio</b> タイル：<i>体のキーポイントをフレームごとに検出・確認・修正し、重要な瞬間を含むスポーツレポートを作成します。</i> <b>モーションスタジオを開く</b>と
+            <b>1000 fps のテイクを確認</b>（各競技のテイク、<b>キーポイントを確認</b>）があります。<a href="motionstudio.html#markerless">マーカーレス バイオメカニクス</a>を参照してください。
+            <b>動画</b>のリンクでチュートリアルを再生します。</li>
+        <li><b>クリップ</b>：ここで選んだクリップは、Motion Studio の Biomechanics アプリケーションで開きます。<b>質問</b>ではクリップについて質問できます（<a href="knowledge_studio.html#ask">質問</a>）。</li>
+    </ul>
+
+    <h2 id="use">5. 手順</h2>
+    <!-- screenshots -->
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sports_edition_01_home.jpg" alt="Sports のホーム：Start with（デモ映像または INFINICAM）、競技ごとのタイル、何を分析するかを入力するプロンプト。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Sports のホーム：Start with（デモ映像または INFINICAM）、競技ごとのタイル、何を分析するかを入力するプロンプト。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sports_edition_02_golf_dashboard.jpg" alt="デモ映像でのゴルフスイング：映像上に骨格、リードアーム、背骨、手の軌跡。スコアカード、テンポ、手の速度、バックスイングとダウンスイングの時間、スイング全体での体の角度。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">デモ映像でのゴルフスイング：映像上に骨格、リードアーム、背骨、手の軌跡。スコアカード、テンポ、手の速度、バックスイングとダウンスイングの時間、スイング全体での体の角度。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sports_edition_03_tennis_dashboard.jpg" alt="デモ映像でのテニスのサーブ：映像上に手首の軌跡、トスアーム、フェーズバー。サーブのスコアカードと、トロフィーポーズ、ラケットダウン、インパクトの各瞬間。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">デモ映像でのテニスのサーブ：映像上に手首の軌跡、トスアーム、フェーズバー。サーブのスコアカードと、トロフィーポーズ、ラケットダウン、インパクトの各瞬間。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sports_edition_04_motion_studio_review.jpg" alt="Motion Studio タイル：マーカーレスのキーポイントを Motion Studio で開くか、ゴルフ、野球、バスケットボール、走り幅跳びの 1000 fps のテイクで体のキーポイントを確認します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Motion Studio タイル：マーカーレスのキーポイントを Motion Studio で開くか、ゴルフ、野球、バスケットボール、走り幅跳びの 1000 fps のテイクで体のキーポイントを確認します。</figcaption></figure>
+    <ol>
+        <li>左上の<b>開始方法</b>を選びます。<b>デモ映像</b>はカメラ不要、<b>INFINICAM</b> には接続済みのカメラが必要です。</li>
+        <li>競技のタイルをクリックしてソースを押すか、分析したい内容を入力して<b>分析</b>を押します。この PC にまだないデモ映像は先にダウンロードされます（キャンセル可能）。</li>
+        <li>その競技のダッシュボードが全画面で開きます。カメラがある場合は<b>記録</b>でテイクを撮影します。ダッシュボードにはそのテイクが解析の進行状況、リプレイ、<b>ライブカメラに戻る</b>とともに表示されます。</li>
+        <li>テイクは、あとから競技のタイルの<b>テイク</b>（<b>テイクを開く</b>）で開き直すか、削除できます。</li>
+        <li><b>ホーム</b>でタイルの一覧に戻ります。キーポイントを確認するには、<b>Motion Studio</b> タイルを開いてテイクを選びます。</li>
+    </ol>
+    <p>AI が作業している間、<b>AI アシスタント</b>パネル（右下）に、依頼内容、AI が呼び出す IW の各ツール、その回答が表示されます。<b>停止</b>で作業をすぐに終了します。
+        <b>実行</b>の横の時計ボタンで<b>最近の AI との会話</b>を一覧できます（再起動後も残ります）。完了したパネルの末尾には<b>調整</b>ボックスがあり、同じ会話を続けられます。</p>
+
+<h2 id="details">7. 詳細：Sports Coach Pro</h2>
+    <p>
+        <b>Sports Coach Pro</b> は、競技の解析をダッシュボードに全画面で開きます。<b>スタジオ &gt; Sports Coach Pro</b>、Sports エディションのホーム、
+        または <code>app.py -coach</code> で開きます（<code>-coach golf</code> で 1つの競技を直接開きます）。競技ごとにタイルがあります：ゴルフスイング、
+        野球の投球、バスケットボールのフリースロー、走り幅跳び、スプリントスタート、スクワット、テニスのサーブ、バレーボールのスパイク、クリケットのボウリング、サッカーのキック、QB のスロー。
+    </p>
+    <ul>
+        <li><b>ソース：</b><b>INFINICAM</b>（UC1 または GB2。フレームレートは競技の既定値で、多くは 1000 fps。250 / 500 / 1000 fps も選べます）、
+            <b>Webカメラ</b>、またはカメラ不要の<b>デモ映像</b>。この PC にまだないデモ映像は、先にタイル内でダウンロードされます（キャンセル可能）。</li>
+        <li>ダッシュボードの<b>記録</b>で、カメラからテイクを撮影します。ダッシュボードにはそのテイクが解析の進行状況、リプレイ、
+            <b>ライブカメラに戻る</b>とともに表示されます。各競技の<b>テイク</b>はそのタイルに並び、ダッシュボードで開くか、削除できます。</li>
+        <li><b>なぜ1000 fpsなのか?</b> では、30 fps のスマートフォンと 240 fps のスローモーションカメラがハイスピードのデモ映像で何を見逃すかを示します。</li>
+        <li><b>ホーム</b>で戻り、その競技のワークフローを消去します（<a href="editions_guide.html#Studio_Home">スタジオのホーム</a>を参照）。</li>
+    </ul>
+    <p>INFINICAM Studio はこのエディションに含まれません。ここでの Motion Studio は Biomechanics アプリケーションだけを提供します。</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>
