@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="86a6b2a12da8b2b84f8bccbe270f3397fed70a9038ff21901afac2c7e0bb8c34">
+    <meta name="iw-source-sections" content="(top)=7309320d7b,h:Sim Studio=9fe90002c0,steps=2d0b59b7be,h:1Start from a template=bbdaf07ef6,h:2Pick one=6b4ca1b0bb,h:3Fill in the form=a63796b741,h:4Simulate=28d65c3baf,h:5Render the cameras=e5f5f0ef17,h:6Measure in Motion Studio=cce7629a84,for=dedabd6258,layout=88dc46b472,templates=62b0433018,prompt=40938f936e,cell=7236e58ca6,cameras=b4747b731c,trials=c684065871,ansys=a5e9fb3ca7,mcp=9757c4c5bf,videos=d14e64621f">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim Studio - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #14776c; --txt: #e6e9ef; --muted: #8b95a5; --acc: #2dd4bf; --acc2: #5eead4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-box"></i> Sim Studio</h1>
+    <p class="lede">実際に撮影する前に、ハイスピード試験をシミュレーションします。セルを作り、シミュレーション用のカメラを加え、物理計算を実行し、各カメラが撮影するはずの映像をレンダリングして、実際の映像と同じように Motion Studio で計測し、厳密な真値と照合します。</p>
+    <nav><a href="#steps">6つの手順</a><a href="#open">開き方</a><a href="#templates">テンプレート</a><a href="#prompt">プロンプトから</a><a href="#cell">セル</a> <a href="#cameras">カメラ</a><a href="#trials">試行</a><a href="#check">実測との照合</a><a href="#autonomy">自律 </a><a href="#ansys">Ansys</a><a href="#mcp">MCP ツール</a><a href="#videos">動画</a></nav>
+
+    <figure class="hero"><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/sim2_01_result_view.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_01_result.jpg" alt="Sim Studio：3D ビューで床に落下する段ボール箱、6つの手順、テンプレートの結果" loading="eager"></picture>
+        <figcaption>完成例：テンプレートから 1 分足らずで作った<b>落下・梱包試験</b>。3D ビューでテイクを再生できます。結果は衝突速度 3.867 m/s、跳ね返りの高さ 0.069 m、バウンド 6 回です。</figcaption></figure>
+
+    <h2 id="steps">6つの手順で落下試験</h2>
+    <div class="steps">
+        <section class="step"><h3><b>1</b> テンプレートから始める</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_02_start.jpg" alt="シミュレーションの開始：テンプレートから、プロンプトから作成、デモ:ドリル落下ベイ、空のシミュレーション" loading="lazy"><p><b>テンプレートから</b>を選びます（または<b>プロンプトから作成</b>、<b>デモ:ドリル落下ベイ</b>、空のシミュレーション）。</p></section>
+        <section class="step"><h3><b>2</b> テンプレートを選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_03_templates.jpg" alt="画像と既知解のバッジが付いたテンプレートのギャラリー" loading="lazy"><p>各カードには、画像、物理モデル、<b>既知解</b>のバッジが表示されます。再生ボタンでレンダリング済みの結果を再生できます。</p></section>
+        <section class="step"><h3><b>3</b> フォームに入力する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_04_form.jpg" alt="測定値と仮定値のバッジ、既知解のチェックが付いた「落下・梱包試験」のフォーム" loading="lazy"><p>値は単位付きで入力できます（762 mm と入力しても 0.762 m と入力しても可）。それぞれに「測定値」「フィット」「仮定値」のいずれかのバッジが付きます。<b>既知解を実行</b>してから、<b>シミュレーションを作成</b>をクリックします。</p></section>
+        <section class="step"><h3><b>4</b> シミュレーションする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_12_run.jpg" alt="計算結果：高さと速度の時間変化。横に 6つの手順と結果" loading="lazy"><p><b>シミュレーション</b>でテンプレートのソルバーを実行します。<b>計算結果</b>に曲線が表示され、<b>3D で再生</b>でテイクをスローで再生します。</p></section>
+        <section class="step"><h3><b>5</b> カメラの映像をレンダリングする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_13_quick_render.jpg" alt="カメラのプレビュー：シミュレーションカメラ A の撮影映像と、その横の結果" loading="lazy"><p><b>クイックレンダー</b>：カメラ A を 4 フレームごと（またはそれより粗い間隔）でレンダリングします。<b>フルレンダー</b>：すべてのシミュレーションカメラの全フレームをレンダリングします。</p></section>
+        <section class="step"><h3><b>6</b>Motion Studio で計測する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_14_compare.jpg" alt="Motion Studio の「シミュレーションと比較」：RMS 誤差と p95 誤差、フレームごとと点ごとの誤差" loading="lazy"><p><b>Motion Studio で開く</b>でレンダリングしたテイクをトラッキングし、<b>シミュレーションと比較</b>ですべての点を厳密な真値と照合して評価します。</p></section>
+    </div>
+
+    <h2 id="for">収録エディション</h2>
+    <div class="scroll"><table class="t" id="open"><tr><th>エディション</th><th>使える範囲</th></tr>
+        <tr><td>フル版 IW、Simulation エディション</td><td>スタジオ全体：<b>スタジオ &gt; Sim Studio</b>、または Sim Studio のタイル</td></tr>
+        <tr><td>衝突・安全</td><td>衝突スレッド試験、エアバッグ展開</td></tr>
+        <tr><td>衝撃・弾道</td><td>爆風と破片、落下・梱包試験</td></tr>
+        <tr><td>流体・噴霧・燃焼</td><td>スプレー、燃料噴霧、水素火炎、光学エンジン</td></tr>
+        <tr><td>工場自動化</td><td>カバー範囲、ロボットセル、AGV のニアミス、コンベア、照明、レーザー溶接</td></tr>
+        <tr><td>サーマル（熱画像）</td><td>電池の熱暴走、レーザー溶接</td></tr>
+        <tr><td>道路点検</td><td>道路のテンプレート</td></tr>
+        <tr><td>プラズマ</td><td>プラズマのモード数</td></tr></table></div>
+    <p>テンプレートのタイルからは、そのテンプレートでスタジオが開きます。スタジオの<b>動画</b>ボタンでチュートリアルを再生できます。</p>
+
+    <h2 id="layout">画面</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_05_cell.jpg" alt="セルエディター：左にシーンツリー、中央に 3D ビュー、右に 6つの手順と結果" loading="lazy">
+        <figcaption>左がシーンツリー、中央が 3D ビュー（IW ランタイムエンジンがライブで描画）、右が手順と結果です。タブ：<b>+ 新規</b>、<b>シミュレーション</b>、<b>カメラ</b>、<b>試行</b>、<b>実測との照合</b>、<b>自律</b>。上部のバーには、元に戻す、やり直し、<b>シミュレーション</b>、<b>再生</b>、ソルバーのチップがあります。</figcaption></figure>
+
+    <h2 id="templates">テンプレート</h2>
+    <p>ギャラリーには、インストールされているすべてのテンプレート（フルインストールで 35 個）が並びます。テンプレートは<b>設定値</b> &gt; 適用で変更するか、3D で部品のサイズを変えて変更します（ロータリーのハウジングで R が、ベルでその直径が決まります）。設計が成り立たないサイズは受け付けられず、元に戻ります。以前にシミュレーションしたことのある値なら、結果がすぐに開きます。</p>
+    <details><summary>テンプレート（主な 24 個）</summary>
+        <div class="scroll"><table class="t"><tr><th>テンプレート</th><th>分野</th><th>シミュレーションと計測の内容</th></tr>
+        <tr><td>カメラ配置とカバー範囲</td><td>製造</td><td>カメラを取り付ける前に、カバー範囲、死角、px/mm、ぶれを確認します。</td></tr>
+        <tr><td>ロボットセル検証</td><td>製造</td><td>UR5e のピックアンドプレース：到達範囲、関節の余裕、サイクルタイム、衝突、すき間（MuJoCo）。</td></tr>
+        <tr><td>AGV・フォークリフトの交通とニアミス</td><td>物流</td><td>人、AMR、フォークリフト：1 時間あたりのニアミス数、アラートの再現率、カメラ間の引き継ぎ。</td></tr>
+        <tr><td>ライン速度でのコンベア＋画像検査</td><td>製造</td><td>ぶれと最大ライン速度、全体が写る部品、検出率、誤排除、GR&amp;R。</td></tr>
+        <tr><td>落下・梱包試験</td><td>製品試験</td><td>面、稜、角からの落下：衝突速度、跳ね返り、回転とそれぞれのばらつき。</td></tr>
+        <tr><td>衝突スレッド試験</td><td>自動車</td><td>スレッドパルスを受けるシートベルト着用の乗員：頭部 g、HIC15、移動量、頸部の角度。</td></tr>
+        <tr><td>スプレーと液滴</td><td>流体と粒子</td><td>シャドウグラフで撮るノズルの噴霧：D32、Dv50/Dv90、速度、噴霧角、到達距離。</td></tr>
+        <tr><td>爆風と破片</td><td>エネルギー / 防衛</td><td>4つのゲージでの過圧と力積（公表値との差 2 % 以内）、シュリーレン、破片。</td></tr>
+        <tr><td>照明とストロボの設計</td><td>ビジョンシステム</td><td>照明、部品、センサー：SNR、グレア、コントラスト、ぶれ、ストロボ同期の余裕。</td></tr>
+        <tr><td>エアバッグ展開</td><td>自動車安全</td><td>マーカーを付けた布を多数のカメラで撮影：体積、タイミング、展開前縁の速度、3D の真値。</td></tr>
+        <tr><td>容器内燃料噴霧</td><td>パワートレイン</td><td>GDI またはディーゼルのインジェクター：到達距離、蒸気先端、噴霧角、SMD、壁面での広がり。</td></tr>
+        <tr><td>水素火炎（シュリーレン）</td><td>燃焼</td><td>火炎半径と火炎速度、Markstein 外挿による層流燃焼速度。</td></tr>
+        <tr><td>光学エンジン：ノッキングと SPCCI</td><td>燃焼</td><td>石英ピストン越しのカラー映像と筒内圧：火炎とエンドガスの自着火。</td></tr>
+        <tr><td>ロータリーエンジン</td><td>パワートレイン</td><td>ヴァンケルのローターの軌道、3 分の 1 の回転数、エピトロコイド上の頂点。</td></tr>
+        <tr><td>ピストンと動弁系</td><td>パワートレイン</td><td>スライダークランクのピストンと、カム駆動のバルブ（バルブフロートが起こるまで）。</td></tr>
+        <tr><td>電池の熱暴走</td><td>パワートレイン</td><td>NMC セルの釘刺し：発熱、ガス、面の膨らみ、ベント。</td></tr>
+        <tr><td>翼フラッター</td><td>ターボ機械</td><td>風洞内の 3 枚の翼：打撃による減衰振動のあと、フラッター速度を超える流れ。</td></tr>
+        <tr><td>塗装ベルの微粒化</td><td>塗装</td><td>ベルの縁から液糸が離れ、液滴に分裂します（Walton-Prewett）。</td></tr>
+        <tr><td>ゴルフスイング</td><td>スポーツ</td><td>ボール速度、ミート率、打ち出し角、スピン、圧縮、接触時間。</td></tr>
+        <tr><td>路面（車両下の 3 台のカメラ）</td><td>インフラ</td><td>60 km/h での既知のひび割れとポットホール：解像度、重なり、深さの分解能。</td></tr>
+        <tr><td>深さのある路面損傷</td><td>インフラ</td><td>小石、ピット、骨材の飛散、開いたひび割れと部分的に開いたひび割れ。</td></tr>
+        <tr><td>速度による路面深度（時間ステレオ）</td><td>インフラ</td><td>1～3 台のカメラで、車両自身の移動から深さを求めます。</td></tr>
+        <tr><td>レーザー溶接（キーホール、スパッタ、ポロシティ）</td><td>溶接</td><td>上方カメラまたは X 線：キーホールの深さ、ビード幅、スパッタ、ポロシティ。AI の学習用に厳密なラベルマスクを出力。</td></tr>
+        <tr><td>プラズマのモード数</td><td>プラズマ</td><td>2～8 台のカメラで撮影するトカマクの周辺モード。フレームからモード数 n を読み取ります。</td></tr>
+        </table></div></details>
+
+    <div class="pair" style="margin-top:28px">
+        <div><h2 id="prompt" style="margin-top:0">プロンプトからテンプレートを作る</h2>
+            <p><b>プロンプトからテンプレートを作成</b>を開き、試験の内容を書きます（<i>鋼球が 20 度の斜面を転がり落ちる。着地の瞬間を計測する</i>）。必要なら<b>マイクリップ</b>からクリップを選び、<b>テンプレートを書く</b>を押します。AI が書くのはデータ（パラメーター、部品、KPI）だけで、コードは書きません。回答はどれも、保持する前に一度シミュレーションされます。<b>停止</b>で中止し、<b>再プロンプト</b>であとから変更できます（以前の版は残ります）。</p></div>
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_09_prompt.jpg" alt="プロンプトからテンプレートを作成：依頼の入力欄、マイクリップ、「テンプレートを書く」" loading="lazy"></figure>
+    </div>
+
+    <h2 id="cell">セル（「シミュレーション」タブ）</h2>
+    <table class="t">
+        <tr><td>追加</td><td>直方体、円柱、球、平面（mm）、または CAD ファイル（STEP、IGES、glTF、OBJ、STL）。質量は体積と密度から求めます。</td></tr>
+        <tr><td>編集</td><td><kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> で移動 / 回転 / 拡大縮小。10 mm と 15° でスナップ（<kbd>Ctrl</kbd> で解除）、<kbd>End</kbd> で床に落とす、<kbd>Ctrl</kbd>+<kbd>D</kbd> で複製、<kbd>F</kbd> で全体を表示。</td></tr>
+        <tr><td>ビュー</td><td>透視、上面、「先端前線」（Front：正面）、側面、4 分割（<kbd>Space</kbd> でペインを最大化）。元に戻す <kbd>Ctrl</kbd>+<kbd>Z</kbd>、保存 <kbd>Ctrl</kbd>+<kbd>S</kbd>。</td></tr>
+        <tr><td>背景</td><td>実際の部屋をガウシアンスプラットでスキャンしたもので、深さで合成されます。</td></tr>
+        <tr><td>エージェント</td><td>ウェイポイントの経路を移動する人、フォークリフト、AMR（レンダリングのみで、物理計算は行いません）。ニアミスの確認用に、真値が書き出されます。</td></tr></table>
+
+    <h2 id="cameras">カメラ</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_07_cameras.jpg" alt="カメラのステップ：シミュレーションカメラ A のセンサー、LED ストロボ、モーションブラー、レンズ、ノイズ" loading="lazy"></figure>
+        <div><p>シミュレーションカメラは、実際のカメラと同じようにセルを撮影します：<b>センサー</b>（解像度、fps、露光、シャッター、ビット深度、ベイヤー）、<b>LED ストロボ</b>、<b>モーションブラー</b>、<b>レンズ</b>（Camera Studio の .calib またはリグ全体をインポート）、<b>ノイズ</b>（実際のダークフレームとフラットフレームからフィット）。どの値が CALIBRATED（校正済み）で、どの値が ASSUMED（仮定）かをバッジで示します。</p>
+            <p><b>Motion Studio で計測</b>で、シミュレーションカメラをリグとして Motion Studio で開きます。シミュレーションのクリップには SIM タグが付きます。</p></div>
+    </div>
+
+    <h2 id="trials">試行：どのくらいの割合で合格するか</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_08_trials.jpg" alt="試行：出どころ付きのパラメーター、許容帯付きの指標、合格率とヒストグラムを示した 300 回の試行" loading="lazy"></figure>
+        <div><p>各試行では、ランダム化したパラメーターを平均 ± σ から抽出します。集計には、各指標の平均 ± σ、区間、許容帯に対する合格率が表示されます。試行にはシードがあるため、<b>もう一度再生</b>でどの試行でも再現できます。<b>分散実行</b>では、試行を複数の PC に分けても同じ結果になります。</p></div>
+    </div>
+
+    <div class="pair">
+        <figure id="check"><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_10_check.jpg" alt="実測との照合：「ショットを追加」と「シミュレーションをショットにフィット」" loading="lazy">
+            <figcaption><b>実測との照合</b>：実際の試験の計測値を追加すると、シミュレーションとの差が z で表示されます（|z| ≤ 2 なら緑）。<b>シミュレーションをショットにフィット</b>でパラメーターをフィットします。</figcaption></figure>
+        <figure id="autonomy"><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_11_autonomy.jpg" alt="自律：タスクのレベル 3、「タスクを昇格」、許容範囲、ハッシュチェーンのログ" loading="lazy">
+            <figcaption><b>自律</b>：各タスクは、シミュレーションの ± 内に収まるショットが n 回続くとレベルが上がります（3 は承認、2 は許容範囲内、1 は完全自律）。範囲外のショットが 1 回あるとレベルが下がります。すべての手順がハッシュチェーンのログに記録されます。</figcaption></figure>
+    </div>
+
+    <h2 id="ansys">Ansys のエクスポートとインポート</h2>
+    <p>「設定値」の下の <b>Ansys</b> で、Ansys のライセンスがある PC 向けに LS-DYNA のデッキ（落下試験、衝突スレッド試験、エアバッグ、ゴルフ）または MAPDL のデッキ（翼フラッター、動弁系、ロータリーのローター）を書き出します。<b>結果を取り込む</b>で Ansys の結果を読み込み、IW の値と比較します。CFD のテンプレートはエクスポートされません。placeholder と表示された材料はハンドブックの値です。</p>
+
+    <h2 id="mcp">MCP ツール</h2>
+    <div class="scroll"><table class="t"><tr><th>ツール</th><th>機能</th></tr>
+        <tr><td><code>sim_templates(query)</code></td><td>テンプレートとそのパス</td></tr>
+        <tr><td><code>sim_template_form(path)</code></td><td>テンプレートの入力（キー、単位、既定値、範囲）</td></tr>
+        <tr><td><code>sim_create(path, values, name)</code></td><td>セルを作成して開きます</td></tr>
+        <tr><td><code>sim_cells()</code> / <code>sim_open(path, setup, values)</code></td><td>以前に作成したセル。開くか作り直します</td></tr>
+        <tr><td><code>sim_step(action, force, args)</code></td><td>6つの手順：シミュレーション、状態、曲線、プレビュー、レンダリング、開く、キャンセル</td></tr>
+        <tr><td><code>sim_trials(action, n, seed, metrics)</code></td><td>モンテカルロ試行：実行、状態、停止、ステート</td></tr>
+        <tr><td><code>sim_view(pane, w, h)</code></td><td>あるビューからレンダリングしたセル（JPEG）</td></tr></table></div>
+    <p><a href="mcp.html">MCP ツール</a>を参照してください。</p>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids">
+            <a class="yt" data-id="klbRb0iLyqg" href="https://youtu.be/klbRb0iLyqg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/klbRb0iLyqg/hqdefault.jpg')"><span>Simulation エディションのツアー</span></a> <a class="yt" data-id="2DJ_JXJZOHw" href="https://youtu.be/2DJ_JXJZOHw" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/2DJ_JXJZOHw/hqdefault.jpg')"><span>テンプレート：選ぶか、プロンプトから作成</span></a> <a class="yt" data-id="Pr6jQqp-GqA" href="https://youtu.be/Pr6jQqp-GqA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Pr6jQqp-GqA/hqdefault.jpg')"><span>プロンプトから作成、またはエアバッグの例を最初から最後まで</span></a> <a class="yt" data-id="WsF6K2UrCec" href="https://youtu.be/WsF6K2UrCec" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/WsF6K2UrCec/hqdefault.jpg')"><span>落下・梱包試験：レンダリング結果</span></a>
+    </div>
+    <details><summary>すべての動画：各テンプレートのシミュレーションと計測（11 本）</summary>
+        <div class="vids small">
+            <a class="yt" data-id="Y7fSgbBymEE" href="https://youtu.be/Y7fSgbBymEE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Y7fSgbBymEE/hqdefault.jpg')"><span>ゴルフスイング</span></a> <a class="yt" data-id="G1H3wXp_Dck" href="https://youtu.be/G1H3wXp_Dck" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/G1H3wXp_Dck/hqdefault.jpg')"><span>エアバッグ</span></a> <a class="yt" data-id="iIvjGLtJvnU" href="https://youtu.be/iIvjGLtJvnU" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/iIvjGLtJvnU/hqdefault.jpg')"><span>燃料噴霧</span></a> <a class="yt" data-id="ePX51MxfNgY" href="https://youtu.be/ePX51MxfNgY" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ePX51MxfNgY/hqdefault.jpg')"><span>水素火炎</span></a> <a class="yt" data-id="1dCuP1hp81M" href="https://youtu.be/1dCuP1hp81M" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/1dCuP1hp81M/hqdefault.jpg')"><span>光学エンジン：ノッキングと SPCCI</span></a> <a class="yt" data-id="Keif4ZXL9gA" href="https://youtu.be/Keif4ZXL9gA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Keif4ZXL9gA/hqdefault.jpg')"><span>ロータリーエンジン</span></a> <a class="yt" data-id="3W3Fh7urUDA" href="https://youtu.be/3W3Fh7urUDA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/3W3Fh7urUDA/hqdefault.jpg')"><span>ピストンと動弁系</span></a> <a class="yt" data-id="Hj4570VyWus" href="https://youtu.be/Hj4570VyWus" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Hj4570VyWus/hqdefault.jpg')"><span>電池の熱暴走</span></a> <a class="yt" data-id="Xgk8viBU6yU" href="https://youtu.be/Xgk8viBU6yU" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Xgk8viBU6yU/hqdefault.jpg')"><span>翼フラッター</span></a> <a class="yt" data-id="_Q7QD-pLymk" href="https://youtu.be/_Q7QD-pLymk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/_Q7QD-pLymk/hqdefault.jpg')"><span>塗装ベルの微粒化</span></a> <a class="yt" data-id="N67rP-DOHYQ" href="https://youtu.be/N67rP-DOHYQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/N67rP-DOHYQ/hqdefault.jpg')"><span>3D の路面ひび割れ / 路面</span></a>
+        </div></details>
+    <details><summary>すべての動画：各テンプレートのレンダリング結果（18 本）</summary>
+        <div class="vids small">
+            <a class="yt" data-id="XZANFxTOt-E" href="https://youtu.be/XZANFxTOt-E" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/XZANFxTOt-E/hqdefault.jpg')"><span>カメラ配置とカバー範囲</span></a> <a class="yt" data-id="3gYawsizFVA" href="https://youtu.be/3gYawsizFVA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/3gYawsizFVA/hqdefault.jpg')"><span>ロボットセル検証</span></a> <a class="yt" data-id="nQO1JfpvguU" href="https://youtu.be/nQO1JfpvguU" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/nQO1JfpvguU/hqdefault.jpg')"><span>AGV・フォークリフトのニアミス</span></a> <a class="yt" data-id="Ppd97tDnj2A" href="https://youtu.be/Ppd97tDnj2A" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Ppd97tDnj2A/hqdefault.jpg')"><span>コンベア＋画像検査</span></a> <a class="yt" data-id="ptcjDZSgMdg" href="https://youtu.be/ptcjDZSgMdg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ptcjDZSgMdg/hqdefault.jpg')"><span>衝突スレッド試験</span></a> <a class="yt" data-id="X2Hf7eEnLlE" href="https://youtu.be/X2Hf7eEnLlE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/X2Hf7eEnLlE/hqdefault.jpg')"><span>スプレーと液滴</span></a> <a class="yt" data-id="E6p3vKEkw_A" href="https://youtu.be/E6p3vKEkw_A" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/E6p3vKEkw_A/hqdefault.jpg')"><span>爆風と破片</span></a> <a class="yt" data-id="n4LQMmCJ8E4" href="https://youtu.be/n4LQMmCJ8E4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/n4LQMmCJ8E4/hqdefault.jpg')"><span>照明とストロボ</span></a> <a class="yt" data-id="IXorVfgztGs" href="https://youtu.be/IXorVfgztGs" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/IXorVfgztGs/hqdefault.jpg')"><span>エアバッグ展開</span></a> <a class="yt" data-id="Q1BIXdvehCg" href="https://youtu.be/Q1BIXdvehCg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Q1BIXdvehCg/hqdefault.jpg')"><span>容器内燃料噴霧</span></a> <a class="yt" data-id="GfaAHi9AZlc" href="https://youtu.be/GfaAHi9AZlc" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/GfaAHi9AZlc/hqdefault.jpg')"><span>水素火炎（シュリーレン）</span></a> <a class="yt" data-id="uVLMWJlESkw" href="https://youtu.be/uVLMWJlESkw" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/uVLMWJlESkw/hqdefault.jpg')"><span>光学エンジン</span></a> <a class="yt" data-id="ceaeVoOYBpQ" href="https://youtu.be/ceaeVoOYBpQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ceaeVoOYBpQ/hqdefault.jpg')"><span>ロータリーエンジン</span></a> <a class="yt" data-id="aU5Xg3vMHDg" href="https://youtu.be/aU5Xg3vMHDg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/aU5Xg3vMHDg/hqdefault.jpg')"><span>ピストンと動弁系</span></a> <a class="yt" data-id="LmNrV_5faXo" href="https://youtu.be/LmNrV_5faXo" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/LmNrV_5faXo/hqdefault.jpg')"><span>電池の熱暴走</span></a> <a class="yt" data-id="7adO73o2V6k" href="https://youtu.be/7adO73o2V6k" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/7adO73o2V6k/hqdefault.jpg')"><span>翼フラッター</span></a> <a class="yt" data-id="5Vr-Dxtd74s" href="https://youtu.be/5Vr-Dxtd74s" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/5Vr-Dxtd74s/hqdefault.jpg')"><span>塗装ベルの微粒化</span></a> <a class="yt" data-id="aJArfxwTAn8" href="https://youtu.be/aJArfxwTAn8" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/aJArfxwTAn8/hqdefault.jpg')"><span>ゴルフスイング</span></a>
+        </div></details>
+    <p>関連：<a href="motionstudio.html">Motion Studio</a> · <a href="../en/simulation_edition.html">Simulation エディション</a> · <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

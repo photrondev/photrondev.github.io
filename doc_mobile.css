@@ -48,4 +48,5 @@ li > img[style*="scale("] { transform: none !important; }
 /* Japanese tables: keep first-column labels readable (no one character per line) */
 @media (max-width: 767px) {
     html:lang(ja) td:first-child, html:lang(ja) th:first-child { min-width: 5.5em; word-break: keep-all; overflow-wrap: anywhere; }
+    html:lang(ja) td, html:lang(ja) th { min-width: 4.5em; }
 }

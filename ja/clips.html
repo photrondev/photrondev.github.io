@@ -63,7 +63,7 @@
     <ul>
         <li>エディションホームの<b>クリップ</b>タブ（<b>スタジオ</b>と<b>質問</b>の隣。FASTCAM と INFINICAM にはありません）</li>
         <li><b>クリップ</b>ページ（<a href="showcase_edition.html">Showcase エディション</a>）</li>
-        <li><b>マイクリップ</b>のグリッド（<a href="../en/motionstudio.html">Motion Studio</a> の Source ステップ。クリップの<b>開く</b>でスタジオに読み込みます）</li>
+        <li><b>マイクリップ</b>のグリッド（<a href="motionstudio.html">Motion Studio</a> の Source ステップ。クリップの<b>開く</b>でスタジオに読み込みます）</li>
         <li>Sim Studio がクリップからシミュレーションを作成するときの<b>マイクリップ</b></li>
         <li>クリップのインデックスをライブラリとして一覧表示する<a href="../en/knowledge_studio.html#myclips">ナレッジスタジオ</a>（ライブラリ名は <code>showcase_</code> で始まります）</li>
     </ul>
@@ -155,7 +155,7 @@
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_06_saved_answer.jpg" alt="同じ質問をもう一度すると、AI に再度問い合わせることなく、保存された回答がすぐに表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">同じ質問をもう一度すると、AI に再度問い合わせることなく、保存された回答がすぐに表示されます。</figcaption></figure>
 
     <h2 id="askai">8. クリップについて AI に質問：プロンプトで計測・解析する</h2>
-    <p>エディションホームの<b>クリップ</b>タブと Motion エディションの<b>マイクリップ</b>では、すべてのクリップカードに <b>AI に聞く</b>（<i>このクリップについて AI に聞く</i>）があります。これを押すとクリップが名前付きのチップとしてプロンプトバーに入るので、クリップ名を入力する必要はありません。取り込んだばかりのクリップは自動で入ります。チップの x で取り除けます。やりたいこと（例：<i>落としたボトルの衝突速度と跳ね返り</i>）を入力して<b>実行</b>をクリックすると、AI アシスタントがそのクリップで適切なスタジオを開き、設定まで行います。たとえば、点を追跡して距離、速度、角度、加速度を計測する <a href="../en/motionstudio.html#prompt">Motion Studio</a> や、レポート付きの<a href="clip_analysis.html">クリップ解析</a>（動き、ひずみ、き裂、爆発）です。クリップに実寸が保存されていれば、それが使われます。各ステップは <a href="showcase_edition.html#aipanel">AI パネル</a>で確認でき、いつでも<b>停止</b>できます。（Sports エディションのカードには「AIに聞く」はありません。入力した言葉から競技を選びます。）</p>
+    <p>エディションホームの<b>クリップ</b>タブと Motion エディションの<b>マイクリップ</b>では、すべてのクリップカードに <b>AI に聞く</b>（<i>このクリップについて AI に聞く</i>）があります。これを押すとクリップが名前付きのチップとしてプロンプトバーに入るので、クリップ名を入力する必要はありません。取り込んだばかりのクリップは自動で入ります。チップの x で取り除けます。やりたいこと（例：<i>落としたボトルの衝突速度と跳ね返り</i>）を入力して<b>実行</b>をクリックすると、AI アシスタントがそのクリップで適切なスタジオを開き、設定まで行います。たとえば、点を追跡して距離、速度、角度、加速度を計測する <a href="motionstudio.html#prompt">Motion Studio</a> や、レポート付きの<a href="clip_analysis.html">クリップ解析</a>（動き、ひずみ、き裂、爆発）です。クリップに実寸が保存されていれば、それが使われます。各ステップは <a href="showcase_edition.html#aipanel">AI パネル</a>で確認でき、いつでも<b>停止</b>できます。（Sports エディションのカードには「AIに聞く」はありません。入力した言葉から競技を選びます。）</p>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_02_card_ask_ai.jpg" alt="ランナーのカードの「AIに聞く」でクリップがプロンプトバーに入ります。依頼（ここではランナーの速度を km/h で）を入力し、「実行」を押します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ランナーのカードの「AIに聞く」でクリップがプロンプトバーに入ります。依頼（ここではランナーの速度を km/h で）を入力し、「実行」を押します。</figcaption></figure>
     <ul>
         <li><b>履歴。</b>各リクエストは AI との会話として保存され、IW を再起動しても残ります。エディションホームでは、プロンプトバーの隣の時計ボタンに<b>最近の AI との会話</b>が一覧表示されます。1つをクリックすると AI パネルで開き直し、リクエストを編集したり、結果を調整したりできます。<b>新しい会話</b>をクリックするまで、次のリクエストは同じ会話の続きになります。</li>
@@ -168,7 +168,7 @@
     <h2 id="use">9. クリップの活用</h2>
     <ul>
         <li><b>ソリューションを作成</b>（Showcase）：プロンプトバーでクリップを選び、何を監視するかを入力すると、IW がそのクリップに対してダッシュボード、シート、ドキュメント、アラートを作成します。<a href="showcase_edition.html#build">詳しく</a></li>
-        <li><b>Motion Studio で測定</b>：「ソリューションを作成」の隣のメニュー（Showcase）、Motion エディションのホームの<b>このクリップを使う</b>、または Motion Studio のマイクリップの<b>開く</b>から始めます。<a href="../en/motionstudio.html">詳しく</a></li>
+        <li><b>Motion Studio で測定</b>：「ソリューションを作成」の隣のメニュー（Showcase）、Motion エディションのホームの<b>このクリップを使う</b>、または Motion Studio のマイクリップの<b>開く</b>から始めます。<a href="motionstudio.html">詳しく</a></li>
         <li><b>クリップ解析</b>：ハイスピードのクリップをフレームごとに解析し（動き、ひずみ、き裂、爆発）、ビュー、3D、動画の保存、詳細なレポートを提供します。<a href="clip_analysis.html">詳しく</a></li>
         <li><b>ソリューションに使う</b>（Showcase のカード）：次のソリューションに使うクリップとして選び、ソリューションに移動します。</li>
         <li><b>ナレッジスタジオ</b>：クリップの内容を瞬間ごとに説明し、メモやキャリブレーションを追加して、クリップ、ドキュメント、表をまとめて対象に質問できます。<a href="../en/knowledge_studio.html#describe">詳しく</a></li>

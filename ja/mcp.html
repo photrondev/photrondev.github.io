@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="iw-source-sha256" content="9dd4f3d0afd2a2cbc8ef8fa928e91401d90b82e9a1223564c6184942db8ace68">
+    <meta name="iw-source-sections" content="(top)=67ff3fced4,h:MCP / AI Agent=5cc8ccb8f9,h:1. Status &amp; Launch=502f8686ed,h:2. Claude Code=dc1749692f,h:3. Claude Desktop=5f74b3a5fc,h:4. AnythingLLM=b2409219a1,h:5. Example Prompts=11f4651bd1,h:6. Tools=1ab4433c06,h:7. AI Studio pipeline=c57baef57a,h:8. Plugin generation=03fc868bdb,h:9. Recall (knowledge)=91222f1972,h:10. Sheets%2C Dashboards &amp; Documents=da689a5b73,h:11. Line jobs (Factory Automation)=d5b85ba9c5,h:12. Line scenes (training clips)=ef6b92e048">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MCP / AI エージェント - ユーザーガイド</title>
+    <style>
+        :root {
+            --bg: #0e1116;
+            --card: #161a20;
+            --text: #e6e9ec;
+            --muted: #98a3ad;
+            --line: #2a2f37;
+            --accent: #4fa3e3;
+            --accent2: rgba(79,163,227,0.14);
+            --good: #3ecf8e;
+            --warn: #e0a53e;
+            --shadow: 0 2px 14px rgba(0,0,0,.4)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 180px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        header {
+            background: #17212b;
+            color: #fff;
+            padding: 52px max(24px,calc((100% - 1200px)/2))
+        }
+
+            header h1 {
+                font-size: 38px;
+                margin: 0 0 8px
+            }
+
+            header p {
+                max-width: 900px;
+                color: #d4dde5;
+                margin: 6px 0
+            }
+
+        .wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 24px 80px
+        }
+
+        nav {
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+            background: rgba(22,26,32,.95);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow)
+        }
+
+            nav strong {
+                display: block;
+                margin-bottom: 10px
+            }
+
+            nav a {
+                color: var(--accent);
+                text-decoration: none;
+                margin-right: 18px;
+                display: inline-block
+            }
+
+        section {
+            scroll-margin-top: 180px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 0 0 28px
+        }
+
+        h2 {
+            font-size: 28px;
+            margin: 0 0 14px;
+            color: var(--text)
+        }
+
+        h3 {
+            font-size: 21px;
+            margin-top: 28px;
+            color: #c9d3db
+        }
+
+        h4 {
+            font-size: 18px;
+            margin-bottom: 6px
+        }
+
+        .callout {
+            padding: 16px 18px;
+            border-radius: 8px;
+            background: var(--accent2);
+            border-left: 4px solid var(--accent);
+            margin: 18px 0
+        }
+
+        .tip {
+            background: rgba(62,207,142,0.12);
+            border-left-color: var(--good)
+        }
+
+        .warning {
+            background: rgba(224,165,62,0.12);
+            border-left-color: var(--warn)
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0
+        }
+
+        th, td {
+            border: 1px solid var(--line);
+            padding: 11px;
+            vertical-align: top;
+            text-align: left
+        }
+
+        th {
+            background: rgba(255,255,255,0.06)
+        }
+
+        ol, ul {
+            padding-left: 25px
+        }
+
+        .steps li {
+            margin: 10px 0
+        }
+
+        .small {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .code-block {
+            position: relative;
+            margin: 14px 0;
+        }
+
+        pre {
+            background: #16202b;
+            color: #d7e2ea;
+            border-radius: 8px;
+            padding: 16px 90px 16px 16px;
+            overflow-x: auto;
+            font: 14px/1.5 Consolas,"Courier New",monospace;
+            margin: 0;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+            .copy-btn:hover {
+                background: #0f4f7d
+            }
+
+            .copy-btn.copied {
+                background: var(--good)
+            }
+
+        .prompt-list {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0;
+        }
+
+            .prompt-list li {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                padding: 10px 14px;
+                margin: 8px 0;
+                background: rgba(255,255,255,0.04);
+            }
+
+            .prompt-list .prompt-text {
+                font-family: Consolas,"Courier New",monospace;
+                font-size: 14px;
+            }
+
+            .prompt-list .copy-btn {
+                position: static;
+                flex-shrink: 0;
+            }
+
+        #status-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+            #status-line.status-ok {
+                background: rgba(62,207,142,0.14);
+                color: var(--good);
+            }
+
+            #status-line.status-off {
+                background: rgba(224,80,80,0.14);
+                color: #ff6b6b;
+            }
+
+            #status-line.status-unknown {
+                background: rgba(255,255,255,0.08);
+                color: var(--muted);
+            }
+
+        #launcher-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 14px 0;
+        }
+
+        #llm-command {
+            font-family: Consolas,"Courier New",monospace;
+            font-size: 15px;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #launch-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 18px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+            #launch-btn:hover {
+                background: #0f4f7d
+            }
+
+        #launch-result {
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        @media(max-width:700px) {
+            header h1 {
+                font-size: 30px
+            }
+
+            section {
+                padding: 20px
+            }
+
+            .wrap {
+                padding: 20px 12px
+            }
+
+            nav {
+                position: static
+            }
+        }
+    </style>
+
+    <style>
+        /* Screenshot-led layout: pictures first, compact tables, long text in <details> */
+        .wrap { max-width: 1240px; padding: 22px 20px 60px; }
+        header { padding: 30px max(20px,calc((100% - 1240px)/2)); }
+        header p { max-width: 980px; }
+        section { padding: 22px 24px; margin: 0 0 20px; }
+        h2 { font-size: 24px; margin: 0 0 10px; }
+        h3 { font-size: 18px; margin: 18px 0 8px; }
+        p { margin: 8px 0; }
+        nav { padding: 12px 16px; margin-bottom: 20px; }
+        nav a { margin-right: 14px; font-size: 15px; }
+        figure.shot { margin: 12px 0; }
+        figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #000; }
+        figure.shot figcaption, .cap { font-size: 14px; color: var(--muted); margin-top: 6px; }
+        figure.hero { margin: 0 0 20px; }
+        ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+        ol.steps > li { counter-increment: st; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; min-width: 0; }
+        ol.steps > li > b:first-child::before { content: counter(st); display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; margin-right: 8px; }
+        ol.steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: #000; }
+        ol.steps p { margin: 6px 0 0; font-size: 15px; }
+        .tbl { overflow-x: auto; margin: 8px 0; }
+        table.ref { font-size: 14px; margin: 0; }
+        table.ref th, table.ref td { padding: 6px 9px; }
+        td.sig { width: 52%; } td.sig code { white-space: normal; overflow-wrap: anywhere; color: #e6edf3; } td.sig .args { display: block; font-size: 12px; overflow-wrap: anywhere; }
+        .args { font: 13px/1.45 Consolas,"Courier New",monospace; color: #c3ced8; }
+        .opt { color: var(--muted); }
+        .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; align-items: start; }
+        .tgrid > div { min-width: 0; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+        .tgrid h3 { margin: 4px 0 6px; font-size: 17px; }
+        .tgrid h3 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+        .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+        .cols > * { min-width: 0; }
+        .cols > section { margin: 0; }
+        details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; background: #12161c; }
+        details > summary { cursor: pointer; font-weight: 600; }
+        details[open] > summary { margin-bottom: 8px; }
+        code { overflow-wrap: anywhere; }
+        pre { max-width: 100%; }
+        .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--accent2); color: #cfe6f7; font-size: 13px; }
+        @media (max-width: 700px) {
+            .tgrid { grid-template-columns: 1fr; }
+            ol.steps { grid-template-columns: 1fr; }
+            section { padding: 16px 14px; }
+            table.ref td:first-child code { white-space: normal; }
+            table.ref tr:has(td.sig) td { display: block; width: auto; border: 0; padding: 2px 8px; }
+            table.ref tr:has(td.sig) { display: block; border-bottom: 1px solid var(--line); padding: 4px 0; }
+            table.ref:has(td.sig) tbody { display: block; }
+            td.sig .args { display: inline; margin-left: 4px; }
+            .tgrid table.ref thead { display: none; }
+            .tgrid table.ref, .tgrid table.ref tbody, .tgrid table.ref tr, .tgrid table.ref td { display: block; width: auto; }
+            .tgrid table.ref tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
+            .tgrid table.ref td { border: 0; padding: 2px 8px; }
+            .tgrid table.ref td:first-child code { color: #e6edf3; }
+            nav a { margin-right: 10px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+    <style>
+        /* Review fixes: room for the Manual home bar, readable code under Copy, zoomable pictures */
+        nav { position: static; }
+        section { scroll-margin-top: 56px; }
+        .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; align-items: center; }
+        .jump a { display: inline-block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 14px; background: #11151b; text-decoration: none; font-size: 14px; }
+        .jump a b { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 2px; }
+        .jump a:hover { border-color: var(--accent); }
+        .jump-btns { margin-left: auto; display: inline-flex; gap: 6px; }
+        .jump-btns button { background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+        .cols { margin-bottom: 20px; }
+        .tgrid.tlist { display: block; }
+        .tlist details.area { background: #11151b; margin: 0 0 8px; padding: 0; scroll-margin-top: 56px; }
+        .tlist details.area > summary { list-style: none; display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; font-size: 17px; position: sticky; top: 44px; z-index: 2; background: #11151b; border-radius: 8px; }
+        .tlist details.area > summary::-webkit-details-marker { display: none; }
+        .tlist details.area > summary::before { content: "\25B8"; color: var(--accent); width: 12px; flex: none; }
+        .tlist details.area[open] > summary::before { content: "\25BE"; }
+        .tlist details.area > summary small { color: var(--muted); font-weight: 400; font-size: 13px; }
+        .tlist details.area > .tbl { margin: 0; padding: 0 12px 10px; }
+        @media (max-width: 700px) { .jump > a { display: none; } .jump-btns { margin-left: 0; } .tlist details.area > summary { flex-wrap: wrap; row-gap: 0; } }
+        .code-block pre { padding: 40px 16px 14px 16px; }
+        .cols .code-block pre, ol.steps .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+        figure.shot img, ol.steps img { cursor: zoom-in; }
+        @media (min-width: 701px) and (max-width: 1099px) {
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) > img { max-width: 560px; }
+        }
+        @media (min-width: 701px) and (max-width: 967px) {
+            .wrap > .cols > :last-child:nth-child(3) { grid-column: 1 / -1; }
+        }
+        #iw-zoom { display: none; position: fixed; inset: 0; z-index: 2147483600; background: rgba(0,0,0,.9); overflow: auto; padding: 16px; cursor: zoom-out; }
+        #iw-zoom.on { display: grid; place-items: safe center; }
+        #iw-zoom img { max-width: 100%; max-height: calc(100vh - 32px); border-radius: 6px; }
+        @media (max-width: 700px) { #iw-zoom img { max-width: none !important; max-height: none; width: auto; height: auto; } }
+    </style>
+
+</head>
+<body>
+
+    <header>
+        <h1>MCP / AI エージェント</h1>
+        <p>作りたいものを入力すると、AI エージェントが MCP サーバーを通じて InfiniWorkflow の中でそれを作成し、実行します。ツールは 353 個：グラフ、ビューアー、スタジオ、ダッシュボード、アプリ、ラインジョブ。</p>
+    </header>
+
+    <div class="wrap">
+        <nav>
+            <strong>目次</strong> <a href="#status">状態と起動</a> <a href="#claude-code">Claude Code</a> <a href="#claude-desktop">Claude Desktop</a> <a href="#anythingllm">AnythingLLM</a> <a href="#prompts">プロンプトの例</a> <a href="#tools">ツール</a> <a href="#ai-studio">AI スタジオ</a> <a href="#plugin-generation">プラグイン</a> <a href="#recall">Recall</a> <a href="#live-boards">シート、ダッシュボード、ドキュメント</a> <a href="#line-jobs">ラインジョブ</a> <a href="#line-scenes">ラインシーン</a>
+        </nav>
+    <span class="old-anchors"><a id="mcp"></a></span>
+
+        <figure class="shot hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/mcp2_01_chat_builds_workflow.jpg" width="1600" height="715" alt="チャットボックス：1つのプロンプトで、キャンバス上に Movie Reader から Canny までを作成" loading="lazy">
+            <figcaption>チャットボックスに入力したプロンプトは 1つ（「city.mp4 を読み込み、Canny でエッジを検出し、ノードをキャンバスの左側に配置して」）。エージェントは Movie Reader とキャニーエッジ検出器を追加して接続し、12 秒で返答しました。</figcaption></figure>
+
+        <section id="status">
+            <h2>1. 状態と起動</h2>
+            <div id="status-line" class="status-unknown">MCP サーバーの状態を確認しています...</div>
+            <p class="small">サーバーは初回使用時（Launch ボタンまたはチャットボックス）に自動で起動します。デスクトップクライアントを先に接続する必要がある場合にだけ、IW を <code>-mcp</code> 付きで起動してください。ポート：<code>8000</code> + インスタンスのオフセット（IW が 5003 なら MCP は 8003）。</p>
+            <ol class="steps">
+                <li><b>IW のチャットボックス</b><p>ツールバーの電球ボタン。スレッドごとに自由形式の会話が 1つで、履歴は再起動後も残ります。<a href="genai.html">生成 AI のチャットボックス</a>を参照してください。</p></li>
+                <li><b>ターミナルのエージェント</b><p>IW のフォルダーでターミナルを開き、下のコマンドを実行します。先に MCP サーバーを起動します。</p>
+                    <div id="launcher-row">
+                        <input type="text" id="llm-command" value="claude" spellcheck="false">
+                        <button id="launch-btn">Launch</button>
+                    </div>
+                    <div id="launch-result" class="small"></div></li>
+                <li><b>お使いのクライアント</b><p>SSE で接続する任意の MCP クライアント：<code>http://127.0.0.1:8000/sse</code>。設定方法は下にあります。</p></li>
+            </ol>
+            <div class="callout tip">エージェントは最初に <code>iw_capabilities(request=...)</code> を呼び出す必要があります。これはタスクに使うスタジオとツールを示します。サーバー自身もクライアントにこのことを伝えます。</div>
+        </section>
+
+        <div class="cols">
+        <section id="claude-code">
+            <h2>2. Claude Code</h2>
+            <div class="code-block"><pre id="claude-code-cmd">claude mcp add --transport sse infiniworkflow http://127.0.0.1:8000/sse</pre>
+            <button class="copy-btn" data-target="claude-code-cmd">コピー</button></div>
+            <p class="small">一度実行しておけば、どのフォルダーの <code>claude</code> からでも IW を使えます。</p>
+        </section>
+        <section id="claude-desktop">
+            <h2>3. Claude Desktop</h2>
+            <div class="code-block"><pre id="claude-desktop-cfg">{
+  "mcpServers": {
+    "infiniworkflow": {
+      "type": "sse",
+      "url": "http://127.0.0.1:8000/sse"
+    }
+  }
+}</pre>
+            <button class="copy-btn" data-target="claude-desktop-cfg">コピー</button></div>
+            <p class="small"><code>claude_desktop_config.json</code> に追加し、Claude Desktop を再起動します。先に IW を <code>-mcp</code> 付きで起動しておきます。</p>
+        </section>
+        <section id="anythingllm">
+            <h2>4. AnythingLLM</h2>
+            <div class="code-block"><pre id="anythingllm-cfg">{
+  "mcpServers": {
+    "infiniworkflow": {
+      "type": "sse",
+      "url": "http://127.0.0.1:8000/sse"
+    }
+  }
+}</pre>
+            <button class="copy-btn" data-target="anythingllm-cfg">コピー</button></div>
+            <p class="small">Settings &gt; Extensions &gt; MCP で設定します。メッセージの先頭に <code>@agent</code> を付けます。システムプロンプトは Workspace Settings &gt; Agent Configuration に入れます。</p>
+        </section>
+        </div>
+
+        <section id="prompts">
+            <h2>5. プロンプトの例</h2>
+            <p class="small">チャットボックスまたはエージェントに 1つコピーして使います。</p>
+            <details><summary>グループ別にプロンプトを表示</summary><div id="prompt-groups"></div></details>
+        </section>
+
+        <section id="tools">
+            <h2>6. ツール</h2>
+            <p class="small">サーバー自身の定義から取得した全 353 個のツール。引数：<code>required</code>、<span class="opt">optional?</span>（省略可）。詳しい説明はエージェントに尋ねるか、ノードについては <code>get_tool_catalog</code> を使います。</p>
+            <div class="jump" aria-label="ツールの分野"><a href="#t-find-and-inspect">検索と確認 <b>25 </b></a><a href="#t-build-and-edit-the-graph">グラフの作成と編集 <b>31 </b></a><a href="#t-viewer-and-playback">ビューアーと再生 <b>16</b></a><a href="#t-ai-studio-pipeline">AI スタジオのパイプライン <b>5 </b></a><a href="#t-plugin-generation">プラグインの生成 <b>5</b></a><a href="#t-gpu-profiler">GPU プロファイラー <b>5</b></a><a href="#t-recall">Recall <b>16 </b></a><a href="#t-dashboards">ダッシュボード <b>45 </b></a><a href="#t-sheets">シート <b>12 </b></a><a href="#t-documents">ドキュメント <b>8 </b></a><a href="#t-apps">アプリ <b>19 </b></a><a href="#t-line-jobs">ラインジョブ <b>17 </b></a><a href="#t-line-scenes">ラインシーン <b>16 </b></a><a href="#t-studios">スタジオ <b>133</b></a><span class="jump-btns"><button type="button" data-all="1">すべて開く</button><button type="button" data-all="0">すべて閉じる</button></span></div>
+            <div class="tgrid tlist">
+<details class="area" id="t-find-and-inspect"><summary><span class="an">検索と確認</span> <small>25 個のツール</small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>iw_capabilities</code><span class="args">(<span class="opt">request?</span>)</span></td><td>最初に呼ぶツール：ユーザーの依頼に合うスタジオやツールを示します</td></tr><tr><td class="sig"><code>get_tool_catalog</code><span class="args">()</span></td><td>すべてのノードの種類と、その入力と出力</td></tr><tr><td class="sig"><code>search_tool_catalog</code><span class="args">(query, <span class="opt">max_results?</span>, <span class="opt">locale?</span>)</span></td><td>ノードカタログのキーワード検索（6 言語）</td></tr><tr><td class="sig"><code>get_demo_examples</code><span class="args">()</span></td><td>デモのプロンプトとそのワークフロー（few-shot の例）</td></tr><tr><td class="sig"><code>get_recent_catalog_items</code><span class="args">(<span class="opt">months_back?</span>)</span></td><td>過去 N か月に追加または変更されたノード</td></tr><tr><td class="sig"><code>list_training_datasets</code><span class="args">(<span class="opt">kind?</span>)</span></td><td>ディープラーニングウィザードが提供するデータセット</td></tr><tr><td class="sig"><code>get_workflow_json</code><span class="args">()</span></td><td>開いているグラフ：ノード、エッジ、UUID</td></tr><tr><td class="sig"><code>get_workflow_path</code><span class="args">()</span></td><td>開いているワークフローのファイルパス</td></tr><tr><td class="sig"><code>explain_workflow</code><span class="args">()</span></td><td>データフローの順に並べたグラフ（説明にそのまま使える形）</td></tr><tr><td class="sig"><code>get_unique_node_name</code><span class="args">(base_name)</span></td><td>まだ使われていないノード名</td></tr><tr><td class="sig"><code>validate_add_node</code><span class="args">(tool_type)</span></td><td>add_node の前に、ノードの種類の必須入力を確認します</td></tr><tr><td class="sig"><code>get_node_image</code><span class="args">(node_name, <span class="opt">port?</span>, <span class="opt">is_input?</span>)</span></td><td>ノードのポートの現在の画像</td></tr><tr><td class="sig"><code>get_node_resolution</code><span class="args">(node_name, <span class="opt">port?</span>)</span></td><td>C++ 出力の幅、高さ、チャンネル数、ビット深度</td></tr><tr><td class="sig"><code>get_node_custom_values</code><span class="args">(<span class="opt">node_names?</span>)</span></td><td>設定されたすべてのパラメーター（ノードごと）</td></tr><tr><td class="sig"><code>get_node_inputs</code><span class="args">(node_name)</span></td><td>ノードの入力と、その現在の検証状態</td></tr><tr><td class="sig"><code>get_node_value</code><span class="args">(node_name, <span class="opt">port?</span>)</span></td><td>Python ノードの出力の現在値</td></tr><tr><td class="sig"><code>get_node_io_customization</code><span class="args">(node_name)</span></td><td>ノードのポートのラベルと非表示フラグ</td></tr><tr><td class="sig"><code>get_valid_functions</code><span class="args">(node_names)</span></td><td>add_trigger で使える演算と条件</td></tr><tr><td class="sig"><code>get_published_outputs</code><span class="args">()</span></td><td>公開されているノード出力</td></tr><tr><td class="sig"><code>get_existing_groups</code><span class="args">(<span class="opt">group_name?</span>)</span></td><td>挿入できるグループ（マクロ）</td></tr><tr><td class="sig"><code>get_project_resolution</code><span class="args">()</span></td><td>プロジェクトの解像度</td></tr><tr><td class="sig"><code>get_cuda_devices</code><span class="args">()</span></td><td>このマシンの CUDA デバイス</td></tr><tr><td class="sig"><code>get_package_info</code><span class="args">()</span></td><td>ノードが依存する Python パッケージ</td></tr><tr><td class="sig"><code>get_performance_counters</code><span class="args">()</span></td><td>ノードごとの処理時間カウンター</td></tr><tr><td class="sig"><code>diagnose_slow_nodes</code><span class="args">(<span class="opt">top_n?</span>)</span></td><td>処理時間の長い順にノードを並べます</td></tr></tbody></table></div></details>
+<details class="area" id="t-build-and-edit-the-graph"><summary><span class="an">グラフの作成と編集</span> <small>31 個のツール</small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>add_node</code><span class="args">(tool_type, <span class="opt">node_name?</span>, <span class="opt">x?</span>, <span class="opt">y?</span>)</span></td><td>ノードを追加します（x、y は省略可）</td></tr><tr><td class="sig"><code>propose_pipeline</code><span class="args">(tool_types, <span class="opt">node_names?</span>, <span class="opt">parameters?</span>, <span class="opt">auto_build?</span>, <span class="opt">+5</span>)</span></td><td>ノードの種類の連なりを計画するか、作成します（auto_build）</td></tr><tr><td class="sig"><code>batch_update</code><span class="args">(<span class="opt">add_vertices?</span>, <span class="opt">add_edges?</span>, <span class="opt">remove_vertices?</span>, <span class="opt">remove_edges?</span>)</span></td><td>多数のノードとエッジを 1 回の呼び出しで追加・削除します</td></tr><tr><td class="sig"><code>remix_node</code><span class="args">(node_name, alternate_tool_type, <span class="opt">new_node_name?</span>)</span></td><td>あるノードの横に、同じ入力を持つ代わりのノードを追加します</td></tr><tr><td class="sig"><code>remove_node</code><span class="args">(node_name)</span></td><td>ノードを削除します</td></tr><tr><td class="sig"><code>rename_node</code><span class="args">(node_name, new_name)</span></td><td>ノードの名前を変更します</td></tr><tr><td class="sig"><code>set_node_enabled</code><span class="args">(node_name, enabled)</span></td><td>ノードをオンまたはオフにします</td></tr><tr><td class="sig"><code>connect_nodes</code><span class="args">(from_node, from_port, to_node, to_port)</span></td><td>connect_ports と同じ</td></tr><tr><td class="sig"><code>connect_ports</code><span class="args">(from_node, from_port, to_node, to_port)</span></td><td>出力を入力に接続し、接続されたことを確認します</td></tr><tr><td class="sig"><code>remove_connection</code><span class="args">(from_node, from_port, to_node, to_port)</span></td><td>接続を削除します</td></tr><tr><td class="sig"><code>set_parameter</code><span class="args">(node_name, parameter, value)</span></td><td>入力の値を設定します</td></tr><tr><td class="sig"><code>add_node_input</code><span class="args">(node_name)</span></td><td>動的な入力を追加します（Python ノード）</td></tr><tr><td class="sig"><code>remove_node_input</code><span class="args">(node_name)</span></td><td>最後の動的な入力を削除します</td></tr><tr><td class="sig"><code>add_node_output</code><span class="args">(node_name)</span></td><td>動的な出力を追加します（Python ノード）</td></tr><tr><td class="sig"><code>remove_node_output</code><span class="args">(node_name)</span></td><td>最後の動的な出力を削除します</td></tr><tr><td class="sig"><code>set_node_io_customization</code><span class="args">(node_name, <span class="opt">input_names?</span>, <span class="opt">output_names?</span>)</span></td><td>ノードの公開入力と公開出力の名前を変更します</td></tr><tr><td class="sig"><code>update_node_positions</code><span class="args">(positions)</span></td><td>キャンバス上のノードを移動します</td></tr><tr><td class="sig"><code>add_trigger</code><span class="args">(sink_node, input_port, source_node, operation, <span class="opt">+2</span>)</span></td><td>別のノードが条件を満たしたときに入力を設定します</td></tr><tr><td class="sig"><code>remove_all_triggers</code><span class="args">(sink_node, input_port)</span></td><td>入力のトリガーを解除します</td></tr><tr><td class="sig"><code>merge_cpu_threads</code><span class="args">(node_names)</span></td><td>ノードを 1つの CPU スレッドで実行します</td></tr><tr><td class="sig"><code>split_cpu_threads</code><span class="args">(node_names)</span></td><td>ノードを再びそれぞれのスレッドで実行します</td></tr><tr><td class="sig"><code>set_node_buffer_size</code><span class="args">(node_name, buffer_size)</span></td><td>ノードのフレームバッファーの深さ</td></tr><tr><td class="sig"><code>set_node_gpu_device</code><span class="args">(node_names, gpu_device)</span></td><td>ノードに割り当てる GPU の番号</td></tr><tr><td class="sig"><code>set_project_resolution</code><span class="args">(width, height, <span class="opt">resize_spatial?</span>)</span></td><td>プロジェクトの解像度を設定します</td></tr><tr><td class="sig"><code>flush_undo_redo</code><span class="args">()</span></td><td>元に戻す / やり直しの履歴を消去します</td></tr><tr><td class="sig"><code>reset_canvas</code><span class="args">()</span></td><td>ワークフローを空にします（元に戻せません）</td></tr><tr><td class="sig"><code>import_workflow</code><span class="args">(<span class="opt">filename?</span>)</span></td><td>demos（または別のルート）からワークフローを開きます</td></tr><tr><td class="sig"><code>import_scripts</code><span class="args">(folder, <span class="opt">columns?</span>)</span></td><td>フォルダー内の Fiji / ImageJ または MATLAB / Octave のスクリプトごとに 1つのノードを作ります</td></tr><tr><td class="sig"><code>save_workflow</code><span class="args">()</span></td><td>開いているワークフローを保存します</td></tr><tr><td class="sig"><code>save_as_workflow</code><span class="args">(filename, <span class="opt">root?</span>, <span class="opt">folder?</span>)</span></td><td>グラフを新しいファイルに保存します</td></tr><tr><td class="sig"><code>generate_pytorch_training_workflow</code><span class="args">(<span class="opt">kind?</span>, <span class="opt">dataset?</span>, <span class="opt">directory?</span>, <span class="opt">x_pattern?</span>, <span class="opt">+28</span>)</span></td><td>PyTorch の学習用グラフ全体を作成します（キャンバスの内容は置き換えられます）</td></tr></tbody></table></div></details>
+<details class="area" id="t-viewer-and-playback"><summary><span class="an">ビューアーと再生</span> <small>16 個のツール</small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>open_viewer</code><span class="args">(node_name, <span class="opt">port?</span>)</span></td><td>ノードの出力にビューアーを開きます</td></tr><tr><td class="sig"><code>zoom_to_node</code><span class="args">(node_name)</span></td><td>ノードが見えるように表示を移動します</td></tr><tr><td class="sig"><code>show_message</code><span class="args">(text, <span class="opt">duration?</span>)</span></td><td>IW にメッセージを表示します</td></tr><tr><td class="sig"><code>toggle_playback</code><span class="args">(node_name)</span></td><td>1つのノードを再生または一時停止します</td></tr><tr><td class="sig"><code>set_playing</code><span class="args">(play)</span></td><td>再生できるすべてのノードを再生または一時停止します</td></tr><tr><td class="sig"><code>jump_to_frame</code><span class="args">(frame, <span class="opt">node_name?</span>)</span></td><td>指定したフレームに移動します</td></tr><tr><td class="sig"><code>advance_frame</code><span class="args">(<span class="opt">node_name?</span>)</span></td><td>1 フレーム進めます</td></tr><tr><td class="sig"><code>rewind_frame</code><span class="args">(<span class="opt">node_name?</span>)</span></td><td>1 フレーム戻します</td></tr><tr><td class="sig"><code>jump_to_first_frame</code><span class="args">(<span class="opt">node_name?</span>)</span></td><td>最初のフレーム</td></tr><tr><td class="sig"><code>jump_to_last_frame</code><span class="args">(<span class="opt">node_name?</span>)</span></td><td>最後のフレーム</td></tr><tr><td class="sig"><code>get_playback_state</code><span class="args">(node_name)</span></td><td>ノードのフレームと再生状態</td></tr><tr><td class="sig"><code>get_viewer_settings</code><span class="args">()</span></td><td>ビューアー / GPU ストリーミングのすべての設定</td></tr><tr><td class="sig"><code>set_viewer_setting</code><span class="args">(name, value)</span></td><td>ビューアーの設定を 1つ変更します（多くは再起動が必要）</td></tr><tr><td class="sig"><code>set_viewer_channel</code><span class="args">(channel)</span></td><td>ビューアーで 1つの色チャンネルを表示します</td></tr><tr><td class="sig"><code>get_viewer_stream_stats</code><span class="args">()</span></td><td>ビューアーのストリームのカウンター</td></tr><tr><td class="sig"><code>reset_viewer_stream_stats</code><span class="args">()</span></td><td>ビューアーのストリームのカウンターをゼロに戻します</td></tr></tbody></table></div></details>
+<details class="area" id="t-ai-studio-pipeline"><summary><span class="an">AI スタジオのパイプライン</span> <small>5 個のツール · <a href="#ai-studio">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>run_ai_studio_pipeline</code><span class="args">(movie_path, <span class="opt">root?</span>, <span class="opt">folder?</span>, <span class="opt">seed_prompt?</span>, <span class="opt">+9</span>)</span></td><td>動画の抽出、シード、トラッキング、（バリエーション、学習）を 1 回の呼び出しで行います</td></tr><tr><td class="sig"><code>get_ai_studio_pipeline_status</code><span class="args">(pipeline_id)</span></td><td>パイプラインの段階と進捗</td></tr><tr><td class="sig"><code>cancel_ai_studio_pipeline</code><span class="args">(pipeline_id)</span></td><td>パイプラインを停止します</td></tr><tr><td class="sig"><code>run_ai_studio_finetune</code><span class="args">(root, folder, <span class="opt">export_name?</span>, <span class="opt">base_model?</span>, <span class="opt">+4</span>)</span></td><td>ラベル付け済みのフレームのフォルダーで学習します</td></tr><tr><td class="sig"><code>get_ai_studio_pipeline_result</code><span class="args">(export_name)</span></td><td>エクスポートの学習結果と ONNX</td></tr></tbody></table></div></details>
+<details class="area" id="t-plugin-generation"><summary><span class="an">プラグインの生成</span> <small>5 個のツール · <a href="#plugin-generation">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>get_plugin_sdk_context</code><span class="args">()</span></td><td>SDK のインターフェースと 4つの参考プラグイン</td></tr><tr><td class="sig"><code>get_plugin_catalog_schema</code><span class="args">()</span></td><td>プラグインのカタログ JSON の規約</td></tr><tr><td class="sig"><code>build_and_install_plugin</code><span class="args">(plugin_name, files, <span class="opt">overwrite?</span>)</span></td><td>プラグインの 4つのファイルを書き出してコンパイルします</td></tr><tr><td class="sig"><code>activate_plugin</code><span class="args">(plugin_name)</span></td><td>ビルドしたノードを実行中のエンジンに登録します</td></tr><tr><td class="sig"><code>preview_plugin_in_ui</code><span class="args">(plugin_name, files)</span></td><td>Generated Plugin Files（生成されたプラグインファイル）ダイアログでファイルを開きます</td></tr></tbody></table></div></details>
+<details class="area" id="t-gpu-profiler"><summary><span class="an">GPU プロファイラー (Nsight)</span> <small>5 個のツール · <a href="gpu_profiler.html">ガイド</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>profiler_status</code><span class="args">()</span></td><td>見つかった Nsight ツール、権限、最近のプロファイル</td></tr><tr><td class="sig"><code>profile_workflow</code><span class="args">(<span class="opt">frames?</span>, <span class="opt">timeout_s?</span>)</span></td><td>Nsight Systems でワークフローを実行します</td></tr><tr><td class="sig"><code>list_node_kernels</code><span class="args">(node, <span class="opt">frames?</span>, <span class="opt">timeout_s?</span>)</span></td><td>ノードが起動する CUDA カーネル</td></tr><tr><td class="sig"><code>profile_kernel</code><span class="args">(node, kernel, <span class="opt">skip?</span>, <span class="opt">timeout_s?</span>)</span></td><td>1つのカーネルの Nsight Compute の数値</td></tr><tr><td class="sig"><code>get_profile</code><span class="args">(report_id)</span></td><td>保存したプロファイルを簡潔な数値で</td></tr></tbody></table></div></details>
+<details class="area" id="t-recall"><summary><span class="an">Recall（ナレッジ）</span> <small>16 個のツール · <a href="#recall">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>recall_list_libraries</code><span class="args">()</span></td><td>ライブラリ（iw_help などのデモパックを含む）</td></tr><tr><td class="sig"><code>recall_create_library</code><span class="args">(name)</span></td><td>ライブラリを作成するか開きます</td></tr><tr><td class="sig"><code>recall_add_sources</code><span class="args">(library, sources, <span class="opt">server?</span>)</span></td><td>ドキュメント、映像、表をキューに入れ、ジョブ ID を返します</td></tr><tr><td class="sig"><code>recall_status</code><span class="args">(library, <span class="opt">job_id?</span>)</span></td><td>ライブラリの件数と取り込みジョブ</td></tr><tr><td class="sig"><code>recall_cancel</code><span class="args">(library, job_id)</span></td><td>取り込みジョブをキャンセルします</td></tr><tr><td class="sig"><code>recall_resume</code><span class="args">(library, job_id)</span></td><td>停止したジョブをキューに入れ直します</td></tr><tr><td class="sig"><code>recall_search</code><span class="args">(library, query, <span class="opt">k?</span>)</span></td><td>意味とキーワードによる検索</td></tr><tr><td class="sig"><code>recall_ask</code><span class="args">(library, question, <span class="opt">answer?</span>)</span></td><td>質問に答えるための、出典付きの文章</td></tr><tr><td class="sig"><code>recall_sql</code><span class="args">(library, query, <span class="opt">limit?</span>)</span></td><td>映像と表の行に対する読み取り専用の SQL</td></tr><tr><td class="sig"><code>recall_add_rows</code><span class="args">(library, source, table, rows)</span></td><td>ワークフローが出力した行を追加します</td></tr><tr><td class="sig"><code>recall_set_media_options</code><span class="args">(library, <span class="opt">fps?</span>, <span class="opt">detect?</span>, <span class="opt">blobs?</span>, <span class="opt">+6</span>)</span></td><td>映像のインデックス作成の方法（fps、検出、OCR、音声）</td></tr><tr><td class="sig"><code>recall_clip_frames</code><span class="args">(library, source, <span class="opt">count?</span>, <span class="opt">start_s?</span>, <span class="opt">+2</span>)</span></td><td>インデックス作成済みのクリップのフレーム（目で確認するため）</td></tr><tr><td class="sig"><code>dashboard_add_recall_block</code><span class="args">(name, library, question, <span class="opt">mode?</span>, <span class="opt">+3</span>)</span></td><td>ダッシュボード上の Recall の回答ブロック</td></tr><tr><td class="sig"><code>document_add_recall_block</code><span class="args">(name, library, question, <span class="opt">mode?</span>, <span class="opt">+1</span>)</span></td><td>ドキュメント内の Recall の回答</td></tr><tr><td class="sig"><code>recall_binding_value</code><span class="args">(library, question, <span class="opt">mode?</span>, <span class="opt">refresh?</span>, <span class="opt">+1</span>)</span></td><td>Recall ブロックが表示するキャッシュ済みの回答</td></tr><tr><td class="sig"><code>dashboard_ask</code><span class="args">(name, question, <span class="opt">library?</span>)</span></td><td>このダッシュボードに質問します</td></tr></tbody></table></div></details>
+<details class="area" id="t-dashboards"><summary><span class="an">ダッシュボード</span> <small>45 個のツール · <a href="#live-boards">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>record_outputs</code><span class="args">(name, table, <span class="opt">inputs?</span>, <span class="opt">rows?</span>)</span></td><td>C++ の出力を結果ストアのテーブルに記録します（ロガーノード不要）</td></tr><tr><td class="sig"><code>events_record</code><span class="args">(name, params, inputs)</span></td><td>イベントノードを使わないアラームイベント（コンパイルしたアプリ用）</td></tr><tr><td class="sig"><code>board_list</code><span class="args">(<span class="opt">kind?</span>)</span></td><td>保存されたダッシュボード、シート、ドキュメント</td></tr><tr><td class="sig"><code>dashboard_create</code><span class="args">(name, <span class="opt">title?</span>, <span class="opt">template?</span>, <span class="opt">refresh_ms?</span>, <span class="opt">+1</span>)</span></td><td>新しいダッシュボード（テンプレート、更新方式）</td></tr><tr><td class="sig"><code>board_set_refresh</code><span class="args">(kind, name, <span class="opt">refresh?</span>)</span></td><td>ライブ、手動（Connected）、または N 分ごと</td></tr><tr><td class="sig"><code>board_refresh</code><span class="args">(kind, name)</span></td><td>すべてを 1 回更新します</td></tr><tr><td class="sig"><code>dashboard_add_block</code><span class="args">(name, type, <span class="opt">title?</span>, <span class="opt">binding?</span>, <span class="opt">+2</span>)</span></td><td>ブロックを追加します（kpi、chart、video、table など）</td></tr><tr><td class="sig"><code>dashboard_update_block</code><span class="args">(name, block_id, changes)</span></td><td>ブロックを変更します</td></tr><tr><td class="sig"><code>dashboard_remove_block</code><span class="args">(name, block_id)</span></td><td>ブロックを削除します</td></tr><tr><td class="sig"><code>dashboard_set_layout</code><span class="args">(name, layout)</span></td><td>12 列のグリッド上でブロックを移動 / サイズ変更します</td></tr><tr><td class="sig"><code>dashboard_set_data_sheet</code><span class="args">(name, sheet)</span></td><td>データを保持するシートをリンクします</td></tr><tr><td class="sig"><code>dashboard_publish</code><span class="args">(name, <span class="opt">kiosk?</span>)</span></td><td>読み取り専用の共有リンク（壁面表示用のキオスク）</td></tr><tr><td class="sig"><code>board_snapshot</code><span class="args">(kind, name, <span class="opt">by?</span>, <span class="opt">note?</span>)</span></td><td>承認のためにボードを固定します</td></tr><tr><td class="sig"><code>export_pdf</code><span class="args">(kind, name, <span class="opt">origin?</span>)</span></td><td>ボードを PDF に出力します</td></tr><tr><td class="sig"><code>store_tables</code><span class="args">(<span class="opt">db?</span>)</span></td><td>結果ストアのテーブルと列</td></tr><tr><td class="sig"><code>store_query</code><span class="args">(query, <span class="opt">db?</span>)</span></td><td>結果ストアに問い合わせます</td></tr><tr><td class="sig"><code>store_append</code><span class="args">(table, row, <span class="opt">db?</span>)</span></td><td>結果ストアのテーブルに行を追加します</td></tr><tr><td class="sig"><code>dashboard_from_prompt</code><span class="args">(prompt, <span class="opt">name?</span>, <span class="opt">via_sheet?</span>, <span class="opt">accept?</span>, <span class="opt">+2</span>)</span></td><td>1 文からダッシュボードを作ります（説明して作成）</td></tr><tr><td class="sig"><code>dashboard_add_parameter</code><span class="args">(name, node, input, <span class="opt">title?</span>, <span class="opt">+6</span>)</span></td><td>ノードの入力を設定するスライダー / 数値 / 選択</td></tr><tr><td class="sig"><code>history_get</code><span class="args">(name, block_id, <span class="opt">size?</span>, <span class="opt">kind?</span>)</span></td><td>ブロックの記録された履歴</td></tr><tr><td class="sig"><code>history_pause</code><span class="args">(<span class="opt">name?</span>, <span class="opt">block_id?</span>, <span class="opt">kind?</span>)</span></td><td>履歴の記録を一時停止します</td></tr><tr><td class="sig"><code>history_resume</code><span class="args">(<span class="opt">name?</span>, <span class="opt">block_id?</span>, <span class="opt">kind?</span>)</span></td><td>履歴の記録を再開します</td></tr><tr><td class="sig"><code>history_clear</code><span class="args">(name, block_id, <span class="opt">kind?</span>)</span></td><td>ブロックの履歴を削除します</td></tr><tr><td class="sig"><code>alert_create</code><span class="args">(name, block_id, op, value, <span class="opt">+4</span>)</span></td><td>ブロックの値がしきい値を超えたときのアラート</td></tr><tr><td class="sig"><code>alert_list</code><span class="args">(name, <span class="opt">kind?</span>, <span class="opt">events?</span>)</span></td><td>ボードのアラートルール</td></tr><tr><td class="sig"><code>alert_delete</code><span class="args">(name, alert_id, <span class="opt">kind?</span>)</span></td><td>アラートルールを削除します</td></tr><tr><td class="sig"><code>report_schedule</code><span class="args">(name, notify_node, <span class="opt">every_hours?</span>, <span class="opt">daily_at?</span>, <span class="opt">+2</span>)</span></td><td>N 時間ごと、または毎日の PDF レポート</td></tr><tr><td class="sig"><code>report_list</code><span class="args">(name, <span class="opt">kind?</span>)</span></td><td>スケジュール設定されたレポート</td></tr><tr><td class="sig"><code>report_delete</code><span class="args">(name, report_id, <span class="opt">kind?</span>)</span></td><td>スケジュール設定されたレポートを削除します</td></tr><tr><td class="sig"><code>dashboard_record_config</code><span class="args">(name, <span class="opt">config?</span>)</span></td><td>ダッシュボードのレコーダーを読み取るか設定します</td></tr><tr><td class="sig"><code>dashboard_record_arm</code><span class="args">(name, <span class="opt">arm?</span>)</span></td><td>レコーダーを録画待機にするか、解除します</td></tr><tr><td class="sig"><code>dashboard_record_trigger</code><span class="args">(name, <span class="opt">reason?</span>, <span class="opt">stop?</span>)</span></td><td>記録を開始（または停止）します</td></tr><tr><td class="sig"><code>dashboard_record_status</code><span class="args">(name, <span class="opt">recordings?</span>)</span></td><td>レコーダーの状態と保存された記録</td></tr><tr><td class="sig"><code>story_get</code><span class="args">(name)</span></td><td>ダッシュボードのストーリー（スライド）</td></tr><tr><td class="sig"><code>story_add_slide</code><span class="args">(name, blocks, <span class="opt">title?</span>, <span class="opt">caption?</span>, <span class="opt">+1</span>)</span></td><td>1～4 個のブロックでスライドを追加します</td></tr><tr><td class="sig"><code>story_set</code><span class="args">(name, story)</span></td><td>ストーリー全体を置き換えます</td></tr><tr><td class="sig"><code>story_freeze_slide</code><span class="args">(name, slide, <span class="opt">frozen?</span>)</span></td><td>スライドを固定または固定解除します</td></tr><tr><td class="sig"><code>story_export_pdf</code><span class="args">(name, <span class="opt">origin?</span>)</span></td><td>ストーリーを PDF に出力します（1 ページに 1 スライド）</td></tr><tr><td class="sig"><code>board_comment_add</code><span class="args">(name, text, <span class="opt">block?</span>, <span class="opt">by?</span>)</span></td><td>ブロックにコメントを付けます</td></tr><tr><td class="sig"><code>board_comments</code><span class="args">(name, <span class="opt">block?</span>, <span class="opt">open_only?</span>)</span></td><td>コメントを一覧表示します</td></tr><tr><td class="sig"><code>board_comment_resolve</code><span class="args">(name, id, <span class="opt">resolved?</span>)</span></td><td>コメントを解決済みにするか、再度開きます</td></tr><tr><td class="sig"><code>board_versions</code><span class="args">(name)</span></td><td>保存されたバージョン（最新 30 件）</td></tr><tr><td class="sig"><code>board_restore_version</code><span class="args">(name, id)</span></td><td>バージョンを復元します</td></tr><tr><td class="sig"><code>dashboard_embed</code><span class="args">(name, <span class="opt">enabled?</span>, <span class="opt">origins?</span>, <span class="opt">origin?</span>)</span></td><td>埋め込みをオンまたはオフにします</td></tr><tr><td class="sig"><code>dashboard_add_blend</code><span class="args">(name, left, right, <span class="opt">title?</span>, <span class="opt">+5</span>)</span></td><td>2つのソースを結合するブロック</td></tr></tbody></table></div></details>
+<details class="area" id="t-sheets"><summary><span class="an">シート</span> <small>12 個のツール · <a href="#live-boards">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>sheet_create</code><span class="args">(name, <span class="opt">title?</span>, <span class="opt">tabs?</span>, <span class="opt">refresh?</span>)</span></td><td>新しいライブシート</td></tr><tr><td class="sig"><code>sheet_set_cell</code><span class="args">(name, tab, ref, <span class="opt">value?</span>, <span class="opt">+3</span>)</span></td><td>セルを設定します：値、数式、バインド、画像</td></tr><tr><td class="sig"><code>sheet_set_range</code><span class="args">(name, tab, top_left, rows)</span></td><td>値のブロックを書き込みます</td></tr><tr><td class="sig"><code>sheet_add_chart</code><span class="args">(name, tab, series_range, <span class="opt">title?</span>, <span class="opt">+2</span>)</span></td><td>範囲のグラフ</td></tr><tr><td class="sig"><code>sheet_style</code><span class="args">(name, tab, range, <span class="opt">style?</span>, <span class="opt">+1</span>)</span></td><td>範囲に書式を設定します</td></tr><tr><td class="sig"><code>sheet_layout</code><span class="args">(name, tab, <span class="opt">widths?</span>, <span class="opt">heights?</span>, <span class="opt">+3</span>)</span></td><td>幅、高さ、結合、固定</td></tr><tr><td class="sig"><code>sheet_chart</code><span class="args">(name, tab, series, <span class="opt">title?</span>, <span class="opt">+7</span>)</span></td><td>複数の範囲にまたがるグラフ</td></tr><tr><td class="sig"><code>sheet_get</code><span class="args">(name, <span class="opt">tab?</span>)</span></td><td>シートを読み取ります</td></tr><tr><td class="sig"><code>sheet_import_csv</code><span class="args">(name, tab, path)</span></td><td>CSV をタブにインポートします</td></tr><tr><td class="sig"><code>sheet_list</code><span class="args">()</span></td><td>ワークフロー内のシート</td></tr><tr><td class="sig"><code>sheet_delete</code><span class="args">(name)</span></td><td>シートを削除します</td></tr><tr><td class="sig"><code>sheet_from_prompt</code><span class="args">(prompt, <span class="opt">name?</span>, <span class="opt">accept?</span>, <span class="opt">timeout_s?</span>)</span></td><td>1 文からシートを作ります（説明して作成）</td></tr></tbody></table></div></details>
+<details class="area" id="t-documents"><summary><span class="an">ドキュメント</span> <small>8 個のツール · <a href="#live-boards">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>document_create</code><span class="args">(name, <span class="opt">title?</span>, <span class="opt">workflow?</span>)</span></td><td>新しいライブドキュメント</td></tr><tr><td class="sig"><code>document_append_text</code><span class="args">(name, text, <span class="opt">style?</span>)</span></td><td>テキストを追加します</td></tr><tr><td class="sig"><code>document_add_block</code><span class="args">(name, block_json)</span></td><td>ライブブロックを埋め込みます</td></tr><tr><td class="sig"><code>document_signoff</code><span class="args">(name, person, <span class="opt">role?</span>, <span class="opt">final?</span>)</span></td><td>ドキュメントに署名します</td></tr><tr><td class="sig"><code>document_list</code><span class="args">()</span></td><td>ワークフロー内のドキュメント</td></tr><tr><td class="sig"><code>document_get</code><span class="args">(name)</span></td><td>ドキュメントを JSON で</td></tr><tr><td class="sig"><code>document_export_docx</code><span class="args">(name, <span class="opt">path?</span>)</span></td><td>Word ファイルを書き出します</td></tr><tr><td class="sig"><code>document_import_docx</code><span class="args">(path, <span class="opt">name?</span>)</span></td><td>Word ファイルを下書きとしてインポートします</td></tr></tbody></table></div></details>
+<details class="area" id="t-apps"><summary><span class="an">アプリ（アプリ仕様、アプリ SDK）</span> <small>19 個のツール · <a href="app_sdk.html">ガイド</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>app_schema</code><span class="args">()</span></td><td>アプリ仕様の JSON スキーマ</td></tr><tr><td class="sig"><code>app_examples</code><span class="args">(<span class="opt">name?</span>, <span class="opt">form?</span>)</span></td><td>仕様の例（JSON または Python）</td></tr><tr><td class="sig"><code>app_validate</code><span class="args">(spec, <span class="opt">mode?</span>)</span></td><td>仕様をスキーマとカタログに照らして確認します</td></tr><tr><td class="sig"><code>app_dry_run</code><span class="args">(spec, <span class="opt">mode?</span>, <span class="opt">skip_proposed?</span>)</span></td><td>仕様のコンパイル結果となる MCP 呼び出し</td></tr><tr><td class="sig"><code>app_gap_report</code><span class="args">(spec, <span class="opt">mode?</span>)</span></td><td>仕様が必要とするもののうち、まだ存在しないもの</td></tr><tr><td class="sig"><code>app_apply</code><span class="args">(spec, <span class="opt">mode?</span>, <span class="opt">fresh?</span>, <span class="opt">include_proposed?</span>, <span class="opt">+2</span>)</span></td><td>開いている IW にアプリを作成します</td></tr><tr><td class="sig"><code>app_get_spec</code><span class="args">(<span class="opt">version?</span>)</span></td><td>開いているワークフローと一緒に保存されている仕様</td></tr><tr><td class="sig"><code>app_set_spec</code><span class="args">(spec, <span class="opt">note?</span>, <span class="opt">mode?</span>)</span></td><td>作成せずに仕様を保存します</td></tr><tr><td class="sig"><code>app_author_instructions</code><span class="args">(request, <span class="opt">change?</span>)</span></td><td>IW の Write app with AI（AI でアプリを作成）が使う指示</td></tr><tr><td class="sig"><code>dashboard_set_flags</code><span class="args">(name, <span class="opt">demo?</span>, <span class="opt">badge?</span>)</span></td><td>ボードの DEMO バッジ</td></tr><tr><td class="sig"><code>event_list</code><span class="args">(<span class="opt">table?</span>, <span class="opt">since?</span>, <span class="opt">limit?</span>, <span class="opt">status?</span>, <span class="opt">+1</span>)</span></td><td>イベント（新しい順）</td></tr><tr><td class="sig"><code>event_action</code><span class="args">(event_id, action, <span class="opt">note?</span>, <span class="opt">table?</span>)</span></td><td>イベントを確認済みにする / 閉じる / エスカレーションします</td></tr><tr><td class="sig"><code>event_seed_demo_day</code><span class="args">(<span class="opt">table?</span>, <span class="opt">cameras?</span>)</span></td><td>デモ用に 1 日分のイベントを入れます（デモのみ）</td></tr><tr><td class="sig"><code>app_questions</code><span class="args">(spec)</span></td><td>仕様の未解決の質問と既定値</td></tr><tr><td class="sig"><code>app_answer</code><span class="args">(spec, <span class="opt">answers?</span>, <span class="opt">accept_defaults?</span>)</span></td><td>回答を仕様に適用します</td></tr><tr><td class="sig"><code>app_diff</code><span class="args">(old, new)</span></td><td>2つの仕様の差分</td></tr><tr><td class="sig"><code>app_python_schema</code><span class="args">()</span></td><td>iw_app の Python API</td></tr><tr><td class="sig"><code>app_from_python</code><span class="args">(source, <span class="opt">mode?</span>, <span class="opt">store?</span>, <span class="opt">filename?</span>)</span></td><td>Python スクリプトをビルドして仕様にします</td></tr><tr><td class="sig"><code>app_to_python</code><span class="args">(spec)</span></td><td>仕様を iw_app のスクリプトとして</td></tr></tbody></table></div></details>
+<details class="area" id="t-line-jobs"><summary><span class="an">ラインジョブ（Factory Automation）</span> <small>17 個のツール · <a href="#line-jobs">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>line_clip_add</code><span class="args">(path_or_url, <span class="opt">name?</span>, <span class="opt">copy?</span>)</span></td><td>1. ラインのクリップをマイクリップに追加</td></tr><tr><td class="sig"><code>line_job_recipes</code><span class="args">(<span class="opt">prompt?</span>)</span></td><td>2. 依頼に合う既製のジョブと、その質問</td></tr><tr><td class="sig"><code>line_job_build</code><span class="args">(recipe_id, <span class="opt">clip?</span>, <span class="opt">slots?</span>, <span class="opt">plan_only?</span>, <span class="opt">+2</span>)</span></td><td>3. クリップ上にジョブを作成します（まず plan_only で）</td></tr><tr><td class="sig"><code>line_good_runs</code><span class="args">(action, <span class="opt">node?</span>, <span class="opt">id?</span>, <span class="opt">name?</span>, <span class="opt">+5</span>)</span></td><td>4. サイクルチェック：記録して「正常な運転」（Good runs）を選びます</td></tr><tr><td class="sig"><code>line_guard_area</code><span class="args">(action, <span class="opt">node?</span>, <span class="opt">id?</span>, <span class="opt">name?</span>, <span class="opt">+5</span>)</span></td><td>4. ガードゾーン：保存して許可エリアを選びます</td></tr><tr><td class="sig"><code>line_job_evaluate</code><span class="args">(<span class="opt">job?</span>, <span class="opt">truth?</span>, <span class="opt">clip?</span>, <span class="opt">slots?</span>, <span class="opt">+8</span>)</span></td><td>5. マークした不良に対してジョブを実行します</td></tr><tr><td class="sig"><code>line_job_add_output</code><span class="args">(kind, <span class="opt">on?</span>, <span class="opt">params?</span>, <span class="opt">name?</span>, <span class="opt">+1</span>)</span></td><td>6. アラートを CSV、Modbus、OPC UA、MQTT、シリアルへ送ります</td></tr><tr><td class="sig"><code>line_job_outputs</code><span class="args">(<span class="opt">events_node?</span>, <span class="opt">remove?</span>)</span></td><td>ラインの出力を一覧表示または削除します</td></tr><tr><td class="sig"><code>line_job_nodes</code><span class="args">(<span class="opt">query?</span>, <span class="opt">limit?</span>)</span></td><td>独自のジョブ：作成に使うノード</td></tr><tr><td class="sig"><code>line_recipe_template</code><span class="args">(<span class="opt">recipe_id?</span>)</span></td><td>独自のジョブ：レシピのひな形</td></tr><tr><td class="sig"><code>line_recipe_save</code><span class="args">(recipe_id, python, <span class="opt">title?</span>, <span class="opt">overwrite?</span>, <span class="opt">+1</span>)</span></td><td>独自のジョブ：レシピを確認して保存します</td></tr><tr><td class="sig"><code>line_recipe_delete</code><span class="args">(recipe_id)</span></td><td>独自のレシピを削除します</td></tr><tr><td class="sig"><code>line_tile_add</code><span class="args">(id, recipe_id, title, <span class="opt">clip?</span>, <span class="opt">+6</span>)</span></td><td>独自のジョブ：Factory Automation のホームのタイル</td></tr><tr><td class="sig"><code>line_tile_remove</code><span class="args">(id)</span></td><td>独自のタイルを削除します</td></tr><tr><td class="sig"><code>line_check_create</code><span class="args">(name, python, <span class="opt">inputs?</span>, <span class="opt">outputs?</span>, <span class="opt">+4</span>)</span></td><td>フレームごとの独自の Python チェックをノードにします</td></tr><tr><td class="sig"><code>line_check_test</code><span class="args">(name, clip, <span class="opt">frames?</span>, <span class="opt">params?</span>, <span class="opt">+1</span>)</span></td><td>そのチェックをクリップのフレームで実行します</td></tr><tr><td class="sig"><code>line_check_delete</code><span class="args">(name)</span></td><td>独自のチェックを削除します</td></tr></tbody></table></div></details>
+<details class="area" id="t-line-scenes"><summary><span class="an">ラインシーン（学習用クリップ）</span> <small>16 個のツール · <a href="#line-scenes">流れは下に</a></small></summary><div class="tbl"><table class="ref"><tbody><tr><td class="sig"><code>line_scene_templates</code><span class="args">(<span class="opt">prompt?</span>)</span></td><td>付属の機械の例</td></tr><tr><td class="sig"><code>line_scene_reference</code><span class="args">(library, <span class="opt">source?</span>, <span class="opt">frames?</span>, <span class="opt">measure?</span>)</span></td><td>1. 顧客が撮ったラインの写真またはクリップを読み取ります</td></tr><tr><td class="sig"><code>line_scene_kit</code><span class="args">()</span></td><td>2. ラインを JSON 仕様で書く方法</td></tr><tr><td class="sig"><code>line_scene_create</code><span class="args">(name, spec, <span class="opt">check?</span>)</span></td><td>3. シーン仕様を確認して保存します</td></tr><tr><td class="sig"><code>line_scene_compare</code><span class="args">(scene)</span></td><td>静止画を基準と比べて評価します</td></tr><tr><td class="sig"><code>line_scene_scenes</code><span class="args">(<span class="opt">delete?</span>)</span></td><td>ユーザー独自のシーン</td></tr><tr><td class="sig"><code>line_scene_plan</code><span class="args">(template, <span class="opt">params?</span>, <span class="opt">faults?</span>, <span class="opt">cycles?</span>, <span class="opt">+2</span>)</span></td><td>4. クリップを計画します：サイクル、ループ、不良</td></tr><tr><td class="sig"><code>line_scene_stills</code><span class="args">(scene, <span class="opt">quality?</span>)</span></td><td>5. 承認用の正常時と不良時の静止画</td></tr><tr><td class="sig"><code>line_scene_render</code><span class="args">(scene, <span class="opt">quality?</span>)</span></td><td>6. すべてのフレームとそのマスクをレンダリングします</td></tr><tr><td class="sig"><code>line_scene_status</code><span class="args">(scene)</span></td><td>レンダリングの進捗と残り時間</td></tr><tr><td class="sig"><code>line_scene_cancel</code><span class="args">(scene)</span></td><td>レンダリングを停止します</td></tr><tr><td class="sig"><code>line_scene_dataset</code><span class="args">(scene, <span class="opt">kind?</span>, <span class="opt">classes?</span>, <span class="opt">every?</span>)</span></td><td>7. レンダリングしたフレームから学習セットを作ります</td></tr><tr><td class="sig"><code>line_model_train</code><span class="args">(<span class="opt">scene?</span>, <span class="opt">dataset?</span>, <span class="opt">name?</span>, <span class="opt">epochs?</span>, <span class="opt">+6</span>)</span></td><td>8. ラインの U-Net を学習します</td></tr><tr><td class="sig"><code>line_model_status</code><span class="args">(<span class="opt">name?</span>)</span></td><td>学習の進捗</td></tr><tr><td class="sig"><code>line_model_cancel</code><span class="args">(name)</span></td><td>学習を停止します</td></tr><tr><td class="sig"><code>line_model_test</code><span class="args">(model, scene, <span class="opt">frames?</span>, <span class="opt">every?</span>, <span class="opt">+2</span>)</span></td><td>レンダリングしたシーンで U-Net を評価します</td></tr></tbody></table></div></details>
+            </div>
+            <div class="tgrid tlist"><details class="area" id="t-studios"><summary><span class="an">スタジオ</span> <small>133 個のツール</small></summary><div class="tbl"><table class="ref"><thead><tr><th>スタジオ</th><th>対象</th><th>ツール</th></tr></thead><tbody><tr><td><a href="motionstudio.html">Motion Studio</a></td><td>実際のハイスピードクリップを計測：アプリを開く、点を置く、トラッキング、結果</td><td class="args"><code>motion_state</code> <code>motion_list_applications</code> <code>motion_open_app</code> <code>motion_use_clip</code> <code>motion_plan_prompt</code> <code>motion_apply_plan</code> <code>motion_frame_image</code> <code>motion_place_points</code> <code>motion_track</code> <code>motion_results</code></td></tr><tr><td><a href="../en/infinimath_edition.html">InfiniMath Studio</a></td><td>ノートブック：開く、セルを読む、実行</td><td class="args"><code>infinimath_notebooks</code> <code>infinimath_open</code> <code>infinimath_cells</code> <code>infinimath_run</code></td></tr><tr><td>Paper Studio</td><td>結果から論文を作成：アウトライン、ブロック、LaTeX、チェック、エクスポート</td><td class="args"><code>paper_list</code> <code>paper_new</code> <code>paper_outline</code> <code>paper_set_front</code> <code>paper_add_block</code> <code>paper_edit_block</code> <code>paper_results</code> <code>paper_link</code> <code>paper_methods</code> <code>paper_update_all</code> <code>paper_latex</code> <code>paper_check</code> <code>paper_export</code></td></tr><tr><td>Heat Studio</td><td>放射温度計測、熱流束、3D 温度、沸騰 / CHF</td><td class="args"><code>heat_info</code> <code>heat_run</code></td></tr><tr><td><a href="../en/materials_edition.html">材料スタジオ</a></td><td>縞投影、光弾性、振動、ホプキンソン棒、基板落下</td><td class="args"><code>materials_info</code> <code>materials_run</code></td></tr><tr><td><a href="../en/biological_sciences_edition.html">生物スタジオ</a></td><td>顕微鏡、細胞、ニューロン、繊毛、スペックルフロー、行動</td><td class="args"><code>bio_info</code> <code>bio_run</code></td></tr><tr><td><a href="../en/cardiac_edition.html">心臓スタジオ</a></td><td>興奮伝播、APD、ローター、優位周波数、収縮</td><td class="args"><code>cardiac_info</code> <code>cardiac_run</code></td></tr><tr><td><a href="../en/astronomy_edition.html">天文スタジオ</a></td><td>ラッキーイメージング、二重星、掩蔽、流星、シーイング</td><td class="args"><code>astronomy_info</code> <code>astronomy_run</code></td></tr><tr><td><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></td><td>ボリューム、再構成、アプリ、STL</td><td class="args"><code>tomography_info</code> <code>tomography_open</code> <code>tomography_run</code> <code>tomography_stl</code></td></tr><tr><td><a href="../en/thermalstudio.html">Thermal Studio</a></td><td>放射測定 IR ファイル、ROI、系列、ロックイン、レポート</td><td class="args"><code>thermal_files</code> <code>thermal_open</code> <code>thermal_frame</code> <code>thermal_rois</code> <code>thermal_series</code> <code>thermal_lockin</code> <code>thermal_demo</code> <code>thermal_export</code> <code>thermal_report</code> <code>thermal_deploy</code></td></tr><tr><td><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></td><td>管理図、工程能力、ゲージ R&amp;R、パレート</td><td class="args"><code>spc_info</code> <code>spc_load</code> <code>spc_feature</code> <code>spc_chart</code> <code>spc_capability</code> <code>spc_grr</code> <code>spc_pareto</code> <code>spc_rootcause</code> <code>spc_export</code></td></tr><tr><td><a href="../en/inspectionstudio.html">Inspection Studio</a></td><td>レシピ、部品の実行、バッチと Cpk、アーカイブ、デプロイ</td><td class="args"><code>inspection_info</code> <code>inspection_recipe</code> <code>inspection_run</code> <code>inspection_batch</code> <code>inspection_archive</code> <code>inspection_deploy</code></td></tr><tr><td><a href="../en/anomalystudio.html">Anomaly Studio</a></td><td>良品画像で学習、ヒートマップ、推論ノード</td><td class="args"><code>anomaly_info</code> <code>anomaly_scan</code> <code>anomaly_train</code> <code>anomaly_status</code> <code>anomaly_finish</code> <code>anomaly_make_node</code> <code>anomaly_cancel</code></td></tr><tr><td><a href="../en/volumetric.html">Volumetric Capture Studio</a></td><td>キャリブレーション、テイク、解析、結果、エクスポート</td><td class="args"><code>volumetric_info</code> <code>volumetric_calibrate</code> <code>volumetric_take</code> <code>volumetric_analyze</code> <code>volumetric_job</code> <code>volumetric_result</code> <code>volumetric_probe</code> <code>volumetric_export</code></td></tr><tr><td><a href="../en/splatstudio.html">デジタルツインスタジオ</a></td><td>動画または写真からガウシアンスプラットのシーンへ</td><td class="args"><code>splat_info</code> <code>splat_probe</code> <code>splat_train</code> <code>splat_status</code> <code>splat_finish</code> <code>splat_save_as</code> <code>splat_cancel</code></td></tr><tr><td><a href="../en/planttwin.html">プラントツイン</a></td><td>メートル単位の現場、ゾーン、床面上のライブ軌跡、デプロイ</td><td class="args"><code>plant_twin_scenes</code> <code>plant_twin_open</code> <code>plant_twin_scale</code> <code>plant_twin_zones</code> <code>plant_twin_live</code> <code>plant_twin_deploy</code> <code>plant_twin_site</code></td></tr><tr><td><a href="../en/cadstudio.html">3D CAD スタジオ</a></td><td>CAD から合成レンダリング、学習済みノードへ</td><td class="args"><code>cad_info</code> <code>cad_load</code> <code>cad_preview</code> <code>cad_samples</code> <code>cad_train</code> <code>cad_status</code> <code>cad_finish</code> <code>cad_make_node</code> <code>cad_test_clip</code></td></tr><tr><td><a href="../en/camerastudio.html">Camera Studio</a></td><td>レンズ、平面、スティッチ、セットアップの確認、3D リグ、テイク</td><td class="args"><code>camera_studio_open</code> <code>camera_studio_state</code> <code>camera_studio_lens</code> <code>camera_studio_plane</code> <code>camera_studio_stitch</code> <code>camera_studio_setup</code> <code>camera_studio_save</code> <code>camera_rig3d</code> <code>camera_capture</code></td></tr><tr><td><a href="trackingstudio.html">Tracking Studio</a></td><td>クリップでのトラッカー、HOTA / IDF1、エクスポート、デプロイ</td><td class="args"><code>tracking_clips</code> <code>tracking_open</code> <code>tracking_run</code> <code>tracking_score</code> <code>tracking_compare</code> <code>tracking_export</code> <code>tracking_deploy</code></td></tr><tr><td><a href="simstudio.html">Sim Studio</a></td><td>テンプレート、セル、シミュレーション / レンダリング、試行、ビュー</td><td class="args"><code>sim_templates</code> <code>sim_template_form</code> <code>sim_create</code> <code>sim_cells</code> <code>sim_open</code> <code>sim_step</code> <code>sim_trials</code> <code>sim_view</code></td></tr><tr><td><a href="../en/optimizationstudio.html">最適化スタジオ</a></td><td>AI ノードごとの TensorRT と OpenCV の比較</td><td class="args"><code>optimization_open</code> <code>optimization_measure</code> <code>optimization_status</code> <code>optimization_apply</code> <code>optimization_tensorrt</code></td></tr></tbody></table></div></details></div>
+        </section>
+
+        <section id="ai-studio">
+            <h2>7. AI スタジオのパイプライン</h2>
+            <div class="tbl"><table class="ref"><thead><tr><th>段階</th><th>処理内容</th></tr></thead><tbody><tr><td>extract</td><td>動画からフレームを抽出（1024 フレームを超える場合は分割）</td></tr><tr><td>seed</td><td>1 フレーム上のマスク：点、または <code>auto</code> とテキストの <code>prompt</code>。どちらもなければ <code>awaiting_seed</code> で止まります</td></tr><tr><td>track</td><td>SAM2 がクリップ全体でマスクをトラッキング（<code>track_direction</code>）</td></tr><tr><td>variations</td><td>オプションのデータ拡張（<code>generate_variations</code>）</td></tr><tr><td>train</td><td>U-Net の学習。結果は ONNX 推論ノードになります</td></tr></tbody></table></div>
+            <p class="small"><code>stop_after</code> で最後の段階を選びます（既定は <code>track</code>）。パイプラインは一度に 1つだけです。<code>use_batch=True</code> は従来の方法で学習し、GPU を空けるために IW を閉じます。</p>
+            <details><summary>トラッキングしてから学習</summary><pre id="ai-studio-ex1">run_ai_studio_pipeline(
+    movie_path="city.mp4",
+    root="assets",
+    seed_prompt={"frame": 0, "points": [[420, 260]]},
+    stop_after="track"
+)
+# -&gt; {"pipeline_id": "..."}  poll get_ai_studio_pipeline_status(pipeline_id)
+
+run_ai_studio_finetune(
+    root="assets",
+    folder="city/.videos/city",
+    export_name="city_v1",
+    epochs=30
+)
+# IW stays open; poll the status until "done" / "failed", then:
+get_ai_studio_pipeline_result(export_name="city_v1")   # onnx
+get_ai_studio_pipeline_result(export_name="city")      # loss / metrics</pre></details>
+            <details><summary>まだシードがない：シードを指定して再開</summary><pre id="ai-studio-ex2">run_ai_studio_pipeline(movie_path="city.mp4", root="assets")
+# -&gt; stage: "awaiting_seed", frames_folder: "city/.videos/city"
+# look at a frame, then call again with the same movie_path/root plus a seed:
+run_ai_studio_pipeline(movie_path="city.mp4", root="assets",
+                       seed_prompt={"frame": 0, "points": [[420, 260]]})</pre></details>
+            <details><summary>説明でシードを指定</summary><pre id="ai-studio-ex3">run_ai_studio_pipeline(
+    movie_path="city.mp4",
+    root="assets",
+    seed_prompt={"frame": 0, "auto": true, "prompt": "cars"},
+    stop_after="track"
+)
+# no match -&gt; stage "awaiting_seed", the same as giving no seed</pre></details>
+        </section>
+
+        <section id="plugin-generation">
+            <h2>8. プラグインの生成</h2>
+            <p class="small">エージェントが C++ ノードを書き、ビルドしてグラフに追加します。SDK の詳細：<a href="plugin_sdk.html">プラグイン SDK</a>。</p>
+            <div class="tbl"><table class="ref"><thead><tr><th>手順</th><th>ツール</th></tr></thead><tbody><tr><td>1. SDK とカタログの規約を読む</td><td><code>get_plugin_sdk_context</code>, <code>get_plugin_catalog_schema</code></td></tr><tr><td>2. 4つのファイルを書く</td><td><code>plugin_impl.h</code>、<code>plugin_impl.cpp</code>、<code>&lt;name&gt;.json</code>、<code>CMakeLists.txt</code>（abandoned_object または topple_detection から始める）</td></tr><tr><td>3. ビルドする、または先にユーザーに確認してもらう</td><td><code>build_and_install_plugin</code> / <code>preview_plugin_in_ui</code></td></tr><tr><td>4. 使う</td><td><code>activate_plugin</code>、次に <code>add_node("&lt;name&gt;.plugin")</code></td></tr></tbody></table></div>
+            <details><summary>プロンプト</summary><pre id="plugin-gen-ex1">Create a plugin that takes a source image2D and a detection matrix2D
+(class ID, x, y, w, h, confidence per row). The output is any detected
+objects that stay stationary for some time. Have inputs of time and an
+event trigger to clear.</pre></details>
+            <details><summary>ツールの呼び出し</summary><pre id="plugin-gen-ex2">context = get_plugin_sdk_context()
+schema  = get_plugin_catalog_schema()
+files = {
+    "plugin_impl.h":   "...",   # PluginApi subclass
+    "plugin_impl.cpp": "...",
+    "StationaryObjectDetector.json": "...",  # identifier "StationaryObjectDetector.plugin"
+    "CMakeLists.txt":  "...",   # from abandoned_object / topple_detection
+}
+build_and_install_plugin(plugin_name="StationaryObjectDetector", files=files)
+# build_failed -&gt; fix the log and retry with overwrite=True
+activate_plugin(plugin_name="StationaryObjectDetector")
+add_node(tool_type="StationaryObjectDetector.plugin",
+         node_name="Stationary Object Detector")</pre></details>
+            <details><summary>先に IW でコードを表示</summary><pre id="plugin-gen-ex3">preview_plugin_in_ui(plugin_name="StationaryObjectDetector", files=files)
+# opens "Generated Plugin Files" in IW: the user reads the code,
+# then Download (4 files) or Compile (builds and registers it)</pre></details>
+        </section>
+
+        <section id="recall">
+            <h2>9. Recall（ナレッジ）</h2>
+            <p class="small">ドキュメント、映像、表について、出典付きで質問できます。UI：<a href="../en/knowledge_studio.html">ナレッジスタジオ</a>。</p>
+            <pre>recall_create_library("site_docs")
+recall_add_sources("site_docs", ["${downloads}/manual.pdf", "${assets}/city.mp4"])   # -&gt; job id
+recall_status("site_docs")                     # until the job is done
+recall_ask("site_docs", "When does the first bus pass?")</pre>
+            <p class="small">デモライブラリ：<code>iw_help</code>（IW 自身のマニュアル）。グラフのノード：<code>py.recall_add</code>、<code>py.recall_ask</code>、<code>py.recall_add_rows</code>、<code>py.recall_transcribe</code>。</p>
+        </section>
+
+        <section id="live-boards">
+            <h2>10. シート、ダッシュボード、ドキュメント</h2>
+            <p class="small">実行中のワークフローからデータを受け取るボード。UI のガイド：<a href="../en/live_boards.html">ライブボード</a>。</p>
+            <pre>sheet_create("line_shift")
+sheet_set_cell("line_shift", "Sheet1", "B2",
+    binding={"node": "Counter", "port": 0, "history": {"size": 30, "sample": "1s"}})
+dashboard_create("line_board", template="operations", refresh="live")   # "manual" | {"every_min": N}
+dashboard_set_data_sheet("line_board", "line_shift")
+dashboard_add_block("line_board", "kpi", title="Count",
+    binding='{"node": "Counter", "port": 0}')
+alert_create("line_board", block_id, "&gt;", 100, notify_node="Send Email")
+report_schedule("line_board", "Send Email", daily_at="07:00")   # a Send Email node
+dashboard_publish("line_board", kiosk=True)    # read-only wall screen</pre>
+            <p class="small">ブロックの種類：kpi、hero、chart、donut、gauge、heatmap、table、video、still、image、text、timeline、bullet、param、recall、clip_*。</p>
+        </section>
+
+        <section id="line-jobs">
+            <h2>11. ラインジョブ（Factory Automation）</h2>
+            <p class="small">Factory Automation エディションのみ（ほかのエディションでは「このエディションには含まれません」と返されます）。</p>
+            <div class="tbl"><table class="ref"><thead><tr><th>手順</th><th>ツール</th></tr></thead><tbody><tr><td>1. ラインのクリップを追加</td><td><code>line_clip_add</code></td></tr><tr><td>2. 既製のジョブを選ぶ</td><td><code>line_job_recipes</code></td></tr><tr><td>3. 作成する（まず計画）</td><td><code>line_job_build</code> (<code>plan_only</code>)</td></tr><tr><td>4. 正常な状態を教える</td><td><code>line_good_runs</code>（サイクルチェック） / <code>line_guard_area</code>（ガードゾーン）</td></tr><tr><td>5. マークした不良に対して評価</td><td><code>line_job_evaluate</code>（真値の JSON）</td></tr><tr><td>6. アラートを送る</td><td><code>line_job_add_output</code>：csv、modbus、opcua、mqtt、serial</td></tr><tr><td>独自のジョブ</td><td><code>line_recipe_template</code> → <code>line_check_create</code> / <code>line_check_test</code> → <code>line_recipe_save</code> → <code>line_tile_add</code></td></tr></tbody></table></div>
+            <p class="small">Python なしのアプリにするには、コード生成の <a href="codegen.html#dashboards-app">Dashboards</a> タイルを使います。アプリは csv、modbus、mqtt、serial、Webhook で送信します（opcua にはまだ対応していません）。評価機能と同じ方法でテストします：<code>&lt;app&gt;.exe --clip &lt;movie&gt; --every-frame --loops N</code>。</p>
+        </section>
+
+        <section id="line-scenes">
+            <h2>12. ラインシーン（学習用クリップ）</h2>
+            <p class="small">不良の映像がない場合は、選んだサイクルで不良が起こる、ラインのフォトリアルなループクリップを、フレームごとのマスクと真値付きでレンダリングします。3D CAD スタジオのライブラリパッケージが必要です。</p>
+            <div class="tbl"><table class="ref"><thead><tr><th>手順</th><th>ツール</th></tr></thead><tbody><tr><td>1. 顧客の写真またはクリップを読み取る</td><td><code>line_scene_reference</code>（Recall が取り込んだあと）</td></tr><tr><td>2. 仕様の形式</td><td><code>line_scene_kit</code>。または付属の機械：<code>line_scene_templates</code></td></tr><tr><td>3. 仕様を保存する（基準と比べて評価）</td><td><code>line_scene_create</code></td></tr><tr><td>4. サイクルと不良を計画する</td><td><code>line_scene_plan</code></td></tr><tr><td>5. ユーザーが承認する静止画</td><td><code>line_scene_stills</code></td></tr><tr><td>6. レンダリング（ドラフト / フル）</td><td><code>line_scene_render</code>, <code>line_scene_status</code></td></tr><tr><td>7. 学習セット</td><td><code>line_scene_dataset</code>（unet / anomaly）</td></tr><tr><td>8. モデル</td><td><code>line_model_test</code>, <code>line_model_train</code>, <code>line_model_status</code></td></tr></tbody></table></div>
+            <p class="small">テンプレート：<code>star_wheel</code>、<code>rotary_dial</code>、<code>carousel</code>、<code>press_index</code>、<code>high_speed</code>。出力：<code>${assets}/line_scenes/&lt;id&gt;/</code>（clip.mp4、masks/、truth.json、plan.json、seam.json、stills.jpg）。</p>
+        </section>
+
+        <p class="small">関連：<a href="app_sdk.html">アプリ SDK</a> · <a href="codegen.html">コード生成</a> · <a href="index.html">マニュアル</a></p>
+    </div>
+
+    <script>
+        // Minimal self-contained cookie helpers - this page is a standalone
+        // static doc (like codegen.html/aistudio.html), not part of the main
+        // app's ES module graph, so it doesn't import global.js's versions.
+        function getCookie(name, defaultValue) {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.startsWith(name + '=')) {
+                    return decodeURIComponent(cookie.substring(name.length + 1));
+                }
+            }
+            return defaultValue;
+        }
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + encodeURIComponent(value) + expires + "; path=/";
+        }
+
+        function copyText(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                const original = btn.textContent;
+                btn.textContent = "Copied!";
+                btn.classList.add("copied");
+                setTimeout(() => { btn.textContent = original; btn.classList.remove("copied"); }, 1500);
+            }).catch(() => {
+                btn.textContent = "Select and copy";
+            });
+        }
+
+        document.querySelectorAll('.copy-btn[data-target]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.target);
+                if (target) copyText(target.textContent, btn);
+            });
+        });
+
+        const EXAMPLE_PROMPT_GROUPS = {
+            "Building a graph": [
+                "Add a movie reader with source set to city.mp4",
+                "Add a canny edge detector connected to the movie reader",
+                "Add a blur filter and connect it after the camera",
+                "Add a canny node, then a blur node after it, and wire them together",
+                "Insert a grayscale filter between the camera and the canny node",
+                "Give me a unique name for a new Canny node before you add it",
+                "Check whether cv.movie_reader has any mandatory inputs before adding it",
+                "Build a full pipeline in one shot: movie reader -> grayscale -> canny -> view, all wired together",
+                "Add five blur nodes in a row, each feeding the next, in a single batch call",
+                "Replace the whole graph: remove every existing node and edge, then add a fresh movie reader and canny node connected together",
+            ],
+            "Editing existing nodes": [
+                "Rename the Blur node to 'Softener'",
+                "Disable the Canny node without removing it",
+                "Set the Canny node's threshold1 to 150",
+                "Move the Blur node to position 400, 200",
+                "Add another input port to the concat node",
+                "Add another output port to the split node",
+                "Remove the extra output port I just added to the split node",
+                "Remove the connection between the camera and the blur node",
+                "Delete the node called 'Softener'",
+                "Rename the Canny node's threshold1 input to 'Sensitivity' for the group's public interface",
+                "Show me the current exposed input/output labels on the Canny node before I rename anything",
+                "Reassign the Canny and Blur nodes to GPU device 1",
+                "Increase the movie reader's buffer size to 30 frames",
+            ],
+            "Inspecting the workflow": [
+                "What nodes are currently in the workflow?",
+                "Show me a preview of the Canny node's output",
+                "What parameters are set on the movie reader node?",
+                "What's the current playback frame on the movie reader?",
+                "List the available node types that mention 'blur'",
+                "What tool types were added to the catalog in the last 2 months?",
+                "What CUDA devices are available on this machine?",
+                "Show me the full input state of the Canny node, including whether its inputs are currently satisfied",
+                "What operations/conditions are valid for the movie reader node, so I can set up a trigger on it?",
+                "What is the current numeric value coming out of the counter node?",
+                "What's the current string value on the text node's output?",
+                "Which node outputs are currently published?",
+            ],
+            "Playback & project": [
+                "Start playback on the movie reader",
+                "Jump to frame 100 on the movie reader",
+                "Pause every playable node in the workflow",
+                "Explicitly make sure every playable node is playing",
+                "Step the movie reader forward one frame",
+                "Step the movie reader back one frame",
+                "Jump the movie reader to its first frame",
+                "Jump the movie reader to its last frame",
+                "Set the project resolution to 1920x1080",
+                "Merge the camera and blur nodes onto one CPU thread",
+                "Clear the undo/redo history",
+            ],
+            "Triggers": [
+                "Add a trigger so the view node's input fires when the counter node's value is greater than 100",
+                "Clear all triggers on the view node's first input",
+            ],
+            "Catalog search & pipeline building": [
+                "Search the tool catalog for something that can detect edges",
+                "Find a node type for reading a video file",
+                "Propose a pipeline for: read a video file, convert to grayscale, detect edges, view the result",
+                "Propose and actually build a pipeline that reads a video, blurs it, then detects edges",
+                "Clear the canvas and build a fresh pipeline that reads a video and detects edges",
+                "Add a blur and edge-detect step after my existing Movie Reader node",
+                "Explain what the current workflow does",
+                "Summarize this graph for someone who's never seen it before",
+            ],
+            "PyTorch training": [
+                "Build me a PyTorch image classification workflow for CIFAR10",
+                "Generate a PyTorch classification training graph for my own images in ${assets}/my_dataset, 4 classes, 64x64 RGB",
+                "Build a PyTorch segmentation training workflow over ${assets}/my_seg_dataset with 3 classes",
+                "Build a PyTorch regression workflow over ${assets}/SAHeart.csv using tobacco, alcohol, age and ldl, predicting the last column",
+                "Generate a classification model with 3 convolution blocks starting at 16 channels and a 256,64 dense head",
+                "Build a PyTorch training workflow using SGD at a learning rate of 0.01 for 10 epochs",
+            ],
+            "AI Studio / Video Studio pipeline": [
+                "Segment city.mp4 - seed the mask at frame 0 with a point at (420, 260) and track it through the whole video",
+                "Segment the cars in city.mp4 and track it through the whole video",
+                "Extract frames from city.mp4 but don't seed or track it yet, so I can click the seed point myself in the app",
+                "Re-track city.mp4 from scratch, clearing any previous tracking output first",
+                "Track city.mp4 backward from frame 50 instead of forward",
+                "Check the status of the AI Studio pipeline I started",
+                "Cancel the running AI Studio pipeline",
+                "Train a model on the already-labeled city video, call the export 'city_v1', and keep InfiniWorkflow open while it trains",
+                "Train city_v1 using the old batch method that closes InfiniWorkflow to free the GPU",
+                "Generate data-augmentation variations for the city video and train once they're ready",
+                "Show me the training results for the 'city_v1' export",
+                "The training results only showed the model file, no loss graph - check the results under the source video's own folder too",
+                "What's the name of the new inference tool from my last training run, and how do I use it?",
+            ],
+            "Files & housekeeping": [
+                "Save the current workflow",
+                "Save the current workflow as a new file called 'edge_detect_variant.json' without touching the original",
+                "Load the demo workflow called Untitled.json",
+                "Reset the canvas and start a new workflow",
+                "Show a message on screen saying 'Setup complete'",
+                "Zoom the canvas to the Canny node",
+            ],
+        };
+
+        const groupsContainer = document.getElementById('prompt-groups');
+        Object.entries(EXAMPLE_PROMPT_GROUPS).forEach(([groupName, prompts]) => {
+            const h3 = document.createElement('h3');
+            h3.textContent = groupName;
+            groupsContainer.appendChild(h3);
+
+            const ul = document.createElement('ul');
+            ul.className = 'prompt-list';
+            prompts.forEach(prompt => {
+                const li = document.createElement('li');
+                const span = document.createElement('span');
+                span.className = 'prompt-text';
+                span.textContent = prompt;
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.textContent = 'Copy';
+                btn.addEventListener('click', () => copyText(prompt, btn));
+                li.appendChild(span);
+                li.appendChild(btn);
+                ul.appendChild(li);
+            });
+            groupsContainer.appendChild(ul);
+        });
+
+        const commandInput = document.getElementById('llm-command');
+        commandInput.value = getCookie('infiniworkflow/llmCommand', 'claude');
+        commandInput.addEventListener('change', () => {
+            setCookie('infiniworkflow/llmCommand', commandInput.value, 365);
+        });
+
+        document.getElementById('launch-btn').addEventListener('click', () => {
+            const command = commandInput.value.trim();
+            setCookie('infiniworkflow/llmCommand', command, 365);
+            const resultEl = document.getElementById('launch-result');
+            resultEl.textContent = "Launching...";
+            fetch('/launch_llm_agent?arg=' + encodeURIComponent(JSON.stringify({ command: command })))
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.success) {
+                        resultEl.textContent = data.mcp_warning
+                            ? "Launched (MCP server not available: " + data.mcp_warning + ")"
+                            : "Launched.";
+                    } else {
+                        resultEl.textContent = "Error: " + (data && data.message ? data.message : "unknown error");
+                    }
+                    refreshStatus();
+                })
+                .catch(() => { resultEl.textContent = "Error: could not reach the backend."; });
+        });
+
+        function refreshStatus() {
+            const statusLine = document.getElementById('status-line');
+            fetch('/get_mcp_status')
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.enabled) {
+                        statusLine.className = 'status-ok';
+                        statusLine.textContent = 'MCP server running on port ' + data.port + ' (http://127.0.0.1:' + data.port + '/sse)';
+                    } else {
+                        statusLine.className = 'status-off';
+                        statusLine.textContent = 'MCP server not running yet - it starts automatically on first use (Launch button below, or the chatbox), or restart InfiniWorkflow with -mcp to start it now.';
+                    }
+                })
+                .catch(() => {
+                    statusLine.className = 'status-unknown';
+                    statusLine.textContent = 'Could not check MCP server status (is InfiniWorkflow running?).';
+                });
+        }
+        refreshStatus();
+    </script>
+    <script>
+        // Click a picture to see it full size; click or Esc closes
+        (function () {
+            var o = document.createElement("div"); o.id = "iw-zoom"; o.innerHTML = '<img alt="">';
+            document.body.appendChild(o);
+            function close() { o.classList.remove("on"); }
+            o.addEventListener("click", close);
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+            document.addEventListener("click", function (e) {
+                var t = e.target;
+                if (t.tagName === "IMG" && t.closest("figure.shot, ol.steps")) { o.firstChild.src = t.currentSrc || t.src; o.firstChild.alt = t.alt; o.classList.add("on"); }
+            });
+        })();
+    </script>
+    <script>
+        // Tool areas: a chip or a #t-... link opens its area; Open all / Close all
+        (function () {
+            function openFor(hash) { var d = hash && document.getElementById(hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; }
+            document.querySelectorAll(".jump a").forEach(function (a) { a.addEventListener("click", function () { openFor(a.getAttribute("href")); }); });
+            document.querySelectorAll(".jump-btns button").forEach(function (b) {
+                b.addEventListener("click", function () { var on = b.getAttribute("data-all") === "1"; document.querySelectorAll("details.area").forEach(function (d) { d.open = on; }); });
+            });
+            window.addEventListener("hashchange", function () { openFor(location.hash); });
+            openFor(location.hash);
+        })();
+    </script>
+    <script src="../doc_lang.js"></script>
+</body>
+</html>

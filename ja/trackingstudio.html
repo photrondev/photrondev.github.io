@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="da756a16f0eb07fcaaeded2c819171e402adf54f6a6912a50e79b7e0d52280d9">
+    <meta name="iw-source-sections" content="(top)=069636b0d0,h:Object Tracking Studio=d5273db56a,steps=8a5fc7eeb8,h:1Source: pick a clip=3e7cbaf206,h:2Detector=80c007254f,h:3Tracker: choose and run=9f73a11297,h:4Zones &amp; lines=21e2865b83,h:5Evaluate=799123ef39,h:6Deploy=94031ee70c,tracker=b9c1134742,evaluate=bfe1e3d60d,deploy=37a90e0df2,node=a0ee10fab7,privacy=ab6053eba5,proof=e53718e111,keys=9c523c457e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object Tracking Studio - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #14776c; --txt: #e6e9ef; --muted: #8b95a5; --acc: #2dd4bf; --acc2: #5eead4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-people"></i> Object Tracking Studio</h1>
+    <p class="lede">検出したすべての人物に変わらない ID を付け、ラインの通過数やゾーン内の人数をカウントし、5つのトラッカープリセットをベンチマークと同じ方法（HOTA、IDF1、MOTA ± σ）で評価します。<b>AI &gt; Object Tracking Studio</b> から開きます。ヘッダーの<b>動画</b>から、チュートリアルの再生とデモを開くことができます。</p>
+    <nav><a href="#steps">6つの手順</a><a href="#tracker">プリセット</a><a href="#evaluate">評価</a><a href="#deploy">デプロイ</a><a href="#node">ノード</a><a href="#privacy">プライバシー</a><a href="#proof">検証</a><a href="#keys">キー操作</a></nav>
+    <span class="old-anchors"><a id="TrackingStudio"></a></span>
+
+    <!-- Hero: one line to switch (the img src; the phone crop is the source line). Now: tracking2_01_site_clip.jpg = stock_queue_top_checkin_pexels.mp4 (Pexels).
+         Retake wanted: the same clip after Run the tracker with a count line and zone. Only our own or Pexels footage, or the synthetic crowd. -->
+    <figure class="hero"><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/tracking2_01_site_clip_frame.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/tracking2_01_site_clip.jpg" alt="混雑した空港のチェックインホール。Object Tracking Studio で開いたところ" loading="eager"></picture>
+        <figcaption>トラッキングの準備ができた現場のクリップ（空港のチェックイン、Pexels）。プリセットを選んで<b>トラッカーを実行</b>を押すと、すべての人物が 1つの ID と軌跡を持ち続けます。カウントラインとゾーンを置くと、入りと出の通過数、ゾーン内の人数、平均滞在時間が加わります。</figcaption></figure>
+
+    <h2 id="steps">6つの手順でクリップをトラッキング</h2>
+    <div class="steps">
+        <section class="step" id="source"><h3><b>1</b>Source（ソース）：クリップを選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/tracking2_02_source_site.jpg" alt="クリップの一覧：現場のクリップと合成の群衆" loading="lazy"><p><b>現場のクリップ</b>には ID の真値がありません（カウントのみ）。20、50、150 個のボックスからなる<b>合成</b>の群衆には厳密な真値があります。トラッカーを評価するには<b>作成</b>で 1つ作ります。</p></section>
+        <section class="step" id="detector"><h3><b>2</b>Detector（検出器）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/tracking2_03_detector.jpg" alt="Detector ステップ：検出ファイルまたは YOLOX" loading="lazy"><p><b>検出ファイル</b>：クリップ自身のボックスで、どのプリセットでも同じです。検出ファイルのないクリップには <b>YOLOX (IW runtime engine)</b>（YOLOX、IW ランタイムエンジン）を使います。<b>スコア</b>を設定し、<b>このフレームを検出</b>で確認します。</p></section>
+        <section class="step"><h3><b>3</b>Tracker（トラッカー）：選んで実行</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/tracking2_04_tracker.jpg" alt="Tracker ステップ：5つのプリセット、その数値、「トラッカーを実行」" loading="lazy"><p>プリセットを選び（既定は ByteTrack）、必要なら数値を変えて<b>トラッカーを実行</b>を押します。一覧（ロスター）にすべての ID が並び、行をクリックするとその ID に移動します。</p></section>
+        <section class="step" id="zones"><h3><b>4</b>Zones &amp; lines（ゾーンとライン）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/tracking2_05_zones.jpg" alt="ゾーンとライン：入りと出の通過数、現在ゾーン内の人数、平均滞在時間、ニアミス、ユニーク ID 数、床面のホモグラフィー" loading="lazy"><p>通路を横切るように<b>カウントライン</b>をドラッグし（足元で数えます）、<b>ゾーン</b>の角をクリックしていきます（ダブルクリックで閉じます）。<b>このゾーンで実行</b>をクリックします。</p></section>
+        <section class="step"><h3><b>5</b>Evaluate（評価）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/tracking2_06_evaluate.jpg" alt="評価：SORT、ByteTrack、OC-SORT、BoT-SORT の HOTA、IDF1、MOTA、ID スイッチ（エラーバー付き）" loading="lazy"><p>真値のあるクリップでは、<b>比較</b>でチェックしたすべてのプリセットを同じ検出結果で評価します。<b>この実行を評価</b>は手順 3 の実行結果を評価します。</p></section>
+        <section class="step"><h3><b>6</b>Deploy（デプロイ）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/tracking2_07_deploy.jpg" alt="デプロイ：ワークフローに入るグラフとエクスポートボタン" loading="lazy"><p><b>ワークフローに追加</b>で、Movie Reader → 検出器 → マルチオブジェクトトラッカー（再識別）を現在の設定のまま配置します。<b>この実行をエクスポート</b>：トラックまたはロスターを書き出します。</p></section>
+    </div>
+
+    <h2 id="tracker">トラッカープリセット</h2>
+    <div class="scroll"><table class="t"><tr><th>プリセット</th><th>追加される機能</th></tr>
+        <tr><td>SORT</td><td>カルマンフィルター + IoU の 1 段階方式。古典的なベースラインです。</td></tr>
+        <tr><td>ByteTrack（既定）</td><td>2 段階方式。まず信頼度の高いボックスを割り当て、次に信頼度の低いボックスで、ほかの人の陰にいる人物を再び結び付けます。</td></tr>
+        <tr><td>OC-SORT</td><td>途切れた区間をまたいで速度を学習し直します。運動量と復帰に強い方式です。</td></tr>
+        <tr><td>BoT-SORT</td><td>ボックスサイズのカルマンフィルター（x、y、w、h）と、パンや揺れに対するカメラの動きの補正。</td></tr>
+        <tr><td>BoT-SORT + 再識別</td><td>数秒間途切れたあとに外観で再識別します。再識別モデル（.onnx）が必要です。</td></tr></table></div>
+    <p>プリセットの下の数値で、プリセットの値を上書きできます：<b>高信頼度</b>、<b>IoU しきい値</b>、<b>最大保持（フレーム）</b>、<b>確定までのヒット数</b>、<b>再リンク時間 (s)</b>、<b>外観しきい値</b>、<b>Class agnostic (one ID across a class flip)</b>（クラス非依存：クラスが入れ替わっても同じ ID）。ヘッダーのチップに、1 フレームあたりのトラッカー本体の処理時間とグラフの fps が表示されます。</p>
+
+    <h2 id="evaluate">評価と調整</h2>
+    <table class="t">
+        <tr><td>スコア</td><td>HOTA、CLEAR（MOTA、MOTP、IDSW）、IDF1。σ は 2 秒単位のブロックブートストラップで求めます。</td></tr>
+        <tr><td>ユニーク数の偏り</td><td>トラッカーの ID 数から真の ID 数を引いた値。正の値はトラックが途切れていることを示します（来訪者の数えすぎ）。</td></tr>
+        <tr><td>欠損の補間</td><td>トラック内の短い欠損を埋めます。評価とエクスポートにのみ使います。</td></tr>
+        <tr><td>ByteTrack の調整</td><td>前半で IoU しきい値、高信頼度、最大保持を調整し、評価に使わなかった後半の結果を報告します。<b>この値を使う</b>で手順 3 にコピーします。</td></tr></table>
+    <p>床面をメートル単位で扱うには、「ゾーンとライン」に Camera Studio（平面のステップ）の床面ホモグラフィーとアンカーの σ を貼り付けます。各トラックに ± 付きの X、Y、速度が加わり、最も近い 2 人の距離がニアミスになります。</p>
+
+    <h2 id="deploy">デプロイとエクスポート</h2>
+    <p>デプロイしたグラフは、ライブのすべてのフレームで同じ ID のまま動作します。エクスポート先は <code>assets/tracking_studio/exports</code> で、トラック（MOTChallenge 形式のテキスト）またはロスター（CSV）です。合成シーンには動画がないため、エクスポートのみ行えます。</p>
+
+    <h2 id="node">ノード：マルチオブジェクトトラッカー（再識別）</h2>
+    <div class="scroll"><table class="t"><tr><th>出力</th><th>列</th></tr>
+        <tr><td>tracks</td><td>ID、クラス、x、y、w、h、信頼度、経過フレーム、滞在時間、初出時刻、最終確認時刻、再リンク数</td></tr>
+        <tr><td>roster</td><td>ID、クラス、最初 / 最後のフレーム、最初 / 最後の時刻 (s)、ヒット数、終了、再リンク数</td></tr>
+        <tr><td>floor</td><td>ID、X、Y、σX、σY (m)、速度、速度の σ (m/s)。ホモグラフィーが必要です</td></tr>
+        <tr><td>timings</td><td>予測、対応付け、再リンク、本体の合計、カメラの動き、再識別（ms）</td></tr>
+        <tr><td>numbers</td><td>アクティブ数、ユニーク数、入り / 出の通過数、ゾーン内の人数、ゾーンの平均滞在時間、ニアミス (m)</td></tr></table></div>
+
+    <h2 id="privacy">プライバシー</h2>
+    <p>再識別にはボックスの外観ベクトルを使いますが、それはセッション中のメモリにだけ保持され、ディスクへの書き込み、エクスポート、実行をまたいだ保持は一切行いません。トラックとエクスポートに含まれるのはボックスと時刻だけです。</p>
+
+    <h2 id="proof">検証</h2>
+    <ul class="tight">
+        <li>固定した出力に対する HOTA、CLEAR、IDF1 は TrackEval と一致します。真値どうしを比べるとスコアは 1.0 です。</li>
+        <li>厳密な ID を持つ合成シーン：20 フレームの完全な遮蔽、途切れをまたいだ速度変化、カメラのパン、再識別の入れ替わり、カウント、滞在時間、σ の範囲内に収まる床面速度。</li>
+        <li>IW ランタイムエンジンでの速度の合格基準（1 フレームあたり 50 個と 150 個の物体）。</li>
+        <li>まだ検証していないもの：動く映像でのカメラの動き補正の効果、ラベル付きの現場クリップでのユニーク数の偏り、測量済みの歩行経路でのメートル値。</li></ul>
+    <div class="note">検出器のライセンス：YOLOX は Apache-2.0 です。YOLOv5/8/10（AGPL）と YOLOv7/9（GPL）は評価には使えますが、出荷するアプリには使えません。</div>
+
+    <h2 id="keys">キー操作</h2>
+    <p><kbd>Space</kbd> 再生 / 一時停止 · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> 前 / 次のフレーム · <kbd>Esc</kbd> 押すたびに、描画の取り消し、ツールの解除、閉じる、の順に動作。</p>
+
+    <p>関連：<a href="motionstudio.html">Motion Studio</a> · <a href="clips.html">マイクリップ</a> · <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="iw-source-sha256" content="b0aaef0d1ab9bbf17c191dbe3a5d144f664a24746cec35bed3e9182ee128a076">
+    <meta name="iw-source-sections" content="(top)=0c517f5621,h:Generative AI=7dc4d750f4,h:1. Prerequisites=0bdaa29a98,h:2. Opening the Chatbox=1ac34c0828,h:3. One conversation does everything=918790df87,h:4. Conversation history=e45af43ccc,h:5. What happens when you send=e3739340d1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>生成 AI - ユーザーガイド</title>
+    <style>
+        :root {
+            --bg: #0e1116;
+            --card: #161a20;
+            --text: #e6e9ec;
+            --muted: #98a3ad;
+            --line: #2a2f37;
+            --accent: #4fa3e3;
+            --accent2: rgba(79,163,227,0.14);
+            --good: #3ecf8e;
+            --warn: #e0a53e;
+            --shadow: 0 2px 14px rgba(0,0,0,.4)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 180px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        header {
+            background: #17212b;
+            color: #fff;
+            padding: 52px max(24px,calc((100% - 1200px)/2))
+        }
+
+            header h1 {
+                font-size: 38px;
+                margin: 0 0 8px
+            }
+
+            header p {
+                max-width: 900px;
+                color: #d4dde5;
+                margin: 6px 0
+            }
+
+        .wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 24px 80px
+        }
+
+        nav {
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+            background: rgba(22,26,32,.95);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow)
+        }
+
+            nav strong {
+                display: block;
+                margin-bottom: 10px
+            }
+
+            nav a {
+                color: var(--accent);
+                text-decoration: none;
+                margin-right: 18px;
+                display: inline-block
+            }
+
+        section {
+            scroll-margin-top: 180px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 0 0 28px
+        }
+
+        h2 {
+            font-size: 28px;
+            margin: 0 0 14px;
+            color: var(--text)
+        }
+
+        h3 {
+            font-size: 21px;
+            margin-top: 28px;
+            color: #c9d3db
+        }
+
+        h4 {
+            font-size: 18px;
+            margin-bottom: 6px
+        }
+
+        .callout {
+            padding: 16px 18px;
+            border-radius: 8px;
+            background: var(--accent2);
+            border-left: 4px solid var(--accent);
+            margin: 18px 0
+        }
+
+        .tip {
+            background: rgba(62,207,142,0.12);
+            border-left-color: var(--good)
+        }
+
+        .warning {
+            background: rgba(224,165,62,0.12);
+            border-left-color: var(--warn)
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0
+        }
+
+        th, td {
+            border: 1px solid var(--line);
+            padding: 11px;
+            vertical-align: top;
+            text-align: left
+        }
+
+        th {
+            background: rgba(255,255,255,0.06)
+        }
+
+        ol, ul {
+            padding-left: 25px
+        }
+
+        code {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 5px;
+            padding: 2px 5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        .small {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        @media(max-width:700px) {
+            header h1 {
+                font-size: 30px
+            }
+
+            section {
+                padding: 20px
+            }
+
+            .wrap {
+                padding: 20px 12px
+            }
+
+            nav {
+                position: static
+            }
+        }
+
+        /* ─── Mock dialog screenshot ───
+           Static, non-interactive illustration of the real Generative AI
+           chatbox (matching chatbox.js's own dark "Gemini-style" chrome and
+           class names - .history-item, .example-chip, .chat-bubble, etc.)
+           so it reads as "a screenshot of the dialog" rather than an
+           invented look. Fully self-contained - this page publishes
+           standalone to GitHub Pages, so nothing here may depend on
+           app/static/*.js or *.css at request time. */
+        .mockdlg-frame {
+            pointer-events: none;
+            user-select: none;
+            background: #131314;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 100%;
+            margin: 14px 0 22px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            display: flex;
+            height: 380px;
+        }
+        .mockdlg-caption { font-size: 0.8em; color: #6b7783; font-style: italic; margin: -12px 0 6px; }
+        .mockdlg-sidebar {
+            flex: 0 0 30%; min-width: 190px; background: #1e1f20; border-right: 1px solid #333;
+            display: flex; flex-direction: column;
+        }
+        .mockdlg-sidebar-header {
+            padding: 14px 16px; color: #e3e3e3; font-size: 0.85em; font-weight: 600;
+            display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2b2b2b;
+        }
+        .mockdlg-history-item {
+            display: flex; align-items: center; gap: 6px; padding: 9px 12px; margin: 6px 8px;
+            border-radius: 10px; color: #e3e3e3; font-size: 0.78em;
+        }
+        .mockdlg-history-item.active { background: #333537; }
+        .mockdlg-history-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .mockdlg-history-time { opacity: 0.5; font-size: 0.85em; flex-shrink: 0; }
+        .mockdlg-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .mockdlg-main-header {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 10px 14px; border-bottom: 1px solid #2b2b2b;
+        }
+        .mockdlg-main-header select, .mockdlg-main-header input {
+            background: #1c1c1c; color: #ddd; border: 1px solid #3a3a3a; border-radius: 4px;
+            padding: 4px 8px; font-size: 0.78em;
+        }
+        .mockdlg-chat-area { flex: 1; padding: 16px; overflow: hidden; }
+        .mockdlg-bubble { margin-bottom: 12px; max-width: 80%; font-size: 0.8em; }
+        .mockdlg-bubble.user { margin-left: auto; text-align: right; }
+        .mockdlg-bubble.assistant { margin-right: auto; text-align: left; }
+        .mockdlg-bubble-label { font-size: 0.75em; color: #888; margin-bottom: 3px; }
+        .mockdlg-bubble-text { display: inline-block; text-align: left; padding: 8px 13px; border-radius: 12px; color: #e3e3e3; line-height: 1.4; }
+        .mockdlg-bubble.user .mockdlg-bubble-text { background: #2a4d69; }
+        .mockdlg-bubble.assistant .mockdlg-bubble-text { background: #262626; }
+        .mockdlg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .mockdlg-chip { padding: 7px 12px; border: 1px solid #444; border-radius: 14px; font-size: 0.75em; color: #c9c9c9; }
+        .mockdlg-input-row { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #2b2b2b; }
+        .mockdlg-input-box {
+            flex: 1; background: #1e1f20; border: 1px solid #3a3a3a; border-radius: 20px; padding: 8px 14px;
+            color: #888; font-size: 0.8em;
+        }
+        .mockdlg-round-btn {
+            width: 34px; height: 34px; border-radius: 50%; background: #333; display: flex;
+            align-items: center; justify-content: center; color: #ccc; font-size: 0.85em; flex-shrink: 0;
+        }
+    </style>
+
+    <style>
+        /* Screenshot-led layout: pictures first, compact tables, long text in <details> */
+        .wrap { max-width: 1240px; padding: 22px 20px 60px; }
+        header { padding: 30px max(20px,calc((100% - 1240px)/2)); }
+        header p { max-width: 980px; }
+        section { padding: 22px 24px; margin: 0 0 20px; }
+        h2 { font-size: 24px; margin: 0 0 10px; }
+        h3 { font-size: 18px; margin: 18px 0 8px; }
+        p { margin: 8px 0; }
+        nav { padding: 12px 16px; margin-bottom: 20px; }
+        nav a { margin-right: 14px; font-size: 15px; }
+        figure.shot { margin: 12px 0; }
+        figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #000; }
+        figure.shot figcaption, .cap { font-size: 14px; color: var(--muted); margin-top: 6px; }
+        figure.hero { margin: 0 0 20px; }
+        ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+        ol.steps > li { counter-increment: st; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; min-width: 0; }
+        ol.steps > li > b:first-child::before { content: counter(st); display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; margin-right: 8px; }
+        ol.steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: #000; }
+        ol.steps p { margin: 6px 0 0; font-size: 15px; }
+        .tbl { overflow-x: auto; margin: 8px 0; }
+        table.ref { font-size: 14px; margin: 0; }
+        table.ref th, table.ref td { padding: 6px 9px; }
+        td.sig { width: 52%; } td.sig code { white-space: normal; overflow-wrap: anywhere; color: #e6edf3; } td.sig .args { display: block; font-size: 12px; overflow-wrap: anywhere; }
+        .args { font: 13px/1.45 Consolas,"Courier New",monospace; color: #c3ced8; }
+        .opt { color: var(--muted); }
+        .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; align-items: start; }
+        .tgrid > div { min-width: 0; background: #11151b; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+        .tgrid h3 { margin: 4px 0 6px; font-size: 17px; }
+        .tgrid h3 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+        .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+        .cols > * { min-width: 0; }
+        .cols > section { margin: 0; }
+        details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; background: #12161c; }
+        details > summary { cursor: pointer; font-weight: 600; }
+        details[open] > summary { margin-bottom: 8px; }
+        code { overflow-wrap: anywhere; }
+        pre { max-width: 100%; }
+        .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--accent2); color: #cfe6f7; font-size: 13px; }
+        @media (max-width: 700px) {
+            .tgrid { grid-template-columns: 1fr; }
+            ol.steps { grid-template-columns: 1fr; }
+            section { padding: 16px 14px; }
+            table.ref td:first-child code { white-space: normal; }
+            table.ref tr:has(td.sig) td { display: block; width: auto; border: 0; padding: 2px 8px; }
+            table.ref tr:has(td.sig) { display: block; border-bottom: 1px solid var(--line); padding: 4px 0; }
+            table.ref:has(td.sig) tbody { display: block; }
+            td.sig .args { display: inline; margin-left: 4px; }
+            .tgrid table.ref thead { display: none; }
+            .tgrid table.ref, .tgrid table.ref tbody, .tgrid table.ref tr, .tgrid table.ref td { display: block; width: auto; }
+            .tgrid table.ref tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
+            .tgrid table.ref td { border: 0; padding: 2px 8px; }
+            .tgrid table.ref td:first-child code { color: #e6edf3; }
+            nav a { margin-right: 10px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+    <style>
+        /* Review fixes: room for the Manual home bar, readable code under Copy, zoomable pictures */
+        @media (min-width: 701px) {
+            #Opening ol.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #Opening ol.steps > li.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.4fr); grid-template-areas: "t i" "p i"; gap: 4px 18px; align-items: center; }
+            #Opening ol.steps > li.wide > b { grid-area: t; align-self: end; }
+            #Opening ol.steps > li.wide > img { grid-area: i; margin: 0; }
+            #Opening ol.steps > li.wide > p { grid-area: p; align-self: start; }
+            #Opening ol.steps > li:last-child { grid-column: auto; }
+            #Opening ol.steps > li:last-child > img { max-width: none; }
+            #Opening ol.steps > li:not(.wide) > img { aspect-ratio: 4 / 3; object-fit: scale-down; background: #0b0d10; }
+        }
+        nav { position: static; }
+        section, h3[id], [id] { scroll-margin-top: 56px; }
+        .code-block pre { padding: 40px 16px 14px 16px; }
+        .cols .code-block pre, ol.steps .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+        figure.shot img, ol.steps img { cursor: zoom-in; }
+        @media (min-width: 701px) and (max-width: 1099px) {
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            ol.steps:not(.s5) > li:last-child:nth-child(odd) > img { max-width: 560px; }
+        }
+        @media (min-width: 701px) and (max-width: 967px) {
+            .wrap > .cols > :last-child:nth-child(3) { grid-column: 1 / -1; }
+        }
+        #iw-zoom { display: none; position: fixed; inset: 0; z-index: 2147483600; background: rgba(0,0,0,.9); overflow: auto; padding: 16px; cursor: zoom-out; }
+        #iw-zoom.on { display: grid; place-items: safe center; }
+        #iw-zoom img { max-width: 100%; max-height: calc(100vh - 32px); border-radius: 6px; }
+        @media (max-width: 700px) { #iw-zoom img { max-width: none !important; max-height: none; width: auto; height: auto; } }
+    </style>
+
+</head>
+<body>
+    <header>
+        <h1>生成 AI</h1>
+        <p>作りたいものをチャットボックスに入力すると、AI が実行中のワークフローを作成・変更し、プラグインを書き、AI スタジオを実行し、グラフについての質問に答えます。</p>
+    </header>
+
+    <div class="wrap">
+        <nav>
+            <strong>目次</strong> <a href="#Prerequisites">1. 必要なもの</a> <a href="#Opening">2. チャットボックスを開く</a> <a href="#SingleConversation">3. 1つの会話ですべてを行う</a> <a href="#History">4. 履歴</a> <a href="#Execution">5. 送信後の動作</a>
+        </nav>
+
+        <section id="overview">
+            <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/mcp2_01_chat_builds_workflow.jpg" width="1600" height="715" alt="キャンバスの横のチャットボックス：1つのプロンプトで Movie Reader から Canny までを作成" loading="lazy"><figcaption>プロンプトは 1つだけ：「city.mp4 を読み込み、Canny でエッジを検出し、ノードをキャンバスの左側に配置して」。AI は 2つのノードを追加して接続し、グラフを確認しました（12 秒）。</figcaption></figure>
+        </section>
+
+        <section id="Prerequisites">
+            <h2>1. 必要なもの</h2>
+            <div class="tbl"><table class="ref"><thead><tr><th>必要なもの</th><th>備考</th></tr></thead><tbody><tr><td>AI のコマンドラインツール</td><td>Claude なら <code>claude</code>（Claude Code）、ChatGPT（ベータ）なら <code>codex</code>。ターミナルで一度サインインしておきます。</td></tr><tr><td><code>fastmcp</code> Python パッケージ</td><td>初回使用時に自動でインストールされます（または <code>python -m pip install fastmcp</code>）。</td></tr><tr><td>ほかには不要</td><td>API キーやクラウドの設定は不要で、ツール自身のサインインを使います。<code>-mcp</code> 起動オプションも不要で、最初のメッセージで接続が始まります。</td></tr></tbody></table></div>
+        </section>
+
+        <section id="Opening">
+            <h2>2. チャットボックスを開く</h2>
+            <ol class="steps">
+                <li class="wide"><b>電球をクリック</b><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_00_toolbar_button.jpg" width="800" height="150" alt="ツールバーの電球ボタン" loading="lazy"><p>ツールバーのツールチップ：「Chat with an AI agent to build workflows, generate plugins, and more」（AI エージェントとのチャットで、ワークフローの作成やプラグインの生成などを行う）。</p></li>
+                <li><b>初回：AI Command</b><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_01_ai_command.jpg" width="436" height="266" alt="AI Command ダイアログ" loading="lazy"><p>実行するコマンド（既定は <code>claude</code>）を指定し、<b>Continue</b>（続行）をクリックします。</p></li>
+                <li><b>例を選ぶか入力する</b><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_02_chatbox_new.jpg" width="868" height="648" alt="例のプロンプトが並んだ新しい会話" loading="lazy"><p><b>CLI:</b> Claude または ChatGPT（ベータ）。<b>Command:</b> 同じ設定です。例をクリックすると入力欄に入ります。</p></li>
+            </ol>
+            <p class="small"><b>i</b> ボタンで <a href="mcp.html">AI エージェントリファレンス</a>が開きます。マイクボタンでプロンプトを音声入力できます（Chrome、Edge）。IW のほかの AI プロンプト（エディションのホーム、ナレッジスタジオの「質問」）は、代わりに<b>設定 &gt; AI アシスタント</b>の設定を使います。</p>
+        </section>
+
+        <section id="SingleConversation">
+            <h2>3. 1つの会話ですべてを行う</h2>
+            <div class="cols">
+                <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_03_working.jpg" width="868" height="648" alt="作業中の AI と「停止」ボタン" loading="lazy"><figcaption>作業中はバーが動きます。<b>停止</b>でジョブを終了します。</figcaption></figure>
+                <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/genai2_04_reply.jpg" width="868" height="648" alt="AI の返答と会話の一覧" loading="lazy"><figcaption>返答と、一覧に加わった会話。</figcaption></figure>
+            </div>
+            <p class="small">モードはありません。グラフの作成、プラグインの作成、AI スタジオの実行、確認、再生のどれを行うかは、メッセージごとに AI が判断します。</p>
+        </section>
+
+        <section id="History">
+            <h2>4. 会話の履歴</h2>
+            <div class="tbl"><table class="ref"><thead><tr><th>項目</th><th>方法</th></tr></thead><tbody><tr><td>スレッド</td><td><b>Conversations</b>（会話）の一覧（☰ ボタンで表示を切り替え）。<b>+</b> で新しい会話を始めます</td></tr><tr><td>記憶</td><td>スレッドごとに専用の AI セッションを保持します。IW を再起動しても残ります</td></tr><tr><td>保持期間</td><td>最後のメッセージから 24 時間</td></tr><tr><td>消去</td><td>スレッドにカーソルを合わせ、× をクリック</td></tr><tr><td>保存場所</td><td><code>cookies/chatbox_threads.json</code></td></tr></tbody></table></div>
+        </section>
+
+        <section id="Execution">
+            <h2>5. 送信後の動作</h2>
+            <div class="tbl"><table class="ref"><thead><tr><th>依頼の内容</th><th>表示されるもの</th></tr></thead><tbody><tr><td>グラフの変更</td><td>AI の作業に合わせて、キャンバス上のノードとワイヤーが変わります。インポートの手順はありません</td></tr><tr><td>プラグイン</td><td><b>Generated Plugin Files</b>（生成されたプラグインファイル）ウィンドウ：コードを確認してから <b>Download</b>（ダウンロード）または <b>Compile</b>（コンパイル）（<a href="mcp.html#plugin-generation">詳細</a>）</td></tr><tr><td>質問</td><td>チャット内の回答</td></tr></tbody></table></div>
+        </section>
+
+        <p class="small">関連：<a href="mcp.html">AI エージェントリファレンス</a> · <a href="index.html">マニュアル</a></p>
+    </div>
+    <script>
+        // Click a picture to see it full size; click or Esc closes
+        (function () {
+            var o = document.createElement("div"); o.id = "iw-zoom"; o.innerHTML = '<img alt="">';
+            document.body.appendChild(o);
+            function close() { o.classList.remove("on"); }
+            o.addEventListener("click", close);
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+            document.addEventListener("click", function (e) {
+                var t = e.target;
+                if (t.tagName === "IMG" && t.closest("figure.shot, ol.steps")) { o.firstChild.src = t.currentSrc || t.src; o.firstChild.alt = t.alt; o.classList.add("on"); }
+            });
+        })();
+    </script>
+    <script src="../doc_lang.js"></script>
+</body>
+</html>

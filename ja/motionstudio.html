@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="7aebb455c688ea7f193d469b75125cbdda139f100083f74dda88f64b7c958565">
+    <meta name="iw-source-sections" content="(top)=e9258690c9,h:Motion Studio=b87d73835c,start=eac64dd576,h:1Pick the application=54eb2f8d5c,h:2Source: open the clip=f190393209,h:3Points%2C time and scale=5c4f09eb5d,h:4Track=a125414419,h:5Read the results=9591f98b40,h:6Export or report=993c82d3e9,screen=8d57e08d73,trackers=a0d58e242e,sensors=1a87ad4258,apps=29ff8669c6,h:Material Testing Studio=eb81f949b8,h:Crash Analysis Studio=f72377bd4f,h:Airbag Studio=7076770c00,h:Drop &amp; Impact Studio=ac337f27e4,h:Biomechanics Studio=8420a6c634,h:Vibration Studio=cdf081bba0,h:Rotating Machinery Studio=a00a63c12d,h:Ballistics Studio=0e91ad0854,h:Spray &amp; Droplet Studio=cf645bdbc1,h:Robot Path Studio=63858fee29,h:Physics Lab Studio=fe69a4c5a2,h:Line QA Studio=ac57a2ccba,h:Blast Studio=a33a4f8594,h:Cavitation &amp; Bubble Studio=40aea35273,h:Fracture &amp; Crack Studio=97b5f52d2b,h:Inkjet &amp; Drop Studio=97cc0c7161,h:Combustion &amp; Flame Studio=c3d957248d,h:Vocal Folds &amp; Kymograph Studio=97d1c2d3d3,h:Event Finder=2511d411f5,h:Motion Studio (Custom)=dde51cb948,multicam=bd84cbe3e9,piv=4b23b17ec6,dic=c1210a5a20,markerless=7b29cd976d,export=367bdf2cb8,prompt=6749ed6353,reset=15270207b3,node=14d97021b2,limits=d9323a3098,videos=06457d038e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Studio - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-bullseye"></i> Motion Studio</h1>
+    <p class="lede">ハイスピード映像上の点をトラッキングし、速度、加速度、ひずみ、衝突と跳ね返り、周波数、RPM、関節角度などの結果を、それぞれ ± 付きの実単位で求めます。<b>スタジオ &gt; Motion Studio</b> から開きます。</p>
+    <nav><a href="#start">6つの手順</a><a href="#screen">画面</a><a href="#trackers">トラッカー</a><a href="#sensors">センサーとイベント</a><a href="#apps">アプリケーション</a> <a href="#multicam">マルチカメラ 3D</a><a href="#piv">Flow &amp; PIV </a><a href="#dic">ひずみ &amp; DIC </a><a href="#markerless">マーカーレス 3D </a><a href="#export">エクスポートとツール</a> <a href="#prompt">AI に測定を依頼</a><a href="#limits">注意点</a><a href="#videos">動画</a></nav>
+    <span class="old-anchors"><a id="MotionStudio"></a></span>
+
+    <figure class="hero"><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/motion2_01_result_frame.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_01_result.jpg" alt="物理実験スタジオの結果：速度で色分けした軌跡の振り子、± 付きの結果カード、4つのグラフ" loading="eager"></picture>
+        <figcaption>完成例：120 fps でトラッキングした振り子（物理実験スタジオ）。軌跡は速度で色分けされ、カードには各結果が ± 付きで表示され、グラフはフレームに追従します。CSV、Excel、PDF レポートにエクスポートできます。</figcaption></figure>
+
+    <h2 id="start">6つの手順でクリップを計測</h2>
+    <div class="steps">
+        <section class="step"><h3><b>1</b> アプリケーションを選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_00_launcher.jpg" alt="「何を測定しますか？」：アプリケーションのタイル" loading="lazy">
+            <p><b>何を測定しますか？</b>各タイルは、それぞれ専用の点、トラッカー、結果、グラフを設定します。最後のタイルの <b>Motion Studio</b> では、すべてを自分で選べます。</p></section>
+        <section class="step" id="source"><h3><b>2</b>Source（ソース）：クリップを開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_02_source.jpg" alt="Source ステップ：1 台のカメラかマルチカメラか、「開く...」、クリップのカード" loading="lazy">
+            <p><b>1 台のカメラ (2D)</b>または<b>マルチカメラ (3D)</b>を選び、次にワークフロー内の Movie Reader、<b>開く...</b>、または<b>マイクリップ</b>のカードを選びます。クリップは元の場所から読み込まれます。</p></section>
+        <section class="step" id="points"><h3><b>3</b>Points（点）、時間、スケール</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_03_points.jpg" alt="Points ステップ：名前付きの点と「時間とスケール」カード" loading="lazy">
+            <p>フレーム上で名前付きの点を順にクリックします（または<b>最適な特徴点を自動選択</b>）。<b>撮影レート</b>を入力してスケールを選ぶと、結果が mm と実時間で求まります。</p></section>
+        <section class="step" id="track"><h3><b>4</b>Track（トラッキング）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_05_track_frame.jpg" alt="Track ステップ：軌跡付きのフレーム、トラッキングのボタン、点ごとのレーン" loading="lazy">
+            <p><b>追跡</b>で最後までトラッキングします。各レーンには、点の状態がフレームごとに表示されます：緑は確実、黄は不確実、赤は消失です。点をドラッグして位置を直すと<b>キー</b>（キーフレーム）が設定されます。その後、もう一度トラッキングします。</p></section>
+        <section class="step" id="results"><h3><b>5</b>Results（結果）を読む</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_06_results.jpg" alt="Results ステップ：± 付きの結果カードと同期したグラフ" loading="lazy">
+            <p>± 付きのカードと、フレームに同期した 4つのグラフ。<b>解析するフレーム</b>で範囲を設定します。使われるのは確実なフレームだけです。</p></section>
+        <section class="step"><h3><b>6</b> エクスポートまたはレポート</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_07_report.jpg" alt="PDF レポートの 1 ページ目：クリップ、設定、結果カード、表" loading="lazy">
+            <p><b>CSV 書き出し</b>、<b>Excel 書き出し</b>、<b>レポート (PDF)</b>：画面に表示されている内容そのものから作成します。PDF にはグラフと設定も加わります。</p></section>
+    </div>
+    <details id="scale"><summary>時間とスケール：選択肢</summary>
+        <p><b>撮影レート</b>：Photron のファイルには記録されています。MP4 ではカメラの撮影レートを入力します。入力しないと時刻は再生時間のままになります（チップが黄色になります）。<b>時刻ゼロのフレーム</b>で t = 0 を設定します。</p>
+        <table class="t"><tr><th>スケール</th><th>使い方</th></tr>
+            <tr><td>クリップのキャリブレーション</td><td>ナレッジスタジオ（「説明」&gt;「キャリブレーション」）またはマイクリップのカードの<b>実寸</b>で作成します。レンズ補正も含みます。</td></tr>
+            <tr><td>2 点</td><td>距離のわかっている 2つの点をトラッキングします。</td></tr>
+            <tr><td>重力から</td><td>落下・衝撃：自由落下の加速度を 9.81 m/s² とみなしてスケールを求めます（前提として明示）。</td></tr>
+            <tr><td>投射体から</td><td>弾道と物理実験：指定した直径を 1 フレームで計測します。</td></tr>
+            <tr><td>セグメントから</td><td>バイオメカニクス：指定した体節の長さ（例：下腿）。</td></tr>
+            <tr><td>指定 / ピクセル</td><td>既知の mm/ピクセル、またはスケールなし。</td></tr></table>
+        <p>スケール自体の不確かさは、スケールを適用したすべての値に引き継がれます。</p></details>
+
+    <h2 id="screen">画面</h2>
+    <p>左にフレーム、タイムライン、トラッキングのボタン、レーン、右に現在のステップ、上部のバーに各ステップがあります。上部のバーのボタン：<b>センサー</b>、<b>イベント</b>、<b>AI に測定を依頼</b>、すべてリセット、使い方を見る、テーマ、このガイド、閉じる。チップにはスケール、撮影レート、実行後はトラッキングの速度が表示されます。</p>
+    <div class="scroll"><table class="t"><tr><th>キー / マウス</th><th>機能</th></tr>
+        <tr><td>フレームをクリック</td><td>点を追加（次の名前付きの点、またはアクティブなボディへ）</td></tr>
+        <tr><td>点をドラッグ</td><td>ルーペで見ながら移動し、そのフレームにキーを設定</td></tr>
+        <tr><td>点を右クリック</td><td>削除</td></tr>
+        <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd> &middot; <kbd>Space</kbd></td><td>前 / 次のフレーム · 再生 / 一時停止</td></tr>
+        <tr><td>ホイール、<kbd>1</kbd>、<kbd>F</kbd></td><td>カーソル位置でズーム、等倍表示、フレーム全体を表示。中ボタンのドラッグでパン</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>実行中のトラッキングを停止。実行中でなければスタジオを閉じる</td></tr></table></div>
+    <p id="howto"><b>使い方を見る</b>（ヘッダーとタイルの再生ボタン）で、そのアプリケーションの短いチュートリアルを再生します。<b>デモ</b>では、すぐにトラッキングできる状態のデモワークフローを開きます。</p>
+
+    <h2 id="trackers">トラッキング手法</h2>
+    <p>Track ステップの<b>トラッカー</b>カードは、最初は<b>自動 (推奨)</b>になっています。トラッキングのたびに点を少し観察して手法を選び、その理由を表示します。自分で選べば上書きできます。グループモデル（<b>各点を個別に</b>、相似、アフィン、射影）を使うと、1つのボディ上の点どうしが助け合い、ぶれや遮蔽に強くなります。</p>
+    <div class="scroll"><table class="t"><tr><th>手法</th><th>得意なこと</th><th>制約</th></tr>
+        <tr><td>テンプレート（NCC、サブピクセル）</td><td>テクスチャのある表面で最も高精度。長いクリップでもドリフトしない</td><td>テクスチャが必要。探索範囲が最大の移動量をカバーしている必要がある</td></tr>
+        <tr><td>オプティカルフロー（ピラミッド LK）</td><td>小さな探索範囲で、速い動きや大きな動きに対応</td><td>繰り返しパターン、ぶれ、遮蔽</td></tr>
+        <tr><td>マーカーの重心</td><td>塗装または貼付したドット：正確な中心、非常に高速</td><td>点ごとに明瞭なドットが 1つ必要</td></tr>
+        <tr><td>4 象限ターゲット</td><td>衝突試験の 4 象限マーク：中心（0.013 px RMS）と角度</td><td>4 象限マークが必要</td></tr>
+        <tr><td>円形ターゲット</td><td>丸いドットやリング。ぶれや照明むらがあっても追跡</td><td>角度は求まらない</td></tr>
+        <tr><td>エッジ</td><td>エッジに垂直な方向に動くエッジ（声帯、輪郭）</td><td>点ごとにエッジは 1つ</td></tr>
+        <tr><td>AI ボックス：NanoTrack / DaSiamRPN</td><td>回転、転倒、見た目が変わる対象</td><td>ボックス単位の精度（2～3 px）でサブピクセルではない。オプションのパッケージ</td></tr></table></div>
+    <details><summary>詳細な値</summary>
+        <ul class="tight"><li><b>テンプレート (px)</b>と<b>探索 (px)</b>：パッチのサイズと探索範囲。探索範囲は、フレーム間の最大の移動量をカバーしている必要があります。</li>
+        <li><b>最小信頼度</b>：これを下回ると点は不確実になり、そのフレームは除外されます。</li>
+        <li><b>テンプレート更新</b>：0 では常に最初のパッチと照合します（ドリフトなし）。0 より大きいと、見た目の変化に適応します。</li>
+        <li><b>動きを予測</b>：等速運動から予測した位置を探索します。速い物体ではオンにしておきます。</li>
+        <li><b>類似マッチの余裕</b>（テンプレート）：この差以内に 2 番目の一致があると、点は不確実になります。</li>
+        <li>速い物体：点を置き、1 フレーム進め、もう一度ドラッグしてから（2つ目のキー）、トラッキングします。</li></ul></details>
+
+    <h2 id="sensors">センサーとイベント（すべてのアプリケーション）</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_11_sensor_lanes.jpg" alt="衝突スレッドのクリップ：レーンに 3つのセンサーチャンネル、映像上にその値" loading="lazy">
+            <figcaption><b>センサー</b>：DAQ のチャンネル（CSV、NI TDMS、ISO 13499 MME）を点の下のレーンに、値を映像上に表示します。</figcaption></figure>
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_09_sensors.jpg" alt="「センサー」ダイアログ：チャンネル、SAE J211 フィルター、同期方法、映像との照合" loading="lazy">
+            <figcaption>CFC フィルター付きで最大 6 チャンネルを選び、映像と<b>同期</b>し（フレーム列、トリガーエッジ、相互相関、または手動オフセット）、<b>ビデオ検証に使う</b>で、トラッキングした加速度とセンサーの加速度を比較します。</figcaption></figure>
+    </div>
+    <figure id="events" class="mid"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_08_events.jpg" alt="スキャン後の「イベント」ダイアログ：明るさと動きの帯、発光開始、最初の動き、ピーク、静定" loading="lazy">
+        <figcaption><b>イベント</b> &gt; <b>記録をスキャン</b>で、発光開始、最初の動き、破断、ピーク、静定をエンジンの 1 回の処理で検出します。<b>範囲を設定</b>でそれを解析範囲にすると、トラッキングで動きのないフレームを飛ばせます（この例では 1,501 フレームのうち 19 フレーム）。</figcaption></figure>
+    <table class="t">
+        <tr id="keyframes"><td>キーフレーム</td><td>重要なフレーム（イベント、打撃、ピーク）をレーンの下にサムネイルで表示します。PDF レポートにもページが加わります。</td></tr>
+        <tr id="vs-sim"><td>シミュレーションとの比較</td><td><a href="simstudio.html">Sim Studio</a> のテイクには厳密な真値が付いています。結果に<b>シミュレーションとの比較</b>カードと、実測値と予測値のプロットが加わります。</td></tr></table>
+
+    <h2 id="apps">アプリケーション</h2>
+    <p>各タイルは、同じ 4つのステップで動く専用のスタジオです。画像はデモクリップでの結果です（<b>使い方を見る &gt; デモ</b>）。</p>
+    <div class="cards">
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_30_app_material.jpg" alt="材料試験スタジオ" loading="lazy"><h3>材料試験スタジオ</h3><p>ひずみ、伸び、破断フレーム。ひずみマップには<b>グリッド点を追加</b>を使います。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_31_app_crash.jpg" alt="衝突解析スタジオ" loading="lazy"><h3>衝突解析スタジオ</h3><p>ボディ（頭部、胸部、骨盤、スレッドの基準）：運動学量、回転、頭部 g、HIC。衝突試験のテンプレート。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_32_app_airbag.jpg" alt="エアバッグスタジオ" loading="lazy"><h3>エアバッグスタジオ</h3><p>バッグの形状、フレームごとの体積（リットル）、膨張速度、完全展開までの時間。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_33_app_drop.jpg" alt="落下・衝撃スタジオ" loading="lazy"><h3>落下・衝撃スタジオ</h3><p>衝突速度と跳ね返りの速度、反発係数 e、接触時間。スケールは重力から求めます。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_34_app_sports.jpg" alt="バイオメカニクススタジオ" loading="lazy"><h3>バイオメカニクススタジオ</h3><p>股関節、膝、足首の角度、角速度、スティックフィギュア。イベントは目視で指定。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_35_app_vibration.jpg" alt="振動スタジオ" loading="lazy"><h3>振動スタジオ</h3><p>減衰振動からのスペクトル、固有振動数、モードごとの減衰。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_36_app_rotating.jpg" alt="回転機械スタジオ" loading="lazy"><h3>回転機械スタジオ</h3><p>95 % 信頼区間付きの RPM、1 回転ごとの振れ、中心の軌道。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_37_app_ballistics.jpg" alt="弾道スタジオ" loading="lazy"><h3>弾道スタジオ</h3><p>速度、方向、運動エネルギー（質量を入力した場合）、抗力のチェック。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_38_app_spray.jpg" alt="噴霧・液滴スタジオ" loading="lazy"><h3>噴霧・液滴スタジオ</h3><p>液滴の速度、噴霧の幅と噴霧角。直径は<b>液滴を計測</b>で求めます。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_39_app_robots.jpg" alt="ロボット軌道スタジオ" loading="lazy"><h3>ロボット軌道スタジオ</h3><p>ツールの軌道、偏差、繰り返し精度、サイクルタイム。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_40_app_physics.jpg" alt="物理実験スタジオ" loading="lazy"><h3>物理実験スタジオ</h3><p>投射体、振り子、衝突を教科書のモデルと比較します。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_41_app_qa.jpg" alt="ライン品質スタジオ" loading="lazy"><h3>ライン品質スタジオ</h3><p>すべてのサイクルを基準サイクル（ゴールデンラン）と比較します。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_42_app_blast.jpg" alt="爆風スタジオ" loading="lazy"><h3>爆風スタジオ</h3><p>衝撃波の速度、過圧、破片。</p></div>
+        <div class="card" id="cavitation"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_43_app_cavitation.jpg" alt="キャビテーション・気泡スタジオ" loading="lazy"><h3>キャビテーション・気泡スタジオ</h3><p><b>気泡の壁を検出</b>：R(t)、崩壊時間、Rayleigh フィット、リバウンド。</p></div>
+        <div class="card" id="fracture"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_44_app_fracture.jpg" alt="破壊・き裂スタジオ" loading="lazy"><h3>破壊・き裂スタジオ</h3><p><b>亀裂先端を検出</b>：± 付きのき裂先端速度、停止、分岐、破片。</p></div>
+        <div class="card" id="inkjet"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_45_app_inkjet.jpg" alt="インクジェット&amp;液滴スタジオ" loading="lazy"><h3>インクジェット&amp;液滴スタジオ</h3><p><b>液滴を検出</b>：液滴の速度と体積、サテライト、分離、合体。</p></div>
+        <div class="card" id="combustion"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_46_app_combustion.jpg" alt="燃焼・火炎スタジオ" loading="lazy"><h3>燃焼・火炎スタジオ</h3><p><b>火炎面を検出</b>：火炎面の速度、加速度、半径、ノッキング、発光。</p></div>
+        <div class="card" id="kymograph"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_47_app_kymograph.jpg" alt="声帯・キモグラフ スタジオ" loading="lazy"><h3>声帯・キモグラフ スタジオ</h3><p><b>声帯の縁を検出</b>：キモグラム、f0、開放率、左右の非対称性。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_55_app_lightning.jpg" alt="Event Finder（イベント検出）" loading="lazy"><h3>Event Finder（イベント検出）</h3><p>1,000 fps の雷のクリップでの「イベント」スキャン：フレーム 500 の落雷。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_56_app_custom.jpg" alt="Motion Studio（カスタム）" loading="lazy"><h3>Motion Studio（カスタム）</h3><p>点、手法、ビューをすべて自分で選びます。</p></div>
+        </div>
+
+    <p>そのほかのアプリケーション（デモクリップはまだありません）：</p>
+    <table class="t">
+        <tr id="welding"><td>溶接・レーザースタジオ</td><td><b>溶融池 + スパッタを検出</b>（X 線：<b>キーホール + 気孔を検出</b>）：走査速度、スパッタ、管理限界付きのシーム幅。</td></tr>
+        <tr id="ballimpact"><td>ボールインパクトスタジオ</td><td><b>ボールを検出</b>：± 付きのボールとクラブの速度、打ち出し角、インパクトの時間、ボールの変形。</td></tr>
+        <tr id="coverage"><td>カメラカバレッジスタジオ</td><td>リグの各カメラが対象をとらえている範囲：写っているフレーム、写っていない区間、px/mm、ぶれ。</td></tr>
+        <tr id="traffic"><td>交通・ニアミススタジオ</td><td>上方から人と車両をトラッキング：経路、速度、最接近距離。</td></tr>
+        <tr id="lighting"><td>照明・ストロボスタジオ</td><td>動く部品の明るさ、SNR、均一性、コントラスト、モーションブラー。</td></tr>
+        <tr id="sim-templates"><td>Sim Studio のテンプレート</td><td>Sim Studio の各テンプレートは、そのテイクを専用のアプリケーションで開きます。点はすでに配置されています。</td></tr></table>
+
+    <h2 id="multicam">マルチカメラ（3D）</h2>
+    <p>Source で<b>マルチカメラ (3D)</b>と、Camera Studio でキャリブレーションしたリグを選びます。リグのクリップが同期して横に並んで再生されます。1つのビューで点をクリックすると、ほかのビューにエピポーラ線が表示され、点があるべき位置を示します（<b>一致を検索</b>で配置されます）。<b>追跡</b>ですべてのビューをトラッキングし、結果は 3D の mm 単位で得られます。</p>
+    <table class="t">
+        <tr id="multicam-3d"><td>3D の結果</td><td>2 台以上のカメラに写った点はすべて三角測量されます：速度で色分けした 3D の軌跡、視錐台で表したカメラ。</td></tr>
+        <tr id="multicam-dense"><td>高密度サーフェス</td><td>カメラのすべての画素から、フレームごとに 1つの 3D サーフェスメッシュを作ります。トラッキングしたフレームで自動的に始まります。</td></tr>
+        <tr id="multicam-road"><td>路面ひび割れ</td><td>Points ステップの <b>3D 路面</b>と<b>路面ひび割れ</b>：トラッキングは不要です。AI モデルがひび割れを見つけ、深さを路面から求めます。</td></tr>
+        <tr id="multicam-6dof"><td>剛体（6DoF）</td><td>1つの部品上の 3つ以上の点から：ヨー、ピッチ、ロール、重心の軌跡、角速度を ± 付きで求めます。</td></tr></table>
+
+    <h2 id="piv">Flow &amp; PIV（速度場）</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_12_piv.jpg" alt="Flow &amp; PIV スタジオの結果：円柱後流の RMS 速度場とベクトル、プローブのスペクトル、速度場の動画" loading="lazy">
+        <figcaption><b>Flow &amp; PIV スタジオ</b>：Source、Prepare、Evaluate、Run、Results、Export（ソース、準備、評価、実行、結果、エクスポート）。この例は円柱後流の 400 ペア：平均場と RMS 場、平均の不確かさ、プローブのスペクトル（200 Hz の渦放出）、速度場の動画。</figcaption></figure>
+    <table class="t">
+        <tr id="piv-numbers"><td>精度</td><td>各ベクトルには σ（相関の統計と粒子の消失から算出）が付き、平均にも独自の不確かさが付きます。</td></tr>
+        <tr id="piv-stereo"><td>ステレオ PIV</td><td>Source で<b>ステレオ (2 台カメラ)</b>とキャリブレーション済みのリグを選ぶと、u、v、w（光シートに垂直な方向）が求まります。</td></tr>
+        <tr id="lpt"><td>3D 粒子追跡</td><td><b>3D 粒子追跡スタジオ</b>（Shake-the-Box）：4 台のカメラから、体積内のすべての粒子の位置、速度、加速度を ± 付きで求めます。</td></tr></table>
+
+    <h2 id="dic">ひずみ &amp; DIC（ひずみ場）</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_13_dic.jpg" alt="ひずみ &amp; DIC スタジオの Strain ステップ：引張試験片のひずみマップ、仮想ひずみゲージと伸び計、実行中のひずみの推移" loading="lazy">
+        <figcaption><b>ひずみ &amp; DIC スタジオ</b>：Source、Speckle、Subsets、Correlate、Strain、Tensile、Export（ソース、スペックル、サブセット、相関、ひずみ、引張、エクスポート）。各グリッド点に u、v、ひずみが σ 付きで求まります。<b>ゲージを描く</b>と <b>Move extensometer</b>（伸び計を移動）で、仮想ひずみゲージと仮想伸び計の値を読み取ります。</figcaption></figure>
+    <table class="t">
+        <tr id="dic-numbers"><td>精度</td><td>σ はソルバーの値に、ゆっくり変化する補間の偏りを加えたものです。デモでは 2σ の帯が誤差の 91 % をカバーしています。</td></tr>
+        <tr id="dic-stereo"><td>ステレオ DIC</td><td>2 台のカメラで w と真の表面ひずみが求まります（1 台のカメラでは、面外の動きがひずみとして読み取られてしまいます）。</td></tr></table>
+
+    <h2 id="markerless">マーカーレスのバイオメカニクス（3D キーポイント）</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_52_app_markerless.jpg" alt="同期した 4つのビューに映る選手と 3D キーポイント" loading="lazy"></figure>
+        <div><p>バイオメカニクススタジオの Source には<b>マーカーレス 3D</b> があります。キャリブレーション済みのリグで撮った同期クリップを使い、マーカーは不要です。<b>キーポイントを検出</b>でビューごとに 26 個の身体の点を見つけ、σ 付きで 3D に解き、関節角度と足の接地を ± 付きで求めます。</p>
+            <table class="t"><tr id="markerless-review"><td>確認</td><td><b>誤ったフレームを探す</b>で、スパイク、飛び、左右の入れ替わりを指摘します。計測の前に修正してください。続いてスポーツのレポートが作られます。</td></tr>
+            <tr id="markerless-numbers"><td>精度</td><td>公開データセットで、マーカー式モーションキャプチャと照合して検証しています（学習に使っていないテイク）。</td></tr></table></div>
+    </div>
+
+    <h2 id="export">エクスポートと解析ツール</h2>
+    <table class="t">
+        <tr><td>CSV 書き出し</td><td>すべてのフレームとすべての点。</td></tr>
+        <tr><td>Excel 書き出し</td><td>概要（± 付きのカード、設定）、フレームごとのシート、グラフごとに 1 シート。</td></tr>
+        <tr><td>レポート (PDF)</td><td>クリップ、設定、カード、グラフ、キーフレーム、注意点（上の手順 6）。</td></tr>
+        <tr id="video"><td>動画</td><td>オーバーレイ付きの MP4（レート、サイズ、軌跡の長さを指定）、または複数フレームを重ねたストロボ写真。</td></tr>
+        <tr id="fit"><td>フィット</td><td>点にモデルをフィットします：線形、2 次（自由落下、g 単位）、減衰正弦波（周波数、減衰）、指数減衰。</td></tr>
+        <tr id="compare"><td>比較</td><td><b>試行として保存</b>してから別のクリップをトラッキングし、時刻ゼロまたはピークで揃えて、両方を 1つのグラフで比較します。</td></tr></table>
+
+    <h2 id="prompt">AI に測定を依頼</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/motion2_10_ask_ai.jpg" alt="「AIに測定を依頼」ダイアログ：このクリップについて AI が把握している情報、依頼の入力欄、提案、「実行」" loading="lazy"></figure>
+        <div><p><b>AI に測定を依頼</b>には、AI がクリップについて把握している情報（サイズ、撮影レート、キャリブレーション、メモ）が表示されます。計測したい内容を入力して<b>実行</b>を押すと、アプリケーション、点、手法、範囲を提案します。<b>適用</b>を押すまでは何も変わりません。</p>
+            <p id="ai-panel">横の <b>AI アシスタントパネル</b>には、依頼内容、実行中の各ステップ、回答が表示されます。<b>停止</b>で中止します。</p>
+            <p id="ai-assistant">Motion エディションのホームでは、<b>何を計測しますか?</b>バーから、AI アシスタントが IW の MCP ツールを通じてクリップを開き、アプリケーションを選び、トラッキングして結果を読み取ります。</p></div>
+    </div>
+
+    <h2 id="reset">すべてリセット</h2>
+    <p>上部のバーの<b>すべてリセット</b>は、アプリケーション、点、キー、結果、スケール、設定を削除します（先に確認があります）。クリップとワークフローは残ります。スタジオの状態はワークフローファイルに保存されるため、保存したワークフローを開くと、スタジオは前回の状態で開きます。</p>
+
+    <h2 id="node">マルチポイントトラッカー ノード</h2>
+    <p>このスタジオは C++ ノードの<b>マルチポイントトラッカー</b>（<code>cv.multi_point_tracker</code>、トラッキングカテゴリ、CUDA と CPU）で動作します。このノードは任意のライブワークフローでも使えます：同じ手法とグループモデル、オプションのレンズ入力とワールドホモグラフィー入力、読み取りが遅くてもフレームを取りこぼさない<i>履歴</i>出力を備えています。ボックスには、N 個のボックスを追う<b>マルチボックストラッカー</b>（<code>cv.multi_box_tracker</code>）を使います。</p>
+
+    <h2 id="limits">良い結果を得るために / 注意点</h2>
+    <ul class="tight">
+        <li>カメラの実際の撮影レートを使ってください。Web 上のコピーは、スロー再生になっていたり、フレームが重複していたりすることがよくあります。</li>
+        <li>点は、テクスチャやマーカーのある場所を、対象物の上だけで選びます。繰り返しパターン、反射、滑るエッジは避けてください。</li>
+        <li>レーンに黄や赤が長く続く場合は、その点にキーを追加するか、テンプレートを大きくするか、別の手法に切り替える必要があります。</li>
+        <li>1 台のカメラで計測できるのは画像平面内だけです。奥行きには<a href="#multicam">マルチカメラ (3D)</a>を使ってください。クリップのキャリブレーションが正しいのは、その平面上だけです。</li>
+        <li>カメラが動く場合は、基準となるボディ（剛体構造上の 4～6 点）を追加すると、カメラの揺れが差し引かれます。</li>
+    </ul>
+    <div class="note">結果は計測値であり、認証ではありません。映像から求める加速度はノイズを増幅します。傷害基準に頼る前に、加速度計と照合してください。</div>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids">
+        <a class="yt" data-id="y0pnjYwMw5Q" href="https://youtu.be/y0pnjYwMw5Q" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/y0pnjYwMw5Q/hqdefault.jpg')"><span>Motion Studio ツアー：すべてのアプリケーション、Flow &amp; PIV、マルチカメラ 3D</span></a> <a class="yt" data-id="tWkXkIqWnJ0" href="https://youtu.be/tWkXkIqWnJ0" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/tWkXkIqWnJ0/hqdefault.jpg')"><span>センサーとイベント検出（2:47）</span></a> <a class="yt" data-id="SHzBUZcCq5g" href="https://youtu.be/SHzBUZcCq5g" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/SHzBUZcCq5g/hqdefault.jpg')"><span>Flow &amp; PIV</span></a> <a class="yt" data-id="lP_5vGTnLHg" href="https://youtu.be/lP_5vGTnLHg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/lP_5vGTnLHg/hqdefault.jpg')"><span>マーカーレスのバイオメカニクス（3:14）</span></a>
+    </div>
+    <details><summary>アプリケーションの動画すべて（22 本）</summary>
+        <div class="vids small">
+            <a class="yt" data-id="n0bGiUFaPzY" href="https://youtu.be/n0bGiUFaPzY" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/n0bGiUFaPzY/hqdefault.jpg')"><span>材料試験</span></a> <a class="yt" data-id="-ITpy7_jP9w" href="https://youtu.be/-ITpy7_jP9w" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/-ITpy7_jP9w/hqdefault.jpg')"><span>衝突解析と 6DoF</span></a> <a class="yt" data-id="G1H3wXp_Dck" href="https://youtu.be/G1H3wXp_Dck" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/G1H3wXp_Dck/hqdefault.jpg')"><span>エアバッグ</span></a> <a class="yt" data-id="gXxwD-jbiqI" href="https://youtu.be/gXxwD-jbiqI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/gXxwD-jbiqI/hqdefault.jpg')"><span>落下・衝撃</span></a> <a class="yt" data-id="99VN9QEpi7I" href="https://youtu.be/99VN9QEpi7I" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/99VN9QEpi7I/hqdefault.jpg')"><span>スポーツバイオメカニクス（2D）</span></a> <a class="yt" data-id="fgEoQBWWQkE" href="https://youtu.be/fgEoQBWWQkE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/fgEoQBWWQkE/hqdefault.jpg')"><span>映像による振動計測</span></a> <a class="yt" data-id="fxA6PjXtC4Q" href="https://youtu.be/fxA6PjXtC4Q" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/fxA6PjXtC4Q/hqdefault.jpg')"><span>回転機械</span></a> <a class="yt" data-id="yo5hrzR85vQ" href="https://youtu.be/yo5hrzR85vQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/yo5hrzR85vQ/hqdefault.jpg')"><span>弾道・投射体</span></a> <a class="yt" data-id="Ni2CUhxwNBs" href="https://youtu.be/Ni2CUhxwNBs" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Ni2CUhxwNBs/hqdefault.jpg')"><span>粒子と噴霧、液滴の粒径計測</span></a> <a class="yt" data-id="6AkDd_ONiqU" href="https://youtu.be/6AkDd_ONiqU" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/6AkDd_ONiqU/hqdefault.jpg')"><span>ロボット・機構</span></a> <a class="yt" data-id="To_OZM5xcek" href="https://youtu.be/To_OZM5xcek" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/To_OZM5xcek/hqdefault.jpg')"><span>物理実験</span></a> <a class="yt" data-id="RSKXdqeAN_g" href="https://youtu.be/RSKXdqeAN_g" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/RSKXdqeAN_g/hqdefault.jpg')"><span>ライン品質</span></a> <a class="yt" data-id="Ibk6uOGt4tA" href="https://youtu.be/Ibk6uOGt4tA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Ibk6uOGt4tA/hqdefault.jpg')"><span>カスタム：基本ツール</span></a> <a class="yt" data-id="GfB31iGwk4E" href="https://youtu.be/GfB31iGwk4E" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/GfB31iGwk4E/hqdefault.jpg')"><span>爆風</span></a> <a class="yt" data-id="nWo9W-N9cuk" href="https://youtu.be/nWo9W-N9cuk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/nWo9W-N9cuk/hqdefault.jpg')"><span>キャビテーション・気泡</span></a> <a class="yt" data-id="0Cqa1x42GkE" href="https://youtu.be/0Cqa1x42GkE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/0Cqa1x42GkE/hqdefault.jpg')"><span>破壊・き裂</span></a> <a class="yt" data-id="vh99gkgQ6HI" href="https://youtu.be/vh99gkgQ6HI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/vh99gkgQ6HI/hqdefault.jpg')"><span>インクジェット・液滴</span></a> <a class="yt" data-id="XkmJZU94MHk" href="https://youtu.be/XkmJZU94MHk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/XkmJZU94MHk/hqdefault.jpg')"><span>燃焼と火炎</span></a> <a class="yt" data-id="zOo715yCkjM" href="https://youtu.be/zOo715yCkjM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/zOo715yCkjM/hqdefault.jpg')"><span>声帯とキモグラフ</span></a> <a class="yt" data-id="o-lIlewP_Kc" href="https://youtu.be/o-lIlewP_Kc" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/o-lIlewP_Kc/hqdefault.jpg')"><span>ステレオ PIV</span></a> <a class="yt" data-id="y-Uk5l2ArVQ" href="https://youtu.be/y-Uk5l2ArVQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/y-Uk5l2ArVQ/hqdefault.jpg')"><span>3D 粒子追跡（3:33）</span></a> <a class="yt" data-id="7eTCdNBWuPg" href="https://youtu.be/7eTCdNBWuPg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/7eTCdNBWuPg/hqdefault.jpg')"><span>ひずみ &amp; DIC</span></a>
+        </div></details>
+    <p>関連：<a href="simstudio.html">Sim Studio</a> · <a href="trackingstudio.html">Object Tracking Studio</a> · <a href="clips.html">マイクリップ</a> · <a href="../en/motion_edition.html">Motion エディション</a> · <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>
