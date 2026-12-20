@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="9df44a3d9f18c1850ff850de51f301267b67344749f8cee47168c76c197d226a">
-    <meta name="iw-source-sections" content="(top)=24e94bc6bc,Streaming_Camera_Studio=fa5b5fcb83,start=6bacd7b954,h:1Pick a camera=b1e0e295c7,h:2Set it up=ae5187758f,h:3Record%2C then Stop=3a717c2181,h:4Play the take=bf4dee91cf,h:5Open as workflow=81b884f74d,cameras=cfe3af4024,settings=9f3467f8e7,formats=1b316da8b2,multi=6ebdfb5730,files=15440c7316,demo=1cc850ed52,trouble=268e07fe9a">
+    <meta name="iw-source-sha256" content="a46491807a45a512a19b0a6c4dce7ad9b0ea3b84ae2eb62820cdb3ff79ae054f">
+    <meta name="iw-source-sections" content="(top)=24e94bc6bc,Streaming_Camera_Studio=fa5b5fcb83,start=6bacd7b954,h:1Pick a camera=b1e0e295c7,h:2Set it up=ae5187758f,h:3Record%2C then Stop=3a717c2181,h:4Play the take=ce43a908f3,h:5Open as workflow=81b884f74d,cameras=cfe3af4024,settings=9f3467f8e7,formats=1b316da8b2,multi=6ebdfb5730,files=15440c7316,demo=1cc850ed52,trouble=268e07fe9a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ストリーミングカメラスタジオ - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -99,7 +99,7 @@
             <p>パネルには、カメラが<b>受け入れた</b>値が表示されます。受け付けられない値は最も近い値に変わり、ステータス行にそのことが表示されます（例：<i>width 322 &rarr; 320</i>）。</p></section>
         <section class="step" id="record"><h3><b>3</b>撮影、続いて停止</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_05_takes.jpg" alt="録画と再生：記録形式は 8 ビット動画。レート、フレーム数、長さ、欠落フレーム数とボタンが付いた 2つのテイク" loading="lazy">
             <p><b>記録形式</b>で <b>8 ビット動画</b>（MJPG .avi）または <b>16 ビット ロスレス</b>（.iwraw）を選びます。<b>撮影</b>を押し、次に<b>停止</b>を押します。各テイクにはレート、フレーム数、長さ、<b>欠落</b>フレーム数が表示されます。</p></section>
-        <section class="step wide" id="takes"><h3><b>4</b>テイクを再生</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_06_player.jpg" alt="IW のプレーヤーでテイクを再生：29.6 fps で撮影、75 フレーム中 60 フレーム目" loading="lazy">
+        <section class="step wide" id="takes"><h3><b>4</b>テイクを再生</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_06_player.jpg" alt="IW のプレーヤーでテイクを再生：30.0 fps で撮影、130 フレーム中 91 フレーム目" loading="lazy">
             <p><b>再生</b>ではすべてのフレームを順に表示します（16 ビットのテイクは画面上で 8 ビットに変換されますが、ファイルはそのままです）。<b>タイルに表示</b>で、ライブのカメラの横に並べます。</p></section>
         <section class="step wide" id="workflow"><h3><b>5</b>ワークフローとして開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_07_workflow.jpg" alt="ワークフローエディター：画像ビューアーにつながった Webcam ノードが、デモのクリップを表示" loading="lazy" style="max-height:260px">
             <p>開いている各カメラ（設定を含む）をビューアーにつなぎ、最近のテイクごとに Movie Reader を配置します。そこからフィルター、計測、AI、Movie Writer を追加できます。</p></section>
