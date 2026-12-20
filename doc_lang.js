@@ -163,3 +163,47 @@
     if (document.readyState === "loading") addEventListener("DOMContentLoaded", run); else run();
     addEventListener("load", function () { lastW = 0; run(); });   // again once pictures have their size
 })();
+
+// YouTube links play inside the page (a player over the page), never in a new tab. a.yt tiles have their own in-place player.
+(function () {
+    function ytInfo(href) {
+        var m = /^https?:\/\/(?:www\.)?(?:youtu\.be\/([\w-]{11})|youtube\.com\/(?:watch\?(?:[^#]*&)?v=([\w-]{11})|embed\/([\w-]{11})|shorts\/([\w-]{11})))/.exec(href || "");
+        if (!m) return null;
+        var id = m[1] || m[2] || m[3] || m[4], list = /[?&]list=([\w-]+)/.exec(href), t = /[?&]t=(\d+)/.exec(href);
+        return { id: id, list: list ? list[1] : "", start: t ? t[1] : "" };
+    }
+    var box = null;
+    function close() { if (box) { box.remove(); box = null; document.removeEventListener("keydown", onKey); } }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    function play(v, title) {
+        close();
+        box = document.createElement("div");
+        box.setAttribute("role", "dialog"); box.setAttribute("aria-label", title || "Video");
+        box.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box";
+        var wrap = document.createElement("div");
+        wrap.style.cssText = "position:relative;width:min(1100px,100%,calc((100vh - 64px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.6)";
+        var f = document.createElement("iframe");
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0" + (v.list ? "&list=" + v.list : "") + (v.start ? "&start=" + v.start : "");
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = title || "Video";
+        f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px";
+        var x = document.createElement("button");
+        x.type = "button"; x.textContent = String.fromCharCode(215); x.title = "Close (Esc)"; x.setAttribute("aria-label", "Close");
+        x.style.cssText = "position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;border:1px solid #555;background:#1b1f27;color:#fff;font-size:22px;line-height:30px;cursor:pointer;padding:0";
+        x.onclick = close;
+        wrap.appendChild(f); wrap.appendChild(x); box.appendChild(wrap);
+        box.addEventListener("click", function (e) { if (e.target === box) close(); });
+        document.addEventListener("keydown", onKey);
+        document.body.appendChild(box);
+        x.focus();
+    }
+    document.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || a.classList.contains("yt")) return;
+        var v = ytInfo(a.href);
+        if (!v) return;
+        e.preventDefault();
+        play(v, (a.textContent || "").trim());
+    });
+})();
