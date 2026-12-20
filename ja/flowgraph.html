@@ -1,811 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
-    <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="01bf086d0e4e863f5d5888b55ec8a2d28c2593eb8e342614076a217af1214f7f">
-    <meta name="iw-source-sections" content="(top)=962a0f355d,Flowgraph=9e500b69c3,EdgeGestures=eba09111e0,NodeGestures=eb0cbbde50,PortGestures=d3676ac64d,DynamicPorts=84372cd087,ViewportGestures=1b4f20b5e2,NodeMenu=60a6995461,RecallSection=863665373e">
-    <title>フローグラフ - INFINIWORKFLOW マニュアル</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
-
-    <link rel="stylesheet" href="../manual_page.css">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-    <!-- Main Style Sheet for Webpage -->
-    <link rel="stylesheet" href="../manual.css">
-    <link rel="stylesheet" href="../manual_theme.css">
-<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="4bf7f7483b20f694ae81beb73bf7b498b7cacb8126458df15576280fba51d361">
+    <meta name="iw-source-sections" content="(top)=c6ec615994,h:Flowgraph=b0ea20a419,connect=5e854e906f,h:1Drag from an output to an input=5efdee7a79,h:2Red means the types do not fit=9e2e8313fa,h:3Cut several edges: Ctrl+drag=2f340ecff0,h:4Remove one edge%2C read the flow=472e9e4d19,NodeGestures=acc8ad762b,h:Shake to unplug=c6a3757963,h:Touch to connect=43c2cc5026,h:Box select and stacking=c03bc14e60,PortGestures=5bc0eeee8d,h:View one output=003343b542,h:Trigger=19550ed997,h:Mandatory or optional=7ff2dc7d5c,DynamicPorts=9eadea1ec3,ViewportGestures=e42ee45d5e,NodeMenu=3ee3e01622,SelectionMenu=3fc6ccb145,RecallSection=4d89b318c3,h:Recall=7f5bdd7df1,h:Recall on footage=d0921a3388,h:Knowledge Studio=c0ca510d7e,h:In dashboards%2C documents%2C sheets=4c37541554,h:Roadmap=40bcf54ec0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フローグラフ - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .card img { object-fit: contain; }
+    .tbimg { overflow-x: auto; } .tbimg img { min-width: 760px; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-
 <body>
+<div class="wrap">
+    <h1><i class="bi bi-diagram-3"></i> フローグラフ</h1>
+    <p class="lede">フローグラフはワークフローを組み立てる場所です。ツールボックスからツールをドラッグし、ポート同士をエッジでつなぎます。各ノードは 1つの機能です。エッジのつながっていない入力は、パラメーターエディターで設定した値を使います。</p>
+    <nav><a href="#connect">接続</a><a href="#NodeGestures">ノード</a><a href="#PortGestures">ポート</a><a href="#ViewportGestures">パンとズーム</a><a href="#NodeMenu">ノードのメニュー</a><a href="#SelectionMenu">背景のメニュー</a><a href="#RecallSection">Recall とロードマップ</a></nav>
+    <span class="old-anchors"><a id="Flowgraph"></a></span>
 
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_01_hero.jpg" alt="小さなワークフロー：ムービーリーダーからキャニーエッジ検出器とグレースケール統計へ。サムネイルとライブの数値付き" loading="eager">
+        <figcaption>ワークフローの例：<b>ムービーリーダー</b>が<b>キャニーエッジ検出器</b>に入力し、<b>グレースケール統計</b>がエッジを 1つの数値にします。動く破線はデータの流れる向きを示します。</figcaption></figure>
+    <table class="t" style="max-width:640px"><tr><th>タイトルの色</th><th>ノードの種類</th></tr>
+        <tr><td><span style="color:#a99bd6">&#9632; 紫</span></td><td>C++ ノード（GPU または CPU）</td></tr>
+        <tr><td><span style="color:#5b9bd5">&#9632; 青</span></td><td>Python ノード（GPU または CPU）</td></tr>
+        <tr><td><span style="color:#76B900">&#9632; 緑</span></td><td>CUDA カーネル（常に GPU）</td></tr>
+        <tr><td><span style="color:#9ca3af">&#9632; 灰色</span></td><td><a href="utilities.html#WidgetsSection">ウィジェットノード</a>（CPU）</td></tr></table>
 
-        <!-- TRANSLATION  -->
-
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
-                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
-                </a>
-            </div>
-            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
-                <ul class="nav navbar-nav">
-
-                    <li class="dropdown menu-start">
-                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#GettingStarted">使い始める</a></li>
-                            <li><a href="editions_guide.html#Editions">エディションとライセンス</a></li>
-                            <li><a href="editions_guide.html#Edition_Home">エディションホーム</a></li>
-                            <li><a href="editions_guide.html#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">インストール</a>
-                                <ul class="dropdown-menu">
-                                    <li class=""><a href="install.html#SystemRequirements">システム要件</a></li>
-                                    <li class=""><a href="install.html#DownloadablePackages">IW の入手先</a></li>
-                                    <li class=""><a href="install.html#InstallationSteps">インストール手順</a></li>
-                                    <li class=""><a href="install.html#FirewallAccess">ファイアウォールの許可</a></li>
-                                    <li class=""><a href="install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
-                                    <li class=""><a href="install.html#AutoRestartService">自動再起動サービス</a></li>
-                                    <li class=""><a href="install.html#InstallPatches">パッチのインストール</a></li>
-                                    <li class=""><a href="install.html#InstallPackages">パッケージのインストール</a></li>
-                                    <li class=""><a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
-                                    <li class=""><a href="install.html#UserAuthentication">ユーザー認証</a></li>
-                                    <li class=""><a href="install.html#Args">コマンドライン引数</a></li>
-                                    <li class=""><a href="install.html#EnvVars">環境変数</a></li>
-                                    <li class=""><a href="install.html#KnownIssues">既知の問題</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editions">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Editions">すべてのエディション</a></li>
-                            <li class="dropdown-header">まずはここから</li>
-                            <li><a href="showcase_edition.html">Showcase</a></li>
-                            <li class="dropdown-header">AI・ビジョン</li>
-                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
-                            <li><a href="../en/cad_edition.html">CAD</a></li>
-                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
-                            <li><a href="../en/motion_edition.html">Motion</a></li>
-                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
-                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
-                            <li><a href="../en/volumetric.html">Volumetric</a></li>
-                            <li class="dropdown-header">製造</li>
-                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
-                            <li class="dropdown-header">材料・安全・航空宇宙</li>
-                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
-                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
-                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
-                            <li class="dropdown-header">流体・熱・エネルギー</li>
-                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
-                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
-                            <li class="dropdown-header">物理科学</li>
-                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
-                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
-                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
-                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
-                            <li class="dropdown-header">ライフサイエンス</li>
-                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
-                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
-                            <li class="dropdown-header">その他</li>
-                            <li><a href="../en/sports_edition.html">Sports</a></li>
-                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
-                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
-                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
-                            <li class="dropdown-header">無料のカメラ向けエディション</li>
-                            <li><a href="../en/infinicam_edition.html">INFINICAM</a></li>
-                            <li><a href="../en/camera_control_edition.html">Photron カメラコントロール</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ai">
-                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
-                            <li><a href="editions_guide.html#AI_Panel">AI アシスタントパネル</a></li>
-                            <li><a href="editions_guide.html#AI_Stop">停止</a></li>
-                            <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
-                            <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
-                            <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
-                            <li><a href="genai.html">生成 AI</a></li>
-                            <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-clips">
-                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="clips.html"><b>クリップガイド</b></a></li>
-                            <li><a href="clips.html#import">クリップの取り込み</a></li>
-                            <li><a href="clips.html#index">インデックス作成</a></li>
-                            <li><a href="clips.html#found">IW が見つけたもの</a></li>
-                            <li><a href="clips.html#size">実寸</a></li>
-                            <li><a href="clips.html#tags">タグと AI による物体の命名</a></li>
-                            <li><a href="clips.html#ask">クリップについて質問する</a></li>
-                            <li><a href="clips.html#askai">クリップについて AI に質問</a></li>
-                            <li><a href="clips.html#use">クリップを使う</a></li>
-                            <li class="divider"></li>
-                            <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-dash">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
-                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
-                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
-                            <li><a href="clip_analysis.html#report">解析レポート</a></li>
-                            <li><a href="gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ml">
-                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="motionstudio.html">Motion Studio</a></li>
-                            <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
-                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
-                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
-                            <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
-                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
-                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
-                            <li><a href="../en/sports_edition.html">Sports Coach Pro</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-cam">
-                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
-                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li class="dropdown-submenu">
-                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
-                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
-                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
-                                    <li><a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ユーザーインターフェース</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
-                                    <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
-                                    <li><a href="toolbox.html#Layouts">レイアウト</a></li>
-                                    <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
-                                    <li><a href="browser.html#ImportExport">ブラウザー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ワークフロー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="#Flowgraph">フローグラフ</a></li>
-
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
-                                            <li><a href="#EdgeGestures">エッジのジェスチャー</a></li>
-                                            <li><a href="#NodeGestures">ノードのジェスチャー</a></li>
-                                            <li><a href="#PortGestures">ポートのジェスチャー</a></li>
-                                            <li><a href="#DynamicPorts">ポートの追加と削除</a></li>
-                                            <li><a href="#ViewportGestures">ビューポートのジェスチャー</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="#NodeMenu">ノード</a></li>
-                                            <li><a href="#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
-                                            <li><a href="#AttributeNodeMenuFuncs">ノード属性</a></li>
-                                            <li><a href="#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
-                                            <li><a href="#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="#ExperimentalNodeMenuFuncs">実験的機能</a></li>
-                                        </ul>
-                                    </li>
-
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ネットワーク</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
-                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
-                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
-                                    <li><a href="network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
-                                    <li><a href="network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
-                                    <li><a href="network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ビューアー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="viewer.html#Viewer">画像ビューアー</a></li>
-                                    <li><a href="viewer.html#LiveTiles">ライブタイル</a></li>
-                                    <li><a href="viewer.html#orbit">オービットカメラ（3D）</a></li>
-                                    <li><a href="viewer.html#ProjectResolution">プロジェクト解像度</a></li>
-                                    <li><a href="path_editor.html#PathEditor">パスエディター</a></li>
-                                    <li><a href="viewer.html#DataFrame">データフレーム</a></li>
-                                    <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
-                                    <li><a href="viewer.html#Tensors">テンソル</a></li>
-                                    <li><a href="utilities.html#Audio">オーディオ</a></li>
-                                    <li><a href="viewer.html#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">AI と機械学習</a>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/aistudio.html#AiLabeler">AI ラベリングスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
-                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                                    <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">データサイエンス</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#DataFrame">データフレーム</a></li>
-                            <li><a href="data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
-                            <li><a href="data_science.html#PlotsSection">プロット</a></li>
-                            <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
-                            <li><a href="data_science.html#MLSection">scikit-learn による機械学習</a></li>
-                            <li><a href="data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
-                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
-                            <li><a href="browser.html#Hyperparameters">ハイパーパラメーター</a></li>
-                            <li><a href="browser.html#GridSearch">グリッドサーチ</a></li>
-                        </ul>
-                    </li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">ディープラーニング</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#Tensors">テンソル</a></li>
-                            <li><a href="browser.html#PyTorchTutorial">PyTorch ディープラーニング</a></li>
-                            <li><a href="browser.html#DeepLearningWizard">ディープラーニングウィザード</a></li>
-                            <li><a href="browser.html#CreateMacro">モデルマクロの作成</a></li>
-                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="genai.html">生成 AI</a></li>
-                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
-                                    <li><a href="mcp.html">MCP サーバー</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="codegen.html">コード生成と GUI デザイナー</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-tools">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-
-                            <!-- START OF AUTO GENERATED TOC  -->
-<li><a href="../en/tools.html#Actions">アクション</a></li>
-<li><a href="../en/tools.html#Agents">エージェント</a></li>
-<li><a href="../en/tools.html#AI">AI</a></li>
-<li><a href="../en/tools.html#Audio">オーディオ</a></li>
-<li><a href="../en/tools.html#Color">カラー</a></li>
-<li><a href="../en/tools.html#Composite">合成</a></li>
-<li><a href="../en/tools.html#Database">データベース</a></li>
-<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
-<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
-<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
-<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
-<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
-<li><a href="../en/tools.html#Inputs">入力</a></li>
-<li><a href="../en/tools.html#Live">ライブ</a></li>
-<li><a href="../en/tools.html#Logic">ロジック</a></li>
-<li><a href="../en/tools.html#Math">数学</a></li>
-<li><a href="../en/tools.html#Matrix">行列</a></li>
-<li><a href="../en/tools.html#ML">ML</a></li>
-<li><a href="../en/tools.html#Outputs">出力</a></li>
-<li><a href="../en/tools.html#Photron">Photron</a></li>
-<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
-<li><a href="../en/tools.html#Plot">プロット</a></li>
-<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
-<li><a href="../en/tools.html#Recall">Recall</a></li>
-<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
-<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
-<li><a href="../en/tools.html#Statistics">統計</a></li>
-<li><a href="../en/tools.html#String">文字列</a></li>
-<li><a href="../en/tools.html#Thermal">サーマル</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Transform">変換</a></li>
-<li><a href="../en/tools.html#Triggers">トリガー</a></li>
-<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
-<li><a href="../en/tools.html#Verticals">業種別</a></li>
-<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
-
-                            <!-- END OF AUTO GENERATED TOC -->
-                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
-                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">トリガーの作成</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">ループトリガー</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
-
-
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-sdk">
-                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
-                        <ul class="dropdown-menu" style="left: auto; right: 0;">
-                            <li><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li><a href="plugin_sdk.html#JsonSchema">JSON スキーマ</a></li>
-                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
-                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
-                            <li><a href="plugin_sdk.html#ShaderSDK">シェーダー SDK</a></li>
-                            <li><a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></li>
-                            <li><a href="app_sdk.html">アプリ SDK（iw_app）</a></li>
-                            <li><a href="mcp.html">MCP / AI エージェント</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <form role="search" onsubmit="return false;" style="margin: 0;">
-                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
-                        </form>
-                    </li>
-                </ul>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › フローグラフ</p>
-    <h2 id="Flowgraph">フローグラフ</h2>
-    <img src="https://photrondev.github.io/iw_packages/assets/manual/manual_flowgraph.jpg" alt="ワークフローの例：Movie Reader、YOLO、表のディスプレイをエッジでつないだもの" style="max-width: 100%; height: auto; display: block; margin: 8px auto;" />
-    <p>
-        フローグラフは、<b>ノード</b>と<b>エッジ</b>を使ってワークフローを組み立てる場所です。ノードは関数のようなもので、入力を受け取って出力を作ります。ノードは、ツールボックスからツールをドラッグして追加します。入力と出力は<b>ポート</b>を通じて接続され、エッジはあるノードの出力ポートから次のノードの入力ポートへとつながります。エッジが接続されていない入力には、パラメーターエディターで設定した値が使われます。ノードの色は、ノードの種類を示します。
-    </p>
-    <table>
-        <tr>
-            <td><div style="background-color: #6B5B95; width: 25px; height: 25px; "> </div></td>
-            <td>C++ ノード（GPU でも CPU でも実行可能）</td>
-        </tr>
-        <tr>
-            <td><div style="background-color: #306998; width: 25px; height: 25px; "> </div></td>
-            <td>Python ノード（GPU でも CPU でも実行可能）</td>
-        </tr>
-        <tr>
-            <td><div style="background-color: #76B900; width: 25px; height: 25px; "> </div></td>
-            <td>CUDA カーネル（常に GPU で実行）</td>
-        </tr>
-        <tr>
-            <td><div style="background-color: rgb(100,100,100); width: 25px; height: 25px; "> </div></td>
-            <td><a href="utilities.html#WidgetsSection">ウィジェットノード（CPU で実行）</a></td>
-        </tr>
-    </table>
-
-    <p>このページの内容：</p>
-    <ul>
-        <li><a href="#EdgeGestures">エッジのジェスチャー</a></li>
-        <li><a href="#NodeGestures">ノードのジェスチャー</a></li>
-        <li><a href="#PortGestures">ポートのジェスチャー</a></li>
-        <li><a href="#DynamicPorts">ポートの追加と削除</a></li>
-        <li><a href="#ViewportGestures">ビューポートのジェスチャー</a></li>
-        <li><a href="#NodeMenu">ノードのコンテキストメニュー</a></li>
-        <li><a href="#SelectionMenu">選択メニュー</a></li>
-        <li><a href="#RecallSection">Recall、ナレッジスタジオ、ロードマップ</a></li>
-    </ul>
-
-    <h3 id="EdgeGestures">エッジのジェスチャー</h3>
-    <ul>
-        <li>
-            <p>
-                2つのノードを接続するには、出力ポートから入力ポートへドラッグします。この例では、Movie Reader の出力が Yolo Classification の入力に接続されます。ドラッグ中、2つのポートの型が合っていれば線は緑、合っていなければ赤で表示されます。
-            </p>
-            <div class="media-row">
-                <div class="media-row-item">
-                    <img src="https://photrondev.github.io/iw_packages/assets/ui_connect_edge.gif" style="object-fit:contain; object-position:center; background:#0a0a0a; transform:scale(0.667);" />
-                    <div class="media-row-caption">有効な接続では緑の線が表示されます</div>
-                </div>
-                <div class="media-row-item">
-                    <img src="https://photrondev.github.io/iw_packages/assets/ui_invalid_connect_edge.gif" style="object-fit:contain; object-position:center; background:#0a0a0a; transform:scale(0.667);" />
-                    <div class="media-row-caption">赤い線：型が合っていません</div>
-                </div>
-            </div>
-        </li>
-    </ul>
-
-    <div class="two-col-row">
-        <div>
-            <p>
-                型が異なっていても接続できる組み合わせがあります。たとえば、image2D の出力（システムメモリ上の画像）は cuda2D の入力（GPU メモリ上の画像）に接続でき、その逆も可能です。接続できる組み合わせは次のとおりです。
-            </p>
-            <table>
-                <tr>
-                    <th>出力の型</th>
-                    <th>入力の型</th>
-                </tr>
-                <tr>
-                    <td>*</td>
-                    <td>任意の型</td>
-                </tr>
-                <tr>
-                    <td>任意の型</td>
-                    <td>*</td>
-                </tr>
-                <tr>
-                    <td>image2D</td>
-                    <td>cuda2D</td>
-                </tr>
-                <tr>
-                    <td>cuda2D</td>
-                    <td>image2D</td>
-                </tr>
-                <tr>
-                    <td>double、int、bool、または numeric</td>
-                    <td>double、int、bool、または numeric</td>
-                </tr>
-                <tr>
-                    <td>numeric2</td>
-                    <td>double2、int2</td>
-                </tr>
-                <tr>
-                    <td>double2、int2</td>
-                    <td>numeric2</td>
-                </tr>
-                <tr>
-                    <td>numeric3</td>
-                    <td>double3、int3</td>
-                </tr>
-                <tr>
-                    <td>double3、int3</td>
-                    <td>numeric3</td>
-                </tr>
-                <tr>
-                    <td>torch.nn.Module</td>
-                    <td>torchvision.model</td>
-                </tr>
-                <tr>
-                    <td>torchvision.model</td>
-                    <td>torch.nn.Module</td>
-                </tr>
-            </table>
-        </div>
-        <div>
-            <p>
-                エッジを削除するには、エッジにポインターを合わせて（カーソルが変わります）クリックします。
-            </p>
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_disconnect_edge.gif" />
-        </div>
+    <h2 id="connect">エッジの接続と切断</h2><span class="old-anchors"><a id="EdgeGestures"></a></span>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>出力から入力へドラッグ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_02_connect_ok.jpg" alt="合うポートへドラッグ中の緑の線と、表示されたポートの型" loading="lazy">
+            <p>型が合うと線が<b>緑</b>になります。ツールチップにポートの名前と型が表示されます。</p></section>
+        <section class="step"><h3><b>2</b>赤は型が合わないしるし</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_03_connect_bad.jpg" alt="型の違うポートへドラッグ中の赤い線" loading="lazy">
+            <p>赤いポートで離しても何も接続されません。一部の組み合わせは自動で変換されます（下の表）。</p></section>
+        <section class="step" id="KnifeCut"><h3><b>3</b>複数のエッジを切る：<kbd>Ctrl</kbd>+ドラッグ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_04_knife.jpg" alt="ナイフ：はさみの付いた赤い破線が 2 本のエッジを横切り、エッジが赤くなる" loading="lazy">
+            <p>線が横切ったエッジはすべて赤くなり、離すと切断されます。<b>元に戻す</b> 1 回ですべて元に戻ります。ノードの上ではなく、空いたキャンバスかエッジの上から始めてください。</p></section>
+        <section class="step" id="FlowingEdges"><h3><b>4</b>エッジを 1 本外す、流れを読む</h3><img src="https://photrondev.github.io/iw_packages/assets/ui_disconnect_edge.gif" alt="エッジをクリックすると外れる" loading="lazy">
+            <p>エッジにマウスを重ねてクリックすると外れます。破線は出力から入力へ動きます。無効にしたノードから出るエッジでは止まり、大きくズームアウトすると一時停止します。</p></section>
     </div>
-    <p id="FlowingEdges">
-        <b>流れるエッジ：</b>エッジは出力から入力に向かって動く破線で描かれるので、データがどちらに流れているかが分かります。ノードを無効にすると、そのノードから出るエッジは止まります（入ってくるエッジは流れ続けます）。ノードを有効に戻すと、再び動き出します。大きくズームアウトすると、キャンバスの動作を軽く保つために破線は一時停止します。また、システムで視覚効果を減らす設定にしている場合は、破線は動きません。
-    </p>
-    <p id="KnifeCut">
-        <b>複数のエッジをまとめて切断（ナイフ）：</b><b>Ctrl</b> キーを押したままキャンバス上をドラッグします。マウスの後を赤く光る破線が追いかけ、その先端にはさみが表示されます。線が横切ったエッジはすべて赤くなります。マウスを離すとはさみで切断され、切断されたエッジは外れて、切れた位置に火花が散ります。切断されたエッジは 1 回の操作でまとめて削除され、「元に戻す」を 1 回実行すればすべて元に戻ります。何も横切らずに離した場合は何も変わりません。折りたたんだグループの中に隠れているエッジは切断されません。ドラッグは何もないキャンバス上やエッジ上から始められますが、ノード上からは始められません（ノード上で Ctrl + ドラッグすると、これまでどおりノードが移動します）。
-    </p>
+    <details><summary>互いに接続できる型</summary>
+        <div class="scroll"><table class="t"><tr><th>出力</th><th>入力</th></tr>
+            <tr><td>*（任意）</td><td>任意の型</td></tr><tr><td>任意の型</td><td>*（任意）</td></tr>
+            <tr><td>image2D（システムメモリ）</td><td>cuda2D（GPU メモリ）、およびその逆</td></tr>
+            <tr><td>double、int、bool、numeric</td><td>double、int、bool、numeric</td></tr>
+            <tr><td>numeric2 / numeric3</td><td>double2、int2 / double3、int3、およびその逆</td></tr>
+            <tr><td>torch.nn.Module</td><td>torchvision.model、およびその逆</td></tr></table></div></details>
 
-
-    <h3 id="NodeGestures">ノードのジェスチャー</h3>
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_tooltip_port.gif" />
-            <div class="gesture-card-caption">ポートにポインターを合わせると、その型が表示されます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_select_node.gif" />
-            <div class="gesture-card-caption">ノードをクリックすると選択され、青くなります</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_node_move.gif" />
-            <div class="gesture-card-caption">ノードをドラッグすると、選択して移動できます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_node_shift_select.gif" />
-            <div class="gesture-card-caption">Shift + クリックで、ノードを選択に追加します</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_deselect_all.gif" />
-            <div class="gesture-card-caption">背景をクリックすると、選択が解除されます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_boundbox_select.gif" />
-            <div class="gesture-card-caption">Alt + ドラッグで枠を描くと、その中のすべてのノードが選択されます</div>
-        </li>
-    </ul>
-    <ul>
-        <li>
-            <p>
-                <kbd>Delete</kbd> で、選択したノードを削除します。
-            </p>
-        </li>
-        <li>
-            <p>
-                ノードをダブルクリックすると、「表示と編集」で開きます。出力が複数あるノードでは、どの出力を表示するかメニューで尋ねられます。
-            </p>
-        </li>
-        <li>
-            <p>
-                出力ポートをダブルクリックすると、その出力を表示します。
-            </p>
-        </li>
-    </ul>
-    <ul class="gesture-grid gesture-grid-2col">
-        <li class="gesture-card" id="rip-feature">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_node_rip_edge.gif" />
-            <div class="gesture-card-caption">ノードをすばやく揺らすと、エッジから外れます</div>
-        </li>
-        <li class="gesture-card" id="kiss-feature">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_kiss_node.gif" />
-            <div class="gesture-card-caption">ノードのポートを別のノードのポートに触れさせると、接続されます</div>
-        </li>
-    </ul>
-    <ul>
-        <li>
-            <p>
-                <kbd>+</kbd> で、フローグラフの中央を拡大します。
-            </p>
-        </li>
-        <li>
-            <p>
-                <kbd>-</kbd> で縮小します。
-            </p>
-        </li>
-        <li>
-            <p>
-                <kbd>f</kbd> で、すべてのノードが表示に収まるようにします。
-            </p>
-        </li>
-    </ul>
-
-    <ul>
-        <li id="SelectionStacking"><b>重なり順：</b>選択したノードは、そのエッジと一緒に最前面に表示されるので、ほかのものに隠れることはありません。また、それより前に選択したものよりも上に表示されます。A、B、C の順に選択すると、C が B の上に、B が A の上に表示されます。グループを選択すると（グループの枠をクリック）、グループ全体が前面に出ます。グループの枠、その中のノードのエッジ、その中のノードの順に、上に重なります。</li>
-        <li><b>入力中も安全：</b>ノードのテキストフィールド（付箋、テキストウィジェット、パラメーター）に入力している間は、フローグラフの単一キーのショートカット（<kbd>F</kbd>、<kbd>P</kbd>、<kbd>1</kbd>～<kbd>4</kbd>、<kbd>-</kbd>、<kbd>=</kbd>、<kbd>Delete</kbd>...）は無視されます。</li>
-    </ul>
-
-    <h3 id="PortGestures">ポートのジェスチャー</h3>
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_view_port.gif" />
-            <div class="gesture-card-caption">出力ポートをダブルクリックすると、メニューを経由せずにその出力を表示します</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_trigger_port.gif" style="object-fit:contain; object-position:center; background:#0a0a0a; transform:scale(0.5);" />
-            <div class="gesture-card-caption">入力ポートのトリガーボタンをクリックすると、その操作を実行します</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_mandatory_optional_node.jpg" style="object-fit:contain; object-position:center; background:#0a0a0a; transform:scale(0.333);" />
-            <div class="gesture-card-caption">必須の入力は四角い枠、任意の入力は丸い枠で表示されます</div>
-        </li>
-    </ul>
-
-    <h3 id="DynamicPorts">ポートの追加と削除</h3>
-    <p>
-        入力や出力の数を自由に変えられるノードがあります。たとえば、層ごとに 1つの入力を受け取る PyTorch の<b>「一連」（Sequential）</b>ノードや、任意の数のソースを組み合わせる行列やオーディオのノードです。これらのノードを 1つだけ選択すると、すぐ下に小さな <b>+</b> / <b>−</b> の組が表示されます。
-    </p>
-    <ul>
-        <li><b>左の組</b>（ポインターを合わせると入力ポートと同じく黄色）：<b>+</b> で入力を追加し、<b>−</b> で最後の入力を削除します</li>
-        <li><b>右の組</b>（ポインターを合わせると青）：<b>+</b> で出力を追加し、<b>−</b> で最後の出力を削除します</li>
-    </ul>
-    <p>
-        表示されるのはノードが対応している組だけで、複数のノードを選択している場合や、ワークフローを公開している場合は何も表示されません。最後の入力が必須の場合やエッジが接続されている場合、入力の <b>−</b> は淡色表示になります。先に接続を外してください。ポートの追加と削除は、ほかの編集と同じく元に戻せます。
-    </p>
-    <h3 id="ViewportGestures">ビューポートのジェスチャー</h3>
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_flowgraph_pan.gif" />
-            <div class="gesture-card-caption">背景をドラッグするとパンします</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_flowgraph_zoom.gif" />
-            <div class="gesture-card-caption">マウスホイールまたはピンチでズームします</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_flowgraph_indicators.gif" />
-            <div class="gesture-card-caption">表示範囲の外にあるノードの位置は、端のマーカーで示されます</div>
-        </li>
-    </ul>
-    <ul>
-        <li><b>中ボタンでドラッグ</b>すると、ノードやエッジの上から始めた場合も含め、どこからでもフローグラフをパンできます（ノードが移動することはありません）。レンズの中でもパンできます。</li>
-        <li id="ViewportBookmarks"><b>ビューポートのブックマーク：</b><b>Shift+1</b>～<b>Shift+4</b> を押すと、現在の表示（パンとズーム）をそのスロットに記憶し、<b>1</b>～<b>4</b> を押すとその表示に戻ります。ブックマークはワークフローと一緒に保存されます。<a href="app_menu.html#Radar">レーダー</a>にも表示され、マウスで設定、使用、消去できます。ノードのテキストフィールドに入力している間は、これらのキーは無視されます。</li>
-        <li><b>大きくズームアウト：</b>かなり遠くまでズームアウトでき、ズームの段階は小さくなるほど細かくなります。キャンバスが小さくなってノードの内容が読めなくなると、ノードはタイトルバーと輪郭だけで描かれ、タイトルが大きく表示されます。付箋とサムネイルは表示されたままです。このとき何も移動しないので、エッジは接続されたままです。</li>
-    </ul>
-
-
-    <h3 id="NodeMenu">ノードのコンテキストメニュー</h3>
-    <p>ノードを右クリックすると、ノードが選択されてメニューが開きます。メニューには、そのノードに当てはまる項目だけが表示されます。</p>
-    <div class="info-tile-row">
-        <div class="info-tile-media">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_node_menu.gif" />
-        </div>
-        <div class="info-tile-body">
-            <p id="InspectAdjustNodeMenuFuncs"><strong>確認と調整</strong></p>
-            <ul>
-                <li>
-                    <i class="glyphicon glyphicon-pushpin"></i> 表示と編集：ノードをビューアーとパラメーターエディターに表示します。ノードを追加したあとは、通常これを使います。
-                </li>
-                <li><i class="glyphicon glyphicon-eye-open"></i> 表示：ノードをビューアーに表示します。パラメーターエディターはそのままです。</li>
-                <li><i class="glyphicon glyphicon-edit"></i> 編集：ノードをパラメーターエディターに表示します。ビューアーはそのままです。</li>
-            </ul>
-            <p id="AttributeNodeMenuFuncs"><strong>ノードの属性</strong></p>
-            <ul>
-                <li>
-                    <i class="glyphicon glyphicon-play"></i> 再生/停止：Movie Reader など、再生するノードを開始または停止します。<a href="app_menu.html#Menu">アプリメニュー</a>の「再生を切り替える」ボタンは、ワークフロー全体に対して同じことを行います。
-                </li>
-                <li><i class="glyphicon glyphicon-ok-circle"></i> 有効にする：ノードが再び実行されます（ノードは既定で有効です）。</li>
-                <li><i class="glyphicon glyphicon-remove-circle"></i> 無効にする：ノードの処理を停止します。通常は、最初の入力がそのまま出力に渡されます。</li>
-            </ul>
-            <p id="PerformanceNodeMenuFuncs"><strong>パフォーマンス</strong></p>
-            <ul>
-                <li><i class="bi bi-nvidia"></i> Cuda Device...（CUDA デバイス）：GPU が複数ある PC で、この CUDA ノードを実行する GPU を選びます。</li>
-                <li><i class="bi bi-activity"></i> Profile...（プロファイル）：このノードの GPU カーネルを GPU プロファイラー（Nsight Compute）でプロファイルします。<a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a>を参照してください。</li>
-                <li class="list-note"><i class="bi bi-arrow-right-circle"></i> 「スレッドのマージ」「分割スレッド」（Split Threads：スレッドの分割）、Synchronize（同期。以前の Balance Inputs）は、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューにあります。</li>
-            </ul>
-            <p id="MLNodeNodeMenuFuncs"><strong>ML（ML ノードの場合）</strong></p>
-            <ul>
-                <li><i class="bi bi-arrow-right-circle"></i> Create Model Macro...（モデルマクロを作成）：「一連」（Sequential）ノードで、<a href="browser.html#CreateMacro">モデルマクロ作成ダイアログ</a>を使ってモデルから新しいツールを作ります</li>
-                <li><i class="bi bi-arrow-right-circle"></i> Create Inference Tool...（推論ツールを作成）：学習ノードで、学習後にモデルから推論ツールを作ります。<a href="browser.html#PyTorchTutorial">PyTorch ディープラーニング</a>を参照してください</li>
-                <li><i class="glyphicon glyphicon-certificate"></i> Hyperparameters...（ハイパーパラメーター）：<a href="browser.html#Hyperparameters">ハイパーパラメーターの画面</a>で、ハイパーパラメーターごとに試す値の範囲を設定します</li>
-                <li><i class="glyphicon glyphicon-search"></i> Grid Search...（グリッドサーチ）：<a href="browser.html#GridSearch">グリッドサーチの画面</a>で、すべての組み合わせを試して最適なモデルを見つけます</li>
-            </ul>
-            <p id="ExperimentalNodeMenuFuncs"><strong>実験的機能</strong></p>
-            <ul>
-                <li><i class="bi bi-link"></i> URL をコピー：サムネイルを表示するディスプレイノードで、画像のストリーム URL をクリップボードにコピーします。</li>
-            </ul>
-        </div>
+    <h2 id="NodeGestures">ノードの選択と移動</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_06_select.jpg" alt="青で表示された 2つの選択中のノード" loading="lazy"><figcaption>選択したノードは青くなります。最後に選択したノードが、エッジと一緒に最前面に来ます。</figcaption></figure>
+        <div class="scroll"><table class="t">
+            <tr><td>クリック</td><td>ノードを選択</td></tr>
+            <tr><td><kbd>Shift</kbd>+クリック</td><td>選択に追加</td></tr>
+            <tr><td><kbd>Alt</kbd>+ドラッグ</td><td>四角形の中のノードをすべて選択</td></tr>
+            <tr><td>背景をクリック</td><td>選択を解除</td></tr>
+            <tr><td>ドラッグ</td><td>移動（同時に選択も）</td></tr>
+            <tr><td>ダブルクリック</td><td>表示と編集（出力が複数あるときはどれかを尋ねます）</td></tr>
+            <tr><td><kbd>Delete</kbd></td><td>選択したノードを削除</td></tr>
+            <tr><td>ノードを振る</td><td>エッジから外す</td></tr>
+            <tr><td>2つのポートを触れさせる</td><td>接続する</td></tr></table></div>
     </div>
+    <div class="cards">
+        <section class="card" id="rip-feature"><img src="https://photrondev.github.io/iw_packages/assets/ui_node_rip_edge.gif" alt="ノードを振るとエッジから外れる" loading="lazy"><h3>振って外す</h3><p>ノードをすばやく振ると、エッジから外れます。</p></section>
+        <section class="card" id="kiss-feature"><img src="https://photrondev.github.io/iw_packages/assets/ui_kiss_node.gif" alt="ポートを別のポートに触れさせると接続される" loading="lazy"><h3>触れさせて接続</h3><p>ノードをドラッグして、そのポートを別のノードのポートに触れさせます。</p></section>
+        <section class="card" id="SelectionStacking"><img src="https://photrondev.github.io/iw_packages/assets/ui_boundbox_select.gif" alt="Alt+ドラッグで四角形を描き、中のノードを選択" loading="lazy"><h3>範囲選択と重なり順</h3><p>グループを選択すると、その枠、エッジ、ノードがまとめて前面に来ます。</p></section>
+    </div>
+    <p class="tip">入力中も安全です：ノードのテキスト欄にカーソルがある間は、1 キーのショートカット（<kbd>F</kbd>、<kbd>P</kbd>、<kbd>1</kbd>～<kbd>4</kbd>、<kbd>-</kbd>、<kbd>=</kbd>、<kbd>Delete</kbd>）は無視されます。</p>
 
-    <p id="SelectionMenu"><strong>選択</strong></p>
-    <p>背景を右クリックすると（ノードを選択していない状態）、フローグラフ自体のメニューが開きます。</p>
-    <ul>
-        <li><i class="bi bi-border-all"></i> すべて選択：すべてのノードを選択します。</li>
-    </ul>
+    <h2 id="PortGestures">ポート</h2>
+    <div class="cards">
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_view_port.gif" alt="出力ポートをダブルクリックすると表示される" loading="lazy"><h3>1つの出力を表示</h3><p>出力ポートをダブルクリックすると、メニューなしでその出力を表示します。</p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_trigger_port.gif" alt="入力ポートのトリガーボタン" loading="lazy"><h3>トリガー</h3><p>入力のトリガーボタンをクリックすると、その動作を実行します。</p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_mandatory_optional_node.jpg" alt="必須の入力は四角い枠、任意の入力は丸い枠" loading="lazy"><h3>必須か任意か</h3><p>四角い枠：必須。丸い枠：任意。ポートにマウスを重ねると型が表示されます。</p></section>
+    </div>
+    <h3 id="DynamicPorts" style="margin-top:16px">ポートの追加と削除</h3>
+    <p>入力や出力の数を自由に変えられるノード（たとえば PyTorch の<b>「一連」</b>（Sequential）ノードや、<b>「そして」</b>（And）、<b>または</b>（Or）、<b>文字列形式</b>（String Format））は、単独で選択すると下に小さな <b>+</b> / <b>&minus;</b> の組が表示されます。左の組は最後の入力を、右の組は最後の出力を追加・削除します。最後の入力が必須か接続済みの場合、<b>&minus;</b> はグレー表示になります。元に戻せます。</p>
 
+    <h2 id="ViewportGestures">パン、ズーム、ブックマーク</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_10_far.jpg" alt="大きくズームアウトした状態：ノードはタイトルバーだけで表示" loading="lazy"><figcaption>大きくズームアウトすると、ノードはタイトルバーと輪郭だけになり、タイトルが大きく表示されます。サムネイルと付箋はそのまま残ります。</figcaption></figure>
+        <div class="scroll"><table class="t">
+            <tr><td>背景をドラッグ</td><td>パン</td></tr>
+            <tr><td>中ボタンでドラッグ</td><td>ノードの上も含め、どこからでもパン</td></tr>
+            <tr><td>ホイール / ピンチ</td><td>ズーム</td></tr>
+            <tr><td><kbd>+</kbd> <kbd>-</kbd> <kbd>f</kbd></td><td>ズームイン、ズームアウト、全ノードを表示</td></tr>
+            <tr id="ViewportBookmarks"><td><kbd>Shift</kbd>+<kbd>1</kbd>～<kbd>4</kbd></td><td>この表示をブックマーク。<kbd>1</kbd>～<kbd>4</kbd> で戻ります。ワークフローと一緒に保存され、<a href="app_menu.html#Radar">レーダー</a>にも表示されます。</td></tr></table></div>
+    </div>
+    <figure class="mid"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_11_markers.jpg" alt="ノードが表示範囲の外にあると、レーダーが自動で表示される" loading="lazy"><figcaption>ノードが表示範囲の外にあると、<a href="app_menu.html#Radar">レーダー</a>がその位置を示します。</figcaption></figure>
 
-    <h3 id="RecallSection">Recall、ナレッジスタジオ、ロードマップ</h3>
-    <p>これらはフローグラフのジェスチャーではありませんが、リファレンスの説明はこのページにあります。Recall について詳しくは<a href="../en/knowledge_studio.html">ナレッジスタジオ ガイド</a>を参照してください。</p>
-    <p id="Recall">
-        <b>Recall：ドキュメントに質問する（ナレッジインデックス）：</b>Recall はドキュメント（PDF、Word、HTML、テキスト）をライブラリにインデックス登録し、すべての記述に引用（出典のページまたはセクション）を付けて質問に答えます。<b>リコール ドキュメント追加</b>（Recall Add Documents）ノード（ライブラリ名とファイルまたはフォルダー）を追加すると、バックグラウンドでインデックスを作成します。進捗と残り時間が表示され、<b>cancel</b> 入力でジョブを正常に停止できます（インデックス済みのファイルは残り、次回は変更のないファイルが省略されます）。<b>リコール 質問</b>（Recall Ask）に質問を入力すると、回答、引用の表、<b>found</b> フラグが得られます。found はライブラリに関連する内容がない場合に false になります（推測せず、その旨を答えます）。このマニュアルとほかの IW ガイドから作成した既製のライブラリ <b>iw_help</b> があるので、すぐに試せます（例：「INFINICAM をセットアップするには？」）。ライブラリは <code>${assets}/.recall</code> の下に保存され、ドキュメントはコピーされずに参照されます。スクリプトや AI エージェントは、<code>recall_*</code> の MCP ツールで同じライブラリを使います（MCP のページを参照）。
-    </p>
-    <p id="RecallFootage">
-        <b>映像、音声、表に対する Recall：</b>リコール ドキュメント追加ノードは、動画（MP4、AVI、MOV）、音声（WAV、MP3）、静止画、CSV ファイルも受け付けます。動画はサンプリングされ（既定では毎秒 2 フレーム）、各サンプルで物体検出を行い、見つかった物体ごとの行とクラスごとの数を作ります。音声は CPU 上で、話されている言語のまま文字起こしされます。「同時に何人映っていますか？」「人が現れるのはいつですか？」「val loss が最も低かったのはどのエポックですか？」といった質問には、これらの行から回答し、どの引用もその瞬間（例：<i>cctv_warehouse_door.mp4 @0.0-1.0s</i>）を示します。フレームが AI モデルに送られることはなく、送られるのはフレームから作った行とテキストだけです。関連するノードが 2つあります。<b>リコール 行を追加</b>（Recall Add Rows）は、ワークフローで作った表（DataFrame または行列。例：フレームごとの計測値。<b>t</b> 列または <b>frame</b> 列で各行を瞬間に結び付けます）を、それが説明する動画に関連付けてライブラリに書き込みます。<b>リコール 文字起こし</b>（Recall Transcribe）は、動画や音声のファイルを、タイムスタンプ付きの文字起こしの区間の表と全文に変換します。サンプルクリップから作成したデモライブラリが 2つ含まれています：<b>site_safety</b>（監視カメラとフォークリフトのクリップ）と <b>weld_line</b>（bighole クリップ、溶接画像、AI スタジオの学習ログ）。音声モデルは、ナレッジスタジオでライブラリごとに設定します（<b>ソース &gt; 音声の文字起こし</b>）。既定は <b>Small</b>、雑音の多い音声や英語以外の音声には <b>Medium</b>（低速、メモリ使用量が多い）を使います。ほかに Tiny / Base / Large-v3、またはオフも選べ、言語は固定または自動検出を選べます。設定はそのあとに追加したファイルに適用されます。<b>再文字起こし</b>では、ライブラリの既存の動画と音声をバックグラウンドで処理し直します。モデルは初回使用時にダウンロードされます。
-    </p>
-    <p id="KnowledgeStudio">
-        <b>ナレッジスタジオ（アナリティクス &gt; ナレッジスタジオ）：</b>Recall 用のウィンドウです。左側でライブラリを選ぶか作成し（デモパック <b>iw_help</b> はすぐに使えます）、<b>ソース</b>でドキュメントやフォルダーを追加し（インデックス作成はバックグラウンドで実行され、進捗表示、キャンセル、再開ができます）、<b>質問</b>で質問します。どの回答にも番号付きの引用が一覧表示され、クリックすると出典のページやセクションがそのまま開きます。ソースに独自のタグを付けて、それらだけを検索することもできます。動画では、<b>説明</b>で自分の言葉による時刻付きのメモを追加でき、<b>キャリブレーション</b>タブでピクセルを実単位に変換できます。面上にある寸法が既知の長方形の角（またはスケールバーの両端）をクリックし、必要に応じて Camera Studio のレンズも指定すると、mm 単位で計測できます。キャリブレーションはクリップと一緒に保存されるので、質問やソリューションスタジオでも実単位で作業できます。<a href="../en/knowledge_studio.html" target="_blank">ナレッジスタジオ ガイド</a>を参照してください。
-    </p>
-    <p id="RecallEverywhere">
-        <b>ダッシュボード、ドキュメント、シートでの Recall：</b>ダッシュボードの <b>Recall</b> ブロックは、ライブラリに質問して、回答を引用チップ（クリックすると出典を開く）、更新日時、更新ボタン、追加の質問欄とともに表示します。<b>個数</b>（Number）モードでは、インデックス登録した映像から求めた数を表示します。<b>このダッシュボードに質問</b>（ダッシュボードのツールバー）は、ダッシュボードのリアルタイムの値とライブラリの両方から回答し、両方を引用します。ドキュメントでは、<b>Insert live block &gt; Recall の回答</b>で、PDF にも印刷される引用付きの回答を埋め込みます。シートでは、<code>=RECALL("library", "question")</code> が回答を返します（3 番目の引数に <code>"count"</code> を指定すると数値を返します）。回答はキャッシュされ、ライブラリが変わったとき、更新したとき、または 10 分後にだけ、再び質問します。<b>Site Safety Recall Dashboard</b> デモ（Safety Management）で、これらすべてを確認できます。<a href="../en/live_boards.html#recall" target="_blank">ガイド</a>を参照してください。
-    </p>
-    <p id="Roadmap">
-        <b>ロードマップ（アナリティクス &gt; ロードマップ）：</b>製品のロードマップを全画面で開きます。<b>アイデア</b>のバックログ、機能の<b>モックアップ</b>、そして<b>アナリティクス</b>（シート、ダッシュボード、ドキュメント、ナレッジスタジオ、ノートブック、AI エージェントでできることの概要、ピクセル処理をローカルで実行すると AI のコストを低く抑えられる理由、システムインテグレーターがこれらを使ってアプリを作る方法）があります。表示中は上部のツールボックスが非表示になり、閉じると（X または Esc キー）戻ります。アイデアを評価するには、名前を入力してから、任意のカードで <b>Priority</b>（優先度：Now、Next、Later、No）と <b>Importance</b>（重要度：Hi、Med、Lo）を選びます。カードをクリックすると大きく表示され、そこで評価できます。1～4 キーで優先度を、H、M、L キーで重要度を設定し、両方を設定すると次のアイデアが表示されます（矢印キーで飛ばしたり戻ったりできます）。<b>Rate one by one</b>（1つずつ評価）は、まだ評価していないアイデアだけを対象に同じことを行います。評価はすべてすぐに <code>docs/mockups/ratings/&lt;name&gt;.json</code> に保存されるので、少しずつ評価できます。<b>Export my ratings</b>（自分の評価をエクスポート）で同僚に送るファイルを書き出し、<b>Import a colleague's</b>（同僚の評価をインポート）で同僚の評価を追加します。そのあと、<b>Sort: team score</b>（並べ替え：チームのスコア）と <b>Disagreements</b>（意見の相違）で全員の評価を使います。<b>blueprint</b>（設計図）付きのアイデアには、インテグレーターが作るワークフロー、その手順、MCP サーバーを通じてそれを作成するスクリプトが表示されます。
-    </p>
+    <h2 id="NodeMenu">ノードのメニュー（ノードを右クリック）</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_07_node_menu.jpg" alt="キャニーエッジ検出器の右クリックメニュー：表示と編集、ビュー、編集、無効にする、Cudaデバイス、プロファイル" loading="lazy"><figcaption>メニューには、そのノードに当てはまる項目だけが表示されます。</figcaption></figure>
+        <div class="scroll"><table class="t">
+            <tr id="InspectAdjustNodeMenuFuncs"><td>表示と編集...</td><td>ビューアーとパラメーターエディター（たいていはこれを使います）。<b>ビュー</b>（表示）か<b>編集...</b>では片方だけが開きます。</td></tr>
+            <tr id="AttributeNodeMenuFuncs"><td>再生 / 停止</td><td>ムービーリーダーのような再生するノードを開始・停止します</td></tr>
+            <tr><td>有効にする / 無効にする</td><td>無効にしたノードは停止します。通常は最初の入力がそのまま通過します</td></tr>
+            <tr id="PerformanceNodeMenuFuncs"><td>Cudaデバイス...</td><td>この CUDA ノードを実行する GPU</td></tr>
+            <tr><td>プロファイル...</td><td>GPU カーネルをプロファイルします：<a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></td></tr>
+            <tr id="MLNodeNodeMenuFuncs"><td>ML ノード</td><td><a href="browser.html#CreateMacro">モデルマクロを作成します...</a>、推論ツールを作成する...、<a href="browser.html#Hyperparameters">ハイパーパラメーター...</a>、<a href="browser.html#GridSearch">グリッド検索...</a></td></tr>
+            <tr id="ExperimentalNodeMenuFuncs"><td>URLをコピー</td><td>サムネイル表示で：画像のストリーム URL をコピーします</td></tr></table></div>
+    </div>
+    <p>スレッドのマージ、スレッドの分割、Synchronize（同期）は<a href="app_menu.html#PerformanceMenu">「パフォーマンス」メニュー</a>にあります。</p>
+    <h3 id="SelectionMenu" style="margin-top:16px">背景のメニュー</h3>
+    <div class="pair fit"><figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_08_bg_menu.jpg" alt="背景を右クリック：すべて選択" loading="lazy"></figure>
+        <p>空いたキャンバスを右クリック：<b>すべて選択</b>ですべてのノードを選択します。</p></div>
 
-
-    <script>
-        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
-        (function () {
-            var s = document.getElementById('node-doc-nav-search');
-            if (!s) return;
-            var timer = null;
-            function go() {
-                var q = s.value.trim();
-                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
-            }
-            s.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
-            });
-            s.addEventListener('input', function () {
-                clearTimeout(timer);
-                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
-            });
-        })();
-    </script>
-    <script>
-        /* ─── Phone nav ───
-           The nav menus are hover-only above 768px. Touch devices never fire
-           hover, and no toggle carries data-toggle="dropdown", so below that
-           width nothing opened at all - these handlers do the opening. Desktop
-           returns early everywhere, leaving the hover behaviour untouched. */
-        (function () {
-            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
-
-            function closeAll() {
-                $('.navbar-nav > li.dropdown').removeClass('open');
-                $('.dropdown-submenu').removeClass('open');
-            }
-
-            $(function () {
-                // Top level: Start / Tools / ML / SDK
-                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
-                    if (!phone()) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var item = $(this).parent();
-                    var wasOpen = item.hasClass('open');
-                    closeAll();
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Submenu headings expand in place; only leaf links navigate
-                $('.dropdown-submenu > a').on('click', function (event) {
-                    if (!phone()) return;
-                    var item = $(this).parent();
-                    if (!item.children('.dropdown-menu').length) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var wasOpen = item.hasClass('open');
-                    item.siblings('.dropdown-submenu').removeClass('open');
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Following a link closes the menu behind it
-                $('.navbar-nav .dropdown-menu a').on('click', function () {
-                    if (!phone()) return;
-                    if ($(this).parent().hasClass('dropdown-submenu')) return;
-                    closeAll();
-                    $('#myNavbar').collapse('hide');
-                });
-
-                // Tapping the page outside the bar closes it too
-                $(document).on('click', function (event) {
-                    if (!phone()) return;
-                    if ($(event.target).closest('.navbar').length) return;
-                    closeAll();
-                });
-
-                $('#myNavbar').on('hidden.bs.collapse', closeAll);
-            });
-        })();
-    </script>
-<script>
-    // keep the page below the fixed navbar however many rows it wraps to
-    (function () {
-        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
-        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
-    })();
-</script>
+    <h2 id="RecallSection">Recall、ナレッジスタジオ、ロードマップ</h2>
+    <p>フローグラフの操作ではありませんが、ほかのページからリンクされています。詳しいガイドは<a href="knowledge_studio.html">ナレッジスタジオ</a>です。</p>
+    <div class="cards">
+        <section class="card" id="Recall"><h3>Recall</h3><p><b>Recall Add</b>（リコール ドキュメント追加）で PDF、Word、HTML、テキストをライブラリーにインデックスします。<b>Recall Ask</b>（リコール 質問）はすべての記述に引用を付けて答え、当てはまるものがなければそう答えます。<code>iw_help</code> ライブラリーはこのマニュアルから作られています。</p></section>
+        <section class="card" id="RecallFootage"><h3>映像の Recall</h3><p>ムービー、音声、画像、CSV も扱えます：サンプリングしたフレームごとの物体、CPU で文字起こしした音声。回答には瞬間が引用されます（例：<code>clip.mp4 @0.0-1.0s</code>）。フレームが AI モデルに送られることはありません。</p></section>
+        <section class="card" id="KnowledgeStudio"><h3>ナレッジスタジオ</h3><p><b>アナリティクス &gt; ナレッジスタジオ</b>：ライブラリー、ソース、クリックできる引用付きの質問、クリップの説明とキャリブレーション。</p></section>
+        <section class="card" id="RecallEverywhere"><h3>ダッシュボード、ドキュメント、シートで</h3><p>ダッシュボードの Recall ブロック、ドキュメントの <b>Insert live block &gt; Recall の回答</b>（ライブブロックを挿入）、シートの <code>=RECALL("library", "question")</code>。<a href="live_boards.html#recall">ガイド</a>を参照してください。</p></section>
+        <section class="card" id="Roadmap"><h3>ロードマップ</h3><p><b>アナリティクス &gt; ロードマップ</b>：アイデアのバックログとモックアップ。各アイデアの優先度（キー <kbd>1</kbd>～<kbd>4</kbd>）と重要度（<kbd>H</kbd> <kbd>M</kbd> <kbd>L</kbd>）を評価し、同僚のために評価をエクスポートできます。</p></section>
+    </div>
+    <details><summary>Recall の詳細</summary>
+        <ul class="tight"><li>Recall Add はバックグラウンドでインデックスを作成し、進捗と残り時間を表示します。<b>cancel</b> 入力できれいに停止でき、変更のないファイルは次回スキップされます。</li>
+        <li>ライブラリーは <code>${assets}/.recall</code> にあります。ドキュメントはコピーではなく参照されます。スクリプトや AI エージェントも <code>recall_*</code> MCP ツールで同じライブラリーを使います（<a href="mcp.html">MCP</a>）。</li>
+        <li>ムービーは既定で 1 秒あたり 2 フレームでサンプリングされます。<b>リコール 行を追加</b>（Recall Add Rows）はワークフローが作った表を追加します（<code>t</code> 列か <code>frame</code> 列で行を瞬間に結び付けます）。<b>リコール 文字起こし</b>（Recall Transcribe）はタイムスタンプ付きの文字起こしのセグメントを作ります。</li>
+        <li>ライブラリーごとの音声モデル（ナレッジスタジオの<b>ソース &gt; 音声の文字起こし</b>）：既定は Small、雑音の多い音声や英語以外の音声には Medium。ほかに Tiny、Base、Large-v3、オフ。<b>再文字起こし</b>で既存のファイルをやり直します。</li>
+        <li>ダッシュボード、ドキュメント、シートの回答はキャッシュされます。ライブラリーが変わったとき、更新したとき、10 分たったときに改めて質問されます。</li></ul></details>
+    <p>関連：<a href="app_menu.html">アプリメニュー</a> &middot; <a href="viewer.html">ビューアー</a> &middot; <a href="browser.html">ブラウザーとエディターのツール</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
 <script src="../doc_lang.js"></script>
 </body>
 </html>

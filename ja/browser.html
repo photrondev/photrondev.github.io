@@ -1,828 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
-    <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="2beb395d896dd0a8b2a9f51e85df77c319e656eb9643921a0fc08e3ab639cc6a">
-    <meta name="iw-source-sections" content="(top)=ffd82d7bc7,ImportExport=d253c67d2d,h:1. Navigating the File System=27bb500d01,h:2. View Modes &amp; Searching=6799167b33,h:3. Workflow Preview=aef124bfa9,h:4. Loading and Saving=5c13c1e0c7,Customize=b86c10a181,Grouping=cb12f99501,ProfileMenuFunc=52c2b4a63f,Synchronize=e3878d3a17,ThreadControl=b99eb2ea7b,Hyperparameters=85370234db,GridSearch=85abdbf363,CreateMacro=94814a6a78,PyTorchTutorial=fb0b2004fe,YOLOX=a93bcadb47">
-    <title>ブラウザー - INFINIWORKFLOW マニュアル</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
-
-    <link rel="stylesheet" href="../manual_page.css">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-    <!-- Main Style Sheet for Webpage -->
-    <link rel="stylesheet" href="../manual.css">
-    <link rel="stylesheet" href="../manual_theme.css">
-<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="46ed78e0c310141a2fad97e6d3474a96788ac70a8b993496fdeef375ee8ff501">
+    <meta name="iw-source-sections" content="(top)=8e3c2bcb39,h:Browser and editor tools=ce04af2d97,ImportExport=c021ce8da4,h:1Filter=12ebd9ae78,h:2List view=c4a902734a,h:3Preview before you open=8e75c013e5,Customize=2f60e8fc44,Grouping=843856f042,h:Group g=248cec16c8,h:Collapse=8711c438aa,h:Ungroup u=be924e1b28,h:Export Group...=306b29b2ea,ProfileMenuFunc=a1f3b7003c,Synchronize=ab05dbd48d,ThreadControl=2b8ce5b214,Hyperparameters=e2e961c2c4,h:1. Hyperparameters...=1b09daba3b,h:2. Grid Search...=bcd4224f4b,h:3. Watch it=6fd0058bf9,h:4. Select=107cd4c058,DeepLearningWizard=4780fce805,PyTorchTutorial=4ee2290e05,h:1Model=9bab99769f,h:2Optimizer and loss=49d82ff8f3,h:3Data=1d0bb585a5,h:4Train%2C test%2C reuse=9ba880f707,CreateMacro=79634e9e3a,YOLOX=df79b4a22b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブラウザー - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .card img { object-fit: contain; }
+    .tbimg { overflow-x: auto; } .tbimg img { min-width: 760px; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-
 <body>
+<div class="wrap">
+    <h1><i class="bi bi-folder2-open"></i> ブラウザーとエディターのツール</h1>
+    <p class="lede">ブラウザーは IW のファイルダイアログです。ワークフローを読み込む・保存するとき、ノードのファイルを選ぶときに開きます。このページでは、ほかのページからリンクされているエディターのツールも説明します：ノードのカスタマイズとグループ化、プロファイル、Synchronize（同期）、スレッド、グリッドサーチ、PyTorch の学習です。</p>
+    <nav><a href="#ImportExport">ブラウザー</a><a href="#Customize">カスタマイズ</a><a href="#Grouping">グループ</a><a href="#ProfileMenuFunc">プロファイル</a><a href="#Synchronize">Synchronize</a><a href="#ThreadControl">スレッド</a><a href="#Hyperparameters">グリッドサーチ</a><a href="#DeepLearningWizard">ディープラーニングウィザード</a><a href="#PyTorchTutorial">PyTorch ノード</a><a href="#YOLOX">YOLOX</a></nav>
 
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_browser_01_hero.jpg" alt="ブラウザーのアイコン表示：サムネイル付きのデモフォルダー" loading="eager">
+        <figcaption><b>ファイル &gt; ワークフローを読み込む</b>：左上にルートフォルダー、フィルターボックス、表示切り替えボタン、タイル状に並んだフォルダー。</figcaption></figure>
+    <h2 id="ImportExport">ワークフローを探し、プレビューして開く</h2>
 
-        <!-- TRANSLATION  -->
+    <div class="steps">
+        <section class="step"><h3><b>1</b>フィルター</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_browser_02_search.jpg" alt="フィルターに Edge と入力すると、ワークフローが 3つに絞られる" loading="lazy">
+            <p><b>フィルターを入力してください</b>に入力すると、一致しないものが隠れます。&#9003; ボタンで消去します。パスバー（<code>$ / Image Processing</code>）で上の階層に戻れます。</p></section>
+        <section class="step"><h3><b>2</b>リスト表示</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_browser_04_list_view.jpg" alt="名前、更新日時、種類の列があるリスト表示" loading="lazy">
+            <p>右上のボタンで、アイコン表示と、日付と種類付きのリスト表示を切り替えます。リストは列ごとに並べ替えられます。</p></section>
+        <section class="step wide"><h3><b>3</b>開く前にプレビュー</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_browser_03_preview.jpg" alt="ワークフローのプレビュー：スキーマティックと、英語と日本語の説明、必要条件、作成者、評価を表示したカード" loading="lazy">
+            <p>ワークフローをクリックすると、パンできるスキーマティックと、説明、必要条件（CUDA、PyTorch）、作成者、評価が表示されます。赤は足りないパッケージ、黄色は開いたときにダウンロードされるメディアです。<b>インポート</b>で開きます。</p></section>
+    </div>
+    <div class="scroll"><table class="t">
+        <tr><td>ルートフォルダー</td><td><code>${assets}</code>（ワークフローでは <code>${demos}</code> と表示）、<code>${downloads}</code>、それに <code>-path "captures=D:\Captures;media=C:\media"</code> で追加した独自のフォルダー（<a href="install.html#Args">引数</a>）</td></tr>
+        <tr><td>使われる場所</td><td>ワークフローを読み込む・保存、ヘルプ &gt; ライブチュートリアル、ファイルを受け取るすべてのノード入力。フォルダーを選ぶときは <b>New Folder</b>（新しいフォルダー）ボタンが表示されます。</td></tr>
+        <tr><td>赤い必要条件</td><td>この PC に CUDA デバイスがなく、ワークフローが CUDA か PyTorch のノードを使っています。</td></tr>
+        <tr><td>共有</td><td>ワークフローを拡張機能やファイルと一緒に送るには、<a href="install.html#PackageImportExport">パッケージをエクスポート</a>を使います。</td></tr></table></div>
 
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
-                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
-                </a>
-            </div>
-            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
-                <ul class="nav navbar-nav">
+    <h2 id="Customize">ノードのカスタマイズ</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_browser_05_customize.jpg" alt="キャニーエッジ検出器のカスタマイズダイアログ：ポートごとのフローグラフとエディターのチェック、説明、型" loading="lazy">
+        <figcaption><b>カスタマイズ &gt; カスタマイズ...</b>：入力と出力のそれぞれについて、フローグラフとパラメーターエディターでの表示・非表示を切り替え、説明を読み、名前を変更できます。<b>Update</b>（更新）で適用します。</figcaption></figure>
 
-                    <li class="dropdown menu-start">
-                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#GettingStarted">使い始める</a></li>
-                            <li><a href="editions_guide.html#Editions">エディションとライセンス</a></li>
-                            <li><a href="editions_guide.html#Edition_Home">エディションホーム</a></li>
-                            <li><a href="editions_guide.html#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">インストール</a>
-                                <ul class="dropdown-menu">
-                                    <li class=""><a href="install.html#SystemRequirements">システム要件</a></li>
-                                    <li class=""><a href="install.html#DownloadablePackages">IW の入手先</a></li>
-                                    <li class=""><a href="install.html#InstallationSteps">インストール手順</a></li>
-                                    <li class=""><a href="install.html#FirewallAccess">ファイアウォールの許可</a></li>
-                                    <li class=""><a href="install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
-                                    <li class=""><a href="install.html#AutoRestartService">自動再起動サービス</a></li>
-                                    <li class=""><a href="install.html#InstallPatches">パッチのインストール</a></li>
-                                    <li class=""><a href="install.html#InstallPackages">パッケージのインストール</a></li>
-                                    <li class=""><a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
-                                    <li class=""><a href="install.html#UserAuthentication">ユーザー認証</a></li>
-                                    <li class=""><a href="install.html#Args">コマンドライン引数</a></li>
-                                    <li class=""><a href="install.html#EnvVars">環境変数</a></li>
-                                    <li class=""><a href="install.html#KnownIssues">既知の問題</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editions">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Editions">すべてのエディション</a></li>
-                            <li class="dropdown-header">まずはここから</li>
-                            <li><a href="showcase_edition.html">Showcase</a></li>
-                            <li class="dropdown-header">AI・ビジョン</li>
-                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
-                            <li><a href="../en/cad_edition.html">CAD</a></li>
-                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
-                            <li><a href="../en/motion_edition.html">Motion</a></li>
-                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
-                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
-                            <li><a href="../en/volumetric.html">Volumetric</a></li>
-                            <li class="dropdown-header">製造</li>
-                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
-                            <li class="dropdown-header">材料・安全・航空宇宙</li>
-                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
-                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
-                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
-                            <li class="dropdown-header">流体・熱・エネルギー</li>
-                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
-                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
-                            <li class="dropdown-header">物理科学</li>
-                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
-                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
-                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
-                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
-                            <li class="dropdown-header">ライフサイエンス</li>
-                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
-                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
-                            <li class="dropdown-header">その他</li>
-                            <li><a href="../en/sports_edition.html">Sports</a></li>
-                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
-                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
-                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
-                            <li class="dropdown-header">無料のカメラ向けエディション</li>
-                            <li><a href="../en/infinicam_edition.html">INFINICAM</a></li>
-                            <li><a href="../en/camera_control_edition.html">Photron カメラコントロール</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ai">
-                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
-                            <li><a href="editions_guide.html#AI_Panel">AI アシスタントパネル</a></li>
-                            <li><a href="editions_guide.html#AI_Stop">停止</a></li>
-                            <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
-                            <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
-                            <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
-                            <li><a href="genai.html">生成 AI</a></li>
-                            <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-clips">
-                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="clips.html"><b>クリップガイド</b></a></li>
-                            <li><a href="clips.html#import">クリップの取り込み</a></li>
-                            <li><a href="clips.html#index">インデックス作成</a></li>
-                            <li><a href="clips.html#found">IW が見つけたもの</a></li>
-                            <li><a href="clips.html#size">実寸</a></li>
-                            <li><a href="clips.html#tags">タグと AI による物体の命名</a></li>
-                            <li><a href="clips.html#ask">クリップについて質問する</a></li>
-                            <li><a href="clips.html#askai">クリップについて AI に質問</a></li>
-                            <li><a href="clips.html#use">クリップを使う</a></li>
-                            <li class="divider"></li>
-                            <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-dash">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
-                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
-                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
-                            <li><a href="clip_analysis.html#report">解析レポート</a></li>
-                            <li><a href="gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ml">
-                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="motionstudio.html">Motion Studio</a></li>
-                            <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
-                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
-                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
-                            <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
-                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
-                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
-                            <li><a href="../en/sports_edition.html">Sports Coach Pro</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-cam">
-                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
-                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li class="dropdown-submenu">
-                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
-                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
-                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
-                                    <li><a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ユーザーインターフェース</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
-                                    <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
-                                    <li><a href="toolbox.html#Layouts">レイアウト</a></li>
-                                    <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
-                                    <li><a href="#ImportExport">ブラウザー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ワークフロー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="flowgraph.html#Flowgraph">フローグラフ</a></li>
-
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
-                                            <li><a href="flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="flowgraph.html#NodeMenu">ノード</a></li>
-                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
-                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
-                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
-                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
-                                        </ul>
-                                    </li>
-
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ネットワーク</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
-                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
-                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
-                                    <li><a href="network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
-                                    <li><a href="network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
-                                    <li><a href="network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ビューアー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="viewer.html#Viewer">画像ビューアー</a></li>
-                                    <li><a href="viewer.html#LiveTiles">ライブタイル</a></li>
-                                    <li><a href="viewer.html#orbit">オービットカメラ（3D）</a></li>
-                                    <li><a href="viewer.html#ProjectResolution">プロジェクト解像度</a></li>
-                                    <li><a href="path_editor.html#PathEditor">パスエディター</a></li>
-                                    <li><a href="viewer.html#DataFrame">データフレーム</a></li>
-                                    <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
-                                    <li><a href="viewer.html#Tensors">テンソル</a></li>
-                                    <li><a href="utilities.html#Audio">オーディオ</a></li>
-                                    <li><a href="viewer.html#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">AI と機械学習</a>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/aistudio.html#AiLabeler">AI ラベリングスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
-                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                                    <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">データサイエンス</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#DataFrame">データフレーム</a></li>
-                            <li><a href="data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
-                            <li><a href="data_science.html#PlotsSection">プロット</a></li>
-                            <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
-                            <li><a href="data_science.html#MLSection">scikit-learn による機械学習</a></li>
-                            <li><a href="data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
-                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
-                            <li><a href="#Hyperparameters">ハイパーパラメーター</a></li>
-                            <li><a href="#GridSearch">グリッドサーチ</a></li>
-                        </ul>
-                    </li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">ディープラーニング</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#Tensors">テンソル</a></li>
-                            <li><a href="#PyTorchTutorial">PyTorch ディープラーニング</a></li>
-                            <li><a href="#DeepLearningWizard">ディープラーニングウィザード</a></li>
-                            <li><a href="#CreateMacro">モデルマクロの作成</a></li>
-                            <li><a href="#YOLOX">YOLOX</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="genai.html">生成 AI</a></li>
-                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
-                                    <li><a href="mcp.html">MCP サーバー</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="codegen.html">コード生成と GUI デザイナー</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-tools">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-
-                            <!-- START OF AUTO GENERATED TOC  -->
-<li><a href="../en/tools.html#Actions">アクション</a></li>
-<li><a href="../en/tools.html#Agents">エージェント</a></li>
-<li><a href="../en/tools.html#AI">AI</a></li>
-<li><a href="../en/tools.html#Audio">オーディオ</a></li>
-<li><a href="../en/tools.html#Color">カラー</a></li>
-<li><a href="../en/tools.html#Composite">合成</a></li>
-<li><a href="../en/tools.html#Database">データベース</a></li>
-<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
-<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
-<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
-<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
-<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
-<li><a href="../en/tools.html#Inputs">入力</a></li>
-<li><a href="../en/tools.html#Live">ライブ</a></li>
-<li><a href="../en/tools.html#Logic">ロジック</a></li>
-<li><a href="../en/tools.html#Math">数学</a></li>
-<li><a href="../en/tools.html#Matrix">行列</a></li>
-<li><a href="../en/tools.html#ML">ML</a></li>
-<li><a href="../en/tools.html#Outputs">出力</a></li>
-<li><a href="../en/tools.html#Photron">Photron</a></li>
-<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
-<li><a href="../en/tools.html#Plot">プロット</a></li>
-<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
-<li><a href="../en/tools.html#Recall">Recall</a></li>
-<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
-<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
-<li><a href="../en/tools.html#Statistics">統計</a></li>
-<li><a href="../en/tools.html#String">文字列</a></li>
-<li><a href="../en/tools.html#Thermal">サーマル</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Transform">変換</a></li>
-<li><a href="../en/tools.html#Triggers">トリガー</a></li>
-<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
-<li><a href="../en/tools.html#Verticals">業種別</a></li>
-<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
-
-                            <!-- END OF AUTO GENERATED TOC -->
-                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
-                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">トリガーの作成</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">ループトリガー</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
-
-
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-sdk">
-                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
-                        <ul class="dropdown-menu" style="left: auto; right: 0;">
-                            <li><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li><a href="plugin_sdk.html#JsonSchema">JSON スキーマ</a></li>
-                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
-                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
-                            <li><a href="plugin_sdk.html#ShaderSDK">シェーダー SDK</a></li>
-                            <li><a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></li>
-                            <li><a href="app_sdk.html">アプリ SDK（iw_app）</a></li>
-                            <li><a href="mcp.html">MCP / AI エージェント</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <form role="search" onsubmit="return false;" style="margin: 0;">
-                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
-                        </form>
-                    </li>
-                </ul>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › ブラウザー</p>
-    <h2 id="ImportExport">ブラウザー</h2>
-
-    <div class="mockdlg-caption">例：ブラウザーのアイコンビュー（ルートフォルダーの選択、検索、表示の切り替え、フォルダーとファイルのグリッド）</div>
-    <div class="mockdlg-frame" style="max-width:50%; background:rgb(20,20,20); margin-left:auto; margin-right:auto;">
-        <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgb(30,30,30); border-bottom:1px solid #333; font-size:0.85em; color:#ddd;">
-            <select class="mockdlg-select" style="width:auto; flex-shrink:0;" disabled><option>$ demos</option></select>
-            <input class="mockdlg-input" placeholder="フィルターを入力..." style="flex:1;" disabled>
-            <i class="bi bi-list" title="リストビュー" style="padding:4px; color:#999;"></i>
-            <i class="bi bi-card-text" title="アイコンビュー" style="padding:4px; color:#4fa3e3;"></i>
-            <i class="bi bi-folder-plus" title="新しいフォルダー" style="padding:4px; color:#999;"></i>
-        </div>
-        <div style="padding:6px 14px; color:#888; font-size:0.78em; border-bottom:1px solid #262626;">$ / demos / Image Processing</div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; padding:16px; background:rgb(20,20,20);">
-            <div style="width:70px; text-align:center; font-size:0.75em; color:#ddd;">
-                <div style="height:5em; display:flex; align-items:center; justify-content:center; border-radius:4px;"><i class="bi bi-eject-fill" style="font-size:1.8em; color:darkseagreen;"></i></div>
-                ..
-            </div>
-            <div style="width:70px; text-align:center; font-size:0.75em; color:#ddd;">
-                <div style="height:5em; display:flex; align-items:center; justify-content:center; border-radius:4px;"><i class="bi bi-folder-fill" style="font-size:1.8em; color:rgb(90,150,150);"></i></div>
-                Verticals
-            </div>
-            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik0xNSA1MCBRMzAgMTUgNTUgMzUgVDk1IDI1IiBzdHJva2U9IiM0ZmQxYzUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMjAgNTUgUTQ1IDYwIDYwIDQ1IFQxMDAgNTAiIHN0cm9rZT0iI2Y2YWQ1NSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjU1IiBjeT0iMzUiIHI9IjMiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iOTUiIGN5PSIyNSIgcj0iMyIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" style="width:100%; border-radius:4px;"> Contours.json
-            </div>
-            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjcyIiBmaWxsPSIjMmIyMjMzIi8+CjxyZWN0IHg9IjIwIiB5PSIxNCIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjU3YmVlIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNDIiIGN5PSIzMCIgcj0iNyIgZmlsbD0iI2I1N2JlZSIgb3BhY2l0eT0iMC42Ii8+CjxyZWN0IHg9IjE4IiB5PSIxMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjgiIGZpbGw9IiNiNTdiZWUiLz4KPHRleHQgeD0iMTkiIHk9IjE5IiBmb250LXNpemU9IjciIGZpbGw9IiMxYTFhMWEiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiPjAuOTQ8L3RleHQ+Cjwvc3ZnPg==" style="width:100%; border-radius:4px;"> Object_Detection.json
-            </div>
-            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY2YjZiIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmZmQ5M2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZmEzZTMiLz4KPC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIGZpbGw9InVybCgjZykiLz4KPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzNiIgeT0iMzYiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMjUiLz4KPC9zdmc+" style="width:100%; border-radius:4px;"> Color_Grade.json
-            </div>
-            <div style="width:90px; text-align:center; font-size:0.72em; color:#ddd;">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMjAgNzIiPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjcyIiBmaWxsPSIjMTIzMDNmIi8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iMzYiIHI9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZmEzZTMiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNNTMgMjcgTDUzIDQ1IEw3MCAzNiBaIiBmaWxsPSIjNGZhM2UzIi8+CjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGZhM2UzIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIxMDQiIHk9IjU2IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRmYTNlMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPC9zdmc+" style="width:100%; border-radius:4px;"> Live_Camera.json
-            </div>
-        </div>
+    <h2 id="Grouping">グループ</h2>
+    <div class="cards">
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_group_nodes.gif" alt="ノードを選択してグループにする" loading="lazy"><h3>グループ <kbd>g</kbd></h3><p>ノードを選択して <kbd>g</kbd> を押します（または<b>カスタマイズ &gt; グループ</b>）。</p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_hide_child_group_node.gif" alt="グループ内のノードを隠す" loading="lazy"><h3>折りたたむ</h3><p>左上のボタンで中のノードを隠すと、グループが 1つのノードのように動作します。</p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_ungroup_node.gif" alt="グループの解除" loading="lazy"><h3>グループを解除する <kbd>u</kbd></h3><p>元のノードに戻します。</p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_export_group_node.jpg" alt="Export Group ダイアログ" loading="lazy"><h3>Export Group...（グループをエクスポート）</h3><p>グループを、名前、説明、タグ、アイコン、カテゴリ付きの新しいツールとして保存します。</p></section>
     </div>
 
-    <p>
-        ブラウザーは、ワークフローを読み込むとき、保存するとき、ノードで使うファイルを選ぶときに IW が開くファイルダイアログです。ワークフローやアセットファイルを探し、プレビューし、選択できます。このページでは、メインのマニュアルから移した次のエディターの機能についても説明します：<a href="#Customize">ノードのカスタマイズ</a>、<a href="#Grouping">グループ化</a>、<a href="#ProfileMenuFunc">プロファイル</a>、<a href="#Synchronize">同期</a>、<a href="#ThreadControl">スレッドの制御</a>、<a href="#Hyperparameters">ハイパーパラメーター</a>、<a href="#GridSearch">グリッドサーチ</a>、<a href="#CreateMacro">モデルマクロの作成</a>、<a href="#PyTorchTutorial">PyTorch ディープラーニング</a>、<a href="#YOLOX">YOLOX</a>。
-    </p>
-
-    <h3>1. ファイルシステムの移動</h3>
-    <p>
-        ファイルブラウザーは、IW が把握しているアセットフォルダーの中で動作します：<code>${assets}</code>（ワークフローの読み込みと保存では <code>${demos}</code> と表示）、<code>${downloads}</code>、および <code>-path</code> で追加したフォルダー（下記）。左上のルートフォルダーのドロップダウンで切り替えます。ブラウザーでフォルダーを選ぶ場面では、<i class="bi bi-folder-plus"></i> <strong>新しいフォルダー</strong>ボタンも表示されます。
-    </p>
-
-    <p><strong>パンくずリストによる移動：</strong></p>
-    <p>
-        ヘッダーの下のパスバーに現在の場所が表示されます。フォルダー名をクリックすると、そのフォルダーに戻ります。<br><em>例：</em><code>$ / demos / Verticals</code>
-    </p>
-    <ul>
-        <li><strong>$（ルート）：</strong>最上位のフォルダーに移動します。</li>
-        <li><strong>/：</strong>フォルダーの階層を区切ります。</li>
-        <li><strong>フォルダー名（例：demos）：</strong>そのフォルダーに移動します。</li>
-    </ul>
-
-    <p><strong>独自のパスの割り当て：</strong></p>
-    <p>
-        独自のフォルダーを追加するには、IW を <code>-path</code> 引数を付けて起動します。<br><em>例：</em><code>INFINIWORKFLOW.bat -path "captures=D:\Captures;media=C:\media"</code>（<a href="install.html#Args">コマンドライン引数</a>を参照）。追加した名前は、それぞれルートフォルダーのドロップダウンに表示されます。
-    </p>
-
-    <h3>2. 表示モードと検索</h3>
-    <p>
-        右上のボタンで表示を切り替えます。
-    </p>
-    <ul>
-        <li><strong>アイコンビュー <i class="bi bi-card-text"></i>：</strong>ファイルをサムネイルで表示します。ワークフローや画像に最適です。</li>
-        <li><strong>リストビュー <i class="bi bi-list"></i>：</strong>更新日時とファイルの種類を含む表で表示します。</li>
-        <li><strong>検索バー</strong>（<em>フィルターを入力...</em>）<strong>：</strong>入力すると、一致しないファイルが非表示になります。<i class="bi bi-backspace-fill"></i> ボタンでフィルターを解除します。</li>
-    </ul>
-
-    <h3>3. ワークフローのプレビュー</h3>
-    <p>
-        <code>.json</code> のワークフローを選ぶと、ブラウザーにプレビューが表示されます。
-    </p>
-    <ul>
-        <li><strong>スキーマティック：</strong>ワークフローのノードと接続を描いた読み取り専用の図で、パンできます。</li>
-        <li><strong>情報カード：</strong>スキーマティックの上に重ねて表示され、<strong>説明</strong>（ワークフローに日本語と英語の両方がある場合は、その下にもう一方のテキストを表示）、<strong>要件</strong>、<strong>著者</strong>、<strong>評価</strong>を示します。ワークフローがそのノードを使う場合、要件には <em>CUDA</em> や <em>PyTorch</em> が追加されます。</li>
-        <li><strong>Missing package(s)：</strong>（不足しているパッケージ）ワークフローに必要で、インストールされていない Hub のパッケージが赤で表示されます。</li>
-        <li><strong>「開くときに ... をダウンロードします」：</strong>ワークフローが使うメディアファイルのうち、まだこのコンピューターにないもののサイズが琥珀色で表示されます。これらはワークフローを開くときにダウンロードされます（ポインターを合わせるとファイル名が表示されます）。</li>
-    </ul>
-
-    <h3>4. 読み込みと保存</h3>
-    <p>
-        ブラウザーは、<b>ファイル &gt; ワークフローを読み込む</b>、<b>ファイル &gt; ワークフローを保存</b>、<b>ヘルプ &gt; ライブチュートリアル</b>（チュートリアルのフォルダーに固定）、およびファイルを受け取るノードの入力で使われます。ワークフローを読み込むと、IW はこの PC がワークフローの要件を満たしているかを確認します。ワークフローを拡張機能やアセットファイルと一緒に共有するには、代わりに<a href="install.html#PackageImportExport">パッケージをエクスポート</a>を使います。
-    </p>
-    <blockquote>
-        <strong>メモ：</strong>要件のテキストが<strong>赤</strong>になった場合、このコンピューターには CUDA デバイスがなく、選択したワークフローはここでは動作しない CUDA ノードや PyTorch ノードを使っています。
-    </blockquote>
-
-
-
-
-
-
-    <h3 id="Customize">ノードのカスタマイズ</h3>
-    <p>
-        <b>カスタマイズ...</b>では、選択したノードの入力と出力の表示・非表示を切り替え、フローグラフとエディターに使うものだけを表示できます。すべての入力と出力の説明も 1 か所にまとめて表示されます。ノードごとに次のことができます。
-    </p>
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_flowgraph.gif" />
-            <div class="gesture-card-caption">フローグラフに表示する入力と出力を選ぶ</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_editor.gif" />
-            <div class="gesture-card-caption">パラメーターエディターに表示する入力と出力を選ぶ</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_customizenode_rename.gif" />
-            <div class="gesture-card-caption">入力と出力の名前を変更する</div>
-        </li>
-    </ul>
-
-    <h3 id="Grouping">グループ化</h3>
-    <p>
-        グループ化では、接続された一連のノードを 1つのグループノードにまとめます。大きなフローグラフを見やすく保てるほか、グループを独自のツールとしてエクスポートすることもできます。
-    </p>
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_group_nodes.gif" />
-            <div class="gesture-card-caption">ノードを選択して <kbd>g</kbd> を押す（またはメニューの<b>グループ</b>を選ぶ）と、グループ化されます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_move_group_node.gif" />
-            <div class="gesture-card-caption">グループノードをクリックすると選択でき、ほかのノードと同じようにドラッグできます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_hide_child_group_node.gif" />
-            <div class="gesture-card-caption">左上のサイズ変更ボタンで、内部のノードの表示と非表示を切り替えます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_edit_group_node.gif" />
-            <div class="gesture-card-caption">内部のノードを非表示にすると、グループは 1つのノードのように動作します。ダブルクリックで出力を表示し、編集すると内部のすべてのノードのパラメーターが表示されます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_ungroup_node.gif" />
-            <div class="gesture-card-caption"><kbd>u</kbd> を押すとグループを解除し、元のノードに戻します</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_export_group_node.jpg" />
-            <div class="gesture-card-caption"><b>Export Group...</b>（グループをエクスポート）では、名前、説明、URL、タグ、アイコン、カテゴリを付けて、グループを新しいツールとして保存します</div>
-        </li>
-    </ul>
-    <p>
-        グループに<a href="#Customize">ノードのカスタマイズ</a>を使うと、表示する入力と出力を選べます。
-    </p>
-
-    <h3 id="ProfileMenuFunc">プロファイル</h3>
-    <p>
-        プロファイルは、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューから使えます。フローグラフにフォーカスがある状態で <kbd>P</kbd> を押しても開始できます（ノードに入力中は除く）。各ノードの実行速度を計測し、動作中のすべてのノードに数秒間ダイヤルを表示します。円弧はフレーム/秒を示し、色はノードの出力が保持されている場所を示します（緑は GPU メモリ、琥珀色はシステムメモリ、不明の間は灰色）。プロファイルを実行していないときは、負荷はまったくかかりません。
-    </p>
-    <p>
-        プロファイルの実行中は、エッジに流れている内容が表示されます。計測したノードから出る各エッジの中央に小さなラベルが付き、画像サイズ（例：<code>1920&times;1080</code>）、チャンネルとビット深度（<code>3&times;8-bit</code>）、フレームレート、その結果のデータレート（MB/s）が 1 行ずつ表示されます。エッジの色と太さはデータレートに応じて変わり、約 1 MB/s の細い青から、1 GB/s 以上の太い赤まであります。破線はフレームレートが高いほど速く動きます。画像以外のものを運ぶエッジや、Python ノードから出るエッジには、フレームレートだけが表示されます。プロファイルの表示が消えると、すべて元に戻ります。
-    </p>
-
-    <h3 id="Synchronize">同期</h3>
-    <p>
-        同期（Synchronize）は、選択したノードに接続済みの入力が 2つ以上ある場合に、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューから使えます（以前はノードの右クリックメニューの「Balance Inputs」でした）。各ノードはそれぞれ専用のスレッドで動作するため、同じノードに入力する 2つの分岐がずれることがあります。たとえば、3 ノードを経由する分岐は、カメラから直接来る分岐より更新が遅れます。同期を選ぶとダイアログが開きます。
-    </p>
-    <ul>
-        <li><b>測定</b>では、分岐を 1～15 秒間監視します（すべての分岐が少なくとも 1 フレームを送るまでは延長）。各分岐の更新レートを最も遅い分岐と比較し、その差を分岐とポートごとに <i>delay (ms)</i>（遅延）として一覧表示します。</li>
-        <li><b>適用</b>を押すと、最も遅い分岐より先行しているすべての分岐に <code>cv.delay_balance</code> ノードを挿入します。各ノードは測定した遅延の分だけ入力を遅らせるので、すべての分岐が最も遅い分岐にそろいます。</li>
-        <li>適用後、ダイアログはもう一度測定するので、結果を確認できます。あとでグラフを変更した場合は、もう一度実行してください。</li>
-    </ul>
-    <p>
-        挿入された <code>cv.delay_balance</code> ノードは通常のノードなので、パラメーターエディターで <code>delay_ms</code> を変更できます。各ノードは 1 フレームを保持し、設定した時間が経過してから更新します（フレーム数ではなく時間による遅延です）。遅延はグラフがライブで動作している間だけ適用されます。エクスポート、バッチレンダリング、手ブレ補正のトラッキングの間は、フレームをそのまま通過させます。
-    </p>
-
-    <h3 id="ThreadControl">スレッドの制御</h3>
-    <p>
-        「スレッドのマージ」と「分割スレッド」は、ツールバーの<a href="app_menu.html#PerformanceMenu">パフォーマンス</a>メニューから使えます（以前はノードの右クリックメニューにありました）。既定では、C++ のノードはそれぞれ専用の CPU スレッドで動作し、並列に処理されます。順序を制御する必要がある場合は、この 2つの項目でこれを変更します。
-    </p>
-    <ul>
-        <li><i class="bi bi-cpu"></i> <b>スレッドのマージ：</b>選択したノードを 1つの CPU スレッドで実行します。</li>
-        <li><i class="bi bi-cpu-fill"></i> <b>分割スレッド：</b>選択した各ノードを、再びそれぞれ専用の CPU スレッドで実行します。</li>
-    </ul>
-
-    <h3 id="Hyperparameters">ハイパーパラメーター</h3>
-    <p>
-        ML モデルのノードを右クリックして<a href="flowgraph.html#MLNodeNodeMenuFuncs">ハイパーパラメーター...</a>を選びます。ダイアログにはモデルのパラメーターが一覧表示されます。<a href="#GridSearch">グリッドサーチ</a>で変化させるパラメーターと、それぞれの値の範囲を選びます。各パラメーターに指定できる値を記載したモデルのドキュメントも表示されます。
-    </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_hyperparams.gif" />
-
-    <h3 id="GridSearch">グリッドサーチ</h3>
-    <p>
-        <a href="data_science.html#MLSection">ML ツール</a>で作成したモデルで<a href="#Hyperparameters">ハイパーパラメーター</a>を設定すると、グリッドサーチがすべての組み合わせを試し、<b>R2 スコア</b>などの評価指標ノードで最もよい値が得られた組み合わせを残します。評価指標ノードを右クリックして<a href="flowgraph.html#MLNodeNodeMenuFuncs">グリッド検索...</a>を選びます。
-    </p>
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch.gif" />
-            <div class="gesture-card-caption">評価指標ノード（例：R2 スコア）でグリッドサーチを開始しているところ</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_progress.gif" />
-            <div class="gesture-card-caption">探索は別のプロセスで実行されます。<b>「窓」（Windows）&gt; グリッド検索を表示</b>で進捗が表示され、その時点での最良と最悪の組み合わせが色で示されます</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_optimize.gif" />
-            <div class="gesture-card-caption">終了したら、行の<b>選択</b>を押すと、その組み合わせがモデルに適用されます</div>
-        </li>
-    </ul>
-
-
-    <p>
-        <b>「輸入」（インポート）</b>リンクで、グリッドサーチが作成したファイルを読み込みます。モデルのノードは、<b>save</b>（保存）入力がオンのときだけモデルを保存します。学習に時間のかかるモデルではオンにしておく価値があります。一般的な設定では、<b>「バッチ」（Is Batch）</b>ノードを <b>save</b> に接続します。このノードはグリッドサーチのバックグラウンドプロセスの中でだけ true になるため、学習したすべてのモデルが保存されます。インポートすると、選んだモデルがワークフローのフォルダーにコピーされます。
-    </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_import.gif" />
-
-
-
-    <h3 id="CreateMacro">モデルマクロの作成</h3>
-    <p>
-        Torch のノードで作成したニューラルネットワークは、多くのノードからなることがあります。モデルマクロは、それらを再利用・共有できる 1つの新しいツールに置き換えます。<b>「一連」（Sequential）</b>ノードを右クリックして<a href="flowgraph.html#MLNodeNodeMenuFuncs">モデルマクロを作成します...</a>を選び、ツールの名前と、必要に応じてメモを入力します。
-    </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_create_macro.gif" />
-
-
-    <h3 id="PyTorchTutorial">PyTorch ディープラーニング</h3>
-
-    <p>PyTorch のノードを使うと、ワークフローの中でニューラルネットワークを構築、学習、テストできます。最も簡単に始めるには、学習用のワークフロー全体を作成してくれる<a href="#DeepLearningWizard">ディープラーニングウィザード</a>を使います。その後のセクションでは、ウィザードが使うノードについて説明します。</p>
-
-    <h4>テンソルの操作と変換</h4>
-
-    <p>Size、Dimension、Mean、Sum、Standard Deviation などのノードで、テンソルの性質を求めます。テンソルは、算術演算（加算、減算、乗算、除算など）や連結（連結、水平方向のスタック、垂直方向のスタックなど）で組み合わせます。</p>
-
-    <p>テンソルは、DataFrame、NumPy 配列、画像との間で相互に変換できます。</p>
-
-    <h4>テンソルの既定の型</h4>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_torch_default_type.jpg" />
-
-    <p>PyTorch と同じく、すべてのテンソルは既定で <code>torch.float32</code> です。これを変更するには、ワークフローの任意の場所に<b>デフォルトタイプを設定</b>ノードを追加し、<code>torch.float32</code>、<code>torch.float64</code>、<code>torch.float16</code>、<code>torch.bfloat16</code> のいずれかを選びます。ワークフロー内のすべてのテンソルの型が変わります。このノードは何にも接続する必要はありません。</p>
-
-    <h4 id="DeepLearningWizard">ディープラーニングウィザード</h4>
-
-    <p>学習用のグラフには、モデル、オプティマイザー、損失関数、データセットローダー、学習ノードを、正しい順序でつなぐ必要があります。<b>ディープラーニングウィザード</b>（<i>AI</i> メニュー）は、代わりに 4つの質問（何を学習するか、データの場所、モデルの構成、学習時間）をして、ワークフローを作成します。</p>
-
-    <p>作成できる学習は 8 種類です。</p>
-
-    <ul>
-        <li><b>回帰</b>：表から数値を予測します。</li>
-        <li><b>分類</b>：画像ごとにクラスを 1つ予測します。</li>
-        <li><b>セグメンテーション</b>：ピクセルごとにクラスを予測します。</li>
-        <li><b>検出</b>：物体を見つけて、その周りにボックスを描きます。</li>
-        <li><b>異常</b>：正常な状態を学習し、各サンプルがそこからどれだけ離れているかをスコア化します。</li>
-        <li><b>Restoration</b>（復元）：画像のノイズを除去したり、解像度を上げたりします。</li>
-        <li><b>Similarity</b>（類似度）：似たものが近くに来るように画像を埋め込みます。</li>
-        <li><b>Generative</b>（生成）：ノイズから新しい画像を作る生成器を学習します。</li>
-    </ul>
-
-    <p>各種類では、その種類に適したデータセットだけが表示されます。分類、異常、復元、類似度では、ラベル付きの画像セットのどれでも使えます。セグメンテーションにはピクセルごとのマスクが、検出にはボックスが必要です。ほとんどのデータセットはワークフローの初回実行時にダウンロードされ、ウィザードには各ダウンロードのサイズが横に表示されます。ダウンロード中は、ローダーのノードに進捗バーと「アボート」ボタンが表示されます。</p>
-
-    <p>既定では、ウィザードは対応する<i>テスト</i>ノードと、取り分けておいた分割データ用の 2つ目のローダーも追加するので、1つのワークフローでモデルの学習と評価ができます。学習部分だけが必要な場合は、最後のページで <i>Also score the trained model</i>（学習したモデルも評価する）のチェックを外します。</p>
-
-    <h4>ニューラルネットワーク</h4>
-    <p>IW のニューラルネットワークは、学習とテストを行ったあと、独自の推論ノードにしたり、ONNX にエクスポートしたりできます。以下のセクションでは、ネットワークを手動で構築し、独自のデータセットを取り込み、学習済みモデルから推論ツールを作る方法を説明します。</p>
-
-    <h4>ニューラルネットワーク：回帰、分類、セグメンテーション</h4>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_torch_regression.jpg" />
-
-    <p>回帰、分類、セグメンテーションのネットワークは、同じ方法で構築します。以下の手順では回帰を例にし、分類とセグメンテーションとの違いは最後に説明します。</p>
-
-    <p><b>回帰トレイン</b>（Regression Train）には、モデル、オプティマイザー、損失関数、学習データの 4つが必要です。</p>
-
-    <p><b>モデル。</b><b>「一連」（Sequential）</b>ノードは、層のノード（Linear、ReLU、Conv2D、MaxPooling2D、LogSoftmax など）を入力として受け取り、1つの PyTorch モデル（<code>torch.nn.Module</code>）にまとめます。受け取る層の数を変えるには、ノードを選択して下にある <b>+</b> / <b>−</b> ボタンを使います（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。出力を回帰トレインの<b>モデル</b>（model）入力に接続します。</p>
-
-    <p><b>オプティマイザー。</b>ほとんどのオプティマイザーのノードは、モデル、学習率、重み減衰を受け取り、その出力（<code>torch.optim</code>）を回帰トレインの<b>オプティマイザー</b>（optimizer）入力に接続します。<b>パラメータごとのオプティマイザー</b>（Per Parameter Optimizer）は異なり、モデルの選んだパラメーターグループに独自の重みを設定します。その出力は回帰トレインではなく、<b>アダム・オプティマイザー</b>（Adam Optimizer）などの標準のオプティマイザーに接続します。複数のグループを扱う場合は、グループごとにパラメータごとのオプティマイザーを 1つ使い、標準のオプティマイザーにその分の入力を追加します。どのパラメータごとのオプティマイザーにも指定されていないグループには、標準のオプティマイザーの設定が使われます。</p>
-
-    <p><b>損失関数。</b>損失関数のノードのいずれかを <b>loss function</b>（損失関数）入力に接続します。</p>
-
-    <p><b>データ。</b>回帰には、整った数値データが必要です。データを「<b>列車のテストの分割</b>」（Train Test Split）に通し、学習用の部分を <b>training dataset</b>（学習データセット）に接続します。</p>
-
-    <p><b>学習。</b>回帰トレインを編集し、<b>トリガー</b>を押します。<b>「窓」（Windows）&gt; レンダリングステータス</b>に進捗が表示され、その<b>アボート</b>（Abort）ボタンで学習を中止できます。学習したモデルを残すには、<b>save state dict</b> をオンにし、<b>save state dict file</b> でファイルを指定します。</p>
-
-    <p><b>テスト。</b>同じワークフローに<b>回帰テスト</b>ノードを置くか、<b>トーチモデルをロードします</b>（Load Torch Model）で保存したモデルを読み込みます（トリガーを押すとファイルを読み込みます）。Load Torch Model を使うと、学習とテストを別々のワークフローで行えますが、テスト用のワークフローにも同じモデルが必要です。モデルを作り直すか、学習用のワークフローの Sequential ノードから<a href="#CreateMacro">モデルマクロ</a>を作成して使います。</p>
-
-    <p><b>分類とセグメンテーション</b>も同じ手順で行います。主な違いはデータセットです。下は CIFAR10 データセットのノードです。ノードを編集し、<b>train</b> を Train、Test、Validate（選べる場合）のいずれかに設定します。</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_cifar_dataset_gif.gif" />
-
-    <p>下は、MNIST データセットを分類する畳み込みネットワークの学習用ワークフローです。Sequential ノードに入力する層以外は、回帰の例と同じです。</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_cifar_workflow.jpg" />
-
-    <p>畳み込みネットワークを層ごとに構築せずに試すには、<b>畳み込みニューラルネット</b>ノードを使います。</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_cnn_node.jpg" />
-
-    <p>最初の 3つの入力で入力画像を指定し、4つ目でクラスの数を指定します。層の構成は固定です。各畳み込み層は Convolution 2D、ReLU、Max Pooling 2D からなり、その後に Flatten が続きます。各全結合層は Linear と ReLU からなりますが、最後の層だけは Linear のみです。convolution kernel size と pooling kernel size の入力でカーネルを設定し、最後の入力で末尾に LogSoftmax を追加します。全結合層ごとに特徴量の数が半分になり、最終的にクラスの数になります。このノードは手早く試すためのもので、最終的なモデル向けではありません。</p>
-
-    <h4>INFINIWORKFLOW のデータセット</h4>
-
-    <p>CIFAR10、MNIST、FashionMNIST、Cityscapes には、分類用とセグメンテーション用の専用のデータセットノードがあります。</p>
-
-    <p>独自のデータには<b>汎用データセット</b>ノードを使います。入力と出力（X と Y）のファイル名のパターンを指定し、クラスを列挙し、フォルダーを設定します。セグメンテーション用のカラーマップがあれば、それも設定します。</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_generic_dataset_node.jpg" />
-
-    <p>データセット用のプラグインを作成することもできます。<a href="plugin_sdk.html#CustomizingTools">ツールのカスタマイズ</a>を参照してください。</p>
-
-    <h4>機械学習モデルを使った AI 推論ツールの作成</h4>
-
-    <p>学習済みモデルは、新しいデータでモデルを実行する独自のノード、<b>推論ツール</b>にできます。（モデルとその重みを ONNX にエクスポートする場合は、代わりに <b>ONNX に変換する</b>（Export to ONNX）ノードを使います。）</p>
-
-    <p>学習が終わったら、学習ノードを右クリックして<b>推論ツールを作成する...</b>を選びます。この項目は、モデルを学習するノードで、学習が済んでいる場合にだけ表示されます。</p>
-
-    <p>名前と必要なメモを入力して <b>OK</b> を押します。IW に「新しいツールが追加されました」と表示され、新しいツールがほかのノードと一緒にツールボックスに追加されます。</p>
-
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_create_inference_tool.gif" />
-
-
-    <h3 id="YOLOX">YOLOX</h3>
-
-    <p>YOLOX は、物体検出器の YOLO（You Only Look Once）ファミリーの一員です。IW は YOLOX モデルを実行できますが、YOLOX の学習ノードはありません。独自の検出器を学習するには、<a href="../en/aistudio.html#uc-detect">AI スタジオ</a>か、<a href="#DeepLearningWizard">ディープラーニングウィザード</a>の検出を使います。ほかの場所で学習した YOLOX モデル（<a target="_blank" href="https://github.com/Megvii-BaseDetection/YOLOX/blob/main/docs/train_custom_data.md">YOLOX Train Custom Data</a> を参照）は、ONNX にエクスポートすれば IW で実行できます。</p>
-
-    <h4>TensorBoard による可視化</h4>
-
-    <p>TensorBoard は、学習の実行における学習曲線と検証曲線を Web ページに表示します。<b>テンソルボードの視覚化</b>（Tensorboard Visualization）ノードは、学習の実行の <b>output directory</b>（出力ディレクトリ）と<b>ポート</b>を受け取ります。</p>
-
-    <p>ポートを 6006 にした場合は、ノードのトリガーを押し、ブラウザーで <code>localhost:6006</code> を開きます。グラフはモデルの学習中に更新されます。</p>
-
-    <div>
-        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val1.png" />
-        <img src="https://photrondev.github.io/iw_packages/assets/ui_tensorboard_val2.png" />
+    <h2 id="ProfileMenuFunc">プロファイル</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_09_profile.jpg" alt="プロファイル：ノードに速度のダイヤル、エッジにデータレートのラベル" loading="lazy"></figure>
+        <div><p><b>パフォーマンス &gt; プロファイル</b>または <kbd>P</kbd>：動作中の各ノードに数秒間ダイヤルが表示されます。円弧は 1 秒あたりのフレーム数です。緑は出力が GPU メモリに、黄色はシステムメモリにあることを示します。</p>
+            <p>エッジにはサイズ、チャンネル数、フレームレート、MB/s が表示され、色と太さはデータレートに従います（細い青が約 1 MB/s、太い赤が 1 GB/s 以上）。プロファイルは実行していないときには負荷がかかりません。</p></div>
     </div>
 
-    <h4>YOLOX 推論</h4>
+    <h2 id="Synchronize">Synchronize（同期）</h2>
+    <p><b>パフォーマンス &gt; Synchronize...</b>：選択したノードに 2つ以上の入力が接続されているときに使えます。ノードはそれぞれ専用のスレッドで動くため、1つのノードにつながる複数の枝の間でずれが生じることがあります。<b>測定</b>は枝を 1～15 秒監視して各枝の遅れを一覧にし、<b>適用</b>は先行している枝すべてに <code>cv.delay_balance</code> ノードを挿入してから、もう一度測定します。遅延ノードは通常のノードで（<code>delay_ms</code> を編集可能）、グラフがライブで動いている間だけ働きます。エクスポート、バッチレンダリング、手ブレ補正のトラッキングでは、フレームはそのまま通過します。</p>
 
-    <p>IW には、YOLOX モデル用のノードが 2つあります：<b>YOLOX 推論</b>と <b>ONNX ランタイム Yolox</b>（ONNX Runtime は ONNX モデル用の推論エンジンです。IW には、Onnx Runtime Classification などのほかの ONNX Runtime ノードもあります）。</p>
+    <h2 id="ThreadControl">スレッドのマージと分割</h2>
+    <p>C++ のノードは、既定ではそれぞれ専用の CPU スレッドで動きます。<b>パフォーマンス &gt; スレッドのマージ</b>は、選択したノードを 1つのスレッドで実行します（実行順を制御するため）。<b>スレッドの分割</b>で、それぞれ専用のスレッドに戻します。</p>
 
-    <p>ONNX ランタイム Yolox は、<b>モデル</b>（.onnx）、標準の COCO クラス以外の場合は<b>クラス</b>、入力の<b>サイズ</b>（軽量の YOLOX モデルでは 416x416、標準のモデルでは 640x640）を受け取ります。</p>
+    <h2 id="Hyperparameters">ハイパーパラメーターとグリッドサーチ</h2>
+    <div class="cards">
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_hyperparams.gif" alt="ハイパーパラメーターのダイアログ" loading="lazy"><h3>1. ハイパーパラメーター...</h3><p>ML モデルのノードを右クリック：変化させるパラメーターとその範囲を選びます。横にモデルのドキュメントが表示されます。</p></section>
+        <section class="card" id="GridSearch"><img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch.gif" alt="評価指標のノードでグリッドサーチを開始" loading="lazy"><h3>2. グリッド検索...</h3><p>評価指標のノード（例：<b>R2スコア</b>）を右クリックします。すべての組み合わせが別のプロセスで実行されます。</p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_progress.gif" alt="グリッドサーチの進捗" loading="lazy"><h3>3. 経過を見る</h3><p><b>ウィンドウ &gt; グリッド検索を表示</b>：進捗と、その時点の最良・最悪の結果。</p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_optimize.gif" alt="最良の組み合わせを選ぶ" loading="lazy"><h3>4. 選択</h3><p>行の<b>選択</b>でその組み合わせを適用します。<b>インポート</b>は保存されたモデルをワークフローのフォルダーにコピーします。</p></section>
+    </div>
+    <p class="tip">グリッドサーチで学習したモデルをすべて残すには、<b>「バッチ」</b>（Is Batch）ノードをモデルの <code>save</code> 入力に接続します。このノードはグリッドサーチのプロセスの中でだけ true になります。</p>
 
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_yolox_manhole.png" />
+    <h2 id="DeepLearningWizard">ディープラーニングウィザード</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_browser_06_dl_wizard.jpg" alt="ディープラーニングウィザード：何を学習しますか？回帰から生成までの 8つのタイル" loading="lazy">
+        <figcaption><b>AI &gt; ディープラーニングウィザード</b>は 4つの質問（何を学習するか、データの場所、モデル、学習時間）をして、学習用のワークフローを作成します。</figcaption></figure>
+    <div class="scroll"><table class="t">
+        <tr><td>回帰</td><td>表から数値を求める</td></tr><tr><td>分類</td><td>画像ごとに 1つのクラス</td></tr>
+        <tr><td>セグメンテーション</td><td>ピクセルごとのクラス（マスクが必要）</td></tr><tr><td>検出</td><td>物体を囲むボックス（ボックスが必要）</td></tr>
+        <tr><td>異常</td><td>正常を学習し、それ以外をスコア化</td></tr><tr><td>Restoration（復元）</td><td>ノイズ除去やアップスケール</td></tr>
+        <tr><td>Similarity（類似度）</td><td>似た画像が近くなるように画像を埋め込む</td></tr><tr><td>Generative（生成）</td><td>ノイズから新しい画像を生成</td></tr></table></div>
+    <p>ほとんどのデータセットは初回の実行時にダウンロードされます（サイズが表示され、ローダーには進捗バーと<b>アボート</b>があります）。ウィザードは既定で、取り分けておいた分割データに対する Test ノードも追加します。省略するには <b>Also score the trained model</b>（学習済みモデルのスコアも求める）のチェックを外します。</p>
 
-    <p>検出結果を行列（<b>out</b>）として出力し、検出した物体を描画した<b>プレビュー</b>画像も出力します。</p>
+    <h2 id="PyTorchTutorial">PyTorch ノードを手で組む</h2>
+    <figure class="mid"><img src="https://photrondev.github.io/iw_packages/assets/ui_torch_regression.jpg" alt="回帰の学習ワークフロー：「一連」（Sequential）モデル、オプティマイザー、損失、データ、回帰トレイン" loading="lazy"></figure>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>モデル</h3><p><b>「一連」</b>（Sequential）はレイヤーのノード（Linear、ReLU、Conv2D、MaxPooling2D、LogSoftmax...）を受け取り、1つのモデルにします。<a href="flowgraph.html#DynamicPorts">+ / &minus;</a> ボタンでレイヤーの数を決めます。</p></section>
+        <section class="step"><h3><b>2</b>オプティマイザーと損失</h3><p>オプティマイザーのノード（モデル、学習率、重み減衰）と損失のノードを<b>回帰トレイン</b>に入力します。<b>パラメータごとのオプティマイザー</b>は学習ノードではなく、標準のオプティマイザーに入力します。</p></section>
+        <section class="step"><h3><b>3</b>データ</h3><p>整った数値データは<b>「列車のテストの分割」</b>（Train Test Split）を通します。CIFAR10、MNIST、FashionMNIST、Cityscapes には専用のノードがあり、<b>汎用データセット</b>は自分のフォルダーを読み込みます。</p></section>
+        <section class="step"><h3><b>4</b>学習、テスト、再利用</h3><p>学習ノードのトリガーを押します。<b>ウィンドウ &gt; レンダリングステータス</b>に進捗とアボートが表示されます。テストは Test ノードか <b>Torch モデルを読み込む</b>で行います。学習済みのノードを右クリックして<b>推論ツールを作成する...</b>を選びます。</p></section>
+    </div>
+    <details><summary>PyTorch の詳細</summary><ul class="tight">
+        <li>テンソルは既定で <code>torch.float32</code> です。<b>デフォルトタイプを設定</b>ノードをどこかに（接続せずに）置くと、すべてのテンソルを float64、float16、bfloat16 に変えられます。</li>
+        <li>テンソルのノードはプロパティ（Size、Mean、Sum...）を出力し、算術演算や連結で組み合わせられます。テンソルは DataFrame、NumPy 配列、画像と相互に変換できます。</li>
+        <li>分類とセグメンテーションも回帰と同じ手順です。データセットのノードの <code>train</code> を Train、Test、Validate のいずれかに設定します。</li>
+        <li><b>畳み込みニューラルネット</b>は、手早く試すための固定の CNN を作ります（畳み込み + ReLU + 最大プーリングの層のあと、クラス数まで半分ずつ減る全結合層）。</li>
+        <li>学習済みモデルを残すには <code>save state dict</code> をオンにします。<b>ONNXに変換する</b>（Export to ONNX）では、ツールを作る代わりに ONNX にエクスポートします。</li>
+        <li><b>テンソルボードの視覚化</b>（Tensorboard Visualization）：実行の出力フォルダーとポート（6006）を指定してトリガーを押し、<code>localhost:6006</code> を開きます。</li>
+        <li>独自のデータセットはプラグインにもできます：<a href="plugin_sdk.html#CustomizingTools">ツールのカスタマイズ</a>。</li></ul></details>
+    <h3 id="CreateMacro" style="margin-top:16px">モデルマクロを作成</h3>
+    <div class="pair fit"><figure><img src="https://photrondev.github.io/iw_packages/assets/ui_create_macro.gif" alt="モデルマクロを作成のダイアログ" loading="lazy"></figure>
+        <p><b>「一連」</b>（Sequential）ノードを右クリックして<b>モデルマクロを作成します...</b>を選び、名前とメモを入力すると、ネットワーク全体が 1つの再利用できるツールになります。別のテスト用ワークフローで同じモデルを組むときに使います。</p></div>
 
-
-    <script>
-        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
-        (function () {
-            var s = document.getElementById('node-doc-nav-search');
-            if (!s) return;
-            var timer = null;
-            function go() {
-                var q = s.value.trim();
-                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
-            }
-            s.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
-            });
-            s.addEventListener('input', function () {
-                clearTimeout(timer);
-                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
-            });
-        })();
-    </script>
-    <script>
-        /* ─── Phone nav ───
-           The nav menus are hover-only above 768px. Touch devices never fire
-           hover, and no toggle carries data-toggle="dropdown", so below that
-           width nothing opened at all - these handlers do the opening. Desktop
-           returns early everywhere, leaving the hover behaviour untouched. */
-        (function () {
-            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
-
-            function closeAll() {
-                $('.navbar-nav > li.dropdown').removeClass('open');
-                $('.dropdown-submenu').removeClass('open');
-            }
-
-            $(function () {
-                // Top level: Start / Tools / ML / SDK
-                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
-                    if (!phone()) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var item = $(this).parent();
-                    var wasOpen = item.hasClass('open');
-                    closeAll();
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Submenu headings expand in place; only leaf links navigate
-                $('.dropdown-submenu > a').on('click', function (event) {
-                    if (!phone()) return;
-                    var item = $(this).parent();
-                    if (!item.children('.dropdown-menu').length) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var wasOpen = item.hasClass('open');
-                    item.siblings('.dropdown-submenu').removeClass('open');
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Following a link closes the menu behind it
-                $('.navbar-nav .dropdown-menu a').on('click', function () {
-                    if (!phone()) return;
-                    if ($(this).parent().hasClass('dropdown-submenu')) return;
-                    closeAll();
-                    $('#myNavbar').collapse('hide');
-                });
-
-                // Tapping the page outside the bar closes it too
-                $(document).on('click', function (event) {
-                    if (!phone()) return;
-                    if ($(event.target).closest('.navbar').length) return;
-                    closeAll();
-                });
-
-                $('#myNavbar').on('hidden.bs.collapse', closeAll);
-            });
-        })();
-    </script>
-<script>
-    // keep the page below the fixed navbar however many rows it wraps to
-    (function () {
-        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
-        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
-    })();
-</script>
+    <h2 id="YOLOX">YOLOX</h2>
+    <p>IW は ONNX にエクスポートした YOLOX の検出器を実行できます（<b>YOLOX推論</b>または <b>ONNXランタイムYolox</b>：<code>.onnx</code> モデル、COCO 以外ならクラス、入力サイズは軽量モデルで 416&times;416、それ以外は 640&times;640）。YOLOX の学習ノードはありません。独自の検出器は <a href="../en/aistudio.html#uc-detect">AI Studio</a> か、ウィザードの「検出」で学習してください。出力：検出結果（<code>out</code>）とプレビュー画像。</p>
+    <p>関連：<a href="flowgraph.html">フローグラフ</a> &middot; <a href="app_menu.html">アプリメニュー</a> &middot; <a href="../en/aistudio.html">AI Studio</a> &middot; <a href="install.html#PackageImportExport">パッケージ</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
 <script src="../doc_lang.js"></script>
 </body>
 </html>

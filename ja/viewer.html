@@ -1,883 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
-    <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="5bd8fcdac1d891ac54ef1b78e9235b057b7771416b151208ad9ca1e2047adb7a">
-    <meta name="iw-source-sections" content="(top)=7edf3d4f4b,Viewer=f912e0e215,measurement=22192caec7,keystone=915752fcb5,stabilize=6aee72cd93,orbit=4ce5eead90,multiview=4750c659c3,LiveTiles=76b6debb3c,DataFrame=f334885c8f,NumpyArrays=b57d72feba,Tensors=4fcce02626,ProjectResolution=2ffb74fe36">
-    <title>ビューアー - INFINIWORKFLOW マニュアル</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
-
-    <link rel="stylesheet" href="../manual_page.css">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-    <!-- Main Style Sheet for Webpage -->
-    <link rel="stylesheet" href="../manual.css">
-    <link rel="stylesheet" href="../manual_theme.css">
-<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="15754f27ce1481faeb215fcd173873897ba2e1e6c323ce4bae65d071f8f351d4">
+    <meta name="iw-source-sections" content="(top)=769afac358,h:Viewer=7ca298e3ff,open=9a04961b90,h:1Wipe against a captured frame=57e9071f12,h:2Image Adjustments=a1759cb5cd,h:3Resolution=dad02360c1,h:4Points%2C zoom and several outputs=538cae67b9,MoreTools=56fe00ec77,h:1Measurement=6dfb56d2b3,h:2Keystone=c313d04387,h:3Stabilize=acb70f13b5,h:4Multi-View=f0731227b0,LiveTiles=db5d3da87d,h:1Click an empty tile=365204d246,h:2Pick the port=d46b6a162f,h:3Layers: the chain behind a tile=1e86b35fef,h:4Publish to phones=90d3e5a0b2,DataFrame=9596d1969d,h:Data frames=dddcc25672,h:NumPy arrays=d51a232d7e,h:Tensors=cae14c61fa,ProjectResolution=80f8bd7f2f,orbit=cf22e723d0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビューアー - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .card img { object-fit: contain; }
+    .tbimg { overflow-x: auto; } .tbimg img { min-width: 760px; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-
 <body>
+<div class="wrap">
+    <h1><i class="bi bi-display"></i> ビューアー</h1>
+    <p class="lede">ビューアーは、見ているノードの出力を 1つ表示します。画像や動画のほか、表、配列、テンソルも表示できます。ノードを右クリックして<b>表示と編集...</b>を選ぶか、ノードをダブルクリックします。</p>
+    <nav><a href="#open">開き方とツールバー</a><a href="#MoreTools">More Tools</a><a href="#multiview">マルチビュー</a><a href="#LiveTiles">ライブタイル</a><a href="#DataFrame">表、配列、テンソル</a><a href="#ProjectResolution">プロジェクトの解像度</a><a href="#orbit">3D の周回</a></nav>
+    <span class="old-anchors"><a id="Viewer"></a></span>
 
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_01_hero.jpg" alt="公園の小道のキャニーエッジを表示したビューアーと、右側のパラメーターエディター" loading="eager">
+        <figcaption>キャニーエッジ検出器で<b>表示と編集</b>：ビューアー（左）がノードの出力を再生し、パラメーターエディター（右）でしきい値をライブで変更します。</figcaption></figure>
 
-        <!-- TRANSLATION  -->
-
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
-                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
-                </a>
-            </div>
-            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
-                <ul class="nav navbar-nav">
-
-                    <li class="dropdown menu-start">
-                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#GettingStarted">使い始める</a></li>
-                            <li><a href="editions_guide.html#Editions">エディションとライセンス</a></li>
-                            <li><a href="editions_guide.html#Edition_Home">エディションホーム</a></li>
-                            <li><a href="editions_guide.html#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">インストール</a>
-                                <ul class="dropdown-menu">
-                                    <li class=""><a href="install.html#SystemRequirements">システム要件</a></li>
-                                    <li class=""><a href="install.html#DownloadablePackages">IW の入手先</a></li>
-                                    <li class=""><a href="install.html#InstallationSteps">インストール手順</a></li>
-                                    <li class=""><a href="install.html#FirewallAccess">ファイアウォールの許可</a></li>
-                                    <li class=""><a href="install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
-                                    <li class=""><a href="install.html#AutoRestartService">自動再起動サービス</a></li>
-                                    <li class=""><a href="install.html#InstallPatches">パッチのインストール</a></li>
-                                    <li class=""><a href="install.html#InstallPackages">パッケージのインストール</a></li>
-                                    <li class=""><a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
-                                    <li class=""><a href="install.html#UserAuthentication">ユーザー認証</a></li>
-                                    <li class=""><a href="install.html#Args">コマンドライン引数</a></li>
-                                    <li class=""><a href="install.html#EnvVars">環境変数</a></li>
-                                    <li class=""><a href="install.html#KnownIssues">既知の問題</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editions">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Editions">すべてのエディション</a></li>
-                            <li class="dropdown-header">まずはここから</li>
-                            <li><a href="showcase_edition.html">Showcase</a></li>
-                            <li class="dropdown-header">AI・ビジョン</li>
-                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
-                            <li><a href="../en/cad_edition.html">CAD</a></li>
-                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
-                            <li><a href="../en/motion_edition.html">Motion</a></li>
-                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
-                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
-                            <li><a href="../en/volumetric.html">Volumetric</a></li>
-                            <li class="dropdown-header">製造</li>
-                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
-                            <li class="dropdown-header">材料・安全・航空宇宙</li>
-                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
-                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
-                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
-                            <li class="dropdown-header">流体・熱・エネルギー</li>
-                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
-                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
-                            <li class="dropdown-header">物理科学</li>
-                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
-                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
-                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
-                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
-                            <li class="dropdown-header">ライフサイエンス</li>
-                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
-                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
-                            <li class="dropdown-header">その他</li>
-                            <li><a href="../en/sports_edition.html">Sports</a></li>
-                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
-                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
-                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
-                            <li class="dropdown-header">無料のカメラ向けエディション</li>
-                            <li><a href="../en/infinicam_edition.html">INFINICAM</a></li>
-                            <li><a href="../en/camera_control_edition.html">Photron カメラコントロール</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ai">
-                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
-                            <li><a href="editions_guide.html#AI_Panel">AI アシスタントパネル</a></li>
-                            <li><a href="editions_guide.html#AI_Stop">停止</a></li>
-                            <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
-                            <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
-                            <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
-                            <li><a href="genai.html">生成 AI</a></li>
-                            <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-clips">
-                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="clips.html"><b>クリップガイド</b></a></li>
-                            <li><a href="clips.html#import">クリップの取り込み</a></li>
-                            <li><a href="clips.html#index">インデックス作成</a></li>
-                            <li><a href="clips.html#found">IW が見つけたもの</a></li>
-                            <li><a href="clips.html#size">実寸</a></li>
-                            <li><a href="clips.html#tags">タグと AI による物体の命名</a></li>
-                            <li><a href="clips.html#ask">クリップについて質問する</a></li>
-                            <li><a href="clips.html#askai">クリップについて AI に質問</a></li>
-                            <li><a href="clips.html#use">クリップを使う</a></li>
-                            <li class="divider"></li>
-                            <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-dash">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
-                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
-                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
-                            <li><a href="clip_analysis.html#report">解析レポート</a></li>
-                            <li><a href="gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ml">
-                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="motionstudio.html">Motion Studio</a></li>
-                            <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
-                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
-                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
-                            <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
-                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
-                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
-                            <li><a href="../en/sports_edition.html">Sports Coach Pro</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-cam">
-                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
-                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li class="dropdown-submenu">
-                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
-                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
-                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
-                                    <li><a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ユーザーインターフェース</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
-                                    <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
-                                    <li><a href="toolbox.html#Layouts">レイアウト</a></li>
-                                    <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
-                                    <li><a href="browser.html#ImportExport">ブラウザー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ワークフロー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="flowgraph.html#Flowgraph">フローグラフ</a></li>
-
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
-                                            <li><a href="flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="flowgraph.html#NodeMenu">ノード</a></li>
-                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
-                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
-                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
-                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
-                                        </ul>
-                                    </li>
-
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ネットワーク</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
-                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
-                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
-                                    <li><a href="network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
-                                    <li><a href="network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
-                                    <li><a href="network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ビューアー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="#Viewer">画像ビューアー</a></li>
-                                    <li><a href="#LiveTiles">ライブタイル</a></li>
-                                    <li><a href="#orbit">オービットカメラ（3D）</a></li>
-                                    <li><a href="#ProjectResolution">プロジェクト解像度</a></li>
-                                    <li><a href="path_editor.html#PathEditor">パスエディター</a></li>
-                                    <li><a href="#DataFrame">データフレーム</a></li>
-                                    <li><a href="#NumpyArrays">NumPy 配列</a></li>
-                                    <li><a href="#Tensors">テンソル</a></li>
-                                    <li><a href="utilities.html#Audio">オーディオ</a></li>
-                                    <li><a href="#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">AI と機械学習</a>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/aistudio.html#AiLabeler">AI ラベリングスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
-                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                                    <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">データサイエンス</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#DataFrame">データフレーム</a></li>
-                            <li><a href="data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
-                            <li><a href="data_science.html#PlotsSection">プロット</a></li>
-                            <li><a href="#NumpyArrays">NumPy 配列</a></li>
-                            <li><a href="data_science.html#MLSection">scikit-learn による機械学習</a></li>
-                            <li><a href="data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
-                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
-                            <li><a href="browser.html#Hyperparameters">ハイパーパラメーター</a></li>
-                            <li><a href="browser.html#GridSearch">グリッドサーチ</a></li>
-                        </ul>
-                    </li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">ディープラーニング</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#Tensors">テンソル</a></li>
-                            <li><a href="browser.html#PyTorchTutorial">PyTorch ディープラーニング</a></li>
-                            <li><a href="browser.html#DeepLearningWizard">ディープラーニングウィザード</a></li>
-                            <li><a href="browser.html#CreateMacro">モデルマクロの作成</a></li>
-                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="genai.html">生成 AI</a></li>
-                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
-                                    <li><a href="mcp.html">MCP サーバー</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="codegen.html">コード生成と GUI デザイナー</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-tools">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-
-                            <!-- START OF AUTO GENERATED TOC  -->
-<li><a href="../en/tools.html#Actions">アクション</a></li>
-<li><a href="../en/tools.html#Agents">エージェント</a></li>
-<li><a href="../en/tools.html#AI">AI</a></li>
-<li><a href="../en/tools.html#Audio">オーディオ</a></li>
-<li><a href="../en/tools.html#Color">カラー</a></li>
-<li><a href="../en/tools.html#Composite">合成</a></li>
-<li><a href="../en/tools.html#Database">データベース</a></li>
-<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
-<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
-<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
-<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
-<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
-<li><a href="../en/tools.html#Inputs">入力</a></li>
-<li><a href="../en/tools.html#Live">ライブ</a></li>
-<li><a href="../en/tools.html#Logic">ロジック</a></li>
-<li><a href="../en/tools.html#Math">数学</a></li>
-<li><a href="../en/tools.html#Matrix">行列</a></li>
-<li><a href="../en/tools.html#ML">ML</a></li>
-<li><a href="../en/tools.html#Outputs">出力</a></li>
-<li><a href="../en/tools.html#Photron">Photron</a></li>
-<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
-<li><a href="../en/tools.html#Plot">プロット</a></li>
-<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
-<li><a href="../en/tools.html#Recall">Recall</a></li>
-<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
-<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
-<li><a href="../en/tools.html#Statistics">統計</a></li>
-<li><a href="../en/tools.html#String">文字列</a></li>
-<li><a href="../en/tools.html#Thermal">サーマル</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Transform">変換</a></li>
-<li><a href="../en/tools.html#Triggers">トリガー</a></li>
-<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
-<li><a href="../en/tools.html#Verticals">業種別</a></li>
-<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
-
-                            <!-- END OF AUTO GENERATED TOC -->
-                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
-                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">トリガーの作成</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">ループトリガー</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
-
-
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-sdk">
-                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
-                        <ul class="dropdown-menu" style="left: auto; right: 0;">
-                            <li><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li><a href="plugin_sdk.html#JsonSchema">JSON スキーマ</a></li>
-                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
-                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
-                            <li><a href="plugin_sdk.html#ShaderSDK">シェーダー SDK</a></li>
-                            <li><a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></li>
-                            <li><a href="app_sdk.html">アプリ SDK（iw_app）</a></li>
-                            <li><a href="mcp.html">MCP / AI エージェント</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <form role="search" onsubmit="return false;" style="margin: 0;">
-                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
-                        </form>
-                    </li>
-                </ul>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › ビューアー</p>
-    <h2 id="Viewer">ビューアー</h2>
-
-    <div class="mockdlg-caption">例：実際のビューアーのツールバー（アイコンにポインターを合わせると名前が表示されます）</div>
-    <div style="background:rgba(0,0,0,0.92); border-radius:10px; padding:10px 16px; display:flex; align-items:center; gap:2px; width:fit-content; max-width:100%; margin:0 auto; overflow-x:auto; font-size:1.3rem; color:rgb(210,210,210); font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; box-shadow:0 5px 25px rgba(0,0,0,0.4);">
-        <i class="bi bi-window-sidebar" title="フルスクリーンの切り替え" style="padding:5px; cursor:default;"></i>
-        <span title="1:1 ピクセルズーム" style="font-size:0.55em; font-weight:bold; padding:0 6px; cursor:default;">1:1</span>
-        <i class="bi bi-zoom-in" title="ズームイン" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-aspect-ratio" title="ズームフィット" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-zoom-out" title="ズームアウト" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-crop" title="解像度" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-image" title="境界線の切り替え" style="padding:5px; cursor:default;"></i>
-        <span style="color:#444; margin:0 6px;">|</span>
-        <i class="bi bi-chevron-bar-left" title="最初のフレーム" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-chevron-left" title="前のフレーム" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-pause" title="再生を切り替える" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-chevron-right" title="次のフレーム" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-chevron-bar-right" title="最後のフレーム" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-calculator" title="現在のフレームを設定" style="padding:5px; cursor:default;"></i>
-        <span style="color:#444; margin:0 6px;">|</span>
-        <i class="bi bi-layout-split" title="ワイプ矩形の切り替え" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-camera" title="キャプチャ" style="padding:5px; cursor:default;"></i>
-        <span title="カラーチャンネル" style="display:inline-flex; align-items:center; padding:2px 6px; margin:0 4px; border:1px solid rgba(255,255,255,0.3); border-radius:12px; background:rgba(0,0,0,0.2); gap:3px;">
-            <i class="bi bi-circle-fill" style="color:#ff4d4d; font-size:10px;"></i>
-            <i class="bi bi-circle-fill" style="color:#2ecc71; font-size:10px;"></i>
-            <i class="bi bi-circle-fill" style="color:#3498db; font-size:10px;"></i>
-            <i class="bi bi-circle-fill" style="color:#ffffff; font-size:10px;"></i>
-        </span>
-        <i class="bi bi-sliders" title="画像の調整" style="padding:5px; cursor:default;"></i>
-        <span style="color:#444; margin:0 6px;">|</span>
-        <i class="bi bi-three-dots" title="その他のツール：計測、キーストーン、手ブレ補正、マルチビュー" style="padding:5px; cursor:default;"></i>
-        <i class="bi bi-book" title="ジェスチャー" style="padding:5px; cursor:default;"></i>
+    <h2 id="open">ツールバー</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_02_toolbar.jpg" alt="ビューアーのツールバー" loading="lazy"></figure>
+    <div class="scroll"><table class="t">
+        <tr><th>グループ（左から右）</th><th>ボタン</th></tr>
+        <tr><td>ヘルプとツール</td><td><b>ジェスチャー</b>（マウスとタッチの操作のヘルプ）、<b>More Tools</b>（その他のツール、&middot;&middot;&middot;）、<b>画像の調整</b>（ガンマ、明るさ、コントラスト）</td></tr>
+        <tr><td>カラーチャンネル</td><td>赤、緑、青、アルファの点で 1つのチャンネルをグレーで表示します。選択中の点をもう一度クリックするとフルカラーに戻ります</td></tr>
+        <tr><td>比較</td><td><b>「撮影」</b>（Capture）でこのフレームを基準として保持し、<b>ワイプ</b>をオンにします。隣のボタンでワイプを切り替えます</td></tr>
+        <tr><td>再生</td><td>再生／一時停止、最初、前、<b>現在のフレームを設定</b>（テンキー）、次、最後</td></tr>
+        <tr><td>画像</td><td><b>「解決」</b>（Resolution：解像度。サイズ、ビット深度、メモリ、<a href="#ProjectResolution">プロジェクトの解像度</a>）、<b>境界線の切り替え</b>（画像の 1 ピクセル外側に線を表示）</td></tr>
+        <tr><td>ズーム</td><td>ズームアウト <kbd>-</kbd>、全体表示 <kbd>f</kbd>、ズームイン <kbd>+</kbd>、<b>1:1</b> のピクセル等倍、フルスクリーン、閉じる</td></tr></table></div>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>保持したフレームとワイプで比較</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_05_wipe.jpg" alt="ワイプ：左に保持したフレーム、右にライブ、丸いハンドル付きの仕切り" loading="lazy">
+            <p>仕切りをドラッグすると移動し、丸いハンドルをドラッグすると回転します。</p></section>
+        <section class="step"><h3><b>2</b>画像の調整</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_04_adjustments.jpg" alt="画像の調整：ガンマ、明るさ、コントラスト、Reset Defaults" loading="lazy">
+            <p>変わるのは見た目だけで、出力は変わりません。値が既定値でない間、ボタンは緑のままです。</p></section>
+        <section class="step"><h3><b>3</b>解像度</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_06_resolution.jpg" alt="解像度 1280 x 720、8 ビット、GPU メモリ上、「プロジェクトの解像度を更新する」付き" loading="lazy">
+            <p>サイズ、ビット深度、画像の置き場所（GPU メモリかシステムメモリ）。<b>プロジェクトの解像度を更新する...</b>で、この画像からプロジェクトのサイズを設定します。</p></section>
+        <section class="step" id="PointViewer"><h3><b>4</b>点、ズーム、複数の出力</h3><img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_point.gif" alt="ビューアー内をクリックして点のパラメーターを設定" loading="lazy">
+            <p>パラメーターエディターで点のパラメーターのボタンを押してから、画像をクリックします。ホイールかピンチでズーム、ドラッグでパンします。</p></section>
     </div>
-    <p class="mockdlg-note">上のアイコンにポインターを合わせると、名前が表示されます。区切り線で分けられたグループは、ズーム／検査、フレーム再生、ワイプ比較、カラーチャンネルと画像の調整、折りたたみ式の「その他のツール」メニュー（計測、キーストーン、手ブレ補正、マルチビュー）、ジェスチャーです。パスエディターのツールは 2 段目のツールバーで、パスを編集している間だけ表示されます。</p>
+    <p id="ThumbnailViewer">キャンバス上で複数の出力を同時に見るには、<b>サムネイル画像ディスプレイ</b>か<b>フル画像ディスプレイ</b>のノードを追加します（詳しくは<a href="utilities.html#DisplaysSection">表示ノード</a>）。パスやマスクを描くときは、<a href="path_editor.html">パスエディター</a>のツールが 2 段目のツールバーとして表示されます。</p>
 
-    <p>ビューアーには、表示しているノードの出力が表示されます。</p>
-    <p>
-        ツールバーのボタン（左から右へ）：
-    </p>
-
-    <ul class="viewer-help-list">
-        <li><i class="bi bi-window-sidebar"></i> <strong>フルスクリーンの切り替え（Toggle Fullscreen）：</strong>ウィンドウ表示とフルスクリーン表示を切り替えます。</li>
-        <li><strong>1:1</strong> <strong>1:1 ピクセルズーム：</strong>画像の 1 ピクセルを画面の 1 ピクセルで表示します。</li>
-        <li><i class="bi bi-zoom-in"></i> <strong>ズームイン</strong>（<kbd>+</kbd>）<strong>：</strong>拡大します。</li>
-        <li><i class="bi bi-aspect-ratio"></i> <strong>ズームフィット</strong>（<kbd>f</kbd>）<strong>：</strong>画像全体をウィンドウに合わせて表示します。</li>
-        <li><i class="bi bi-zoom-out"></i> <strong>ズームアウト</strong>（<kbd>-</kbd>）<strong>：</strong>縮小します。</li>
-        <li><i class="bi bi-crop"></i> <strong>解像度：</strong>解像度、ビット深度、メモリ使用量を表示し、<a href="#ProjectResolution">プロジェクトの解像度</a>を設定します。</li>
-        <li><i class="bi bi-image"></i> <strong>境界線の切り替え：</strong>画像の 1 ピクセル外側にコントラストの高い境界線を描き、画像の端がどこかを正確に確認できるようにします。</li>
-
-        <li><i class="bi bi-chevron-bar-left"></i> <strong>最初のフレーム：</strong>最初のフレームに移動します。</li>
-        <li><i class="bi bi-chevron-left"></i> <strong>前のフレーム：</strong>1 フレーム戻ります。</li>
-        <li><i class="bi bi-pause"></i> <strong>再生を切り替える：</strong>再生を開始または停止します。</li>
-        <li><i class="bi bi-chevron-right"></i> <strong>次のフレーム：</strong>1 フレーム進みます。</li>
-        <li><i class="bi bi-chevron-bar-right"></i> <strong>最後のフレーム：</strong>最後のフレームに移動します。</li>
-        <li><i class="bi bi-calculator"></i> <strong>現在のフレームを設定：</strong>キーパッドを開き、フレーム番号を指定して移動します。</li>
-
-        <li><i class="bi bi-layout-split"></i> <strong>ワイプ矩形の切り替え（Toggle Wipe Rectangle）：</strong>表示を、ライブ画像とキャプチャした参照画像に分割します。区切り線をドラッグすると移動し、両端の丸いハンドルをドラッグすると回転します。</li>
-        <li><i class="bi bi-camera"></i> <strong>キャプチャ：</strong>現在のフレームをワイプの参照画像として保持し、ワイプをオンにします。</li>
-
-        <li>
-            <span class="doc-channel-wrapper" style="display: inline-flex; align-items: center; padding: 2px 6px; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; background: rgba(0,0,0,0.2); gap: 3px; vertical-align: middle;"> <i class="bi bi-circle-fill" style="color: #ff4d4d; font-size: 10px;"></i> <i class="bi bi-circle-fill" style="color: #2ecc71; font-size: 10px;"></i> <i class="bi bi-circle-fill" style="color: #3498db; font-size: 10px;"></i> <i class="bi bi-circle-fill" style="color: #ffffff; font-size: 10px;"></i> </span> <strong>カラーチャンネル（Color Channels）：</strong>赤、緑、青のいずれかのチャンネル、またはアルファチャンネル（白い点）をグレースケールで表示します。選択中の点をもう一度クリックすると、フルカラーに戻ります。<em>単一のチャンネルを表示している間は、選択中の点が点滅します。</em>
-        </li>
-
-        <li><i class="bi bi-sliders"></i> <strong>画像の調整：</strong>ガンマ、明るさ、コントラストのスライダーを開きます。スライダーを閉じても設定は保持されます（既定値から変更している間は、ボタンが緑色のままになります）。<strong>Reset Defaults</strong>（既定値に戻す）で元に戻します。</li>
-
-        <li><i class="bi bi-three-dots"></i> <strong>その他のツール（More Tools）：</strong>追加のツールを開きます。</li>
-        <ul style="list-style-type: disc; margin-top: 5px; margin-bottom: 5px;">
-            <li><i class="bi bi-rulers"></i> <strong>計測：</strong>画像上で<a href="#measurement">計測</a>します（定規、角度、半径、直径、複数セグメント）。</li>
-            <li><i class="bi bi-bounding-box"></i> <strong>キーストーン：</strong>シーン内の 4 隅の領域を、平らな長方形に<a href="#keystone">補正</a>します。</li>
-            <li><i class="bi bi-compass"></i> <strong>手ブレ補正（Stabilize）：</strong>1 点または 2 点を追跡し、それをもとに動画の<a href="#stabilize">ブレを補正</a>します。</li>
-            <li><i class="bi bi-columns-gap"></i> <strong>マルチビュー：</strong>現在のビューを、最大 3つのほかのソースとリアルタイムに比較します。<a href="#multiview">マルチビュー</a>を参照してください。</li>
-        </ul>
-        <li><i class="bi bi-book"></i> <strong>ジェスチャー：</strong>ビューアーで使えるマウス操作とタッチ操作を表示します。</li>
-        <li><i class="bi bi-badge-3d"></i> <strong>オービット：</strong>ボタンではありません。3D シーンのノード（ガウシアンスプラット レンダリング）では、画像上に <b>Orbit</b> バッジが自動で表示され、マウスでそのカメラを回転、ズーム、パンできます。<a href="#orbit">オービットカメラ</a>を参照してください。</li>
-
-        <li class="list-section-label" style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px; font-weight: bold; color: #aaa;">パスエディターのツール</li>
-        <li><i class="bi bi-circle"></i> <strong>「挿入点」（Insert Point）</strong>（<kbd>p</kbd>）<strong>：</strong>点を 1つ配置します。</li>
-        <li><i class="bi bi-square-fill"></i> <strong>長方形の挿入</strong>（<kbd>r</kbd>）<strong>：</strong>長方形を描きます。</li>
-        <li><i class="bi bi-circle-fill"></i> <strong>楕円の挿入</strong>（<kbd>e</kbd>）<strong>：</strong>円または楕円を描きます。</li>
-        <li><i class="bi bi-pentagon-fill"></i> <strong>「インサート形状」（Insert Shape）</strong>（<kbd>m</kbd>）<strong>：</strong>角ごとに 1 回クリックして多角形を描きます。</li>
-        <li><i class="bi bi-pencil"></i> <strong>フリーハンドで挿入</strong>（<kbd>f</kbd>）<strong>：</strong>ドラッグに沿ってパスを描きます。<em>（長押しすると、Filled Shape（塗りつぶし図形）か、Small、Medium、Large のブラシ（2、6、10 px）を選べます）</em></li>
-        <li><i class="bi bi-magic"></i> <strong>なげなわを挿入</strong>（<kbd>l</kbd>）<strong>：</strong>近くのエッジに吸着する図形を描きます。<em>（長押しで、同じく塗りつぶし図形とブラシを選べます）</em></li>
-        <li><i class="bi bi-arrows-angle-expand"></i> <strong>ベジェに変換：</strong>選択した角を滑らかな曲線に変換します。</li>
-        <li><i class="bi bi-arrows-angle-contract"></i> <strong>ポイントに変換：</strong>滑らかな曲線を角に戻します。</li>
-        <li><i class="bi bi-chat-dots-fill"></i> <strong>AI Smart Segment：</strong>探したいもの（たとえば「car」）を入力すると、AI がその輪郭を描きます。</li>
-        <li><i class="bi bi-bullseye"></i> <strong>AI Point Segment：</strong>物体をクリックすると、AI がその輪郭を描きます。</li>
-        <li><i class="bi bi-trash-fill" style="color: #e74c3c;"></i> <strong>選択したものを削除</strong>（<kbd>Del</kbd>）<strong>：</strong>選択した点または図形を削除します。</li>
-        <li><i class="bi bi-arrow-bar-left"></i> <strong>元に戻す／やり直す：</strong>パスの最後の編集を元に戻すか、やり直します。</li>
-        <li><strong>塗りつぶしと輪郭線：</strong>パスツールの下にあるスタイルの行で、選択した図形と次に描く図形の塗りつぶし（色、不透明度）と輪郭線（色、不透明度）を設定します。</li>
-    </ul>
-
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/manual/manual_viewer.jpg" alt="「その他のツール」を開いたビューアー" />
-            <div class="gesture-card-caption">
-                キャンバスの上部にツールバーをドッキングし、<b>その他のツール</b>を開いたビューアー
-            </div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_outputs.gif" />
-            <div class="gesture-card-caption">
-                ノードを表示するには、ノードを右クリックして<a href="flowgraph.html#InspectAdjustNodeMenuFuncs">「表示」または「表示と編集」</a>を選びます。出力が複数あるノードでは、どの出力を表示するかメニューで尋ねられます。出力ポートをダブルクリックすると、その出力を直接表示できます。
-            </div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_zoom.gif" />
-            <div class="gesture-card-caption">
-                マウスホイールまたはピンチでズームし、ドラッグでパンします。拡大しているときは、画像全体のサムネイルとズームスライダーが表示されます。
-            </div>
-        </li>
-        <li class="gesture-card" id="PointViewer">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_point.gif" />
-            <div class="gesture-card-caption">
-                点のパラメーターはビューアーで設定できます。パラメーターエディターでそのパラメーターの <i class="bi bi-plus-circle"></i> ボタンを押してから、ビューアー内をクリックします。
-            </div>
-        </li>
-        <li class="gesture-card" id="ThumbnailViewer">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_thumbnail_viewer.gif" />
-            <div class="gesture-card-caption">
-                ビューアーに表示できるノードは一度に 1つです。フローグラフで複数の出力を同時に確認するには、<b>サムネイル画像ディスプレイ</b>または<b>完全な画像ディスプレイ</b>（Full Image Display）ツールを使います。角にポインターを合わせて <i class='bi bi-arrows-angle-expand'></i> をクリックすると、拡大または縮小できます。ほかの<a href="utilities.html#DisplaysSection">ディスプレイノード</a>も使えます。
-            </div>
-        </li>
-        <li class="gesture-card gesture-card-blank" aria-hidden="true"></li>
-    </ul>
-
-    <p>ビューアーには、画像のほかに次のものも表示できます。</p>
-    <ul>
-        <li><a href="#DataFrame">データフレーム（表）</a></li>
-        <li><a href="#NumpyArrays">NumPy 配列</a></li>
-        <li><a href="#Tensors">テンソル（PyTorch の多次元配列）</a></li>
-    </ul>
-
-
-    <h3 id="measurement">計測</h3>
-    <ul>
-        <li><strong>計測モードのボタン：</strong>ツールを選びます：<strong>Calibrate Quad</strong>（四角形でキャリブレーション）、<strong>定規</strong>、<strong>角度</strong>、<strong>Angle 2 Lines</strong>（2 直線の角度）、<strong>Multi-Segment</strong>（複数セグメント）、<strong>半径</strong>、<strong>直径</strong>。</li>
-        <li><strong>説明：</strong>選んだツールで次にどこをクリックするかを、1 行のテキストで示します。</li>
-        <li><strong>キャリブレーション：</strong>Calibrate Quad では、大きさの分かっている平らな長方形の 4つの角をクリックし、<strong>平面の幅</strong>、<strong>平面の高さ</strong>、<strong>Units</strong>（単位。例：mm）を入力します。以後、その平面上の計測値は実単位で表示されます。</li>
-        <li><strong>キャリブレーションの表示チェックボックス：</strong>キャリブレーションの角と遠近のグリッドの表示と非表示を切り替えます。</li>
-        <li><strong>計測の一覧：</strong>すべての計測が、値と削除ボタン付きで表示されます。</li>
-    </ul>
-
-    <h3 id="keystone">キーストーン</h3>
-    <ul>
-        <li><strong>Enable Keystone Warp（台形補正を有効化）：</strong>補正のオンとオフを切り替えます。</li>
-        <li><strong>コーナー：</strong>4つの角のハンドルのいずれかをドラッグするか、画像をクリックして新しい角を 4つ配置します。</li>
-        <li><strong>Reset Area（領域をリセット）：</strong>角を既定の位置（画像の端から 10% 内側）に戻します。</li>
-    </ul>
-
-
-    <h3 id="stabilize">手ブレ補正</h3>
-    <ul>
-        <li><strong>手ブレ補正を有効化：</strong>手ブレ補正のオンとオフを切り替えます（設定中は再生が一時停止します）。</li>
-        <li><strong>リセット：</strong>追跡した点を消去し、すべての設定を既定値に戻します。</li>
-        <li><strong>追跡点：</strong><strong>1 Point (Translation)</strong>（1 点：平行移動）と <strong>2 Point (Scale &amp; Rotate / Similarity)</strong>（2 点：拡大縮小と回転／相似変換）。</li>
-        <li><strong>ROI サイズ</strong>と<strong>テンプレートサイズ：</strong>各点の周りの探索範囲と、追跡するパッチのサイズ。</li>
-        <li><strong>後方トラッキング</strong>と<strong>前方トラッキング：</strong>動画を後方または前方にたどって点を追跡します。</li>
-        <li><strong>タイムライン：</strong>フレームを移動するスライダー、フレーム番号、フレームを指定して移動するキーパッドボタン。</li>
-    </ul>
-
-    <h3 id="orbit">オービットカメラ（3D シーン）</h3>
-    <p>
-        ビューアーで 3D カメラを持つノード（<b>ガウシアンスプラット レンダリング</b>（cuda.gaussian_splat_render）など）を表示すると、左上に <b>Orbit</b> バッジが表示され、マウスで画像をパンする代わりに、そのノードのカメラを動かせるようになります。ノードの入力（ヨー、ピッチ、距離、注視点）はリアルタイムに更新され、開いているプロパティパネルにも反映されます。
-    </p>
-    <ul>
-        <li><strong>ドラッグ：</strong>注視点を中心にカメラを回転します（ヨーとピッチ）</li>
-        <li><strong>ホイール：</strong>ズーム（距離）</li>
-        <li><strong>右ドラッグまたは Shift + ドラッグ：</strong>注視点をパン</li>
-        <li><strong>ダブルクリック：</strong>ノードを開いたときのビューに戻る</li>
-        <li><strong>Orbit チェックボックス：</strong>オフにすると、ビューアーの通常のパンとズームに戻る</li>
-    </ul>
-    <p>
-        このノードには、<b>深度</b>（depth）出力（ピクセルあたりのシーン単位。何もない場所は 0）と<b>件数</b>（count）出力（シーン内のスプラット数）もあります。<code>up_axis</code> 入力で上方向を選びます（デジタルツインスタジオ（Splat Studio）で学習したシーンは既定値の -Y を使います）。
-    </p>
-
-    <h3 id="multiview">マルチビュー</h3>
-    <p>
-        マルチビューでは、最大 4つの画像ソースをリアルタイムに比較します。2つの場合はワイプまたは分割で、3つまたは 4つの場合はタイルで表示します。スロット A には常にメインのビューアーの表示内容が入ります。B、C、D はマルチビューのダイアログで追加・削除するので、フローグラフで別のものを表示しても変わりません。マルチビューはワークフローに何も追加しません。非表示の比較ノードを使い、閉じるとそのノードは削除されます。比較できるのは画像出力だけです（データフレーム、テンソル、そのほかのデータは対象外）。
-    </p>
-    <ul>
-        <li><i class="bi bi-columns-gap"></i> <strong>マルチビューの入口：</strong><strong>その他のツール</strong>の中にあり、いつでも使えます。</li>
-        <li><strong>モードボタン：</strong><strong>ワイプ</strong>（ワイプ矩形の切り替えと同様に、線をドラッグして移動し、丸いハンドルで回転）、<strong>分割表示</strong>（上下に分割、区切り線なし）、<strong>3 View</strong>（上に 1つ、下に 2つを横に並べる）、<strong>Quad View</strong>（4 分割）。ソースの数に合ったモードだけが有効になります。ワイプと分割表示は 2つ、3 View は 3つ、Quad View は 4つのソースが必要です。タイル表示のモードでは、レイアウトが変わると各タイルに文字（A／B／C／D）が短く表示されます。</li>
-        <li><strong>比較リスト：</strong>ソースごとに 1 行で、A／B／C／D のラベルが付きます。スロット A には常に現在のビューが表示されます。<strong>Add source</strong>（ソースを追加）の行で B、C、D を指定します。A 以外の指定済みの行には削除ボタンがあります。行のソースが動画やカメラのノードからのものである場合は、再生／一時停止ボタンも表示されます。マルチビューを閉じると、この方法で一時停止したものはすべて再開します。</li>
-        <li><strong>ソースの選択画面：</strong>2つのタブがあります。<strong>リスト</strong>では、すべてのノードの画像出力がノード名ごとにまとめられ、検索ボックス（ノード名またはポート名で絞り込み。1つに絞り込めたら Enter キーで選択）が付いているので、大きなフローグラフで便利です。<strong>Diagram</strong>（ダイアグラム）は、フローグラフそのものを表示する読み取り専用の図で、パンとズームができます（ドラッグでパン、スクロールでズーム）。画像出力のあるノードは強調表示され、そのポートの点をクリックすると直接選択できます。どちらのタブでも、すでに比較に使っているポートの横には緑の A／B／C／D の小さなバッジが表示されるので、使用中のものがひと目で分かります。</li>
-    </ul>
-    <p>
-        マルチビューはメインのビューアーからだけ使えます。AI ラベルスタジオやビデオセグメンテーションスタジオの表示には含まれません。いくつかを互いに比べるのではなく、多くの出力を同時に監視するには、フローグラフを最大 16 のライブビューのグリッドに置き換える<a href="#LiveTiles">ライブタイル</a>を参照してください。
-    </p>
-
-
-    <h3 id="LiveTiles">ライブタイル</h3>
-    <p>
-        <i class="bi bi-grid-3x3-gap"></i> <strong>ライブタイル</strong>は、<a href="app_menu.html#Menu">アプリメニュー</a>のバーと、その「<strong>窓</strong>」（Windows）メニューにあります。フローグラフを、ノードのライブ出力を並べたグリッド（2×2、3×3、4×4。最大 16 のビューを同時表示）に置き換えます。ウィンドウではなく切り替えです。グリッドの表示中はフローグラフとツールボックスが脇に退き、閉じると元に戻ります。ライブタイルを開くと、画像ビューアーとパラメーターエディターも閉じるので、グリッドだけが表示された状態から始まります。
-    </p>
-    <p>
-        <a href="#multiview">マルチビュー</a>がいくつかの画像ソースを互いに比較するのに対し、ライブタイルは多くの出力を同時に<em>監視</em>するためのもので、画像に限りません。データフレーム、テンソル、単純な数値を含め、表示可能な出力ポートであれば、どれでもタイルに入れられます。
-    </p>
-
-    <div class="mockdlg-caption">例：2×2 のグリッド。上部に操作用のバー、2つのタイルは割り当て済み、2つは空</div>
-    <div class="mockdlg-frame" style="max-width:520px; background:#0a0a0a; margin-left:auto; margin-right:auto;">
-        <div style="display:flex; align-items:center; gap:2px; padding:0 10px; height:68px; background:#15151a; border-bottom:1px solid #26262d; color:#9aa4b0; font-size:1.05rem;">
-            <i class="bi bi-chevron-bar-left" title="最初のフレーム" style="padding:0 5px;"></i>
-            <i class="bi bi-chevron-left" title="前のフレーム" style="padding:0 5px;"></i>
-            <i class="bi bi-pause" title="再生を切り替える" style="padding:0 5px;"></i>
-            <i class="bi bi-chevron-right" title="次のフレーム" style="padding:0 5px;"></i>
-            <i class="bi bi-chevron-bar-right" title="最後のフレーム" style="padding:0 5px;"></i>
-            <i class="bi bi-calculator" title="タイムラインの表示／非表示" style="padding:0 5px; color:#4fa3e3;"></i>
-            <span style="color:#2e2e38; margin:0 4px;">|</span>
-            <i class="bi bi-arrow-bar-left" title="元に戻す" style="padding:0 5px;"></i>
-            <i class="bi bi-arrow-bar-right" title="やり直す" style="padding:0 5px; opacity:0.25;"></i>
-            <span style="flex:1; display:flex; align-items:center; gap:8px; margin:0 8px; min-width:0;">
-                <span style="flex:1; height:8px; border-radius:4px; background:#222230; position:relative; min-width:30px;">
-                    <span style="position:absolute; left:38%; top:-5px; width:18px; height:18px; border-radius:50%; background:#ff9f0a;"></span>
-                </span>
-                <span style="font-family:Consolas,monospace; font-size:0.8rem; font-weight:700; color:#ff9f0a; white-space:nowrap;">171 / 449</span>
-            </span>
-            <span style="display:inline-flex; gap:3px; border:1px solid #33333c; border-radius:6px; padding:3px; flex-shrink:0;">
-                <span style="padding:4px 8px; border-radius:4px; background:#1e2833; color:#4fa3e3; font-size:0.8rem;">2&times;2</span>
-                <span style="padding:4px 8px; border-radius:4px; color:#8b95a1; font-size:0.8rem;">3&times;3</span>
-                <span style="padding:4px 8px; border-radius:4px; color:#8b95a1; font-size:0.8rem;">4&times;4</span>
-            </span>
-            <i class="bi bi-x-lg" title="閉じる" style="margin-left:10px; padding:5px 8px; color:#c9772f; border:1px solid #3a3a46; border-radius:5px; flex-shrink:0; font-size:0.9rem;"></i>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; background:#0a0a0a;">
-            <div style="position:relative; aspect-ratio:1; background:#101014; overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid #4fa3e3;">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiNjOGM4YzgiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTYwIiBmaWxsPSIjMWIxYjFiIi8+PHBhdGggZD0iTTI2IDgwIEwxNTAgMjQgTDE1MCAxMzYgWiIgZmlsbD0iIzZmNmY2ZiIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0yNiA4MCBMMTIwIDQ2IEwxMjAgMTE0IFoiIGZpbGw9IiMzYTNhM2EiIG9wYWNpdHk9IjAuNiIvPjxnIGZpbGw9IiMyYjJiMmIiPjxjaXJjbGUgY3g9Ijk2IiBjeT0iNTgiIHI9IjMiLz48Y2lyY2xlIGN4PSIxMTgiIGN5PSI0NCIgcj0iMi40Ii8+PGNpcmNsZSBjeD0iMTMyIiBjeT0iNjYiIHI9IjIiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI5MiIgcj0iMi44Ii8+PGNpcmNsZSBjeD0iMTM2IiBjeT0iMTA0IiByPSIyLjIiLz48Y2lyY2xlIGN4PSI4NCIgY3k9IjEwNCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE0OCIgY3k9IjgyIiByPSIxLjgiLz48Y2lyY2xlIGN4PSIxMjIiIGN5PSIxMjAiIHI9IjEuOCIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iNjIiIHI9IjIiLz48L2c+PC9zdmc+" alt="" style="width:100%; height:100%; object-fit:contain; display:block;"> <span style="position:absolute; top:4px; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.65); border:1px solid #55606c; border-radius:4px; color:#cdd6df; font-size:0.9rem; right:4px;"><i class="bi bi-x-lg"></i></span> <span style="position:absolute; top:4px; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.65); border:1px solid #55606c; border-radius:4px; color:#cdd6df; font-size:0.9rem; right:34px;"><i class="bi bi-stack"></i></span> <span style="position:absolute; left:0; right:0; bottom:0; padding:12px 8px 5px; background:linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0)); font-size:0.62rem; color:#dfe6ee; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><i class="bi bi-image"></i> Movie Reader <span style="color:#8b95a1;">· out</span></span>
-            </div>
-            <div style="position:relative; aspect-ratio:1; background:#101014; overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid #23232b;">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42Ij48cGF0aCBkPSJNMjYgMCBMMjYgMTYwIi8+PHBhdGggZD0iTTI2IDgwIEwxNTAgMjQgTDE1MCAxMzYgWiIvPjxwYXRoIGQ9Ik0yNiA4MCBMMTIwIDQ2IEwxMjAgMTE0IFoiIG9wYWNpdHk9IjAuNyIvPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIwLjg1Ij48Y2lyY2xlIGN4PSI5NiIgY3k9IjU4IiByPSIzIi8+PGNpcmNsZSBjeD0iMTE4IiBjeT0iNDQiIHI9IjIuNCIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjY2IiByPSIyIi8+PGNpcmNsZSBjeD0iMTA4IiBjeT0iOTIiIHI9IjIuOCIvPjxjaXJjbGUgY3g9IjEzNiIgY3k9IjEwNCIgcj0iMi4yIi8+PGNpcmNsZSBjeD0iODQiIGN5PSIxMDQiIHI9IjIiLz48L2c+PC9zdmc+" alt="" style="width:100%; height:100%; object-fit:contain; display:block;"> <span style="position:absolute; left:0; right:0; bottom:0; padding:12px 8px 5px; background:linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0)); font-size:0.62rem; color:#dfe6ee; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><i class="bi bi-image"></i> キャニーエッジ検出器 <span style="color:#8b95a1;">· out</span></span>
-            </div>
-            <div style="position:relative; aspect-ratio:1; background:#101014; overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid #23232b;">
-                <span style="width:34px; height:34px; border-radius:50%; border:1px solid #3a3a46; color:#6d7681; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-plus"></i></span>
-            </div>
-            <div style="position:relative; aspect-ratio:1; background:#101014; overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid #23232b;">
-                <span style="width:34px; height:34px; border-radius:50%; border:1px solid #3a3a46; color:#6d7681; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-plus"></i></span>
-            </div>
-        </div>
+    <h2 id="MoreTools">More Tools（その他のツール）</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_03_more_tools.jpg" alt="More Tools を開いた状態：測定、キーストーン、手ブレ補正、マルチビュー" loading="lazy"></figure>
+        <p><b>&middot;&middot;&middot;</b> ボタンで、上から順に 4つのツールが開きます：<a href="#measurement">測定</a>、<a href="#keystone">キーストーン</a>、<a href="#stabilize">手ブレ補正</a>、<a href="#multiview">マルチビュー</a>。それぞれ右側に専用のパネルが開きます。</p>
     </div>
-    <p class="mockdlg-note">
-        タイルモードで表示される操作部は、このバーだけです。<i class="bi bi-calculator"></i> ボタンでタイムラインの表示と非表示を切り替えます。既定では非表示で、非表示の間は何もポーリングしません。タイルの上隅にある 2つのボタンは、ポインターを合わせると表示されます（ここでは最初のタイルにだけ表示しています）。<i class="bi bi-stack"></i> はそのタイルの<strong>レイヤー</strong>バーを開き、<i class="bi bi-x-lg"></i> はタイルを空にします。各ビューはタイルに収まるように拡大縮小されるため、横長のフレームは切り取られずに上下に余白が入ります。
-    </p>
-
-    <h4>タイルに出力を割り当てる</h4>
-    <ul>
-        <li><strong>空のタイルをクリック</strong>すると、ポートの選択画面（パンとズームができるフローグラフの図）が開きます。<strong>ノード</strong>をクリックすると、その出力ポートが選ばれます。出力ポートが複数ある場合は、ノードの上にポートのパイメニューが開き、中央の <i class="bi bi-x-lg"></i> で取り消せます（Esc キーや外側のクリックでも閉じます）。ポートの点を直接クリックして選ぶこともできます。</li>
-        <li><strong>ツールボックスからツールをタイルにドラッグします。</strong><em>空</em>のタイルには、ソース（Movie Reader、Webcam、InfiniCam など、画像を入力として接続できないもの）をドロップできます。すでに何かを表示しているタイルには、そのタイルの表示内容を受け取れるツールをドロップでき、ツールは枝分かれとして追加されるのではなく、<strong>チェーンの途中に挿入</strong>されます。ドラッグしているものを受け付けられないタイルには、その理由がタイル上に表示されます（例：<em>"needs image2D, this is matrix2D"</em>）。</li>
-        <li>Movie Reader のように<strong>ファイルが必要なツール</strong>では、すぐにファイルブラウザーが開きます。動画を選ぶとタイルで再生が始まります。フローグラフに戻って続きの操作をする必要はありません。</li>
-        <li><strong>タイルを別のタイルにドラッグ</strong>すると、そのビューが移動します。移動先にすでに何かがある場合は、2つが入れ替わります。</li>
-        <li><strong>タイルをダブルクリック</strong>するとグリッドを離れ、そのノードを<strong>表示と編集</strong>で開きます。フローグラフでノードをダブルクリックしたときとまったく同じく、ビューアーと<a href="parameter_editor.html#Editor">パラメーターエディター</a>が一緒に開きます。シングルクリックではタイルのノードを選択するだけで、グリッドはそのままです。</li>
-    </ul>
-
-    <h4>変更を元に戻す</h4>
-    <p>
-        バーの <i class="bi bi-arrow-bar-left"></i> <strong>元に戻す</strong>と <i class="bi bi-arrow-bar-right"></i> <strong>やり直す</strong>は、グリッドから行ったワークフローの編集（ノードの追加、レイヤーの削除、並べ替え）に使えます。これはアプリケーション自体の元に戻す履歴で、<strong>編集</strong>メニューや <kbd>Ctrl</kbd>+<kbd>Z</kbd> と同じ履歴です。そのため、グリッドで行った変更をあとからフローグラフで元に戻すことも、その逆もできます。元に戻す（やり直す）ものがないときは、ボタンが淡色表示になります。
-    </p>
-    <p class="mockdlg-note">
-        タイルに何を<em>表示しているか</em>は、この履歴には含まれません。タイルへの割り当て、レイアウトの変更、レイヤーバーを開くことは、ワークフローの変更ではなく表示の設定なので、「元に戻す」ではそれらを飛ばして、直前の実際の編集が元に戻ります。
-    </p>
-
-    <h4>レイヤー</h4>
-    <p>
-        タイルに表示されるポートは 1つですが、実際に作業したいのは、たいていそのポートにつながるノードのチェーンです。タイルの <i class="bi bi-stack"></i> ボタンを押すと<strong>レイヤー</strong>バーが開きます。バーはツールボックスの位置にドッキングし、フローグラフと同じく、ソースを先頭に左から右へ並びます。
-    </p>
-
-    <div class="mockdlg-caption">例：Movie Reader → キャニーエッジ検出器 → 明るさ を表示しているタイルのレイヤーバー</div>
-    <div class="mockdlg-frame" style="max-width:70%; background:#101015; margin-left:auto; margin-right:auto; border-top:2px solid #4fa3e3;">
-        <div style="display:flex; align-items:center; gap:12px; padding:8px 14px; border-bottom:1px solid #23232b;">
-            <span style="font-size:0.95rem; font-weight:700; color:#eaf4fd;">Tile 1</span> <span style="font-size:0.8rem; color:#7f8b98; text-transform:uppercase; letter-spacing:0.06em;">2 layers</span> <span style="margin-left:auto; border:1px solid #33333c; border-radius:4px; padding:4px 10px; font-size:0.8rem; color:#6d7681;">follow chain</span> <i class="bi bi-x-lg" style="color:#7f8b98;"></i>
-        </div>
-        <div style="display:flex; align-items:stretch; gap:6px; padding:10px 14px; overflow-x:auto;">
-            <div style="min-width:150px; padding:8px 10px; border-radius:6px; background:rgba(22,22,28,0.9); border:1px solid rgba(255,255,255,0.08); border-top:3px solid transparent;">
-                <div style="font-size:0.92rem; color:#7fd69b; font-style:italic; margin-bottom:6px;">Movie Reader</div>
-                <div style="display:flex; gap:2px; color:#8b95a1; font-size:0.9rem;">
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-toggle-on"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; opacity:0.2;"><i class="bi bi-chevron-left"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; opacity:0.2;"><i class="bi bi-chevron-right"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; opacity:0.2;"><i class="bi bi-trash"></i></span>
-                </div>
-            </div>
-            <i class="bi bi-chevron-right" style="align-self:center; color:#3d4450;"></i>
-            <div style="min-width:150px; padding:8px 10px; border-radius:6px; background:rgba(22,22,28,0.9); border:1px solid rgba(255,255,255,0.08); border-top:3px solid transparent;">
-                <div style="font-size:0.92rem; color:#c3c9d1; margin-bottom:6px;">キャニーエッジ検出器</div>
-                <div style="display:flex; gap:2px; color:#8b95a1; font-size:0.9rem;">
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-toggle-on"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; opacity:0.2;"><i class="bi bi-chevron-left"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-chevron-right"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-trash"></i></span>
-                </div>
-            </div>
-            <i class="bi bi-chevron-right" style="align-self:center; color:#3d4450;"></i>
-            <div style="min-width:150px; padding:8px 10px; border-radius:6px; background:rgba(30,62,88,0.92); border:1px solid rgba(255,255,255,0.08); border-top:3px solid #4fa3e3;">
-                <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
-                    <span style="font-size:0.92rem; color:#eaf4fd;">明るさ</span> <i class="glyphicon glyphicon-eye-open" style="color:#4fa3e3; font-size:0.9rem;"></i> <i class="glyphicon glyphicon-edit" style="color:#ffcb6b; font-size:0.9rem;"></i>
-                </div>
-                <div style="display:flex; gap:2px; color:#8b95a1; font-size:0.9rem;">
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-toggle-on"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-chevron-left"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; opacity:0.2;"><i class="bi bi-chevron-right"></i></span>
-                    <span style="width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;"><i class="bi bi-trash"></i></span>
-                </div>
-            </div>
-        </div>
+    <div class="steps">
+        <section class="step" id="measurement"><h3><b>1</b>測定</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_07_measure.jpg" alt="画像上のキャリブレーション用四角形の横にある「Measurement and Calibration」パネル" loading="lazy">
+            <p>ツール：Calibrate Quad（四角形でキャリブレーション）、定規、角度、Angle 2 Lines（2 直線の角度）、Multi-Segment（折れ線）、Radius（半径）、直径。大きさのわかっている平らな長方形の 4 隅をクリックし、幅、高さ、単位を入力すると、その平面上の計測値が mm で表示されます。</p></section>
+        <section class="step" id="keystone"><h3><b>2</b>キーストーン</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_08_keystone.jpg" alt="画像上に緑の角ハンドルが 4つある Keystone Correction" loading="lazy">
+            <p>4 隅で囲んだ領域を平らな長方形にまっすぐ補正します。角をドラッグするか、クリックして新しい 4 隅を置きます。<b>Reset Area</b>（領域をリセット）：端から 10% 内側に戻します。</p></section>
+        <section class="step" id="stabilize"><h3><b>3</b>手ブレ補正</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_09_stabilize.jpg" alt="Stabilize Video：トラッキングポイント、ROI とテンプレートのサイズ、トラッキングボタン、タイムライン" loading="lazy">
+            <p>1 点（平行移動）か 2 点（拡大縮小と回転）を、後方または前方にトラッキングします。ROI サイズは探索範囲、テンプレートサイズはトラッキングするパッチの大きさです。</p></section>
+        <section class="step" id="multiview"><h3><b>4</b>マルチビュー</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_10_multiview.jpg" alt="マルチビュー：ワイプ、分割表示、3 View、4 分割。スロット A は現在のビュー、B は Add source で追加" loading="lazy">
+            <p>最大 4つの画像出力をライブで比較します：2つならワイプか分割、3 View（3 画面）、4 分割。スロット A は常に現在のビューで、B～D は一覧か図から追加します。</p></section>
     </div>
-    <p class="mockdlg-note">
-        最初のカードは、タイルの基点となる<em>ソース</em>（斜体で表示）で、ここから移動や削除はできません。強調表示されたカードは、タイルが現在表示しているレイヤーです。<i class="glyphicon glyphicon-eye-open"></i> は表示中のもの、<i class="glyphicon glyphicon-edit"></i> はパラメーターエディターで開いているものを示します。フローグラフでノードに付くのと同じ 2つの記号です。
-    </p>
+    <details><summary>マルチビューの詳細</summary><ul class="tight">
+        <li>ワークフローには何も追加されません。隠れた比較用ノードは閉じると削除されます。画像のみに対応します。</li>
+        <li>動画やカメラからのソースには専用の再生／一時停止があります。マルチビューを閉じると、一時停止したものが再開します。</li>
+        <li><b>Add source</b>（ソースを追加）には 2つのタブがあります：<b>リスト</b>（ノード名やポート名で検索。一致が 1つなら Enter で選択）と <b>Diagram</b>（図。ポートの点をクリック）。すでに使っているポートには緑の A～D のバッジが付きます。</li>
+        <li>使えるのはメインのビューアーだけで、AI Label Studio やビデオセグメンテーションスタジオでは使えません。</li></ul></details>
 
-    <ul>
-        <li><strong>カードをクリック</strong>すると（カード上のどこでも）、そのレイヤーをタイルに表示し、<a href="parameter_editor.html#Editor">パラメーターエディター</a>で開きます。</li>
-        <li><i class="bi bi-toggle-on"></i> レイヤーの処理を<strong>有効化／無効化</strong>します。レイヤーはワークフローに残ります。</li>
-        <li><i class="bi bi-chevron-left"></i> <i class="bi bi-chevron-right"></i> <strong>並べ替え</strong>：レイヤーをチェーンの前または後ろに移動します。エッジは自動でつなぎ直されます。</li>
-        <li><i class="bi bi-trash"></i> レイヤーを<strong>削除</strong>します。チェーンは削除した部分を詰めてつながり、そのレイヤーに入力していたものが、後ろのレイヤーに入力するようになります。削除するとチェーンの残りが接続できなくなるレイヤーは、ワークフローが壊れないように、削除できない状態になります。</li>
-        <li><strong>follow chain</strong>（チェーンをたどる）は、タイルの表示をチェーンの両端の間で切り替えます。基点となるソースと、最終的な出力です。</li>
-    </ul>
-    <p>
-        チェーンは、タイルにつながるノードの一直線の並びです。分岐点とシンクの手前で止まり、入力が複数あるノード（ブレンドなど）はチェーンを続けるのではなく、チェーンの<em>始点</em>になります。そのようなノードより前にあるものは、すべてその入力の 1つにしかつながっていないためです。分岐のあるグラフは、引き続きフローグラフで編集します。
-    </p>
+    <h2 id="LiveTiles">ライブタイル：多くの出力を同時に</h2>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_11_live_tiles.jpg" alt="2×2 のライブタイル：キャニーエッジ、元のクリップ、ライブの数値" loading="lazy">
+        <figcaption><b>ライブタイル</b>（アプリメニューのバー、または<b>ウィンドウ &gt; ライブタイル</b>）は、フローグラフをライブ出力の 2&times;2、3&times;3、4&times;4 のグリッドに切り替えます。画像、表、テンソル、数値を表示できます。</figcaption></figure>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>空のタイルをクリック</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_12_tile_picker.jpg" alt="出力ポートの選択：ワークフローのスキーマティック" loading="lazy">
+            <p>ワークフローのスキーマティックが開きます。ノードをクリックすると、その出力が表示されます。</p></section>
+        <section class="step"><h3><b>2</b>ポートを選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_13_port_pie.jpg" alt="ノード出力の円形メニュー：mean、min、minPos、max、maxPos、std、zone stats、preview" loading="lazy">
+            <p>出力が複数あるノードでは、ポートの円形メニューが開きます。中央、<kbd>Esc</kbd>、外側のクリックで取り消します。</p></section>
+        <section class="step"><h3><b>3</b>レイヤー：タイルの背後のチェーン</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_14_layers.jpg" alt="タイル 1 のレイヤーバー" loading="lazy">
+            <p>タイルのレイヤーボタンで、そのタイルにつながるチェーンをソースから順に表示します。カードをクリックすると表示と編集ができます。レイヤーを有効にしたり、並べ替えたり、削除したりすると、エッジがつなぎ直されます。</p></section>
+        <section class="step" id="LiveTilesPublish"><h3><b>4</b>スマートフォンに公開</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_viewer_15_publish.jpg" alt="ライブタイルの公開：「開く」「共有」「コピー」付きのリンク" loading="lazy">
+            <p>読み取り専用のライブビューです。リンクを<b>開く</b>、<b>共有</b>、<b>コピー</b>できます。ほかの機器から見るには <code>-url 0.0.0.0</code> を付けて IW を起動し、IW のポートと 8090～8093 を開放します。</p></section>
+    </div>
+    <details><summary>ライブタイルの詳細</summary><ul class="tight">
+        <li><b>ツールをタイルにドラッグ</b>：空のタイルはソース（ムービーリーダー、ウェブカメラ、INFINICAM）を受け付けます。表示中のタイルは、表示しているデータを受け取れるツールなら何でも受け付け、チェーンに挿入します。受け付けられない場合はタイルが理由を表示します（例：「needs image2D, this is matrix2D」）。ファイルが必要なツールでは、すぐにブラウザーが開きます。</li>
+        <li>タイルを別のタイルにドラッグすると移動または入れ替えになります。タイルをダブルクリックすると表示と編集、1 回のクリックはそのノードの選択だけです。</li>
+        <li>帯の<b>元に戻す</b>と<b>やり直す</b>は、アプリ自体の履歴です（<kbd>Ctrl</kbd>+<kbd>Z</kbd> と同じ）。タイルの割り当てとレイアウトの変更は表示設定で、編集には含まれません。</li>
+        <li>負荷がかかるのは表示中のタイルだけです。グリッドを閉じるとすべてのビューが削除されます。グリッドはワークフローと一緒に保存され、読み込むと復元されます。ノードが削除されたタイルは空になり、ノードが戻るとまた表示します。</li>
+        <li>公開ページがライブなのは、ここでライブタイルを開いている間だけです。サインインがないため、信頼できるネットワークで公開してください。qrcode モジュールがインストールされていると QR コードが表示されます。</li></ul></details>
 
-    <h4>グリッドの負荷と保持される内容</h4>
-    <ul>
-        <li><strong>負荷がかかるのは割り当て済みのタイルだけです。</strong>空のタイルには負荷がかかりません。レイアウトを小さくすると、はみ出したタイルは画面外で動き続けるのではなく、解放されます。</li>
-        <li><strong>グリッドを閉じると、すべてのビューが削除されます。</strong>非表示になるのではありません。グリッドを閉じたあとは、バックグラウンドでエンコードし続けるものはありません。</li>
-        <li><strong>グリッドはワークフローと一緒に保存されます。</strong>どのタイルがどのポートを表示するかとレイアウトはワークフローファイルに保存されるので、アプリケーションを再起動したあとも含め、ワークフローを読み込み直すと元に戻ります。一時的な表示用のノード自体は保存されません。</li>
-        <li><strong>ワークフローをインポートすると、グリッドは置き換えられます。</strong>インポートしたワークフローのグリッドが読み込まれ、グリッドがない場合はタイルが空になります。直前まで使っていたワークフローの割り当てが引き継がれることはないので、存在しないノードを指すタイルが残ることはありません。</li>
-        <li><strong>ノードが削除されたタイルは、単に空になります。</strong>一度も割り当てていないタイルと同じ <i class="bi bi-plus"></i> の状態になり、別のものを割り当てられます。ただし、割り当ては記憶されています。元に戻す操作やワークフローの再読み込みでノードが戻ると、タイルは中断したところから表示を再開します。</li>
-    </ul>
+    <h2 id="DataFrame">表、配列、テンソル</h2>
+    <p>ビューアーはデータに合った表示を選びます。ボタンでほかの表示に切り替えられ、スライスの操作で一部を表示できます。</p>
+    <div class="cards">
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_dataframe.gif" alt="行のスライス付きの表として表示したデータフレーム" loading="lazy"><h3>データフレーム</h3><p><a href="https://pandas.pydata.org/docs/index.html">pandas</a> の表：スライスした表（欠損値は赤）、列ごとの統計、折れ線グラフ、列の型。</p></section>
+        <section class="card" id="NumpyArrays"><img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_numpy2d.gif" alt="ヒートマップとして表示した 2D の NumPy 配列" loading="lazy"><h3>NumPy 配列</h3><p>1D：ヒストグラム、点、折れ線。2D：ヒートマップ、3D の高さマップ、折れ線、表。3D：3D プロットか入れ子のリスト。<b>行列を設定</b>ノードでテキストから配列を作れます。</p></section>
+        <section class="card" id="Tensors"><img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_tensor_image.gif" alt="3D で表示した画像テンソル" loading="lazy"><h3>テンソル</h3><p><a href="https://pytorch.org/">PyTorch</a> のテンソルにも同じ表示があります。画像テンソルではさらに 3D 画像と色空間のプロットが加わります。</p></section>
+    </div>
+    <p>音声については<a href="utilities.html#Audio">オーディオ</a>を参照してください。</p>
 
-    <h4 id="LiveTilesPublish">グリッドの公開（スマートフォンやほかのコンピューター）</h4>
-    <p>
-        バーの <i class="bi bi-broadcast"></i> <strong>公開</strong>を押すと、グリッドの読み取り専用ビューへのリンクが表示されます。同じタイルがリアルタイムに表示され、編集はできず、見るだけです。<strong>開く</strong>で新しいタブに開き、<strong>共有</strong>でシステムの共有シートを使い（共有できない環境ではリンクをコピー）、<strong>コピー</strong>でリンクをコピーします。ほかのデバイスとリンクを共有でき、<code>qrcode</code> モジュールがインストールされている場合は、ポップオーバーにスマートフォンで読み取れる QR コードも表示されます。
-    </p>
-    <ul>
-        <li><strong>スマートフォン向けの設計。</strong>タイルは固定サイズの正方形で、スマートフォンでは 1 列、タブレットでは 2 列、コンピューターではグリッド全体がウィンドウに収まるように表示されます。ページにはリンクを渡すための専用の<strong>共有</strong>ボタンもあります。</li>
-        <li><strong>ライブ表示は、こちらでライブタイルを開いている間だけです。</strong>InfiniWorkflow でグリッドを閉じると、ビューには <em>Not live</em>（ライブではありません）と表示されます。グリッドを開き直すと、自動で表示が戻ります。</li>
-        <li><strong>ほかのデバイスにはネットワークが必要です。</strong>既定では、InfiniWorkflow はこのコンピューターでだけ待ち受けるため、リンクはこのコンピューターでしか開けません。スマートフォンやほかのコンピューターで表示するには、InfiniWorkflow を <code>-url 0.0.0.0</code> で起動し、そのポート（既定では 5000）とタイル用のポート 8090～8093 をファイアウォールで許可します。どちらに該当するかはポップオーバーに表示されます。</li>
-        <li><strong>コンピューターにアクセスできる人なら、だれでもリンクを開けます。</strong>表示ページにはサインインがないので、信頼できるネットワークでだけ公開してください。</li>
-    </ul>
+    <h2 id="ProjectResolution">プロジェクトの解像度</h2>
+    <p>点とパスは、最初はプロジェクトの解像度に対する割合で表されます（(50%, 50%) が中央）。ノードを追加するとピクセルになります。プロジェクトの解像度を変えると（<b>設定 &gt; 「プロジェクト解決を設定します」</b>（Set Project Resolution）、またはビューアーの解像度ボタン）、点とパスも一緒に移動できます。そのため、小さなプロキシサイズで作成し、フルサイズで実行できます。</p>
 
-
-    <h3 id="DataFrame">データフレーム</h3>
-    <p>
-        データフレームは表（<a target="_blank" href="https://pandas.pydata.org/docs/index.html">pandas</a> の DataFrame）です。ビューアーは表として表示し、スライスのコントロールで行と列の範囲を選びます（下の例では行 [30-40)）。<i class="bi bi-arrow-repeat"></i> ボタンで表示を切り替えます：スライスした表（欠損値は赤）、列ごとの統計、数値列の折れ線グラフ、各列の型。
-    </p>
-    <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_dataframe.gif" width="400" />
-
-    <h3 id="NumpyArrays">NumPy 配列</h3>
-    <p>
-        <a target="_blank" href="https://numpy.org/">NumPy</a> 配列は、1 次元以上の数値を保持します。「<b>マトリックスを設定します</b>」（Set Matrix）ツールでは、テキストから配列を作成できます。ビューアーはまず配列に最も適した表示で表示し、<i class="bi bi-arrow-repeat"></i> でほかの表示に切り替えます。スライスのコントロールで配列の一部を表示します。
-    </p>
-    <ul class="gesture-grid gesture-grid-3col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_numpy1d.gif" />
-            <div class="gesture-card-caption">1 次元配列（「マトリックスを設定します」ツール。数値をスペース、カンマ、セミコロン、タブで区切る）：ヒストグラム、ドットプロット、折れ線グラフ、ヒストグラムチャート</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_numpy2d.gif" />
-            <div class="gesture-card-caption">2 次元配列（行も同じ方法で区切る）：ヒートマップ、3D の高さマップ、折れ線グラフ、表</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_numpy3d.gif" />
-            <div class="gesture-card-caption">3 次元配列（カンマ区切りの要素。各要素は数値または [] のリスト）：3D プロット、またはリストのリスト</div>
-        </li>
-    </ul>
-
-    <h3 id="Tensors">テンソル</h3>
-    <p>
-        テンソルは <a target="_blank" href="https://pytorch.org/">PyTorch</a> の多次元配列です。ビューアーはまずテンソルに最も適した表示で表示し、<i class="bi bi-arrow-repeat"></i> でほかの表示に切り替えます。スライスのコントロールでテンソルの一部を表示します。
-    </p>
-    <ul class="gesture-grid gesture-grid-4col">
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_tensor1d.gif" />
-            <div class="gesture-card-caption">1 次元テンソル：ヒストグラム、ドットプロット、折れ線グラフ、ヒストグラムチャート</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_tensor2d.gif" />
-            <div class="gesture-card-caption">2 次元テンソル：ヒートマップ、3D の高さマップ、折れ線グラフ、表</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_tensor3d.gif" />
-            <div class="gesture-card-caption">3 次元テンソル：3D プロット、または値の短縮リスト</div>
-        </li>
-        <li class="gesture-card">
-            <img src="https://photrondev.github.io/iw_packages/assets/ui_viewer_tensor_image.gif" />
-            <div class="gesture-card-caption">「画像からテンソルへ」（Image to Tensor）：3D 画像、3D の高さマップ、3D の色空間プロット、または値の短縮リスト</div>
-        </li>
-    </ul>
-
-    <p>オーディオについては、<a href="utilities.html#Audio">オーディオ</a>を参照してください。</p>
-
-    <h3 id="ProjectResolution">プロジェクト解像度</h3>
-    <p>
-        プロジェクト解像度は、位置のパラメーター（点とパス）で使われます。これらの既定値はパーセントで、(50%, 50%) の点はプロジェクト解像度の中心です。ノードを追加すると既定値がピクセル位置に変換され、以後はピクセルで編集します。プロジェクト解像度を変更するときは、位置のパラメーターを一緒に移動するかどうかを選べます。これにより、低い「プロキシ」解像度でワークフローを作成し、最終的な実行ではフル解像度に切り替えることができます。
-    </p>
-
-    <script>
-        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
-        (function () {
-            var s = document.getElementById('node-doc-nav-search');
-            if (!s) return;
-            var timer = null;
-            function go() {
-                var q = s.value.trim();
-                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
-            }
-            s.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
-            });
-            s.addEventListener('input', function () {
-                clearTimeout(timer);
-                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
-            });
-        })();
-    </script>
-    <script>
-        /* ─── Phone nav ───
-           The nav menus are hover-only above 768px. Touch devices never fire
-           hover, and no toggle carries data-toggle="dropdown", so below that
-           width nothing opened at all - these handlers do the opening. Desktop
-           returns early everywhere, leaving the hover behaviour untouched. */
-        (function () {
-            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
-
-            function closeAll() {
-                $('.navbar-nav > li.dropdown').removeClass('open');
-                $('.dropdown-submenu').removeClass('open');
-            }
-
-            $(function () {
-                // Top level: Start / Tools / ML / SDK
-                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
-                    if (!phone()) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var item = $(this).parent();
-                    var wasOpen = item.hasClass('open');
-                    closeAll();
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Submenu headings expand in place; only leaf links navigate
-                $('.dropdown-submenu > a').on('click', function (event) {
-                    if (!phone()) return;
-                    var item = $(this).parent();
-                    if (!item.children('.dropdown-menu').length) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var wasOpen = item.hasClass('open');
-                    item.siblings('.dropdown-submenu').removeClass('open');
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Following a link closes the menu behind it
-                $('.navbar-nav .dropdown-menu a').on('click', function () {
-                    if (!phone()) return;
-                    if ($(this).parent().hasClass('dropdown-submenu')) return;
-                    closeAll();
-                    $('#myNavbar').collapse('hide');
-                });
-
-                // Tapping the page outside the bar closes it too
-                $(document).on('click', function (event) {
-                    if (!phone()) return;
-                    if ($(event.target).closest('.navbar').length) return;
-                    closeAll();
-                });
-
-                $('#myNavbar').on('hidden.bs.collapse', closeAll);
-            });
-        })();
-    </script>
-<script>
-    // keep the page below the fixed navbar however many rows it wraps to
-    (function () {
-        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
-        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
-    })();
-</script>
+    <h2 id="orbit">3D シーン：周回</h2>
+    <p><b>ガウシアンスプラット レンダリング</b>のように 3D カメラを持つノードでは <b>周回</b>（Orbit）のバッジが表示され、マウスでカメラを動かせます：ドラッグで回転、ホイールでズーム、右ドラッグか <kbd>Shift</kbd>+ドラッグでパン、ダブルクリックで元に戻ります。ノードのヨー、ピッチ、距離、注視点がライブで更新されます。通常のパンとズームに戻すには<b>周回</b>のチェックを外します。</p>
+    <p>関連：<a href="flowgraph.html">フローグラフ</a> &middot; <a href="parameter_editor.html#Editor">パラメーターエディター</a> &middot; <a href="path_editor.html">パスエディター</a> &middot; <a href="app_menu.html">アプリメニュー</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
 <script src="../doc_lang.js"></script>
 </body>
 </html>

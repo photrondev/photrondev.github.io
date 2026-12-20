@@ -1,668 +1,183 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
-    <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="83c6922ddf02c54dc303965853e65bdb2caac13d19127e84c1348800cee87966">
-    <meta name="iw-source-sections" content="(top)=e67c2d272b,Editions=3343246f97,Edition_Home=92b074caab,Analytics_Edition=e34f617ca5,Editions_Licence=1ccaab1fa6,Studio_Home=8c106321eb,Edition_Guides_List=4d0c36b91e">
-    <title>エディション、ホーム、ライセンス - INFINIWORKFLOW マニュアル</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
-
-    <link rel="stylesheet" href="../manual_page.css">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-    <!-- Main Style Sheet for Webpage -->
-    <link rel="stylesheet" href="../manual.css">
-    <link rel="stylesheet" href="../manual_theme.css">
-<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="aef2d60c6835ab4daae00829de9014b69a9e5687a6c44e5f4ceee86850c5a8bc">
+    <meta name="iw-source-sections" content="(top)=df568c22aa,h:Editions%2C homes and licences=9237c16896,h:1Say what you want to do=9df7e54437,h:2The edition opens on its home=29ce2f0552,Edition_Guides_List=6cb06b98e1,h:INFINIWORKFLOW (full)=5f69e95c35,h:Camera Edition (free)=17055cc1db,h:Education Edition (free)=06c1de2667,h:Showcase Edition=ce5174327e,h:Motion Edition=5f422c8259,h:Simulation Edition=1568ad4654,h:AI Studio Edition=56d3195f05,h:CAD Edition=0d0f84d7cc,h:Factory Automation Edition=0aa3e16435,h:Flow%2C Spray &amp; Combustion=9f23edde23,h:Digital Twin Edition=e3daaddd91,h:Sports Edition=e8e0b74e13,h:Broadcast Edition=06deb01085,h:Volumetric Edition=a809d2ec5b,h:Road Inspection Edition=c3ca8b8c5e,h:Tomography Edition=d641aa2e86,h:Plasma Edition=6f2b69bdf1,h:Materials &amp; Stress Edition=bfa8fb13fc,h:Thermal Edition=cfc4c41b30,h:InfiniMath Edition=1eeba8627e,h:Crash &amp; Safety Edition=3f24bc258f,h:Impact &amp; Ballistics Edition=9f3da807c2,h:Biological Sciences Edition=fc407cb374,h:Cardiac &amp; Excitable Tissue=3177bebf6b,h:Astronomy &amp; General Relativity=bae96ce327,Edition_Home=5f0940d45e,h:1Ask AI on a clip=3f942eb5af,h:2Watch the AI work=bc6cc5e5ce,h:3Stop%2C history%2C refine=04cf83060f,h:4Assembly lines (Factory Automation)=48490ec647,Editions_Licence=a6b32fd38f,ai=2de9c95e28,Studio_Home=6067fb1bd8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エディション、ホーム、ライセンス - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .card img { object-fit: contain; }
+    .tbimg { overflow-x: auto; } .tbimg img { min-width: 760px; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-
 <body>
+<div class="wrap">
+    <h1><i class="bi bi-collection"></i> エディション、ホーム、ライセンス</h1>
+    <p class="lede">InfiniWorkflow は一度インストールすれば、25 のエディションのどれとしても開けます。各エディションはそのユーザーに必要なものだけを表示し、それ以外は隠され、サーバーも受け付けません。どのエディションが開けるかはライセンスで決まります。</p>
+    <nav><a href="#picker">エディションを選ぶ</a><a href="#Edition_Guides_List">すべてのエディション</a><a href="#Edition_Home">エディションのホーム</a><a href="#Editions_Licence">ライセンス</a><a href="#ai">AI チップ</a><a href="#Studio_Home">スタジオのホーム</a></nav>
+    <span class="old-anchors"><a id="Editions"></a></span>
 
-<nav class="navbar navbar-inverse navbar-fixed-top">
+    <figure class="hero" id="picker"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_01_hero.jpg" alt="INFINIWORKFLOW エディション：検索ボックス、グループのチップ、チュートリアル付きのエディションごとのタイル" loading="eager">
+        <figcaption><b>InfiniWorkflow Editions</b> ショートカットを開くと、エディションごとのタイルが表示されます。クリックするとそのエディションが開きます。最後に開いたエディションには印が付きます。各タイルでチュートリアルを再生できます。</figcaption></figure>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>やりたいことを入力する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_04_search.jpg" alt="検索ボックスに入力するとエディションが並べ替えられ、先頭に「最適な候補」のタイルが表示される" loading="lazy">
+            <p>ボックスに入力するとエディションが並べ替えられます（先頭のタイルが<b>最適な候補</b>）。<b>AIに聞く</b>を押すと AI が選びます。チップでグループごとに絞り込めます。</p></section>
+        <section class="step"><h3><b>2</b>エディションがホーム画面で開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_03_edition_home.jpg" alt="Camera エディションのホーム：Photron カメラコントロール、INFINICAM Studio、ストリーミングカメラスタジオ、ワークフローエディター" loading="lazy">
+            <p>次回、IW は前回使ったエディションを開き、切り替え用に<b>すべてのエディション</b>を表示します。<b>設定 &gt; エディションとライセンス</b>では再起動なしで切り替えられます。</p></section>
+    </div>
+    <p>セットアップは 5つのショートカットを作成します：<b>InfiniWorkflow</b>、<b>InfiniWorkflow Editions</b>、<b>AI Studio Edition</b>、<b>Camera Edition</b>、<b>Showcase Edition</b>。ほかのエディションはすべて InfiniWorkflow Editions から開きます。ワークフローエディターでは、上部バーの<b>エディション</b>ボタンで同じタイルが開きます。</p>
 
-        <!-- TRANSLATION  -->
-
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
-                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
-                </a>
-            </div>
-            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
-                <ul class="nav navbar-nav">
-
-                    <li class="dropdown menu-start">
-                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">はじめに <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#GettingStarted">使い始める</a></li>
-                            <li><a href="#Editions">エディションとライセンス</a></li>
-                            <li><a href="#Edition_Home">エディションホーム</a></li>
-                            <li><a href="#Editions_Licence">ライセンスでエディションが開く仕組み</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="install.html#Installation">インストール</a>
-                                <ul class="dropdown-menu">
-                                    <li class=""><a href="install.html#SystemRequirements">システム要件</a></li>
-                                    <li class=""><a href="install.html#DownloadablePackages">IW の入手先</a></li>
-                                    <li class=""><a href="install.html#InstallationSteps">インストール手順</a></li>
-                                    <li class=""><a href="install.html#FirewallAccess">ファイアウォールの許可</a></li>
-                                    <li class=""><a href="install.html#ServerBat">サーバー：INFINIWORKFLOW_SERVER.bat</a></li>
-                                    <li class=""><a href="install.html#AutoRestartService">自動再起動サービス</a></li>
-                                    <li class=""><a href="install.html#InstallPatches">パッチのインストール</a></li>
-                                    <li class=""><a href="install.html#InstallPackages">パッケージのインストール</a></li>
-                                    <li class=""><a href="install.html#PackageImportExport">パッケージのインポートとエクスポート</a></li>
-                                    <li class=""><a href="install.html#UserAuthentication">ユーザー認証</a></li>
-                                    <li class=""><a href="install.html#Args">コマンドライン引数</a></li>
-                                    <li class=""><a href="install.html#EnvVars">環境変数</a></li>
-                                    <li class=""><a href="install.html#KnownIssues">既知の問題</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">チュートリアル動画（YouTube）</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editions">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディション <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#Editions">すべてのエディション</a></li>
-                            <li class="dropdown-header">まずはここから</li>
-                            <li><a href="showcase_edition.html">Showcase</a></li>
-                            <li class="dropdown-header">AI・ビジョン</li>
-                            <li><a href="../en/ai_studio_edition.html">AI Studio</a></li>
-                            <li><a href="../en/cad_edition.html">CAD</a></li>
-                            <li class="dropdown-header">モーション・シミュレーション・3D</li>
-                            <li><a href="../en/motion_edition.html">Motion</a></li>
-                            <li><a href="../en/simulation_edition.html">Simulation</a></li>
-                            <li><a href="../en/digital_twin_edition.html">Digital Twin</a></li>
-                            <li><a href="../en/volumetric.html">Volumetric</a></li>
-                            <li class="dropdown-header">製造</li>
-                            <li><a href="../en/factory_automation_edition.html">Factory Automation</a></li>
-                            <li class="dropdown-header">材料・安全・航空宇宙</li>
-                            <li><a href="../en/materials_edition.html">材料・応力</a></li>
-                            <li><a href="../en/crash_edition.html">Crash &amp; Safety</a></li>
-                            <li><a href="../en/impact_edition.html">Impact &amp; Ballistics</a></li>
-                            <li class="dropdown-header">流体・熱・エネルギー</li>
-                            <li><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></li>
-                            <li><a href="../en/thermal_edition.html">Thermal</a></li>
-                            <li class="dropdown-header">物理科学</li>
-                            <li><a href="../en/tomography_edition.html">Tomography</a></li>
-                            <li><a href="../en/plasma_edition.html">Plasma</a></li>
-                            <li><a href="../en/infinimath_edition.html">InfiniMath・Paper Studio</a></li>
-                            <li><a href="../en/astronomy_edition.html">天文・一般相対論</a></li>
-                            <li class="dropdown-header">ライフサイエンス</li>
-                            <li><a href="../en/biological_sciences_edition.html">生物科学</a></li>
-                            <li><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></li>
-                            <li class="dropdown-header">その他</li>
-                            <li><a href="../en/sports_edition.html">Sports</a></li>
-                            <li><a href="../en/road_edition.html">Road Inspection</a></li>
-                            <li><a href="../en/broadcast_edition.html">Broadcast</a></li>
-                            <li><a href="../en/education_edition.html">Education（無料）</a></li>
-                            <li class="dropdown-header">無料のカメラ向けエディション</li>
-                            <li><a href="camera_edition.html">Camera（FASTCAM + INFINICAM）</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ai">
-                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#Edition_Home">自然な言葉で指示する（プロンプトバー）</a></li>
-                            <li><a href="#AI_Panel">AI アシスタントパネル</a></li>
-                            <li><a href="#AI_Stop">停止</a></li>
-                            <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
-                            <li><a href="#Clip_Ask_AI">クリップについて AI に質問</a></li>
-                            <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
-                            <li><a href="genai.html">生成 AI</a></li>
-                            <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-clips">
-                        <a class="dropdown-toggle" href="javascript:void(0);">クリップ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="clips.html"><b>クリップガイド</b></a></li>
-                            <li><a href="clips.html#import">クリップの取り込み</a></li>
-                            <li><a href="clips.html#index">インデックス作成</a></li>
-                            <li><a href="clips.html#found">IW が見つけたもの</a></li>
-                            <li><a href="clips.html#size">実寸</a></li>
-                            <li><a href="clips.html#tags">タグと AI による物体の命名</a></li>
-                            <li><a href="clips.html#ask">クリップについて質問する</a></li>
-                            <li><a href="clips.html#askai">クリップについて AI に質問</a></li>
-                            <li><a href="clips.html#use">クリップを使う</a></li>
-                            <li class="divider"></li>
-                            <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-dash">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ダッシュボード <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/live_boards.html#LiveBoards">シート、ダッシュボード、ドキュメント</a></li>
-                            <li><a href="../en/live_boards.html">シート・ダッシュボード・ドキュメント ガイド</a></li>
-                            <li><a href="../en/live_boards.html#AlertStudio">アラート</a></li>
-                            <li><a href="clip_analysis.html#report">解析レポート</a></li>
-                            <li><a href="gui_designer.html#CodegenDashboards">ダッシュボードを単独のアプリにする</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ml">
-                        <a class="dropdown-toggle" href="javascript:void(0);">スタジオ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="motionstudio.html">Motion Studio</a></li>
-                            <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="../en/knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="../en/aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/inspectionstudio.html">Inspection Studio</a></li>
-                            <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                            <li><a href="../en/spcstudio.html">SPC &amp; Quality Studio</a></li>
-                            <li><a href="../en/thermalstudio.html">Thermal Studio</a></li>
-                            <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="../en/tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="../en/cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="../en/splatstudio.html">デジタルツインスタジオ</a></li>
-                            <li><a href="../en/planttwin.html">プラントツイン</a></li>
-                            <li><a href="../en/camerastudio.html">Camera Studio</a></li>
-                            <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
-                            <li><a href="../en/sports_edition.html">Sports Coach Pro</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-cam">
-                        <a class="dropdown-toggle" href="javascript:void(0);">カメラ <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
-                            <li><a href="../en/fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
-                            <li><a href="../en/streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
-                            <li class="dropdown-submenu">
-                                <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
-                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">クイックスタートガイド</a></li>
-                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a></li>
-                                    <li><a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="../en/infinicam.html">INFINICAM ガイド</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">エディター <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#Introduction">IW のすべての機能：あらゆるパイプラインを構築</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ユーザーインターフェース</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
-                                    <li><a href="toolbox.html#Catalog">ツールボックス</a></li>
-                                    <li><a href="toolbox.html#Layouts">レイアウト</a></li>
-                                    <li><a href="parameter_editor.html#Editor">パラメーターエディター</a></li>
-                                    <li><a href="browser.html#ImportExport">ブラウザー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ワークフロー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="flowgraph.html#Flowgraph">フローグラフ</a></li>
-
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">ジェスチャー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="toolbox.html#ToolboxGestures">ツールボックスのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#EdgeGestures">エッジのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#NodeGestures">ノードのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#PortGestures">ポートのジェスチャー</a></li>
-                                            <li><a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a></li>
-                                            <li><a href="flowgraph.html#ViewportGestures">ビューポートのジェスチャー</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">コンテキストメニュー</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="flowgraph.html#NodeMenu">ノード</a></li>
-                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">検査と調整</a></li>
-                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">ノード属性</a></li>
-                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">パフォーマンス</a></li>
-                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">実験的機能</a></li>
-                                        </ul>
-                                    </li>
-
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ネットワーク</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="network_manager.html#DistributionProcessing">ネットワークマネージャー</a></li>
-                                    <li><a href="../en/optimizationstudio.html#OptimizationStudio">最適化スタジオ</a></li>
-                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU プロファイラー (Nsight)</a></li>
-                                    <li><a href="network_manager.html#RenderToClip">クリップへのレンダリング</a></li>
-                                    <li><a href="network_manager.html#DistributedPyTorch">PyTorch Train と PyTorch Test</a></li>
-                                    <li><a href="network_manager.html#RemoteScriptExecution">リモートスクリプト実行</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">ビューアー</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="viewer.html#Viewer">画像ビューアー</a></li>
-                                    <li><a href="viewer.html#LiveTiles">ライブタイル</a></li>
-                                    <li><a href="viewer.html#orbit">オービットカメラ（3D）</a></li>
-                                    <li><a href="viewer.html#ProjectResolution">プロジェクト解像度</a></li>
-                                    <li><a href="path_editor.html#PathEditor">パスエディター</a></li>
-                                    <li><a href="viewer.html#DataFrame">データフレーム</a></li>
-                                    <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
-                                    <li><a href="viewer.html#Tensors">テンソル</a></li>
-                                    <li><a href="utilities.html#Audio">オーディオ</a></li>
-                                    <li><a href="viewer.html#ThumbnailViewer">サムネイル フローグラフビューアー</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">AI と機械学習</a>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">AI スタジオ群</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="../en/aistudio.html#AiLabeler">AI ラベリングスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#VideoStudio">ビデオセグメンテーションスタジオ</a></li>
-                            <li><a href="../en/aistudio.html#SplittingStudio">ビデオ分割スタジオ</a></li>
-                            <li><a href="../en/aistudio.html#FineTuning">ファインチューニング</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="../en/anomalystudio.html">Anomaly Studio</a></li>
-                                    <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">データサイエンス</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#DataFrame">データフレーム</a></li>
-                            <li><a href="data_science.html#DataScienceSection">Pandas によるデータサイエンス</a></li>
-                            <li><a href="data_science.html#PlotsSection">プロット</a></li>
-                            <li><a href="viewer.html#NumpyArrays">NumPy 配列</a></li>
-                            <li><a href="data_science.html#MLSection">scikit-learn による機械学習</a></li>
-                            <li><a href="data_science.html#JupyterNotebook">Jupyter ノートブック</a></li>
-                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
-                            <li><a href="browser.html#Hyperparameters">ハイパーパラメーター</a></li>
-                            <li><a href="browser.html#GridSearch">グリッドサーチ</a></li>
-                        </ul>
-                    </li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">ディープラーニング</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#Tensors">テンソル</a></li>
-                            <li><a href="browser.html#PyTorchTutorial">PyTorch ディープラーニング</a></li>
-                            <li><a href="browser.html#DeepLearningWizard">ディープラーニングウィザード</a></li>
-                            <li><a href="browser.html#CreateMacro">モデルマクロの作成</a></li>
-                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="genai.html">生成 AI</a></li>
-                                    <li><a href="../en/tools.html#Hugging Face">Hugging Face Hub</a></li>
-                                    <li><a href="mcp.html">MCP サーバー</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="codegen.html">コード生成と GUI デザイナー</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-tools">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ツール <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-
-                            <!-- START OF AUTO GENERATED TOC  -->
-<li><a href="../en/tools.html#Actions">アクション</a></li>
-<li><a href="../en/tools.html#Agents">エージェント</a></li>
-<li><a href="../en/tools.html#AI">AI</a></li>
-<li><a href="../en/tools.html#Audio">オーディオ</a></li>
-<li><a href="../en/tools.html#Color">カラー</a></li>
-<li><a href="../en/tools.html#Composite">合成</a></li>
-<li><a href="../en/tools.html#Database">データベース</a></li>
-<li><a href="../en/tools.html#Datascience">データサイエンス</a></li>
-<li><a href="../en/tools.html#Experimental">実験的機能</a></li>
-<li><a href="../en/tools.html#ImageProcessing">画像処理</a></li>
-<li><a href="../en/tools.html#Grayscale">グレースケール</a></li>
-<li><a href="../en/tools.html#Hugging Face">Hugging Face</a></li>
-<li><a href="../en/tools.html#Inputs">入力</a></li>
-<li><a href="../en/tools.html#Live">ライブ</a></li>
-<li><a href="../en/tools.html#Logic">ロジック</a></li>
-<li><a href="../en/tools.html#Math">数学</a></li>
-<li><a href="../en/tools.html#Matrix">行列</a></li>
-<li><a href="../en/tools.html#ML">ML</a></li>
-<li><a href="../en/tools.html#Outputs">出力</a></li>
-<li><a href="../en/tools.html#Photron">Photron</a></li>
-<li><a href="../en/tools.html#Plant Twin">プラントツイン</a></li>
-<li><a href="../en/tools.html#Plot">プロット</a></li>
-<li><a href="../en/tools.html#Pytorch">PyTorch</a></li>
-<li><a href="../en/tools.html#Recall">Recall</a></li>
-<li><a href="../en/tools.html#Rendering">レンダリング</a></li>
-<li><a href="../en/tools.html#Simulation">シミュレーション</a></li>
-<li><a href="../en/tools.html#Statistics">統計</a></li>
-<li><a href="../en/tools.html#String">文字列</a></li>
-<li><a href="../en/tools.html#Thermal">サーマル</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Tracking">トラッキング</a></li>
-<li><a href="../en/tools.html#Transform">変換</a></li>
-<li><a href="../en/tools.html#Triggers">トリガー</a></li>
-<li><a href="../en/tools.html#Utilities">ユーティリティ</a></li>
-<li><a href="../en/tools.html#Verticals">業種別</a></li>
-<li><a href="../en/tools.html#Widgets">ウィジェット</a></li>
-
-                            <!-- END OF AUTO GENERATED TOC -->
-                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラ</a></li>
-                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li class="tools-manual-entry"><a href="../en/tools.html#SystemPerformance">システムパフォーマンス</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">トリガーの作成</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">ループトリガー</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#ROS">ロボットオペレーティングシステム（ROS）</a></li>
-
-
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-sdk">
-                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
-                        <ul class="dropdown-menu" style="left: auto; right: 0;">
-                            <li><a href="plugin_sdk.html#CustomizingTools">独自ツールのカスタマイズ</a></li>
-                            <li><a href="plugin_sdk.html#JsonSchema">JSON スキーマ</a></li>
-                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
-                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
-                            <li><a href="plugin_sdk.html#ShaderSDK">シェーダー SDK</a></li>
-                            <li><a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></li>
-                            <li><a href="app_sdk.html">アプリ SDK（iw_app）</a></li>
-                            <li><a href="mcp.html">MCP / AI エージェント</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <form role="search" onsubmit="return false;" style="margin: 0;">
-                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="ツールを検索...">
-                        </form>
-                    </li>
-                    <li class="nav-lang-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <span id="iw-doc-lang"></span>
-                    </li>
-                </ul>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › エディション、ホーム、ライセンス</p>
-<h1 id="Editions">エディション</h1>
-
-    <p>INFINIWORKFLOW は一度インストールすれば、いくつかの<b>エディション</b>のいずれかとして起動できます。各エディションには、そのユーザーに必要なものだけが表示されます。それ以外はメニューで非表示になり、サーバーも拒否するため、URL を直接入力しても開けません。<a href="/editions.html" target="_blank" rel="noopener">エディションの概要（各エディションのチュートリアル動画付き）</a>。</p>
-
-    <p><b>InfiniWorkflow Editions ショートカット</b>（<code>INFINIWORKFLOW_EDITIONS.bat</code>、<code>-editions</code>）：エディションごとのタイルが表示された画面で開きます。タイルをクリックすると、そのエディション自身のショートカットと同じように開きます。最後に開いたエディションには印が付きます。「設定」&gt;「エディションとライセンス」で、再起動せずに別のエディションに切り替えられます。セットアップでは、デスクトップとスタートメニューに必ず 5つのショートカットが作成されます：<b>InfiniWorkflow</b>、<b>InfiniWorkflow Editions</b>、<b>AI Studio エディション</b>、<b>Camera エディション</b>、<b>Showcase エディション</b>。それぞれ専用のアイコンが付きます（更新すると、以前の INFINICAM Studio と Photron カメラコントロール エディションのショートカットは削除されます）。その他のエディションは InfiniWorkflow Editions から開きます。</p>
-
-    <table class="table">
-        <tr><th>エディション</th><th>対象</th><th>表示される内容</th><th>起動</th><th>チュートリアル</th></tr>
-        <tr><td><b>INFINIWORKFLOW (フル)</b></td><td>エンジニアと開発者</td>
-            <td>ワークフローエディター、すべてのノード、すべてのスタジオ。</td><td><code>INFINIWORKFLOW.bat</code></td>
-            <td><a href="https://youtu.be/i9Ww1nbEvBM" target="_blank" rel="noopener">INFINIWORKFLOW 2027</a></td></tr>
-        <tr><td><b>Camera エディション</b></td><td>FASTCAM と INFINICAM のユーザー、研究室、大学（無料、ライセンス不要）</td>
-            <td><a href="../en/fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール</a>（FASTCAM カメラを 1 台、または複数台をグリッドで検出、設定、撮影、ダウンロード）、<a href="../en/infinicam.html#INFINICAM_Studio">INFINICAM Studio</a>（USB 接続の UC1 と GigE 接続の GB2 のガイド付きセットアップ、ライブビュー、設定、撮影と再生）、<a href="../en/streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ</a>（Web カメラと GenTL カメラ：ライブビュー、設定、8／16 ビットの撮影）、そしてすべてのノードを使えるワークフローエディターをまとめたホームです。AI、パフォーマンス、スタジオ、アナリティクスの各メニューと Motion Studio はありません。</td>
-            <td><code>INFINIWORKFLOW_CAMERA_EDITION.bat</code></td><td><a href="https://youtu.be/Fx9ofsmiVOc" target="_blank" rel="noopener">INFINICAM Studio</a>、<a href="https://youtu.be/WsWuoOd-kd4" target="_blank" rel="noopener">Photron カメラコントロール</a></td></tr>
-        <tr><td><b>Simulation エディション</b></td><td>試験・シミュレーションのエンジニア</td>
-            <td>Sim Studio と Motion Studio を備えたホーム画面。Sim Studio はシミュレーションしたテイクを Motion Studio に渡します。エディターは表示されません。</td>
-            <td><code>INFINIWORKFLOW_SIMULATION_EDITION.bat</code></td><td><a href="https://youtu.be/klbRb0iLyqg" target="_blank" rel="noopener">Simulation エディション</a></td></tr>
-        <tr><td><b>Motion エディション</b></td><td>ハイスピード映像での動きの計測</td>
-            <td>Motion Studio のみ：そのアプリケーション、例、トラッキング、結果。ホームはほかのエディションと同じレイアウトで、プロンプトバー（「何を計測しますか?」）の下に、<b>スタジオ</b>（アプリケーションごとに 1つのタイル）｜<b>クリップ</b>｜<b>質問</b>が並びます。エディターは表示されません。</td>
-            <td><code>INFINIWORKFLOW_MOTION_EDITION.bat</code></td>
-            <td><a href="https://youtu.be/RWg5fgy1roI" target="_blank" rel="noopener">Motion エディション</a></td></tr>
-        <tr><td><b><a href="#Analytics_Edition">Showcase エディション</a></b></td><td>映像を答えに変える</td>
-            <td>1つのクリップライブラリ（取り込み、サムネイル、再生、タグ、引用フレーム付きの質問）と、ソリューション（ダッシュボード、シート、ドキュメント、アラート）を作成する 1つのプロンプト。カメラ適合アドバイザー、ダッシュボードの例、AI アシスタントの選択、英語／日本語の切り替え。エディターは表示されません。</td>
-            <td><code>INFINIWORKFLOW_SHOWCASE_EDITION.bat</code></td>
-            <td><a href="https://youtu.be/RehReEX-Fw4" target="_blank" rel="noopener">Showcase エディション</a></td></tr>
-        <tr><td><b>AI Studio エディション</b></td><td>独自の検出器の学習と実行</td>
-            <td>AI Studio（ラベリング、SAM、YOLO による検出またはインスタンスセグメンテーションのファインチューニング、推論）、ビデオセグメンテーションスタジオ（動画の分割と処理、SAM 2 によるラベリングと追跡、データの拡張、ファインチューニング）、3D CAD スタジオ、Anomaly Studio、ナレッジスタジオ、<b>モデルをテスト</b>、このエディションのノードを使えるワークフローエディターを備えたホーム。</td>
-            <td><code>INFINIWORKFLOW_AI_STUDIO_EDITION.bat</code></td><td><a href="https://youtu.be/heiJ9RfPdIQ" target="_blank" rel="noopener">AI Studio エディション</a></td></tr>
-        <tr><td><b>CAD エディション</b></td><td>CAD モデルを扱うエンジニア</td>
-            <td>3D CAD スタジオ：CAD モデルから合成レンダリング画像とマスクを生成し、学習済みモデルとその推論ノードを作成します。AI Studio、Anomaly Studio、<b>モデルをテスト</b>（CAD Studio で学習したモデル）、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_CAD_EDITION.bat</code></td><td><a href="https://youtu.be/HC8bk04cSx4" target="_blank" rel="noopener">CAD エディション</a></td></tr>
-        <tr><td><b>Factory Automation エディション</b></td><td>工場：品質、機械、ライン（旧 Inspection エディション）</td>
-            <td>Inspection Studio（部品ごとのレシピ、全フレームの合否判定、監査証跡）、Anomaly Studio（良品だけで学習）、SPC &amp; Quality Studio（管理図、工程能力）、Thermal Studio（ラジオメトリック赤外線）、Motion Studio の工場向けアプリ（生産ライン品質保証、ロボット、溶接、振動、回転機械、道路／き裂検査）、Sim Studio の工場向けテンプレート（ロボットセル、コンベア検査、AGV のニアミス、カメラのカバー範囲、照明、<a href="simstudio.html">レーザー溶接</a>）、<a href="#Assembly_Lines">組立ライン</a>（工場のライン映像に対する既製のジョブ）、ナレッジスタジオ、Camera Studio、INFINICAM Studio、Photron カメラコントロール、<b>モデルをテスト</b>（Anomaly Studio で学習したモデル）、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_INSPECTION_EDITION.bat</code></td><td><a href="https://youtu.be/bU3yEZFp6W4" target="_blank" rel="noopener">Factory Automation エディション</a></td></tr>
-        <tr><td><b>流体・噴霧・燃焼エディション</b></td><td>流体力学、噴霧、燃焼の研究室</td>
-            <td>Motion Studio の Flow &amp; PIV（ステレオ PIV を含む）、3D 粒子追跡、噴霧、燃焼、気泡とキャビテーション、インクジェット、ひずみ &amp; DIC。Sim Studio の噴霧、燃料噴霧チャンバー、水素火炎、光学エンジンのテンプレート。Camera Studio、INFINICAM Studio、Photron カメラコントロール。Proof Bench（すべての結果を厳密な真値と公開ベンチマークに照らして再計測）と、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_FLOW_STRAIN_EDITION.bat</code></td><td><a href="https://youtu.be/JQN615YtT88" target="_blank" rel="noopener">流体・噴霧・燃焼エディション</a>（PIV、DIC、粒子追跡）と<a href="https://youtu.be/rZt1ebLdjEw" target="_blank" rel="noopener">新機能</a>（噴霧、キャビテーション、インクジェット、Sim のテンプレート）</td></tr>
-        <tr><td><b>Digital Twin エディション</b></td><td>シーン、部品、プラントの 3D キャプチャ</td>
-            <td>デジタルツインスタジオ（Splat Studio：ガウシアンスプラット）、プラントツイン、マルチカメラのテイクの高密度 3D 再構成（Motion Studio）、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_DIGITAL_TWIN_EDITION.bat</code></td><td><a href="https://youtu.be/1mpteauaJTM" target="_blank" rel="noopener">Digital Twin エディション</a></td></tr>
-        <tr><td><b>Sports エディション</b></td><td>コーチと選手</td>
-            <td><a href="../en/sports_edition.html">Sports Coach Pro</a> の 11 競技のタイル（最大 1000 fps の INFINICAM、Web カメラ、またはデモ映像。競技のダッシュボードの<b>記録</b>でテイクを撮影して分析し、テイクは開き直せます）、「何を分析しますか?」（競技を自動で選択）、質問機能付きのクリップライブラリ、Motion Studio のマーカーレスアプリケーション。ホームはほかのエディションと同じレイアウトで、プロンプトバーの下に、<b>スタジオ</b>（競技ごとに 1つのタイルと Motion Studio のタイル）｜<b>クリップ</b>｜<b>質問</b>が並びます。</td>
-            <td><code>INFINIWORKFLOW_SPORTS_EDITION.bat</code></td><td><a href="https://youtu.be/ZjKjAS6sWJY" target="_blank" rel="noopener">Sports エディション</a></td></tr>
-        <tr><td><b>Broadcast エディション</b></td><td>ライブ制作</td>
-            <td><a href="../en/broadcast_edition.html#Broadcast_Studio">Broadcast Studio</a> を 2つのホームタイルとして提供：<b>ライブディレクター</b>（複数の SRT／RTP ストリーム、手動または Gemma AI ディレクターによる番組のスイッチング、すべてを記録）と<b>放送異常監視</b>（1つのストリームをフレームごとにチェック、アラートと記録）。どちらにもカメラ不要の<b>デモ</b>リンクがあります。さらに INFINIWORKFLOW のすべての機能にフルアクセスでき、<b>ワークフローエディター</b>のタイルで、すべてのノードを使えるエディターが開きます。</td>
-            <td><code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code></td><td><a href="https://youtu.be/F4zqx2S4BLI" target="_blank" rel="noopener">Broadcast エディション</a></td></tr>
-        <tr data-source-only><td><b>Volumetric Edition</b></td><td>複数のハイスピードカメラを使う振動・変形の研究室</td>
-            <td><a href="#Volumetric_Capture_Studio">Volumetric Capture Studio</a>（ピクセル単位のリグキャリブレーション、同期したテイク、CAD モデルのフィッティング、各カメラの撮影データ上の振動ヒートマップ）、<a href="../en/volumetric.html" target="_blank" rel="noopener">エディションガイド</a>、撮影用の Photron カメラコントロールと INFINICAM Studio、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_VOLUMETRIC_EDITION.bat</code></td><td><a href="../en/volumetric.html" target="_blank" rel="noopener">エディションガイド</a></td></tr>
-        <tr data-source-only><td><b>Road Inspection エディション</b></td><td>車両の下に取り付けたハイスピードカメラによる道路点検</td>
-            <td>Sim Studio の道路テンプレート（路面、深さ付きの路面損傷）、Motion Studio の路面ひび割れ（マルチカメラのテイクでの AI と路面からの深さ）、Camera Studio、INFINICAM Studio、このエディションのノードを使えるワークフローエディター、路面深度のデモワークフロー。</td>
-            <td><code>INFINIWORKFLOW_ROAD_EDITION.bat</code></td><td><a href="https://youtu.be/6h_xfx5MpHg" target="_blank" rel="noopener">Road Inspection エディション</a></td></tr>
-        <tr data-source-only><td><b>Tomography エディション</b></td><td>ボリュームの内部を見る：医学研究、産業用 CT、流れと火炎</td>
-            <td><a href="index.html#Tomography_Studio">トモグラフィー スタジオ</a>（GPU 上でのスライスと 3D 表示、再構成、3D の流れ、火炎、プラズマ断面、X 線による骨の動き、産業用 CT、脳の解析、光音響）、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_TOMOGRAPHY_EDITION.bat</code></td><td><a href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener">Tomography エディション</a></td></tr>
-        <tr data-source-only><td><b>Plasma エディション</b></td><td>複数のハイスピードカメラを使う核融合研究</td>
-            <td><a href="../en/plasma_edition.html">プラズマモード数</a>（Sim Studio のプラズマテンプレート、プラズマモード数ノード）、プラズマ断面（そのアプリだけを使うトモグラフィー スタジオ）、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_PLASMA_EDITION.bat</code></td><td><a href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener">Plasma エディション</a></td></tr>
-        <tr data-source-only><td><b>材料・応力エディション</b></td><td>材料と構造の研究室</td>
-            <td><a href="../en/materials_edition.html">材料スタジオ</a>（縞投影、光弾性、映像による振動計測、ホプキンソン棒、基板落下）、Motion Studio の材料向けアプリ、産業用 CT、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_MATERIALS_EDITION.bat</code></td><td><a href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener">材料・応力エディション</a></td></tr>
-        <tr data-source-only><td><b>Thermal Edition</b></td><td>熱・伝熱の研究室</td>
-            <td><a href="../en/thermal_edition.html">Heat Studio</a>（2 色および多波長放射温度計測、熱流束、3D モデル上の温度、沸騰と CHF）、Thermal Studio、Motion Studio の溶接・燃焼・気泡のアプリ、Sim Studio のバッテリーとレーザー溶接のテンプレート、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_THERMAL_EDITION.bat</code></td><td><a href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener">Thermal Edition</a></td></tr>
-        <tr data-source-only><td><b>InfiniMath エディション</b></td><td>計算を行うエンジニアと科学者</td>
-            <td><a href="../en/infinimath_edition.html">InfiniMath Studio</a>（GPU ノートブック：スペクトル、フィルター、フィッティング、常微分方程式、線形代数、クリップと PIV、エンジンによるプロット、.mat ファイル）、そのサンプルノートブック、Motion Studio の PIV・振動・トラッキングのアプリ、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_INFINIMATH_EDITION.bat</code></td><td><a href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener">InfiniMath エディション</a></td></tr>
-        <tr><td><b>Crash &amp; Safety エディション</b></td><td>衝突・安全の研究室</td>
-            <td><a href="../en/crash_edition.html">Motion Studio の衝突試験とエアバッグのアプリ</a>、Sim Studio のクラッシュスレッドとエアバッグ展開のテンプレート、エアバッグのダッシュボード、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_CRASH_EDITION.bat</code></td><td><a href="https://youtu.be/4YWElBJUI_4" target="_blank" rel="noopener">Crash &amp; Safety エディション</a></td></tr>
-        <tr><td><b>Impact &amp; Ballistics エディション</b></td><td>衝撃・弾道の研究室</td>
-            <td><a href="../en/impact_edition.html">Motion Studio の弾道、爆発、ボール衝突、落下、破壊のアプリ</a>、Sim Studio の爆発と落下のテンプレート、爆発のダッシュボード、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_IMPACT_EDITION.bat</code></td><td><a href="https://youtu.be/zQSVoygxhnY" target="_blank" rel="noopener">Impact &amp; Ballistics エディション</a></td></tr>
-        <tr><td><b>生物科学エディション</b></td><td>生物学・ライフサイエンスの研究室</td>
-            <td><a href="../en/biological_sciences_edition.html">生物スタジオ</a>（超解像顕微鏡、細胞追跡、神経イメージング、繊毛、血流、行動）、Motion Studio のキモグラフと PIV のアプリ、5つの生物学ダッシュボード、脳イメージング、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_LIFESCIENCE_EDITION.bat</code></td><td><a href="https://youtu.be/fa2Z7Ndbw08" target="_blank" rel="noopener">生物科学エディション</a></td></tr>
-        <tr><td><b>心臓・興奮性組織エディション</b></td><td>心臓電気生理学と細胞の研究室</td>
-            <td><a href="../en/cardiac_edition.html">心臓スタジオ</a>（興奮伝播、活動電位、ローター、優位周波数、収縮、拍動する心臓）、Motion Studio のひずみ・キモグラフ・PIV のアプリ、ゼブラフィッシュのダッシュボード、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_CARDIAC_EDITION.bat</code></td><td><a href="https://youtu.be/bBAgqMjLof8" target="_blank" rel="noopener">心臓・興奮性組織エディション</a></td></tr>
-        <tr><td><b>天文・一般相対論エディション</b></td><td>天文台、アマチュア天文家、物理教育</td>
-            <td><a href="../en/astronomy_edition.html">天文スタジオ</a>（ラッキーイメージング、スペックル干渉法、掩蔽、流星、シーイング、太陽表面の流れ、重力レンズ、ブラックホールシャドウ、軌道の歳差、光の遅延）、Motion Studio の点追跡と PIV、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_ASTRONOMY_EDITION.bat</code></td><td><a href="https://youtu.be/bTs5cZrRI-E" target="_blank" rel="noopener">天文・一般相対論エディション</a></td></tr>
-        <tr><td><b>Education エディション</b></td><td>物理教育と学生（無料、ライセンス不要）</td>
-            <td><a href="../en/education_edition.html">Motion Studio の Physics Lab</a>（物理実験室）、ハイスピードイメージングのコース、Camera Studio、INFINICAM Studio、Photron カメラコントロール、無料のノードを使えるワークフローエディター。</td>
-            <td><code>INFINIWORKFLOW_EDUCATION_EDITION.bat</code></td><td><a href="https://youtu.be/_9PilkjDNY0" target="_blank" rel="noopener">Education エディション</a></td></tr>
-    </table>
+    <h2 id="Edition_Guides_List">すべてのエディション</h2>
+    <p>各エディションには専用のガイドがあります（名前をクリック）。<a href="/editions.html">すべてのチュートリアルの一覧</a>も IW の中にあります。</p>
+    <div class="cards">
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_01_hero.jpg" alt="INFINIWORKFLOW (フル) のホーム" loading="lazy"><h3><a href="index.html">INFINIWORKFLOW (フル)</a></h3><p>ワークフローエディター、すべてのノード、すべてのスタジオ。 <a href="https://youtu.be/i9Ww1nbEvBM" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_thumb.jpg" alt="Camera エディション（無料）のホーム" loading="lazy"><h3><a href="camera_edition.html">Camera エディション<small>（無料）</small></a></h3><p>Photron カメラコントロール、INFINICAM Studio、ストリーミングカメラスタジオ、エディター。 <a href="https://youtu.be/WsWuoOd-kd4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/education_edition_thumb.jpg" alt="Education エディション（無料）のホーム" loading="lazy"><h3><a href="../en/education_edition.html">Education エディション<small>（無料）</small></a></h3><p>Motion Studio の物理実験スタジオと、ハイスピードイメージングの講座。 <a href="https://youtu.be/_9PilkjDNY0" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card" id="Analytics_Edition"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_edition_thumb.jpg" alt="Showcase エディションのホーム" loading="lazy"><h3><a href="showcase_edition.html">Showcase エディション</a></h3><p>映像を答えに：クリップライブラリー、質問、1つのプロンプトでダッシュボード、シート、ドキュメント、アラートを作成。 <a href="https://youtu.be/RehReEX-Fw4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_thumb.jpg" alt="Motion エディションのホーム" loading="lazy"><h3><a href="../en/motion_edition.html">Motion エディション</a></h3><p>Motion Studio：アプリケーション、トラッキング、結果。 <a href="https://youtu.be/RWg5fgy1roI" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/simulation_edition_thumb.jpg" alt="Simulation エディションのホーム" loading="lazy"><h3><a href="../en/simulation_edition.html">Simulation エディション</a></h3><p>Sim Studio と Motion Studio。シミュレーションのテイクはそのまま Motion に渡ります。 <a href="https://youtu.be/klbRb0iLyqg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_thumb.jpg" alt="AI Studio エディションのホーム" loading="lazy"><h3><a href="../en/ai_studio_edition.html">AI Studio エディション</a></h3><p>AI スタジオ、ビデオセグメンテーション、3D CAD、Anomaly Studio、ナレッジスタジオ、モデルをテスト。 <a href="https://youtu.be/heiJ9RfPdIQ" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_thumb.jpg" alt="CAD エディションのホーム" loading="lazy"><h3><a href="../en/cad_edition.html">CAD エディション</a></h3><p>CAD モデルからレンダリングとマスクを作り、学習済みモデルにします。 <a href="https://youtu.be/HC8bk04cSx4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_thumb.jpg" alt="Factory Automation エディションのホーム" loading="lazy"><h3><a href="../en/factory_automation_edition.html">Factory Automation エディション</a></h3><p>Inspection、Anomaly、SPC、Thermal、工場向けアプリとテンプレート、組立ライン。 <a href="https://youtu.be/bU3yEZFp6W4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/flow_edition_thumb.jpg" alt="流体・噴霧・燃焼のホーム" loading="lazy"><h3><a href="../en/flow_edition.html">流体・噴霧・燃焼</a></h3><p>PIV、粒子追跡、噴霧、火炎、気泡、DIC、Proof Bench。 <a href="https://youtu.be/JQN615YtT88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_thumb.jpg" alt="Digital Twin エディションのホーム" loading="lazy"><h3><a href="../en/digital_twin_edition.html">Digital Twin エディション</a></h3><p>デジタルツインスタジオ（Splat Studio）、プラントツイン、マルチカメラのテイクの高密度 3D。 <a href="https://youtu.be/1mpteauaJTM" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/sports_edition_thumb.jpg" alt="Sports エディションのホーム" loading="lazy"><h3><a href="../en/sports_edition.html">Sports エディション</a></h3><p>Sports Coach Pro：11 競技、撮影と分析、マーカーレスのモーション計測。 <a href="https://youtu.be/ZjKjAS6sWJY" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_thumb.jpg" alt="Broadcast エディションのホーム" loading="lazy"><h3><a href="../en/broadcast_edition.html">Broadcast エディション</a></h3><p>ライブディレクターと放送異常監視、さらに IW のすべて。 <a href="https://youtu.be/F4zqx2S4BLI" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_volumetric_01_home.jpg" alt="Volumetric Edition のホーム" loading="lazy"><h3><a href="../en/volumetric.html">Volumetric Edition</a></h3><p>複数の同期カメラで、部品の 3D 振動と変形を計測。 <a href="https://youtu.be/6ulRG8z0J2Q" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/road_edition_thumb.jpg" alt="Road Inspection エディションのホーム" loading="lazy"><h3><a href="../en/road_edition.html">Road Inspection エディション</a></h3><p>車の下に付けたカメラで、路面のひび割れとポットホールを深さ付きで検出。 <a href="https://youtu.be/6h_xfx5MpHg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/tomography_edition_thumb.jpg" alt="Tomography エディションのホーム" loading="lazy"><h3><a href="../en/tomography_edition.html">Tomography エディション</a></h3><p>GPU でスライスと 3D：MRI、CT、流れ、火炎、産業用 CT。 <a href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_thumb.jpg" alt="Plasma エディションのホーム" loading="lazy"><h3><a href="../en/plasma_edition.html">Plasma エディション</a></h3><p>複数のハイスピードカメラから、プラズマのモード数と断面を求めます。 <a href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/materials_edition_thumb.jpg" alt="材料・応力エディションのホーム" loading="lazy"><h3><a href="../en/materials_edition.html">材料・応力エディション</a></h3><p>縞、光弾性、振動、ホプキンソン棒、基板落下。 <a href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/thermal_edition_thumb.jpg" alt="Thermal Edition のホーム" loading="lazy"><h3><a href="../en/thermal_edition.html">Thermal Edition</a></h3><p>放射温度計測、熱流束、沸騰と限界熱流束、Thermal Studio。 <a href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/infinimath_edition_thumb.jpg" alt="InfiniMath エディションのホーム" loading="lazy"><h3><a href="../en/infinimath_edition.html">InfiniMath エディション</a></h3><p>クリップと計測結果を扱う GPU ノートブック。Paper Studio 付き。 <a href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_thumb.jpg" alt="Crash &amp; Safety エディションのホーム" loading="lazy"><h3><a href="../en/crash_edition.html">Crash &amp; Safety エディション</a></h3><p>衝突とエアバッグのアプリ、スレッドとエアバッグのテンプレート、ダッシュボード。 <a href="https://youtu.be/4YWElBJUI_4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/impact_edition_thumb.jpg" alt="Impact &amp; Ballistics エディションのホーム" loading="lazy"><h3><a href="../en/impact_edition.html">Impact &amp; Ballistics エディション</a></h3><p>弾道、爆風、落下、破壊のアプリとテンプレート。 <a href="https://youtu.be/zQSVoygxhnY" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_thumb.jpg" alt="生物科学エディションのホーム" loading="lazy"><h3><a href="../en/biological_sciences_edition.html">生物科学エディション</a></h3><p>顕微鏡、細胞トラッキング、神経イメージング、血流、行動。 <a href="https://youtu.be/fa2Z7Ndbw08" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/cardiac_edition_thumb.jpg" alt="心臓・興奮性組織のホーム" loading="lazy"><h3><a href="../en/cardiac_edition.html">心臓・興奮性組織</a></h3><p>興奮伝播、活動電位、ロータ、収縮。 <a href="https://youtu.be/bBAgqMjLof8" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/astronomy_edition_thumb.jpg" alt="天文・一般相対論のホーム" loading="lazy"><h3><a href="../en/astronomy_edition.html">天文・一般相対論</a></h3><p>ラッキーイメージング、掩蔽、流星、太陽、重力レンズ。 <a href="https://youtu.be/bTs5cZrRI-E" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> チュートリアル</a></p></section>
+    </div>
+    <p id="Volumetric_Capture_Studio">Volumetric Capture Studio：<a href="../en/volumetric.html">Volumetric Edition のガイド</a>を参照してください。Broadcast Studio：<a href="../en/broadcast_edition.html">Broadcast エディションのガイド</a>を参照してください。</p>
 
     <h2 id="Edition_Home">エディションのホーム</h2>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_01_home.jpg" alt="Volumetric Edition のホーム：プロンプトバー、「スタジオ」「クリップ」「質問」タブ、スタジオごとのタイル" loading="lazy">
+        <figcaption>ホーム画面：プロンプトバーにエディション独自の質問があり、その下に<b>スタジオ</b>（スタジオやアプリケーションごとのタイル）| <b>クリップ</b> | <b>質問</b>のタブがあります。左下に「設定」と「エディション」、右上に「チュートリアル」、言語、「終了」があります。</figcaption></figure>
+    <div class="steps">
+        <section class="step" id="Clip_Ask_AI"><h3><b>1</b>クリップについて AI に質問</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_02_card_ask_ai.jpg" alt="「AIに聞く」ボタンのあるクリップのカード" loading="lazy">
+            <p>各クリップに<b>AIに聞く</b>があります。押すとプロンプトバーにそのクリップの名前が入り、AI はまさにそのクリップを対象に作業します。「質問」タブでも、同じように 1つのクリップか<b>すべてのクリップ</b>を選べます。</p></section>
+        <section class="step" id="AI_Panel"><h3><b>2</b>AI の作業を見る</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_04_ai_panel_steps.jpg" alt="AI アシスタントのパネル：ツールの呼び出しごとにチェックと時間を表示" loading="lazy">
+            <p>右下のパネルに、依頼内容、AI が次に行うこと、AI が呼び出すすべての IW ツール（設定、時間、チェックまたはバツ）が表示されます。<kbd>Enter</kbd> で送信、<kbd>Shift</kbd>+<kbd>Enter</kbd> で改行します。</p></section>
+        <section class="step" id="AI_History"><h3><b>3</b>停止、履歴、調整</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_03_12_recent_ai_conversations.jpg" alt="「最近の AI との会話」の一覧" loading="lazy">
+            <p id="AI_Stop"><b>停止</b>で AI をすぐに止めます（大きな設定は最大 15 分かかることがあります）。<b>実行</b>の横の時計ボタンで、以前の依頼を開き直せます。再起動後も使えます。<a href="showcase_edition.html#aipanel">AI パネル</a>を参照してください。</p></section>
+        <section class="step" id="Assembly_Lines"><h3><b>4</b>組立ライン（Factory Automation）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_02_assembly_lines.jpg" alt="「組立ライン」タブ：用意されたラインジョブのタイル" loading="lazy">
+            <p>工場ラインの映像に対する、用意されたジョブです（ブリスターパック、キャップ、日付コード、充填量...）。クリックすると映像をダウンロードしてクリップを追加し、ワークフローとそのライブダッシュボードを作成します。</p></section>
+    </div>
+    <div class="scroll"><table class="t">
+        <tr id="Clip_Import"><td>クリップの取り込み</td><td>カード上の進捗、停止、「IWが見つけたもの」、実寸のステップ、IW 独自のプレーヤー：<a href="clips.html">クリップのガイド</a></td></tr>
+        <tr id="Back_To_Editions"><td>エディションの選択に戻る</td><td>Editions ショートカットから起動した場合、「設定」の横に<b>エディション</b>ボタンがあります（<b>設定 &gt; すべてのエディション</b>からも可能）。そのまま使い続けるには X か <kbd>Esc</kbd> で閉じます</td></tr>
+        <tr><td>「ワークフローエディター」タイル</td><td>このエディションのノードを使えるエディター（Broadcast ではすべてのノード）</td></tr>
+        <tr><td>「モデルをテスト」タイル</td><td>AI Studio、CAD、Factory Automation：学習済みモデルを選ぶと、それを実行するワークフローを IW が開きます</td></tr>
+        <tr><td>設定（左下）</td><td>エディションとライセンス、アップデートを確認、パッケージ、<a href="install.html#RemoteBrowser">リモートブラウザー</a>、ユーザーガイド。ホーム画面にはメニューバーはありません。</td></tr>
+        <tr><td>終了</td><td>最初に確認されます。撮影データとテイクは残りますが、開いているスタジオの保存していない作業は失われます。</td></tr></table></div>
+    <p>Simulation エディションは依頼に応じて Sim Studio を開きます。Showcase と Sports には独自のホームがあります。詳しくは <a href="showcase_edition.html">Showcase エディションのガイド</a>を参照してください。</p>
 
-    <p>フル版 INFINIWORKFLOW 以外のエディションは、その<b>ホーム</b>で起動します。Camera エディションのホームには、カメラスタジオごとのタイル（Photron カメラコントロール、INFINICAM Studio）とワークフローエディターがあり、Showcase と Sports のエディションには独自のホームがあります（上の表を参照）。そのほかのホームはすべて同じレイアウトです。</p>
-    <ul>
-        <li>タイトルの下の<b>プロンプトバー</b>には、エディションごとの問いかけが表示されます（Motion：「何を計測しますか?」、Factory Automation：「ラインで何を確認しますか?」、Road：「どの道路を検査しますか？」）。リクエストは、バー内の小さな <b>AI: Claude</b> チップに表示された AI アシスタントに送られ、AI アシスタントは IW 自身のツールを使って処理します。Simulation エディションでは、代わりにそのリクエストで Sim Studio が開きます。</li>
-        <li><b>上段</b>：左側に「設定」（Editions ショートカットから起動した場合は「エディション」も）、右側にチュートリアル、言語、終了があります。Factory Automation では、スタジオが 「検査」「測定」「シミュレーション」「カメラ」「ツール」のセクションに分かれて表示されます。ワークフローエディターでは、上部バーの<b>エディション</b>ボタンでエディションの選択画面が開きます。</li>
-        <li><b>スタジオ｜クリップ｜質問</b>：ホームは<b>スタジオ</b>タブで開き、スタジオまたはアプリケーションごとに 1つのタイルが表示されます（タイルはウィンドウに合わせてページ分けされ、さらにある場合は矢印が表示されます）。<b>クリップ</b>はクリップライブラリ（取り込み、サムネイル、再生、タグ）で、<b>質問</b>では、クリップについてふだんの言葉で質問でき、各回答の根拠となったフレームも表示されます。</li>
-        <li id="Clip_Ask_AI"><b>クリップについて AI に質問</b>：<b>クリップ</b>の各クリップには <b>AI に聞く</b>ボタンがあり、取り込んだばかりのクリップも同じように選択されます。するとプロンプトバーにクリップ名が表示され（<b>x</b> で解除）、AI はそのクリップだけを対象に処理するため、リクエストでクリップ名を指定する必要はありません（Simulation エディションでは、そのクリップを使ってリクエストどおりに Sim Studio が開きます）。<b>質問</b>タブも同じ選択に従います。その一覧で 1つのクリップまたは<b>すべてのクリップ</b>を選べ、そこで選んだクリップもプロンプトバーに表示されます。独自のクリップバーを持つスタジオ（Motion Studio のマイクリップ、Showcase）も同じように動作します。Sports エディションでは独自の分析フローを使います。</li>
-        <li id="Back_To_Editions"><b>エディション一覧に戻る</b>：<b>INFINIWORKFLOW Editions</b> ショートカットから IW を起動した場合、<b>エディション</b>ボタンが、各エディションのホームの左下にある<b>設定</b>の隣に表示されます（<b>設定 &gt; すべてのエディション</b>、およびワークフローエディターの「設定」メニューからも使えます）。クリックするとエディションのタイルが再び開くので、別のエディションを選ぶか、閉じて（X または Esc）そのままにします。</li>
-        <li id="AI_Panel"><b>AI アシスタントパネル</b>：AI がリクエストを処理している間、右下のパネルにその作業内容がリアルタイムで表示されます。リクエスト、AI が次に行うと述べたこと、AI が呼び出す IW の各ツール（名前、主な設定、所要時間、成功／失敗の印）です。一覧の最後に AI の回答が表示されます。パネルには<b>停止</b>ボタンがあり、X で閉じられます（AI の処理中は、小さなチップをクリックすると再表示されます）。このパネルは、各エディションのプロンプト、Motion Studio のクリップライブラリ、Showcase の「測定」で表示されます。プロンプトボックスには複数行を入力でき、Enter で送信、Shift+Enter で改行します。</li>
-        <li id="AI_Stop"><b>停止</b>：AI の処理中（<b>実行</b>ボタンには、エディションのホームでは「処理中...」、クリップライブラリでは「設定中...」と表示されます）は、<b>停止</b>ボタンで処理をすぐに終了できます（AI のプロセスも終了します）。リクエストに応じて開いたスタジオがホームを覆う場合（Factory Automation では Motion Studio が開きます）、進捗と<b>停止</b>ボタンはウィンドウの下部に重ねて表示されます。大きな設定には最大 15 分かかることがあります。</li>
-        <li id="AI_History"><b>最近の AI との会話</b>、<b>編集</b>、<b>調整</b>：<b>実行</b>の隣の時計ボタンで以前のリクエストを再び開けます（再起動後も可能）。完了した AI パネルでは、同じ会話を続けられます。<a href="showcase_edition.html#aipanel">AI アシスタントパネル</a>を参照してください。</li>
-        <li id="Clip_Import"><b>クリップの取り込み</b>（クリップ）：カード上の進捗、停止、再インデックス、<b>IW が見つけたもの</b>、実寸のステップ（自動測定、定規、長方形）、IW 独自のクリッププレーヤー。<a href="clips.html">クリップガイド</a>を参照してください。</li>
-        <li><b>ワークフローエディター</b>タイル（AI Studio、CAD、Inspection、流体・噴霧・燃焼、Crash &amp; Safety、Impact &amp; Ballistics、Digital Twin、Volumetric、Road、Broadcast の各エディション）：このエディションのノードを使えるエディターを開きます（Broadcast エディションではすべてのノード）。</li>
-        <li><b>モデルをテスト</b>タイル（AI Studio、CAD、Factory Automation の各エディション）：学習済みモデルを選ぶと、そのプロジェクトの動画または画像でモデルを実行するワークフローがエディターで開きます。ほかのメディアでテストするには、リーダーのファイルを変更します。AI Studio エディションには、サンプルモデル（都市の動画で車と人を検出する YOLO）もあります。</li>
-        <li>上部の<b>チュートリアル</b>は、言語の切り替えの隣にあり、エディションの動画を開きます。</li>
-        <li id="Assembly_Lines"><b>組立ライン</b>タブ（Factory Automation エディション）：工場のライン映像で実行する、Showcase の既製のジョブです（1000 fps のブリスターライン：すべてのポケットの充填、リップグロスのダイヤルの異常チェック、キャッパー：すべてのキャップが傾かずに装着されているか、エアゾールのカルーセルの防護ゾーン、熱間鍛造・ブロー成形機・ロボットのサイクルチェック、ベルト上の詰まり、すべてのカップの日付コード、充填レベル、バーコードとラベルのチェック）。各タイルには、そのジョブが検出したものが表示され、<b>チュートリアル</b>動画（およびその他の動画）にリンクしています。クリックすると、初回は映像がダウンロードされ（進捗はタイルに表示）、クリップが<b>クリップ</b>に追加され、レシピからジョブ（ワークフローとそのライブダッシュボード。ダッシュボードはすぐに開きます）が構築されます。このソリューションは Showcase にも表示されます。ジョブがここに表示されるのは、<code>app/showcase/job_examples.json</code> の <code>editions</code> にこのエディションが記載され、ジョブにチュートリアル動画がある場合です。<a href="mcp.html#mcp">MCP サーバー</a>に接続した AI アシスタントは、<code>line_*</code> ツールを使ってプロンプトで同じことを行えるほか、マークした不良に対してジョブをテストしたり、アラートを PLC に送ったりできます。</li>
-        <li>左下の<b>設定</b>：エディションとライセンス、アップデートを確認、パッケージ、<b>リモートブラウザー</b>、ユーザーガイド。ホームにはメニューバーはありません。<b>リモートブラウザー</b>では、別のマシンの Chrome から IW を使う方法が表示されます。IW のショートカットに <code>-url 0.0.0.0</code> を追加して起動し（この PC 自身のウィンドウを誰も使わない場合は <code>-nobrowser</code> も追加）、ファイアウォールでページのポート（5000）とライブビューアーのポート（13254）を許可してから、<code>http://&lt;this PC's address&gt;:5000</code> を開きます。ダイアログにはアドレスがコピーボタン付きで一覧表示されます。サインインはないため、信頼できるネットワークまたは VPN でのみ使用してください。ファイルはこの PC で開いて保存され、GPU とカメラもこの PC のものを使います。</li>
-        <li>右下の<b>終了</b>は、確認してから INFINIWORKFLOW を閉じます。撮影データとテイクは保持されますが、開いているスタジオで保存していない内容は失われます。</li>
-    </ul>
+    <h2 id="Editions_Licence">ライセンスでエディションが開く仕組み</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_02_licence.jpg" alt="エディションとライセンス：このコピーで実行中、ライセンスが必要、コードを依頼、システム ID" loading="lazy"></figure>
+        <div><p><b>ライセンスなし</b>：この PC ではじめて起動してから 90 日間はフル版の INFINIWORKFLOW（すべてのエディション）が使え、その後は無料の <b>Camera エディション</b>が期限なしで使えます。ライセンス画面は初回起動時と、最後の 5 日間に 1 日 1 回表示されます。時計を戻すと試用期間は終了します。</p>
+            <p><b>ライセンスを取得する</b>：<b>設定 &gt; エディションとライセンス</b>（または<b>ヘルプ &gt; ライセンス...</b>）。<b>コードを依頼</b>を押すと、この PC のシステム ID を添えて <a href="mailto:imagica.dev@gmail.com">imagica.dev@gmail.com</a> 宛てにメールします。届いたキーを貼り付けて<b>有効化</b>を押します。キーはその PC でだけ有効で、再起動やアップデートのあとも残ります。</p></div>
+    </div>
+    <div class="scroll"><table class="t"><tr><th>ライセンス</th><th>開けるもの</th></tr>
+        <tr><td>INFINIWORKFLOW (フル)</td><td>すべて（Showcase と Broadcast、今後追加されるエディションを含む）</td></tr>
+        <tr><td>AI・ビジョン</td><td>AI Studio &middot; CAD &middot; ナレッジスタジオ</td></tr>
+        <tr><td>モーション・シミュレーション・3D</td><td>Motion &middot; Simulation &middot; 流体・噴霧・燃焼 &middot; Digital Twin &middot; Volumetric &middot; Crash &amp; Safety &middot; Impact &amp; Ballistics</td></tr>
+        <tr><td>ライフサイエンス</td><td>生物科学 &middot; 心臓・興奮性組織</td></tr>
+        <tr><td>スポーツ・ヒューマンパフォーマンス</td><td>Sports</td></tr>
+        <tr><td>流体・熱・エネルギー</td><td>流体・噴霧・燃焼 &middot; Thermal</td></tr>
+        <tr><td>材料・安全・航空宇宙</td><td>材料・応力 &middot; Crash &amp; Safety &middot; Impact &amp; Ballistics</td></tr>
+        <tr><td>製造</td><td>Factory Automation</td></tr>
+        <tr><td>物理科学</td><td>Tomography &middot; Plasma &middot; InfiniMath（Paper Studio 付き） &middot; 天文・一般相対論</td></tr>
+        <tr><td>インフラ・環境</td><td>Road Inspection</td></tr>
+        <tr><td>無料、ライセンス不要</td><td>Camera &middot; Education</td></tr></table></div>
+    <ul class="tight">
+        <li>ライセンスは積み重なります：<b>エディションとライセンス</b>には、有効化したエディションごとのタイルと無料のエディションが表示されます。最後に開いたものが次回も開きます。</li>
+        <li>エディションをはじめて起動すると、IW は<b>このエディションに必要なものをすべてインストール</b>を提案します。</li>
+        <li>Camera エディションは INFINICAM エディションと Photron カメラコントロール エディションに代わるものです。<code>-edition infinicam</code> と <code>-edition fastcam</code> では、今もそのスタジオの画面で Camera エディションが開きます。</li>
+        <li>デモやキオスク用：<code>-edition &lt;name&gt;</code>（<a href="install.html#Args">引数</a>）か、アプリと同じ場所に置いた <code>edition.json</code>（<code>{"edition": "showcase"}</code>）で、ライセンスにかかわらずそのエディションで起動します。各エディションが隠すものは <code>app/editions/&lt;name&gt;.json</code> に書かれています。</li></ul>
 
-    <h2 id="Analytics_Edition">Showcase エディション</h2>
-    <p>Showcase エディションは、ワークフローエディターを使わずに、手持ちの映像を答えに変えます。1つのクリップライブラリ（取り込み、IW が見つけたもの、実寸、質問）、ダッシュボード・シート・ドキュメント・アラートを作成する 1つのプロンプト、プロンプトによる動きの計測とハイスピード解析、既製のジョブ、カメラ適合アドバイザーを備えています。ライセンス：INFINIWORKFLOW (フル)。<b>動画付きの詳しいガイド：</b><a href="showcase_edition.html">Showcase エディションガイド</a>。</p>
+    <h2 id="ai">AI チップ</h2>
+    <p>どのプロンプトにも、点の付いた小さな <b>AI: Claude</b> チップがあります（緑：準備完了）。クリックすると<b>設定 &gt; AI アシスタント</b>が開き、Claude、ChatGPT、Copilot、Gemini から選べます。設定は IW 全体で 1つです。それぞれ「準備完了」か、コマンドラインツールのインストールとサインインの方法が表示されます。オフラインのローカルモデルは今後対応予定です。</p>
 
-    <h2 id="Editions_Licence">ライセンスとエディションの関係</h2>
-
-    <p>エディションは<b>ライセンス</b>によって決まります。INFINIWORKFLOW のインストールは 1つだけです。セットアップでは、デスクトップとスタートメニューにすべてのエディションのショートカットも追加されます。ライセンスのないエディションのショートカットを開くと、ライセンス画面が表示されます。</p>
-    <ul>
-        <li><b>ライセンスなし：</b>この PC での初回起動から数えて <b>90 日間、フル版 INFINIWORKFLOW の無料トライアル</b>（すべてのエディション）を利用できます。ライセンス画面は初回起動時に一度表示され（閉じればそのまま作業を続けられます）、その後はトライアルの最後の 5 日間に 1 日 1 回表示されます。残り日数は「設定」&gt;「エディションとライセンス」でいつでも確認できます。90 日を過ぎると、ライセンスを有効化するまで、無料の <b>Camera エディション</b>を期限なしで使えます。PC の時計を戻すとトライアルは終了します。</li>
-        <li><b>ライセンス</b>を取得すると、その分野のすべてのエディション（下の表）が使えるようになります。その分野に後から追加されたエディションも含まれます。各エディションにはホームとスタジオがあり、初回起動時には<b>このエディションに必要なものをすべてインストール</b>（そのパッケージグループ）が提案されます。</li>
-        <li><b>ライセンスの併用：</b>複数のライセンスがある場合、<b>エディションとライセンス</b>（ホームの左下の<b>設定</b>ボタン、エディターの「設定」メニュー、またはヘルプ &gt; ライセンス...）に、有効化した各エディションのタイルと無料の Camera エディションのタイルが表示されます。最後に開いたエディションが次回の起動時にも開きます。複数のエディションを含むライセンスでは、初回起動時にどれを開くかを尋ねます。<b>フル</b>ライセンスではすべてが使えます（最初はフル版 INFINIWORKFLOW が開きます）。</li>
-        <li><b>Camera エディション：</b>無料です。どのインストールでも<b>エディション</b>にタイルがあり、専用のショートカット／<code>.bat</code>（<code>-edition camera</code>）もあります。以前の INFINICAM エディションと Photron カメラコントロール エディションに代わるもので、<code>-edition infinicam</code> と <code>-edition fastcam</code> も引き続き使え、それぞれのスタジオでこのエディションを開きます。</li>
-        <li><b>Showcase と Broadcast のエディション：</b>フルライセンスで使えます。</li>
-        <li><b>ライセンスの取得：</b>「設定」&gt;「エディションとライセンス」を開きます。<b>コードを依頼</b>をクリックすると、imagica.dev@gmail.com 宛てのメールが開き、メールアドレス、ライセンス、この PC の<b>システム ID</b>（同じ画面に表示されます。<b>依頼文をコピー</b>で同じ文面をコピーできます）が記載されます。メールで受け取ったライセンスキーを貼り付けて、<b>有効化</b>を押します。キーはそのシステム ID に対して発行されるため、その PC でのみ有効です。</li>
-        <li><b>この PC に保存：</b>有効化したライセンスはこの Windows ユーザー用に保存され、INFINIWORKFLOW を終了して再起動しても、更新（パッチ）後も有効です。トライアルライセンスは期限日に終了します。再度の有効化が必要なのは、Windows を再インストールした場合や別の PC に移行した場合だけです（新しいシステム ID 用のキーを依頼してください）。</li>
-    </ul>
-
-    <table>
-        <tr><th>ライセンス</th><th>使える範囲</th></tr>
-        <tr><td><b>INFINIWORKFLOW (フル)</b></td><td>すべて：すべてのエディション（Broadcast と Showcase を含む）と、今後追加されるエディション</td></tr>
-        <tr><td><b>AI・ビジョン</b></td><td>AI Studio · CAD · Anomaly Studio · ナレッジスタジオ</td></tr>
-        <tr><td><b>モーション・シミュレーション・3D</b></td><td>Motion · Simulation · 流体・噴霧・燃焼 · Digital Twin · Volumetric · Crash &amp; Safety · Impact &amp; Ballistics</td></tr>
-        <tr><td><b>ライフサイエンス</b></td><td>生物科学 · 心臓・興奮性組織</td></tr>
-        <tr><td><b>スポーツ・ヒューマンパフォーマンス</b></td><td>Sports</td></tr>
-        <tr><td><b>流体・熱・エネルギー</b></td><td>流体・噴霧・燃焼 · Thermal</td></tr>
-        <tr><td><b>材料・安全・航空宇宙</b></td><td>材料・応力 · Crash &amp; Safety · Impact &amp; Ballistics</td></tr>
-        <tr><td><b>製造</b></td><td>Factory Automation</td></tr>
-        <tr><td><b>物理科学</b></td><td>Tomography · Plasma · InfiniMath · Paper Studio</td></tr>
-        <tr><td><b>インフラ・環境</b></td><td>Road Inspection</td></tr>
-    </table>
-
-    <p><b>エディションのショートカット</b>（デモ、キオスク、テスト用）：<code>app.py -edition &lt;camera|<wbr>dynamics|<wbr>motion|<wbr>showcase|<wbr>ai|<wbr>cad|<wbr>inspection|<wbr>flow|<wbr>twin|<wbr>sports|<wbr>volumetric|<wbr>road|<wbr>broadcast|<wbr>tomography|<wbr>plasma|<wbr>materials|<wbr>thermal|<wbr>infinimath|<wbr>crash|<wbr>impact|<wbr>lifescience|<wbr>cardiac|<wbr>astronomy|<wbr>education&gt;</code>（各エディションの <code>.bat</code> がこれを行います）、またはアプリの隣に置いた <code>edition.json</code>（<code>{"edition": "showcase"}</code>）で、ライセンスに関係なくそのエディションが起動します（廃止された <code>knowledge</code> エディションは Showcase エディションを開きます）。各エディションで非表示になるものと拒否されるものは <code>app/editions/&lt;name&gt;.json</code> に記載されています。エディションのチュートリアルは、ホーム画面（<i class="bi bi-youtube"></i> チュートリアル）と、「ヘルプ」メニューのチュートリアル動画の「エディション」の下にもあります。</p>
-
-    <p><b>AI チップ：</b>すべてのプロンプト（Motion の「何を計測しますか?」、Sports の「何を分析しますか?」、ナレッジスタジオの質問）には、ドット付きの小さな <b>AI: Claude</b> チップが表示されます（緑：準備完了）。クリックすると「設定」&gt;「AI アシスタント」が開き、Claude、ChatGPT、Copilot、Gemini から選べます。設定は IW 全体で 1つです。各選択肢には<i>準備完了</i>、またはそのコマンドラインツールのインストール方法とサインイン方法が表示されます。ローカルモデル（オフライン）は今後対応予定です。</p>
-
-    <h2 id="Studio_Home">スタジオのホームボタン</h2>
-    <p>スタジオとダッシュボードは、IW ウィンドウでも Chrome でも、新しいタブではなく、エディター（またはエディションのホーム）の上に重なる<b>レイヤー</b>として開くため、実行中のワークフローは動作し続けます。マニュアルとガイドは専用のタブで開きます。すべてのスタジオには<b>ホーム</b>ボタンがあり、レイヤーを閉じてエディターに戻ります。エディションでは、エディションのホームに戻ります。</p>
-    <ul>
-        <li>独自のワークフローを読み込むスタジオ（Broadcast Studio、INFINICAM Studio、Photron カメラコントロール、Sports Coach）は、「ホーム」を押すとそのワークフローを消去します。ユーザーのワークフローを消去することはありません。</li>
-        <li>エディター自身のスタジオ（Motion Studio、SPC &amp; Quality、Thermal、Object Tracking など）では、閉じるボタンの隣に「ホーム」ボタンがあります。</li>
-        <li><b>ワークフローとして開く</b>（INFINICAM Studio と Photron カメラコントロールの盆栽ボタン）と<b>ワークフローを開く</b>（Broadcast Studio）は、スタジオのグラフを持ったまま直接エディターに移動します。間にダイアログは表示されません。</li>
-        <li>ホームにアプリケーションが一覧表示されるエディション（Motion、流体・噴霧・燃焼など）では、Motion Studio の<b>アプリケーションを切り替え</b>でホームに戻ります。</li>
-    </ul>
-
-    <hr>
-
-<h2 id="Edition_Guides_List">エディションガイド</h2>
-    <p>各エディションには、動画、ホーム、手順どおりの使い方、新機能をまとめた専用のガイドがあります。複数のエディションで共有するスタジオ（Motion Studio、Sim Studio、トモグラフィー スタジオなど）には独自のガイドがあり、<b>スタジオ</b>メニューからリンクしています。</p>
-    <ul>
-        <li><a href="../en/volumetric.html"><b>Volumetric</b></a>：マルチカメラのリグをピクセル単位でキャリブレーションし、部品の移動、たわみ、振動を 3D で確認します。<a href="https://youtu.be/6ulRG8z0J2Q" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/road_edition.html"><b>Road Inspection</b></a>：走行をシミュレーションし、路面のひび割れやポットホールを見つけて、その深さを計測します。<a href="https://youtu.be/6h_xfx5MpHg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/tomography_edition.html"><b>Tomography</b></a>：GPU 上でボリュームの内部を見ます。脳の MRI と CT、再構成、流れ、火炎、工業部品。<a href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/plasma_edition.html"><b>Plasma</b></a>：プラズマのモードを読み取り、複数のハイスピードカメラからプラズマの断面を再構成します。<a href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/materials_edition.html"><b>材料・応力</b></a>：ハイスピード映像からひずみ、応力、振動、衝撃を求めます。すべての結果を真値と照合しています。<a href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/thermal_edition.html"><b>Thermal</b></a>：カメラから温度、熱流束、沸騰危機を求めます。すべての結果を真値と照合しています。<a href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/crash_edition.html"><b>Crash &amp; Safety</b></a>：ハイスピード映像から衝突試験とエアバッグを解析し、シミュレーション試験を真値と照合します。<a href="https://youtu.be/4YWElBJUI_4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/impact_edition.html"><b>Impact &amp; Ballistics</b></a>：ハイスピード映像から弾丸、爆発、落下、き裂を解析し、シミュレーション試験を真値と照合します。<a href="https://youtu.be/zQSVoygxhnY" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/biological_sciences_edition.html"><b>生物科学</b></a>：顕微鏡とハイスピードカメラから細胞、ニューロン、繊毛、血流、動物を解析します。すべての結果を真値と照合しています。<a href="https://youtu.be/fa2Z7Ndbw08" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/astronomy_edition.html"><b>天文・一般相対論</b></a>：ハイスピードカメラで空と重力をとらえます。すべての結果を真値と照合しています。<a href="https://youtu.be/bTs5cZrRI-E" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/cardiac_edition.html"><b>心臓・興奮性組織</b></a>：ハイスピードカメラで心臓組織の電気的な波、リズム、拍動をとらえます。すべての結果を真値と照合しています。<a href="https://youtu.be/bBAgqMjLof8" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/education_edition.html"><b>Education</b></a>：ハイスピード映像で学ぶ物理と、高速現象の撮影と計測のコース。無料です。<a href="https://youtu.be/_9PilkjDNY0" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/infinimath_edition.html"><b>InfiniMath（Paper Studio 付き）</b></a>：GPU 上での日常的な技術計算。配列、線形代数、スペクトル、フィルター、フィッティング、常微分方程式を、ハイスピードクリップや計測データに直接実行します。<a href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/flow_edition.html"><b>流体・噴霧・燃焼</b></a>：ハイスピード映像から速度場、噴霧、火炎、気泡を求めます。すべての数値に不確かさが付き、真値と照合しています。<a href="https://youtu.be/JQN615YtT88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-        <li><a href="../en/broadcast_edition.html"><b>Broadcast</b></a>：任意の数のライブストリームを扱い、AI ディレクターまたは手動で番組をスイッチングし、すべてを記録します。<a href="https://youtu.be/F4zqx2S4BLI" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> 動画</a></li>
-    </ul>
-    <p id="Volumetric_Capture_Studio">Volumetric Capture Studio：<a href="../en/volumetric.html">Volumetric Edition ガイド</a>を参照してください。Broadcast Studio：<a href="../en/broadcast_edition.html">Broadcast エディションガイド</a>を参照してください。</p>
-
-    <script>
-        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
-        (function () {
-            var s = document.getElementById('node-doc-nav-search');
-            if (!s) return;
-            var timer = null;
-            function go() {
-                var q = s.value.trim();
-                if (q) location.href = '../en/tools.html?q=' + encodeURIComponent(q);
-            }
-            s.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
-            });
-            s.addEventListener('input', function () {
-                clearTimeout(timer);
-                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
-            });
-        })();
-    </script>
-    <script>
-        /* ─── Phone nav ───
-           The nav menus are hover-only above 768px. Touch devices never fire
-           hover, and no toggle carries data-toggle="dropdown", so below that
-           width nothing opened at all - these handlers do the opening. Desktop
-           returns early everywhere, leaving the hover behaviour untouched. */
-        (function () {
-            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
-
-            function closeAll() {
-                $('.navbar-nav > li.dropdown').removeClass('open');
-                $('.dropdown-submenu').removeClass('open');
-            }
-
-            $(function () {
-                // Top level: Start / Tools / ML / SDK
-                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
-                    if (!phone()) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var item = $(this).parent();
-                    var wasOpen = item.hasClass('open');
-                    closeAll();
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Submenu headings expand in place; only leaf links navigate
-                $('.dropdown-submenu > a').on('click', function (event) {
-                    if (!phone()) return;
-                    var item = $(this).parent();
-                    if (!item.children('.dropdown-menu').length) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var wasOpen = item.hasClass('open');
-                    item.siblings('.dropdown-submenu').removeClass('open');
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Following a link closes the menu behind it
-                $('.navbar-nav .dropdown-menu a').on('click', function () {
-                    if (!phone()) return;
-                    if ($(this).parent().hasClass('dropdown-submenu')) return;
-                    closeAll();
-                    $('#myNavbar').collapse('hide');
-                });
-
-                // Tapping the page outside the bar closes it too
-                $(document).on('click', function (event) {
-                    if (!phone()) return;
-                    if ($(event.target).closest('.navbar').length) return;
-                    closeAll();
-                });
-
-                $('#myNavbar').on('hidden.bs.collapse', closeAll);
-            });
-        })();
-    </script>
-<script>
-    // keep the page below the fixed navbar however many rows it wraps to
-    (function () {
-        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
-        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
-    })();
-</script>
+    <h2 id="Studio_Home">スタジオのホーム</h2>
+    <p>スタジオとダッシュボードはエディターやホーム画面の上に重なるレイヤーとして開くため、実行中のワークフローはそのまま動き続けます。どのスタジオにもレイヤーを閉じる<b>ホーム</b>ボタンがあります。独自のワークフローを読み込むスタジオ（Broadcast Studio、INFINICAM Studio、Photron カメラコントロール、Sports Coach）は、ホームでそのワークフローを片付けますが、あなたのワークフローには触れません。<b>ワークフローとして開く</b>（カメラスタジオ）と<b>ワークフローを開く</b>（Broadcast Studio）は、スタジオのグラフを持ったままエディターへ直接移ります。マニュアルは専用のタブで開きます。</p>
+    <p>関連：<a href="install.html">インストール</a> &middot; <a href="showcase_edition.html">Showcase エディション</a> &middot; <a href="clips.html">クリップ</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
 <script src="../doc_lang.js"></script>
 </body>
 </html>
