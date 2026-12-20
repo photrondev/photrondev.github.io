@@ -1,776 +1,183 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
-    <meta charset="utf-8">
-    <title>Editions, homes and licences - INFINIWORKFLOW Manual</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
-
-    <link rel="stylesheet" href="../manual_page.css">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-    <!-- Main Style Sheet for Webpage -->
-    <link rel="stylesheet" href="../manual.css">
-    <link rel="stylesheet" href="../manual_theme.css">
-<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editions, homes and licences - User Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .card img { object-fit: contain; }
+    .tbimg { overflow-x: auto; } .tbimg img { min-width: 760px; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-
 <body>
+<div class="wrap">
+    <h1><i class="bi bi-collection"></i> Editions, homes and licences</h1>
+    <p class="lede">InfiniWorkflow installs once and can open as one of 25 editions. Each shows only what its users need; the rest is hidden and refused by the server. Your licence decides which editions open.</p>
+    <nav><a href="#picker">Pick an edition</a><a href="#Edition_Guides_List">All editions</a><a href="#Edition_Home">Edition homes</a><a href="#Editions_Licence">Licences</a><a href="#ai">The AI chip</a><a href="#Studio_Home">Home in studios</a></nav>
+    <span class="old-anchors"><a id="Editions"></a></span>
 
-<nav class="navbar navbar-inverse navbar-fixed-top">
+    <figure class="hero" id="picker"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_01_hero.jpg" alt="INFINIWORKFLOW Editions: a search box, group chips and a tile per edition with its tutorial" loading="eager">
+        <figcaption>The <b>InfiniWorkflow Editions</b> shortcut opens a tile per edition. Click one to open it; the last one opened is marked. Each tile plays its tutorial.</figcaption></figure>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>Say what you want to do</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_04_search.jpg" alt="Typing in the search box ranks the editions, with a Best match tile first" loading="lazy">
+            <p>Type in the box to rank the editions (the first tile is the <b>Best match</b>), or press <b>Ask AI</b> to let the AI pick. The chips narrow by group.</p></section>
+        <section class="step"><h3><b>2</b>The edition opens on its home</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_03_edition_home.jpg" alt="The Camera Edition home: Photron Camera Control, INFINICAM Studio, Streaming Camera Studio and the Workflow editor" loading="lazy">
+            <p>Next time IW reopens the edition you used last and offers <b>All editions</b> to switch. <b>Settings &gt; Editions and licence</b> switches with no restart.</p></section>
+    </div>
+    <p>Setup makes five shortcuts: <b>InfiniWorkflow</b>, <b>InfiniWorkflow Editions</b>, <b>AI Studio Edition</b>, <b>Camera Edition</b> and <b>Showcase Edition</b>. Every other edition opens from InfiniWorkflow Editions. In the workflow editor, the <b>Editions</b> button in the top bar opens the same tiles.</p>
 
-        <!-- TRANSLATION  -->
-
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
-                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
-                </a>
-            </div>
-            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
-                <ul class="nav navbar-nav">
-
-                    <li class="dropdown menu-start">
-                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">Start <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#GettingStarted">Getting started</a></li>
-                            <li><a href="#Editions">Editions and licences</a></li>
-                            <li><a href="#Edition_Home">Edition homes</a></li>
-                            <li><a href="#Editions_Licence">How a licence opens an edition</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="install.html#Installation">Installation</a>
-                                <ul class="dropdown-menu">
-                                    <li class=""><a href="install.html#SystemRequirements">System Requirements</a></li>
-                                    <li class=""><a href="install.html#DownloadablePackages">Where IW comes from</a></li>
-                                    <li class=""><a href="install.html#InstallationSteps">Installation Steps</a></li>
-                                    <li class=""><a href="install.html#FirewallAccess">Firewall Access</a></li>
-                                    <li class=""><a href="install.html#ServerBat">Server: INFINIWORKFLOW_SERVER.bat</a></li>
-                                    <li class=""><a href="install.html#AutoRestartService">Auto-Restart Service</a></li>
-                                    <li class=""><a href="install.html#InstallPatches">Installing Patches</a></li>
-                                    <li class=""><a href="install.html#InstallPackages">Installing Packages</a></li>
-                                    <li class=""><a href="install.html#PackageImportExport">Import &amp; Export Packages</a></li>
-                                    <li class=""><a href="install.html#UserAuthentication">User Authentication</a></li>
-                                    <li class=""><a href="install.html#Args">Command line arguments</a></li>
-                                    <li class=""><a href="install.html#EnvVars">Environment variables</a></li>
-                                    <li class=""><a href="install.html#KnownIssues">Known Issues</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">Tutorial videos (YouTube)</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editions">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Editions <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#Editions">All editions</a></li>
-                            <li class="dropdown-header">Start here</li>
-                            <li><a href="showcase_edition.html">Showcase</a></li>
-                            <li class="dropdown-header">AI &amp; Vision</li>
-                            <li><a href="ai_studio_edition.html">AI Studio</a></li>
-                            <li><a href="cad_edition.html">CAD</a></li>
-                            <li class="dropdown-header">Motion, Simulation &amp; 3D</li>
-                            <li><a href="motion_edition.html">Motion</a></li>
-                            <li><a href="simulation_edition.html">Simulation</a></li>
-                            <li><a href="digital_twin_edition.html">Digital Twin</a></li>
-                            <li><a href="volumetric.html">Volumetric</a></li>
-                            <li class="dropdown-header">Manufacturing</li>
-                            <li><a href="factory_automation_edition.html">Factory Automation</a></li>
-                            <li class="dropdown-header">Materials, Safety &amp; Aerospace</li>
-                            <li><a href="materials_edition.html">Materials &amp; Stress</a></li>
-                            <li><a href="crash_edition.html">Crash &amp; Safety</a></li>
-                            <li><a href="impact_edition.html">Impact &amp; Ballistics</a></li>
-                            <li class="dropdown-header">Fluids, Thermal &amp; Energy</li>
-                            <li><a href="flow_edition.html">Flow, Spray &amp; Combustion</a></li>
-                            <li><a href="thermal_edition.html">Thermal</a></li>
-                            <li class="dropdown-header">Physical Sciences</li>
-                            <li><a href="tomography_edition.html">Tomography</a></li>
-                            <li><a href="plasma_edition.html">Plasma</a></li>
-                            <li><a href="infinimath_edition.html">InfiniMath &amp; Paper Studio</a></li>
-                            <li><a href="astronomy_edition.html">Astronomy &amp; General Relativity</a></li>
-                            <li class="dropdown-header">Life Sciences</li>
-                            <li><a href="biological_sciences_edition.html">Biological Sciences</a></li>
-                            <li><a href="cardiac_edition.html">Cardiac &amp; Excitable Tissue</a></li>
-                            <li class="dropdown-header">More</li>
-                            <li><a href="sports_edition.html">Sports</a></li>
-                            <li><a href="road_edition.html">Road Inspection</a></li>
-                            <li><a href="broadcast_edition.html">Broadcast</a></li>
-                            <li><a href="education_edition.html">Education (free)</a></li>
-                            <li class="dropdown-header">Free camera edition</li>
-                            <li><a href="camera_edition.html">Camera (FASTCAM + INFINICAM)</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ai">
-                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#Edition_Home">Asking in plain words (the prompt bar)</a></li>
-                            <li><a href="#AI_Panel">The AI assistant panel</a></li>
-                            <li><a href="#AI_Stop">Stop</a></li>
-                            <li><a href="showcase_edition.html#aipanel">Recent conversations, Edit and Refine</a></li>
-                            <li><a href="#Clip_Ask_AI">Ask AI on a clip</a></li>
-                            <li><a href="showcase_edition.html#build">Build a solution by prompt</a></li>
-                            <li><a href="knowledge_studio.html">Knowledge Studio: ask your documents and clips</a></li>
-                            <li><a href="genai.html">Generative AI</a></li>
-                            <li><a href="mcp.html">MCP: AI agents drive IW</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-clips">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Clips <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="clips.html"><b>Clips guide</b></a></li>
-                            <li><a href="clips.html#import">Importing a clip</a></li>
-                            <li><a href="clips.html#index">Indexing</a></li>
-                            <li><a href="clips.html#found">What IW found</a></li>
-                            <li><a href="clips.html#size">Real-world size</a></li>
-                            <li><a href="clips.html#tags">Tags and naming objects with AI</a></li>
-                            <li><a href="clips.html#ask">Asking about clips</a></li>
-                            <li><a href="clips.html#askai">Ask AI on a clip</a></li>
-                            <li><a href="clips.html#use">Using a clip</a></li>
-                            <li class="divider"></li>
-                            <li><a href="motionstudio.html">Measuring motion (Motion Studio)</a></li>
-                            <li><a href="clip_analysis.html">High-speed clip analysis and reports</a></li>
-                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-dash">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Dashboards <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="live_boards.html#LiveBoards">Sheets, dashboards and documents</a></li>
-                            <li><a href="live_boards.html">Sheets, Dashboards &amp; Documents guide</a></li>
-                            <li><a href="live_boards.html#AlertStudio">Alerts</a></li>
-                            <li><a href="clip_analysis.html#report">Analysis reports</a></li>
-                            <li><a href="gui_designer.html#CodegenDashboards">A dashboard as its own app</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ml">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Studios <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="motionstudio.html">Motion Studio</a></li>
-                            <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
-                            <li><a href="aistudio.html">AI Studio and Video Segmentation Studio</a></li>
-                            <li><a href="inspectionstudio.html">Inspection Studio</a></li>
-                            <li><a href="anomalystudio.html">Anomaly Studio</a></li>
-                            <li><a href="spcstudio.html">SPC &amp; Quality Studio</a></li>
-                            <li><a href="thermalstudio.html">Thermal Studio</a></li>
-                            <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="tomographystudio.html">Tomography Studio</a></li>
-                            <li><a href="cadstudio.html">3D CAD Studio</a></li>
-                            <li><a href="splatstudio.html">Splat Studio</a></li>
-                            <li><a href="planttwin.html">Plant Twin</a></li>
-                            <li><a href="camerastudio.html">Camera Studio</a></li>
-                            <li><a href="clip_analysis.html">High-speed clip analysis</a></li>
-                            <li><a href="sports_edition.html">Sports Coach Pro</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-cam">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Cameras <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="fastcam_guide.html#FASTCAM_Studio">Photron Camera Control (FASTCAM)</a></li>
-                            <li><a href="fastcam_guide.html">FASTCAM guide</a></li>
-                            <li><a href="streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio (webcams, GenTL)</a></li>
-                            <li><a href="streamcam_guide.html">Streaming Camera Studio guide</a></li>
-                            <li class="dropdown-submenu">
-                                <a class="dropdown-toggle photron-link" href="javascript:void(0);">
-                                    INFINICAM
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
-                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">Quick Start Guide</a></li>
-                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM Tools</a></li>
-                                    <li><a href="cameras_nodes.html#NetworkCameras">Network (GbE) Cameras</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="infinicam.html">INFINICAM guide</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Editor <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#Introduction">The full IW: build any pipeline</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">User Interface</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="app_menu.html#Menu">App Menu</a></li>
-                                    <li><a href="toolbox.html#Catalog">Toolbox</a></li>
-                                    <li><a href="toolbox.html#Layouts">Layouts</a></li>
-                                    <li><a href="parameter_editor.html#Editor">Parameter Editor</a></li>
-                                    <li><a href="browser.html#ImportExport">Browser</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">Workflow</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="flowgraph.html#Flowgraph">Flowgraph</a></li>
-
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">Gestures</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="toolbox.html#ToolboxGestures">Toolbox Gestures</a></li>
-                                            <li><a href="flowgraph.html#EdgeGestures">Edge Gestures</a></li>
-                                            <li><a href="flowgraph.html#NodeGestures">Node Gestures</a></li>
-                                            <li><a href="flowgraph.html#PortGestures">Port Gestures</a></li>
-                                            <li><a href="flowgraph.html#DynamicPorts">Adding and Removing Ports</a></li>
-                                            <li><a href="flowgraph.html#ViewportGestures">Viewport Gestures</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">Context Menu</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="flowgraph.html#NodeMenu">Node</a></li>
-                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">Inspect & Adjust</a></li>
-                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">Node Attributes</a></li>
-                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">Performance</a></li>
-                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">Experimental</a></li>
-                                        </ul>
-                                    </li>
-
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">Network</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="network_manager.html#DistributionProcessing">Network Manager</a></li>
-                                    <li><a href="optimizationstudio.html#OptimizationStudio">Optimization Studio</a></li>
-                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU Profiler (Nsight)</a></li>
-                                    <li><a href="network_manager.html#RenderToClip">Render to Clip</a></li>
-                                    <li><a href="network_manager.html#DistributedPyTorch">PyTorch Train and PyTorch Test</a></li>
-                                    <li><a href="network_manager.html#RemoteScriptExecution">Remote Script Execution</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">Viewer</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="viewer.html#Viewer">Image Viewer</a></li>
-                                    <li><a href="viewer.html#LiveTiles">Live Tiles</a></li>
-                                    <li><a href="viewer.html#orbit">Orbit camera (3D)</a></li>
-                                    <li><a href="viewer.html#ProjectResolution">Project Resolution</a></li>
-                                    <li><a href="path_editor.html#PathEditor">Path Editor</a></li>
-                                    <li><a href="viewer.html#DataFrame">Data frames</a></li>
-                                    <li><a href="viewer.html#NumpyArrays">Numpy Arrays</a></li>
-                                    <li><a href="viewer.html#Tensors">Tensors</a></li>
-                                    <li><a href="utilities.html#Audio">Audio</a></li>
-                                    <li><a href="viewer.html#ThumbnailViewer">Thumbnail Flowgraph Viewer</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">AI and ML</a>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">AI Studios</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="aistudio.html#AiLabeler">AI Labeling Studio</a></li>
-                            <li><a href="aistudio.html#VideoStudio">Video Segmentation Studio</a></li>
-                            <li><a href="aistudio.html#SplittingStudio">Video Splitting Studio</a></li>
-                            <li><a href="aistudio.html#FineTuning">Fine Tuning</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="anomalystudio.html">Anomaly Studio</a></li>
-                                    <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">Data Science</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#DataFrame">Data frames</a></li>
-                            <li><a href="data_science.html#DataScienceSection">Data Science with Pandas</a></li>
-                            <li><a href="data_science.html#PlotsSection">Plotting</a></li>
-                            <li><a href="viewer.html#NumpyArrays">Numpy Arrays</a></li>
-                            <li><a href="data_science.html#MLSection">Machine Learning with scikit-learn</a></li>
-                            <li><a href="data_science.html#JupyterNotebook">Jupyter Notebook</a></li>
-                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
-                            <li><a href="browser.html#Hyperparameters">Hyperparameters</a></li>
-                            <li><a href="browser.html#GridSearch">Grid Search</a></li>
-                        </ul>
-                    </li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">Deep Learning</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#Tensors">Tensors</a></li>
-                            <li><a href="browser.html#PyTorchTutorial">PyTorch Deep Learning</a></li>
-                            <li><a href="browser.html#DeepLearningWizard">Deep Learning Wizard</a></li>
-                            <li><a href="browser.html#CreateMacro">Create Model Macro</a></li>
-                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="genai.html">Generative AI</a></li>
-                                    <li><a href="tools.html#Hugging Face">Hugging Face Hub</a></li>
-                                    <li><a href="mcp.html">MCP Server</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="codegen.html">Code generation and GUI Designer</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-tools">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Tools <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-
-                            <!-- START OF AUTO GENERATED TOC  -->
-<li><a href="tools.html#Actions">Actions Tools</a></li>
-<li><a href="tools.html#Agents">Agents Tools</a></li>
-<li><a href="tools.html#AI">AI Tools</a></li>
-<li><a href="tools.html#Audio">Audio Tools</a></li>
-<li><a href="tools.html#Color">Color Tools</a></li>
-<li><a href="tools.html#Composite">Composite Tools</a></li>
-<li><a href="tools.html#Database">Database Tools</a></li>
-<li><a href="tools.html#Datascience">Datascience Tools</a></li>
-<li><a href="tools.html#Experimental">Experimental Tools</a></li>
-<li><a href="tools.html#ImageProcessing">Image Processing Tools</a></li>
-<li><a href="tools.html#Grayscale">Grayscale Tools</a></li>
-<li><a href="tools.html#Hugging Face">Hugging Face Tools</a></li>
-<li><a href="tools.html#Inputs">Inputs Tools</a></li>
-<li><a href="tools.html#Live">Live Tools</a></li>
-<li><a href="tools.html#Logic">Logic Tools</a></li>
-<li><a href="tools.html#Math">Math Tools</a></li>
-<li><a href="tools.html#Matrix">Matrix Tools</a></li>
-<li><a href="tools.html#ML">ML Tools</a></li>
-<li><a href="tools.html#Outputs">Outputs Tools</a></li>
-<li><a href="tools.html#Photron">Photron Tools</a></li>
-<li><a href="tools.html#Plant Twin">Plant Twin Tools</a></li>
-<li><a href="tools.html#Plot">Plot Tools</a></li>
-<li><a href="tools.html#Pytorch">Pytorch Tools</a></li>
-<li><a href="tools.html#Recall">Recall Tools</a></li>
-<li><a href="tools.html#Rendering">Rendering Tools</a></li>
-<li><a href="tools.html#Simulation">Simulation Tools</a></li>
-<li><a href="tools.html#Statistics">Statistics Tools</a></li>
-<li><a href="tools.html#String">String Tools</a></li>
-<li><a href="tools.html#Thermal">Thermal Tools</a></li>
-<li><a href="tools.html#Tracking">Tracking Tools</a></li>
-<li><a href="tools.html#Tracking">Tracking Tools</a></li>
-<li><a href="tools.html#Transform">Transform Tools</a></li>
-<li><a href="tools.html#Triggers">Triggers Tools</a></li>
-<li><a href="tools.html#Utilities">Utilities Tools</a></li>
-<li><a href="tools.html#Verticals">Verticals Tools</a></li>
-<li><a href="tools.html#Widgets">Widgets Tools</a></li>
-
-                            <!-- END OF AUTO GENERATED TOC -->
-                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">High Speed Cameras</a></li>
-                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">Customizing your own Tools</a></li>
-                            <li class="tools-manual-entry"><a href="tools.html#SystemPerformance">System Performance</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">Creating Triggers</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">Loop Triggers</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#ROS">Robot Operating System (ROS)</a></li>
-
-
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-sdk">
-                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
-                        <ul class="dropdown-menu" style="left: auto; right: 0;">
-                            <li><a href="plugin_sdk.html#CustomizingTools">Customizing your own Tools</a></li>
-                            <li><a href="plugin_sdk.html#JsonSchema">JSON Schema</a></li>
-                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
-                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
-                            <li><a href="plugin_sdk.html#ShaderSDK">Shader SDK</a></li>
-                            <li><a href="plugin_sdk.html#AutomatedTesting">Automated Testing</a></li>
-                            <li><a href="app_sdk.html">App SDK (iw_app)</a></li>
-                            <li><a href="mcp.html">MCP / AI Agent</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <form role="search" onsubmit="return false;" style="margin: 0;">
-                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="Search tools...">
-                        </form>
-                    </li>
-                    <li class="nav-lang-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <span id="iw-doc-lang"></span>
-                    </li>
-                </ul>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">Manual</a> &rsaquo; Editions, homes and licences</p>
-<h1 id="Editions">Editions</h1>
-
-    <p>INFINIWORKFLOW installs once and can start as one of several <b>editions</b>. Each edition shows only what its users need:
-        the rest is hidden in the menus and refused by the server, so a typed URL cannot open it either.
-        <a href="/editions.html" target="_blank" rel="noopener">Editions overview, with a tutorial video for each</a>.</p>
-
-    <p><b>InfiniWorkflow Editions shortcut</b> (<code>INFINIWORKFLOW_EDITIONS.bat</code>, <code>-editions</code>): opens on a tile per
-        edition; click one and it opens, the same as its own shortcut. The last one opened is marked, and Settings &gt; Editions and
-        licence switches to another edition without a restart. Setup always makes five shortcuts, on the desktop and in the Start menu:
-        <b>InfiniWorkflow</b>, <b>InfiniWorkflow Editions</b>, <b>AI Studio Edition</b>, <b>Camera Edition</b> and <b>Showcase Edition</b>,
-        each with its own icon (an update removes the older INFINICAM Studio and Photron Camera Control Edition shortcuts); every other edition opens from InfiniWorkflow Editions.</p>
-
-    <table class="table">
-        <tr><th>Edition</th><th>For</th><th>What it shows</th><th>Start</th><th>Tutorial</th></tr>
-        <tr><td><b>INFINIWORKFLOW (full)</b></td><td>Engineers and developers</td>
-            <td>The workflow editor, every node and every studio.</td><td><code>INFINIWORKFLOW.bat</code></td>
-            <td><a href="https://youtu.be/i9Ww1nbEvBM" target="_blank" rel="noopener">INFINIWORKFLOW 2027</a></td></tr>
-        <tr><td><b>Camera Edition</b></td><td>FASTCAM and INFINICAM users, labs, universities (free, no licence)</td>
-            <td>A home with <a href="fastcam_guide.html#FASTCAM_Studio">Photron Camera Control</a> (find, set up, record and download FASTCAM cameras, one or a grid of many),
-                <a href="infinicam.html#INFINICAM_Studio">INFINICAM Studio</a> (guided set-up for the UC1 over USB and the GB2 over GigE, live view, settings, Record and playback)
-                the <a href="streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio</a> (webcams and GenTL cameras: live view, settings, 8 / 16-bit recording)
-                and the workflow editor with every node. No AI, Performance, Studios or Analytics menus, and no Motion Studio.</td>
-            <td><code>INFINIWORKFLOW_CAMERA_EDITION.bat</code></td><td><a href="https://youtu.be/Fx9ofsmiVOc" target="_blank" rel="noopener">INFINICAM Studio</a>,
-                <a href="https://youtu.be/WsWuoOd-kd4" target="_blank" rel="noopener">Photron Camera Control</a></td></tr>
-        <tr><td><b>Simulation Edition</b></td><td>Test and simulation engineers</td>
-            <td>A home screen with Sim Studio and Motion Studio; Sim hands its simulated takes to Motion. The editor is never shown.</td>
-            <td><code>INFINIWORKFLOW_SIMULATION_EDITION.bat</code></td><td><a href="https://youtu.be/klbRb0iLyqg" target="_blank" rel="noopener">Simulation Edition</a></td></tr>
-        <tr><td><b>Motion Edition</b></td><td>Measuring motion in high-speed footage</td>
-            <td>Motion Studio only: its applications, their examples, tracking and results. The home has the same layout as the other editions:
-                the prompt bar ("What do you want to measure?"), then <b>Studios</b> (one tile per application) | <b>Clips</b> | <b>Ask</b>. The editor is never shown.</td>
-            <td><code>INFINIWORKFLOW_MOTION_EDITION.bat</code></td>
-            <td><a href="https://youtu.be/RWg5fgy1roI" target="_blank" rel="noopener">Motion Edition</a></td></tr>
-        <tr><td><b><a href="#Analytics_Edition">Showcase Edition</a></b></td><td>Turning footage into answers</td>
-            <td>One clip library (import, thumbnails, play, tags, Ask with cited frames) and one prompt that builds a solution: a dashboard, a sheet,
-                a document and alerts. The camera-fit advisor, example dashboards, the AI assistant choice, EN / Japanese. The editor is never shown.</td>
-            <td><code>INFINIWORKFLOW_SHOWCASE_EDITION.bat</code></td>
-            <td><a href="https://youtu.be/RehReEX-Fw4" target="_blank" rel="noopener">Showcase Edition</a></td></tr>
-        <tr><td><b>AI Studio Edition</b></td><td>Training and running your own detectors</td>
-            <td>A home with AI Studio (labeling, SAM, fine-tuning YOLO detection or instance segmentation, inference) and Video Segmentation Studio
-                (split and process video, label and track with SAM 2, expand the data, fine-tune), 3D CAD Studio, Anomaly Studio, Knowledge Studio, <b>Test a model</b> and the workflow editor with this
-                edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_AI_STUDIO_EDITION.bat</code></td><td><a href="https://youtu.be/heiJ9RfPdIQ" target="_blank" rel="noopener">AI Studio Edition</a></td></tr>
-        <tr><td><b>CAD Edition</b></td><td>Engineers with CAD models</td>
-            <td>3D CAD Studio: a CAD model becomes synthetic renders and masks, then a trained model and its inference node. AI Studio, Anomaly Studio, <b>Test a model</b> (the
-                models CAD Studio trained) and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_CAD_EDITION.bat</code></td><td><a href="https://youtu.be/HC8bk04cSx4" target="_blank" rel="noopener">CAD Edition</a></td></tr>
-        <tr><td><b>Factory Automation Edition</b></td><td>Factories: quality, machines and the line (was Inspection Edition)</td>
-            <td>Inspection Studio (a recipe per part, pass / fail every frame, audit trail), Anomaly Studio (train on good parts only), SPC &amp; Quality
-                Studio (control charts, capability), Thermal Studio (radiometric infrared), Motion Studio's factory apps (production line QA, robots,
-                welding, vibration, rotating machinery, road / crack inspection), Sim Studio's factory templates (robot cell, conveyor inspection, AGV
-                near-miss, camera coverage, lighting, <a href="simstudio.html">laser weld</a>), <a href="#Assembly_Lines">Assembly lines</a> (ready-made jobs on factory line footage), Knowledge Studio,
-                Camera Studio, INFINICAM Studio, Photron Camera Control, <b>Test a model</b> (the models Anomaly Studio trained) and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_INSPECTION_EDITION.bat</code></td><td><a href="https://youtu.be/bU3yEZFp6W4" target="_blank" rel="noopener">Factory Automation Edition</a></td></tr>
-        <tr><td><b>Flow, Spray &amp; Combustion Edition</b></td><td>Fluid mechanics, spray and combustion labs</td>
-            <td>Motion Studio's Flow &amp; PIV (and stereo PIV), 3D particle tracking, sprays, combustion, bubbles and cavitation, inkjet and Strain &amp; DIC;
-                Sim Studio's spray, fuel spray chamber, hydrogen flame and optical engine templates; Camera Studio, INFINICAM Studio and Photron Camera Control; the Proof Bench
-                (every result re-measured against exact truth and published benchmarks), and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_FLOW_STRAIN_EDITION.bat</code></td><td><a href="https://youtu.be/JQN615YtT88" target="_blank" rel="noopener">Flow, Spray &amp; Combustion Edition</a> (PIV, DIC, particle tracking) and
-                <a href="https://youtu.be/rZt1ebLdjEw" target="_blank" rel="noopener">what's new</a> (sprays, cavitation, inkjet, Sim templates)</td></tr>
-        <tr><td><b>Digital Twin Edition</b></td><td>3D capture of scenes, parts and plants</td>
-            <td>Splat Studio (Gaussian splats), Plant Twin, the dense 3D reconstruction of a multi-camera take (Motion Studio), and the workflow editor
-                with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_DIGITAL_TWIN_EDITION.bat</code></td><td><a href="https://youtu.be/1mpteauaJTM" target="_blank" rel="noopener">Digital Twin Edition</a></td></tr>
-        <tr><td><b>Sports Edition</b></td><td>Coaches and athletes</td>
-            <td><a href="sports_edition.html">Sports Coach Pro</a>'s tiles for 11 sports (INFINICAM at up to 1000 fps, webcam or demo clip; <b>Record</b> in the sport's
-                dashboard records a take and analyses it; the takes reopen), "What do you want to analyse?" (it picks the sport), the clip library with Ask, and Motion Studio's markerless application.
-                The home has the same layout as the other editions: the prompt bar, then <b>Studios</b> (one tile per sport, and a Motion Studio tile) | <b>Clips</b> | <b>Ask</b>.</td>
-            <td><code>INFINIWORKFLOW_SPORTS_EDITION.bat</code></td><td><a href="https://youtu.be/ZjKjAS6sWJY" target="_blank" rel="noopener">Sports Edition</a></td></tr>
-        <tr><td><b>Broadcast Edition</b></td><td>Live production</td>
-            <td><a href="broadcast_edition.html#Broadcast_Studio">Broadcast Studio</a> as two home tiles: <b>Live Director</b> (several SRT / RTP streams, the program cut by
-                hand or by the Gemma AI director, everything recorded) and <b>Broadcast Anomaly</b> (one stream checked frame by frame, alerts and recording),
-                each with a <b>Demo</b> link that needs no camera. Plus full access to all of INFINIWORKFLOW: the <b>Workflow editor</b> tile opens the editor
-                with every node.</td>
-            <td><code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code></td><td><a href="https://youtu.be/F4zqx2S4BLI" target="_blank" rel="noopener">Broadcast Edition</a></td></tr>
-        <tr data-source-only><td><b>Volumetric Edition</b></td><td>Vibration and deformation labs with several high-speed cameras</td>
-            <td><a href="#Volumetric_Capture_Studio">Volumetric Capture Studio</a> (per-pixel rig calibration, synced takes, CAD model fit, vibration
-                heat maps on every camera's recording), the <a href="volumetric.html" target="_blank" rel="noopener">edition guide</a>, Photron Camera Control and
-                INFINICAM Studio for recording, and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_VOLUMETRIC_EDITION.bat</code></td><td><a href="volumetric.html" target="_blank" rel="noopener">Edition guide</a></td></tr>
-        <tr data-source-only><td><b>Road Inspection Edition</b></td><td>Road inspection with high-speed cameras under a car</td>
-            <td>Sim Studio's road templates (road surface, road defects with depth), Motion Studio's Road cracks (AI + depth below the road on a
-                multi-camera take), Camera Studio, INFINICAM Studio, the workflow editor with this edition's nodes, and the road depth demo workflow.</td>
-            <td><code>INFINIWORKFLOW_ROAD_EDITION.bat</code></td><td><a href="https://youtu.be/6h_xfx5MpHg" target="_blank" rel="noopener">Road Inspection Edition</a></td></tr>
-        <tr data-source-only><td><b>Tomography Edition</b></td><td>Looking inside volumes: medical research, industrial CT, flow and flames</td>
-            <td><a href="index.html#Tomography_Studio">Tomography Studio</a> (slices and 3D on the GPU, reconstruction, 3D flow, flame, plasma cross-section, X-ray bone motion, industrial CT, brain analysis, photoacoustic), Camera Studio,
-                INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_TOMOGRAPHY_EDITION.bat</code></td><td><a href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener">Tomography Edition</a></td></tr>
-        <tr data-source-only><td><b>Plasma Edition</b></td><td>Fusion research with several fast cameras</td>
-            <td><a href="plasma_edition.html">Plasma mode number</a> (Sim Studio's plasma template, the Plasma Mode Number node), the plasma cross-section
-                (Tomography Studio with that app only), Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_PLASMA_EDITION.bat</code></td><td><a href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener">Plasma Edition</a></td></tr>
-        <tr data-source-only><td><b>Materials &amp; Stress Edition</b></td><td>Materials and structures labs</td>
-            <td><a href="materials_edition.html">Materials Studio</a> (fringe projection, photoelasticity, video vibration, Hopkinson bar, board drop), Motion Studio's
-                material apps, Industrial CT, Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_MATERIALS_EDITION.bat</code></td><td><a href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener">Materials &amp; Stress Edition</a></td></tr>
-        <tr data-source-only><td><b>Thermal Edition</b></td><td>Thermal and heat-transfer labs</td>
-            <td><a href="thermal_edition.html">Heat Studio</a> (two-colour and multi-wavelength pyrometry, heat flux, temperature on the 3D model, boiling and CHF),
-                Thermal Studio, Motion Studio's welding, combustion and bubble apps, Sim Studio's battery and laser weld templates, Camera Studio, INFINICAM Studio,
-                Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_THERMAL_EDITION.bat</code></td><td><a href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener">Thermal Edition</a></td></tr>
-        <tr data-source-only><td><b>InfiniMath Edition</b></td><td>Engineers and scientists who compute</td>
-            <td><a href="infinimath_edition.html">InfiniMath Studio</a> (a GPU notebook: spectra, filters, fits, ODEs, linear algebra, clips and PIV, engine plots, .mat files),
-                its example notebooks, Motion Studio's PIV, vibration and tracking apps, Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow
-                editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_INFINIMATH_EDITION.bat</code></td><td><a href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener">InfiniMath Edition</a></td></tr>
-        <tr><td><b>Crash &amp; Safety Edition</b></td><td>Crash and safety labs</td>
-            <td><a href="crash_edition.html">Motion Studio's crash and airbag apps</a>, Sim Studio's crash sled and airbag deployment templates, the airbag
-                dashboards, Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_CRASH_EDITION.bat</code></td><td><a href="https://youtu.be/4YWElBJUI_4" target="_blank" rel="noopener">Crash &amp; Safety Edition</a></td></tr>
-        <tr><td><b>Impact &amp; Ballistics Edition</b></td><td>Impact and ballistics labs</td>
-            <td><a href="impact_edition.html">Motion Studio's ballistics, blast, ball impact, drop and fracture apps</a>, Sim Studio's blast and drop templates, the
-                blast dashboard, Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_IMPACT_EDITION.bat</code></td><td><a href="https://youtu.be/zQSVoygxhnY" target="_blank" rel="noopener">Impact &amp; Ballistics Edition</a></td></tr>
-        <tr><td><b>Biological Sciences Edition</b></td><td>Biology and life science labs</td>
-            <td><a href="biological_sciences_edition.html">Biology Studio</a> (super-resolution microscopy, cell tracking, neural imaging, cilia, blood flow, behaviour), Motion Studio's kymograph and PIV
-                apps, five biology dashboards, brain imaging, Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_LIFESCIENCE_EDITION.bat</code></td><td><a href="https://youtu.be/fa2Z7Ndbw08" target="_blank" rel="noopener">Biological Sciences Edition</a></td></tr>
-        <tr><td><b>Cardiac &amp; Excitable Tissue Edition</b></td><td>Cardiac electrophysiology and cell labs</td>
-            <td><a href="cardiac_edition.html">Cardiac Studio</a> (activation, action potentials, rotors, dominant frequency, contraction, beating heart), Motion Studio's strain, kymograph and PIV
-                apps, the zebrafish dashboard, Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_CARDIAC_EDITION.bat</code></td><td><a href="https://youtu.be/bBAgqMjLof8" target="_blank" rel="noopener">Cardiac &amp; Excitable Tissue Edition</a></td></tr>
-        <tr><td><b>Astronomy &amp; General Relativity Edition</b></td><td>Observatories, amateur astronomers and physics teaching</td>
-            <td><a href="astronomy_edition.html">Astronomy Studio</a> (lucky imaging, speckle interferometry, occultations, meteors, seeing, solar flow, lensing, black hole shadow, orbit precession, light
-                delay), Motion Studio's point tracking and PIV, Camera Studio, INFINICAM Studio, Photron Camera Control and the workflow editor with this edition's nodes.</td>
-            <td><code>INFINIWORKFLOW_ASTRONOMY_EDITION.bat</code></td><td><a href="https://youtu.be/bTs5cZrRI-E" target="_blank" rel="noopener">Astronomy &amp; General Relativity Edition</a></td></tr>
-        <tr><td><b>Education Edition</b></td><td>Physics teaching and students (free, no licence)</td>
-            <td><a href="education_edition.html">Motion Studio's Physics Lab</a>, the high-speed imaging course, Camera Studio, INFINICAM Studio, Photron Camera Control
-                and the workflow editor with the free nodes.</td>
-            <td><code>INFINIWORKFLOW_EDUCATION_EDITION.bat</code></td><td><a href="https://youtu.be/_9PilkjDNY0" target="_blank" rel="noopener">Education Edition</a></td></tr>
-    </table>
+    <h2 id="Edition_Guides_List">All editions</h2>
+    <p>Each edition has its own guide (click the name). An <a href="/editions.html">overview with every tutorial</a> is also in IW.</p>
+    <div class="cards">
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_01_hero.jpg" alt="INFINIWORKFLOW (full) home" loading="lazy"><h3><a href="index.html">INFINIWORKFLOW (full)</a></h3><p>The workflow editor, every node and every studio. <a href="https://youtu.be/i9Ww1nbEvBM" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/camera_control_edition_thumb.jpg" alt="Camera Edition (free) home" loading="lazy"><h3><a href="camera_edition.html">Camera Edition <small>(free)</small></a></h3><p>Photron Camera Control, INFINICAM Studio, Streaming Camera Studio and the editor. <a href="https://youtu.be/WsWuoOd-kd4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/education_edition_thumb.jpg" alt="Education Edition (free) home" loading="lazy"><h3><a href="education_edition.html">Education Edition <small>(free)</small></a></h3><p>Motion Studio's Physics Lab and the high-speed imaging course. <a href="https://youtu.be/_9PilkjDNY0" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card" id="Analytics_Edition"><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_edition_thumb.jpg" alt="Showcase Edition home" loading="lazy"><h3><a href="showcase_edition.html">Showcase Edition</a></h3><p>Footage into answers: clip library, Ask, one prompt for dashboards, sheets, documents and alerts. <a href="https://youtu.be/RehReEX-Fw4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/motion_edition_thumb.jpg" alt="Motion Edition home" loading="lazy"><h3><a href="motion_edition.html">Motion Edition</a></h3><p>Motion Studio: its applications, tracking and results. <a href="https://youtu.be/RWg5fgy1roI" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/simulation_edition_thumb.jpg" alt="Simulation Edition home" loading="lazy"><h3><a href="simulation_edition.html">Simulation Edition</a></h3><p>Sim Studio and Motion Studio; simulated takes go straight to Motion. <a href="https://youtu.be/klbRb0iLyqg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ai_studio_edition_thumb.jpg" alt="AI Studio Edition home" loading="lazy"><h3><a href="ai_studio_edition.html">AI Studio Edition</a></h3><p>AI Studio, Video Segmentation, 3D CAD, Anomaly and Knowledge Studio, Test a model. <a href="https://youtu.be/heiJ9RfPdIQ" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/cad_edition_thumb.jpg" alt="CAD Edition home" loading="lazy"><h3><a href="cad_edition.html">CAD Edition</a></h3><p>A CAD model becomes renders and masks, then a trained model. <a href="https://youtu.be/HC8bk04cSx4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_thumb.jpg" alt="Factory Automation Edition home" loading="lazy"><h3><a href="factory_automation_edition.html">Factory Automation Edition</a></h3><p>Inspection, Anomaly, SPC, Thermal, factory apps and templates, Assembly lines. <a href="https://youtu.be/bU3yEZFp6W4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/flow_edition_thumb.jpg" alt="Flow, Spray &amp; Combustion home" loading="lazy"><h3><a href="flow_edition.html">Flow, Spray &amp; Combustion</a></h3><p>PIV, particle tracking, sprays, flames, bubbles, DIC; the Proof Bench. <a href="https://youtu.be/JQN615YtT88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_thumb.jpg" alt="Digital Twin Edition home" loading="lazy"><h3><a href="digital_twin_edition.html">Digital Twin Edition</a></h3><p>Splat Studio, Plant Twin, dense 3D of multi-camera takes. <a href="https://youtu.be/1mpteauaJTM" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/sports_edition_thumb.jpg" alt="Sports Edition home" loading="lazy"><h3><a href="sports_edition.html">Sports Edition</a></h3><p>Sports Coach Pro: 11 sports, record and analyse, markerless motion. <a href="https://youtu.be/ZjKjAS6sWJY" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_thumb.jpg" alt="Broadcast Edition home" loading="lazy"><h3><a href="broadcast_edition.html">Broadcast Edition</a></h3><p>Live Director and Broadcast Anomaly, plus all of IW. <a href="https://youtu.be/F4zqx2S4BLI" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_volumetric_01_home.jpg" alt="Volumetric Edition home" loading="lazy"><h3><a href="volumetric.html">Volumetric Edition</a></h3><p>Several synced cameras: 3D vibration and deformation of a part. <a href="https://youtu.be/6ulRG8z0J2Q" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/road_edition_thumb.jpg" alt="Road Inspection Edition home" loading="lazy"><h3><a href="road_edition.html">Road Inspection Edition</a></h3><p>Road cracks and potholes with depth, from cameras under a car. <a href="https://youtu.be/6h_xfx5MpHg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/tomography_edition_thumb.jpg" alt="Tomography Edition home" loading="lazy"><h3><a href="tomography_edition.html">Tomography Edition</a></h3><p>Slices and 3D on the GPU: MRI, CT, flow, flames, industrial CT. <a href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_thumb.jpg" alt="Plasma Edition home" loading="lazy"><h3><a href="plasma_edition.html">Plasma Edition</a></h3><p>Plasma mode number and cross-section from several fast cameras. <a href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/materials_edition_thumb.jpg" alt="Materials &amp; Stress Edition home" loading="lazy"><h3><a href="materials_edition.html">Materials &amp; Stress Edition</a></h3><p>Fringes, photoelasticity, vibration, Hopkinson bar, board drop. <a href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/thermal_edition_thumb.jpg" alt="Thermal Edition home" loading="lazy"><h3><a href="thermal_edition.html">Thermal Edition</a></h3><p>Pyrometry, heat flux, boiling and critical heat flux, Thermal Studio. <a href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/infinimath_edition_thumb.jpg" alt="InfiniMath Edition home" loading="lazy"><h3><a href="infinimath_edition.html">InfiniMath Edition</a></h3><p>A GPU notebook on your clips and measurements, with Paper Studio. <a href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/crash_edition_thumb.jpg" alt="Crash &amp; Safety Edition home" loading="lazy"><h3><a href="crash_edition.html">Crash &amp; Safety Edition</a></h3><p>Crash and airbag apps, sled and airbag templates and dashboards. <a href="https://youtu.be/4YWElBJUI_4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/impact_edition_thumb.jpg" alt="Impact &amp; Ballistics Edition home" loading="lazy"><h3><a href="impact_edition.html">Impact &amp; Ballistics Edition</a></h3><p>Ballistics, blast, drop and fracture apps and templates. <a href="https://youtu.be/zQSVoygxhnY" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/biological_sciences_edition_thumb.jpg" alt="Biological Sciences Edition home" loading="lazy"><h3><a href="biological_sciences_edition.html">Biological Sciences Edition</a></h3><p>Microscopy, cell tracking, neural imaging, blood flow, behaviour. <a href="https://youtu.be/fa2Z7Ndbw08" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/cardiac_edition_thumb.jpg" alt="Cardiac &amp; Excitable Tissue home" loading="lazy"><h3><a href="cardiac_edition.html">Cardiac &amp; Excitable Tissue</a></h3><p>Activation, action potentials, rotors, contraction. <a href="https://youtu.be/bBAgqMjLof8" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+        <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/astronomy_edition_thumb.jpg" alt="Astronomy &amp; General Relativity home" loading="lazy"><h3><a href="astronomy_edition.html">Astronomy &amp; General Relativity</a></h3><p>Lucky imaging, occultations, meteors, the Sun, lensing. <a href="https://youtu.be/bTs5cZrRI-E" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tutorial</a></p></section>
+    </div>
+    <p id="Volumetric_Capture_Studio">Volumetric Capture Studio: see the <a href="volumetric.html">Volumetric Edition guide</a>. Broadcast Studio: see the <a href="broadcast_edition.html">Broadcast Edition guide</a>.</p>
 
     <h2 id="Edition_Home">Edition homes</h2>
-
-    <p>An edition other than the full INFINIWORKFLOW starts on its <b>home</b>. The Camera Edition's home has a tile per camera studio (Photron Camera Control, INFINICAM Studio)
-        and the workflow editor, and the Showcase and Sports Editions have homes of their own (described in the table above). Every other home has the same
-        layout:</p>
-    <ul>
-        <li><b>The prompt bar</b> under the title asks the edition's own question (Motion: "What do you want to measure?", Factory Automation: "What do you want
-            to check on the line?", Road: "What road do you want to inspect?"). The request goes to the AI assistant named on the small <b>AI: Claude</b> chip in the bar,
-            which works through IW's own tools; the Simulation Edition opens Sim Studio on the request instead.</li>
-        <li><b>The top row</b>: Settings (and Editions, from the Editions shortcut) on the left; Tutorial, the language and Exit on the right.
-            Factory Automation shows its studios in sections: Inspect, Measure, Simulate, Cameras and Tools. In the workflow editor, the
-            <b>Editions</b> button in the top bar opens the Editions picker.</li>
-        <li><b>Studios | Clips | Ask</b>: the home opens on <b>Studios</b>, one tile per studio or application (the tiles page to fit the window, with
-            arrows when there are more). <b>Clips</b> is the clip library (import, thumbnails, play, tags) and <b>Ask</b> asks about the clips in plain
-            words, with the frames each answer comes from.</li>
-        <li id="Clip_Ask_AI"><b>Ask AI on a clip</b>: each clip in <b>Clips</b> has an <b>Ask AI</b> button, and a clip just imported is chosen the same way.
-            The prompt bar then shows the clip's name (its <b>x</b> clears it): the AI works on exactly that clip, so the request never has to name it
-            (the Simulation Edition opens Sim Studio on the request with that clip). The <b>Ask</b> tab follows the same choice: its list picks one clip
-            or <b>All clips</b>, and a clip picked there names the prompt bar too. Studios with their own clip bar (Motion Studio's My clips, Showcase)
-            work the same way; the Sports Edition keeps its own Analyse flow.</li>
-        <li id="Back_To_Editions"><b>Back to the Editions</b>: when IW was started from the <b>INFINIWORKFLOW Editions</b> shortcut, an
-            <b>Editions</b> button sits beside <b>Settings</b> at the bottom left of every edition home (also <b>Settings &gt; All editions</b>,
-            and in the workflow editor's Settings menu). It opens the edition tiles again; pick another edition, or close (X or Esc) to stay.</li>
-        <li id="AI_Panel"><b>AI assistant panel</b>: while the AI works on a request, a panel at the bottom right shows what it is doing, live:
-            your request, what the AI says it will do next, and every IW tool it calls (its name, the main settings, how long it took, a tick or a
-            cross). Its answer ends the list. <b>Stop</b> is in the panel; close it with X (while the AI works, a small chip brings it back). It
-            shows for every edition's prompt, Motion Studio's clip library and Showcase's Measure. The prompt box takes several lines: Enter sends,
-            Shift+Enter starts a new line.</li>
-        <li id="AI_Stop"><b>Stop</b>: while the AI works (<b>Go</b> shows "Working..." in an edition home, "Setting up..." in a clip library), a <b>Stop</b> button ends it at once (the AI's process too). When a studio opened for
-            the request covers the home (Factory Automation opens Motion Studio), the progress and <b>Stop</b> float at the bottom of the window. Large set-ups
-            can take up to 15 minutes.</li>
-        <li id="AI_History"><b>Recent AI conversations</b>, <b>Edit</b> and <b>Refine</b>: the clock button beside <b>Go</b> reopens earlier requests (also after a restart),
-            and a finished AI panel goes on in the same conversation. See <a href="showcase_edition.html#aipanel">The AI assistant panel</a>.</li>
-        <li id="Clip_Import"><b>Importing a clip</b> (Clips): progress on the card, Stop, Index again, <b>What IW found</b>, the real-world size step (Auto measure, Ruler,
-            Rectangle) and IW's own clip player. See the <a href="clips.html">Clips guide</a>.</li>
-        <li><b>Workflow editor</b> tile (AI Studio, CAD, Inspection, Flow, Spray &amp; Combustion, Crash &amp; Safety, Impact &amp; Ballistics, Digital Twin, Volumetric, Road and Broadcast Editions): opens the
-            editor with this edition's nodes (every node in the Broadcast Edition).</li>
-        <li><b>Test a model</b> tile (AI Studio, CAD and Factory Automation Editions): pick a trained model and IW opens a workflow in the editor that runs it on
-            a video or image from its project; change the reader's file to test other media. The AI Studio Edition also offers a sample model (YOLO cars
-            and people on a city video).</li>
-        <li><b>Tutorial</b> (top) opens the edition's video, beside the language switch.</li>
-        <li id="Assembly_Lines"><b>Assembly lines</b> tab (Factory Automation Edition): the Showcase's ready-made jobs that run on factory line footage (blister line
-            at 1000 fps: every pocket filled, lip gloss dial anomaly check, capper: every cap on and straight, aerosol carousel guard zone,
-            hot forging, blow moulder and robot cycle checks, jam on a belt, date code on every cup, fill level, barcode and label check). Each tile shows what the job caught and links its
-            <b>Tutorial</b> video (and any further videos). A click downloads the footage the first time (progress on the tile), adds the clip to <b>Clips</b>
-            and builds the job from its recipe: the workflow and its live dashboard, which opens at once. The solution is also listed in the Showcase.
-            A job appears here once <code>app/showcase/job_examples.json</code> lists the edition in its <code>editions</code> and the job has its tutorial video. An AI assistant connected to the
-            <a href="mcp.html#mcp">MCP server</a> can do the same by prompt with the <code>line_*</code> tools, test a job against marked faults and send its alerts to a PLC.</li>
-        <li><b>Settings</b> (bottom left): Editions and licence, Check for updates, Packages, <b>Remote browser</b> and the User guide; homes have no menu bar.
-            <b>Remote browser</b> shows how to use IW from Chrome on another machine: start IW with <code>-url 0.0.0.0</code> added to its shortcut (and
-            <code>-nobrowser</code> if nobody uses this PC's own window), allow the page port (5000) and the live viewer port (13254) in the firewall, then open
-            <code>http://&lt;this PC's address&gt;:5000</code>; the dialog lists the addresses with Copy buttons. There is no sign-in: use it only on a trusted
-            network or a VPN. Files open and save on this PC, and the GPU and cameras stay here.</li>
-        <li><b>Exit</b> (bottom right) asks first, then closes INFINIWORKFLOW. Recordings and takes are kept; anything not saved in an open studio is lost.</li>
-    </ul>
-
-    <h2 id="Analytics_Edition">Showcase Edition</h2>
-    <p>The Showcase Edition turns your own footage into answers without the workflow editor: one clip library (import, what IW found, real-world size, Ask),
-        one prompt that builds a dashboard, a sheet, a document and alerts, motion measurement and high-speed analysis by prompt, ready-made jobs and the
-        camera-fit advisor. Licence: INFINIWORKFLOW (full). <b>Full guide with videos:</b> <a href="showcase_edition.html">Showcase Edition guide</a>.</p>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/volumetric_01_home.jpg" alt="Volumetric Edition home: the prompt bar, Studios, Clips and Ask tabs, and a tile per studio" loading="lazy">
+        <figcaption>A home: the edition's own question in the prompt bar, then <b>Studios</b> (a tile per studio or application) | <b>Clips</b> | <b>Ask</b>. Settings and Editions at the bottom left, Tutorial, language and Exit at the top right.</figcaption></figure>
+    <div class="steps">
+        <section class="step" id="Clip_Ask_AI"><h3><b>1</b>Ask AI on a clip</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_02_card_ask_ai.jpg" alt="A clip card with its Ask AI button" loading="lazy">
+            <p>Each clip has <b>Ask AI</b>: the prompt bar then names the clip, so the AI works on exactly that clip. The Ask tab picks one clip or All clips the same way.</p></section>
+        <section class="step" id="AI_Panel"><h3><b>2</b>Watch the AI work</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_04_04_ai_panel_steps.jpg" alt="The AI assistant panel listing each tool call with a tick and its time" loading="lazy">
+            <p>A panel at the bottom right shows your request, what the AI will do next and every IW tool it calls (settings, time, tick or cross). <kbd>Enter</kbd> sends; <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a line.</p></section>
+        <section class="step" id="AI_History"><h3><b>3</b>Stop, history, refine</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_03_12_recent_ai_conversations.jpg" alt="Recent AI conversations list" loading="lazy">
+            <p id="AI_Stop"><b>Stop</b> ends the AI at once (large set-ups can take up to 15 minutes). The clock button beside <b>Go</b> reopens earlier requests, also after a restart. See <a href="showcase_edition.html#aipanel">the AI panel</a>.</p></section>
+        <section class="step" id="Assembly_Lines"><h3><b>4</b>Assembly lines (Factory Automation)</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_02_assembly_lines.jpg" alt="Assembly lines tab: tiles of ready-made line jobs" loading="lazy">
+            <p>Ready-made jobs on factory line footage (blister packs, caps, date codes, fill level...). A click downloads the footage, adds the clip and builds the workflow and its live dashboard.</p></section>
+    </div>
+    <div class="scroll"><table class="t">
+        <tr id="Clip_Import"><td>Importing a clip</td><td>Progress on the card, Stop, What IW found, the real-world size step and IW's own player: <a href="clips.html">Clips guide</a></td></tr>
+        <tr id="Back_To_Editions"><td>Back to the Editions</td><td>Started from the Editions shortcut, an <b>Editions</b> button sits beside Settings (also <b>Settings &gt; All editions</b>); close with X or <kbd>Esc</kbd> to stay</td></tr>
+        <tr><td>Workflow editor tile</td><td>The editor with this edition's nodes (every node in Broadcast)</td></tr>
+        <tr><td>Test a model tile</td><td>AI Studio, CAD and Factory Automation: pick a trained model, IW opens a workflow that runs it</td></tr>
+        <tr><td>Settings (bottom left)</td><td>Editions and licence, Check for updates, Packages, <a href="install.html#RemoteBrowser">Remote browser</a>, User guide. Homes have no menu bar.</td></tr>
+        <tr><td>Exit</td><td>Asks first. Recordings and takes are kept; unsaved work in an open studio is lost.</td></tr></table></div>
+    <p>The Simulation Edition opens Sim Studio on your request; Showcase and Sports have homes of their own. More in the <a href="showcase_edition.html">Showcase Edition guide</a>.</p>
 
     <h2 id="Editions_Licence">How a licence opens an edition</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_editions_02_licence.jpg" alt="Editions and licence: this copy runs, Need a licence, Request a code, System ID" loading="lazy"></figure>
+        <div><p><b>No licence</b>: 90 days of the full INFINIWORKFLOW (every edition) from the first start on this PC, then the free <b>Camera Edition</b> with no time limit. The licence screen shows at the first start and once a day in the last 5 days; setting the clock back ends the trial.</p>
+            <p><b>Get a licence</b>: <b>Settings &gt; Editions and licence</b> (or <b>Help &gt; Licence...</b>). <b>Request a code</b> emails <a href="mailto:imagica.dev@gmail.com">imagica.dev@gmail.com</a> with this PC's System ID; paste the key you get back and press <b>Activate</b>. The key works on that PC only and survives restarts and updates.</p></div>
+    </div>
+    <div class="scroll"><table class="t"><tr><th>Licence</th><th>Opens</th></tr>
+        <tr><td>INFINIWORKFLOW (full)</td><td>Everything, including Showcase and Broadcast, and editions added later</td></tr>
+        <tr><td>AI &amp; Vision</td><td>AI Studio &middot; CAD &middot; Knowledge Studio</td></tr>
+        <tr><td>Motion, Simulation &amp; 3D</td><td>Motion &middot; Simulation &middot; Flow, Spray &amp; Combustion &middot; Digital Twin &middot; Volumetric &middot; Crash &amp; Safety &middot; Impact &amp; Ballistics</td></tr>
+        <tr><td>Life Sciences</td><td>Biological Sciences &middot; Cardiac &amp; Excitable Tissue</td></tr>
+        <tr><td>Sports &amp; Human Performance</td><td>Sports</td></tr>
+        <tr><td>Fluids, Thermal &amp; Energy</td><td>Flow, Spray &amp; Combustion &middot; Thermal</td></tr>
+        <tr><td>Materials, Safety &amp; Aerospace</td><td>Materials &amp; Stress &middot; Crash &amp; Safety &middot; Impact &amp; Ballistics</td></tr>
+        <tr><td>Manufacturing</td><td>Factory Automation</td></tr>
+        <tr><td>Physical Sciences</td><td>Tomography &middot; Plasma &middot; InfiniMath (with Paper Studio) &middot; Astronomy</td></tr>
+        <tr><td>Infrastructure &amp; Environment</td><td>Road Inspection</td></tr>
+        <tr><td>Free, no licence</td><td>Camera &middot; Education</td></tr></table></div>
+    <ul class="tight">
+        <li>Licences stack: <b>Editions and licence</b> shows a tile per activated edition plus the free ones; the one opened last opens next time.</li>
+        <li>On an edition's first start IW offers <b>Install everything this edition needs</b>.</li>
+        <li>The Camera Edition replaced the INFINICAM and Photron Camera Control Editions; <code>-edition infinicam</code> and <code>-edition fastcam</code> still open it on that studio.</li>
+        <li>For demos and kiosks: <code>-edition &lt;name&gt;</code> (<a href="install.html#Args">arguments</a>) or an <code>edition.json</code> next to the app (<code>{"edition": "showcase"}</code>) starts that edition whatever the licence. What each hides is in <code>app/editions/&lt;name&gt;.json</code>.</li></ul>
 
-    <p>The <b>licence</b> decides the edition: there is one INFINIWORKFLOW install. Setup also adds a desktop and Start menu shortcut for
-        every edition; a shortcut for an edition you have no licence for shows the licence screen.</p>
-    <ul>
-        <li><b>No licence:</b> a <b>90-day free trial of the full INFINIWORKFLOW</b> (every edition), counted from the first start on
-            this PC. The licence screen comes up once at the first start (close it to keep working), then once a day in the trial's last 5
-            days; Settings &gt; Editions and licence shows the days left at any time. After the 90 days: the free
-            <b>Camera Edition</b>, with no time limit, until a licence is activated. Setting the PC
-            clock back ends the trial.</li>
-        <li><b>A licence</b> opens every edition of its area (the table below), the editions added to that area later too. Each edition has its home and
-            its studios, and on its first start the offer to <b>Install everything this edition needs</b> (its package groups).</li>
-        <li><b>Licences stack:</b> with several, <b>Editions and licence</b> (in the <b>Settings</b> button at the bottom left of a home, in the editor's
-            Settings menu, or Help &gt; Licence...) shows a tile for each
-            activated edition, plus the free Camera Edition; the one opened last opens again at the next start. A licence
-            with several editions asks which one to open at its first start; a <b>full</b> licence opens everything (the full INFINIWORKFLOW first).</li>
-        <li><b>Camera Edition:</b> free: a tile in <b>Editions</b> on every install, and its own
-            shortcut / <code>.bat</code> (<code>-edition camera</code>). It replaced the INFINICAM and Photron Camera Control Editions: <code>-edition infinicam</code>
-            and <code>-edition fastcam</code> still work and open it on that studio.</li>
-        <li><b>Showcase and Broadcast Editions:</b> with the full licence.</li>
-        <li><b>Getting a licence:</b> Settings &gt; Editions and licence. <b>Request a code</b> opens an email to imagica.dev@gmail.com with your email,
-            the licence and this PC's <b>System ID</b> (shown on the same screen; <b>Copy request</b> copies the same text); paste the licence key you
-            receive with your email and press <b>Activate</b>. A key is issued for that System ID, so it works on that PC only.</li>
-        <li><b>Kept on this PC:</b> an activated licence is stored for this Windows user and stays valid when INFINIWORKFLOW is closed and started
-            again, and after updates (patches); a trial licence ends on its date. Activate again only after reinstalling Windows or moving to another PC
-            (ask for a key for the new System ID).</li>
-    </ul>
-
-    <table>
-        <tr><th>Licence</th><th>Opens</th></tr>
-        <tr><td><b>INFINIWORKFLOW (full)</b></td><td>Everything: every edition (Broadcast and Showcase too) and the editions added later</td></tr>
-        <tr><td><b>AI &amp; Vision</b></td><td>AI Studio &middot; CAD &middot; Anomaly Studio &middot; Knowledge Studio</td></tr>
-        <tr><td><b>Motion, Simulation &amp; 3D</b></td><td>Motion &middot; Simulation &middot; Flow, Spray &amp; Combustion &middot; Digital Twin &middot; Volumetric &middot; Crash &amp; Safety &middot; Impact &amp; Ballistics</td></tr>
-        <tr><td><b>Life Sciences</b></td><td>Biological Sciences &middot; Cardiac &amp; Excitable Tissue</td></tr>
-        <tr><td><b>Sports &amp; Human Performance</b></td><td>Sports</td></tr>
-        <tr><td><b>Fluids, Thermal &amp; Energy</b></td><td>Flow, Spray &amp; Combustion &middot; Thermal</td></tr>
-        <tr><td><b>Materials, Safety &amp; Aerospace</b></td><td>Materials &amp; Stress &middot; Crash &amp; Safety &middot; Impact &amp; Ballistics</td></tr>
-        <tr><td><b>Manufacturing</b></td><td>Factory Automation</td></tr>
-        <tr><td><b>Physical Sciences</b></td><td>Tomography &middot; Plasma &middot; InfiniMath &middot; Paper Studio</td></tr>
-        <tr><td><b>Infrastructure &amp; Environment</b></td><td>Road Inspection</td></tr>
-    </table>
-
-    <p><b>Edition shortcuts</b> (demos, kiosks, tests): <code>app.py -edition &lt;camera|<wbr>dynamics|<wbr>motion|<wbr>showcase|<wbr>ai|<wbr>cad|<wbr>inspection|<wbr>flow|<wbr>twin|<wbr>sports|<wbr>volumetric|<wbr>road|<wbr>broadcast|<wbr>tomography|<wbr>plasma|<wbr>materials|<wbr>thermal|<wbr>infinimath|<wbr>crash|<wbr>impact|<wbr>lifescience|<wbr>cardiac|<wbr>astronomy|<wbr>education&gt;</code>
-        (each edition's <code>.bat</code> does this), or an <code>edition.json</code> next to the app (<code>{"edition": "showcase"}</code>) starts that
-        edition whatever the licence (the retired <code>knowledge</code> edition opens the Showcase Edition). What each edition hides and refuses is
-        listed in <code>app/editions/&lt;name&gt;.json</code>.
-        The edition's tutorial is also on its home screen (<i class="bi bi-youtube"></i> Tutorial) and in the Help menu's tutorial videos, under Editions.</p>
-
-    <p><b>The AI chip:</b> every prompt (Motion's "What do you want to measure?", Sports' "What do you want to analyse?", Knowledge Studio's Ask)
-        shows a small <b>AI: Claude</b> chip with a dot (green: ready). A click opens Settings &gt; AI assistant, where you choose Claude, ChatGPT,
-        Copilot or Gemini: one setting for all of IW. Each option says <i>ready</i>, or how to install its command-line tool and sign in. A local model (offline) comes later.</p>
+    <h2 id="ai">The AI chip</h2>
+    <p>Every prompt shows a small <b>AI: Claude</b> chip with a dot (green: ready). A click opens <b>Settings &gt; AI assistant</b>: Claude, ChatGPT, Copilot or Gemini, one setting for all of IW. Each says ready, or how to install its command-line tool and sign in. A local offline model comes later.</p>
 
     <h2 id="Studio_Home">Home in studios</h2>
-    <p>Studios and dashboards open as a <b>layer</b> over the editor (or over the edition's home), in the IW window and in Chrome, not in a new tab,
-        so the running workflow stays alive. The manual and the guides open in their own tab. Every studio has a <b>Home</b> button: it closes the
-        layer and goes back to the editor, or to the edition's home in an edition.</p>
-    <ul>
-        <li>A studio that loads its own workflow (Broadcast Studio, INFINICAM Studio, Photron Camera Control, Sports Coach) clears that workflow when
-            you press Home. It never clears a workflow of yours.</li>
-        <li>The editor's own studios (Motion Studio, SPC &amp; Quality, Thermal, Object Tracking and the others) have Home beside their close button.</li>
-        <li><b>Open as workflow</b> (the bonsai button in INFINICAM Studio and Photron Camera Control) and <b>Open workflow</b> (Broadcast Studio) go
-            straight to the editor with the studio's graph; there is no dialog in between.</li>
-        <li>In an edition whose home lists the applications (Motion, Flow, Spray &amp; Combustion...), Motion Studio's <b>Switch application</b> goes back to the home.</li>
-    </ul>
-
-    <hr>
-
-<h2 id="Edition_Guides_List">Edition guides</h2>
-    <p>Every edition has its own guide, with its videos, its home, step-by-step use and what is new. Studios that several editions share
-        (Motion Studio, Sim Studio, Tomography Studio and others) have their own guides, linked from the <b>Studios</b> menu.</p>
-    <ul>
-        <li><a href="volumetric.html"><b>Volumetric</b></a>: Calibrate a multi-camera rig to the pixel, then see a part move, flex and vibrate in 3D. <a href="https://youtu.be/6ulRG8z0J2Q" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="road_edition.html"><b>Road Inspection</b></a>: Simulate a drive, find road cracks and potholes and measure how deep they go. <a href="https://youtu.be/6h_xfx5MpHg" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="tomography_edition.html"><b>Tomography</b></a>: Look inside volumes on the GPU: brain MRI and CT, reconstruction, flow, flames, industrial parts. <a href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="plasma_edition.html"><b>Plasma</b></a>: Read a plasma mode and rebuild the plasma's cross-section from several fast cameras. <a href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="materials_edition.html"><b>Materials &amp; Stress</b></a>: Strain, stress, vibration and impact from high-speed footage, every result checked against the truth. <a href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="thermal_edition.html"><b>Thermal</b></a>: Temperature, heat flux and the boiling crisis from cameras, every result checked against the truth. <a href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="crash_edition.html"><b>Crash &amp; Safety</b></a>: Crash tests and airbags from high-speed footage, and simulated tests checked against the truth. <a href="https://youtu.be/4YWElBJUI_4" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="impact_edition.html"><b>Impact &amp; Ballistics</b></a>: Projectiles, blasts, drops and cracks from high-speed footage, and simulated tests checked against the truth. <a href="https://youtu.be/zQSVoygxhnY" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="biological_sciences_edition.html"><b>Biological Sciences</b></a>: Cells, neurons, cilia, blood flow and animals from microscopes and high-speed cameras, every result checked against the truth. <a href="https://youtu.be/fa2Z7Ndbw08" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="astronomy_edition.html"><b>Astronomy &amp; General Relativity</b></a>: The sky and gravity from fast cameras, every result checked against the truth. <a href="https://youtu.be/bTs5cZrRI-E" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="cardiac_edition.html"><b>Cardiac &amp; Excitable Tissue</b></a>: Electrical waves, rhythm and beating of heart tissue from high-speed cameras, every result checked against the truth. <a href="https://youtu.be/bBAgqMjLof8" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="education_edition.html"><b>Education</b></a>: Physics from high-speed video, and a course on filming and measuring fast events. Free. <a href="https://youtu.be/_9PilkjDNY0" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="infinimath_edition.html"><b>InfiniMath (with Paper Studio)</b></a>: Everyday technical computing on the GPU: arrays, linear algebra, spectra, filters, fits and ODEs, run straight on your high-speed clips and measurements. <a href="https://youtu.be/ZLoFQ3wL2EA" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="flow_edition.html"><b>Flow, Spray &amp; Combustion</b></a>: Velocity fields, sprays, flames and bubbles from high-speed footage, every number with its uncertainty and checked against the truth. <a href="https://youtu.be/JQN615YtT88" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-        <li><a href="broadcast_edition.html"><b>Broadcast</b></a>: Any number of live streams, a program cut by the AI director or by hand, everything recorded. <a href="https://youtu.be/F4zqx2S4BLI" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Video</a></li>
-    </ul>
-    <p id="Volumetric_Capture_Studio">Volumetric Capture Studio: see the <a href="volumetric.html">Volumetric Edition guide</a>.
-        Broadcast Studio: see the <a href="broadcast_edition.html">Broadcast Edition guide</a>.</p>
-
-    <script>
-        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
-        (function () {
-            var s = document.getElementById('node-doc-nav-search');
-            if (!s) return;
-            var timer = null;
-            function go() {
-                var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
-            }
-            s.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
-            });
-            s.addEventListener('input', function () {
-                clearTimeout(timer);
-                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
-            });
-        })();
-    </script>
-    <script>
-        /* ─── Phone nav ───
-           The nav menus are hover-only above 768px. Touch devices never fire
-           hover, and no toggle carries data-toggle="dropdown", so below that
-           width nothing opened at all - these handlers do the opening. Desktop
-           returns early everywhere, leaving the hover behaviour untouched. */
-        (function () {
-            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
-
-            function closeAll() {
-                $('.navbar-nav > li.dropdown').removeClass('open');
-                $('.dropdown-submenu').removeClass('open');
-            }
-
-            $(function () {
-                // Top level: Start / Tools / ML / SDK
-                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
-                    if (!phone()) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var item = $(this).parent();
-                    var wasOpen = item.hasClass('open');
-                    closeAll();
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Submenu headings expand in place; only leaf links navigate
-                $('.dropdown-submenu > a').on('click', function (event) {
-                    if (!phone()) return;
-                    var item = $(this).parent();
-                    if (!item.children('.dropdown-menu').length) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var wasOpen = item.hasClass('open');
-                    item.siblings('.dropdown-submenu').removeClass('open');
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Following a link closes the menu behind it
-                $('.navbar-nav .dropdown-menu a').on('click', function () {
-                    if (!phone()) return;
-                    if ($(this).parent().hasClass('dropdown-submenu')) return;
-                    closeAll();
-                    $('#myNavbar').collapse('hide');
-                });
-
-                // Tapping the page outside the bar closes it too
-                $(document).on('click', function (event) {
-                    if (!phone()) return;
-                    if ($(event.target).closest('.navbar').length) return;
-                    closeAll();
-                });
-
-                $('#myNavbar').on('hidden.bs.collapse', closeAll);
-            });
-        })();
-    </script>
-<script>
-    // keep the page below the fixed navbar however many rows it wraps to
-    (function () {
-        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
-        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
-    })();
-</script>
+    <p>Studios and dashboards open as a layer over the editor or the home, so the running workflow stays alive. Every studio has a <b>Home</b> button that closes the layer.
+        A studio that loads its own workflow (Broadcast Studio, INFINICAM Studio, Photron Camera Control, Sports Coach) clears it on Home, never a workflow of yours.
+        <b>Open as workflow</b> (camera studios) and <b>Open workflow</b> (Broadcast Studio) go straight to the editor with the studio's graph. The manual opens in its own tab.</p>
+    <p>Related: <a href="install.html">Installation</a> &middot; <a href="showcase_edition.html">Showcase Edition</a> &middot; <a href="clips.html">Clips</a> &middot; <a href="index.html">User Guide</a></p>
+</div>
 <script src="../doc_lang.js"></script>
 </body>
 </html>

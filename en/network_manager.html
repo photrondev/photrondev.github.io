@@ -1,865 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
-    <meta charset="utf-8">
-    <title>Network Manager - INFINIWORKFLOW Manual</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&display=swap">
-
-    <link rel="stylesheet" href="../manual_page.css">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-    <!-- Main Style Sheet for Webpage -->
-    <link rel="stylesheet" href="../manual.css">
-    <link rel="stylesheet" href="../manual_theme.css">
-<script src="/iw_edition.js"></script><script src="/source_only.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Manager - User Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .card img { object-fit: contain; }
+    .tbimg { overflow-x: auto; } .tbimg img { min-width: 760px; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-
 <body>
+<div class="wrap">
+    <h1><i class="bi bi-diagram-2"></i> Network Manager</h1>
+    <p class="lede">Run part of a workflow in another process or on another PC on the network, record a node's output to disk, or send a whole PyTorch training run to a GPU machine. Open it from <b>Performance &gt; Network Manager</b>.</p>
+    <nav><a href="#send">Send nodes</a><a href="#jobs">Running jobs</a><a href="#RenderToClip">Render to Clip</a><a href="#DistributedPyTorch">PyTorch jobs</a><a href="#RemoteScriptExecution">Remote scripts</a><a href="#peers">Peers</a></nav>
+    <span class="old-anchors"><a id="DistributionProcessing"></a></span>
 
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_01_hero.jpg" alt="Network Manager: the workflow schematic on the left, Select Server on the right with This machine" loading="eager">
+        <figcaption>The dialog opens on a schematic of your workflow. The right side walks you through: server, nodes and mode, files, Ready.</figcaption></figure>
 
-        <!-- TRANSLATION  -->
+    <h2 id="send">Send nodes to another machine in 4 steps</h2>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>Pick the server</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_07_server.jpg" alt="Select Server: This machine, with links to set up peers" loading="lazy">
+            <p><b>This machine</b> (to test) or a peer found on the network: another IW started with <code>-distributed-listen</code> (<a href="#peers">how</a>).</p></section>
+        <section class="step"><h3><b>2</b>Select nodes and a mode</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_02_select_nodes.jpg" alt="Three nodes selected in blue, CUDA Device and the Mode row: Stream, Render" loading="lazy">
+            <p>Click nodes or drag a box: one connected region (one edge in, one out). Pick the <b>CUDA Device</b> and a <b>Mode</b>: Stream, Render, or PyTorch Train/Test.</p></section>
+        <section class="step"><h3><b>3</b>Files to copy</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_03_ready.jpg" alt="Ready: no assets needed to be copied; Proceed starts the job" loading="lazy">
+            <p>For a remote peer, the models and media the nodes use are listed and ticked unless the peer already has them; <b>Copy</b> sends them. Then <b>Ready</b>: nothing has changed yet.</p></section>
+        <section class="step"><h3><b>4</b>Proceed</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_04_distributed_group.jpg" alt="The selected nodes replaced by one Distributed group node in the flowgraph" loading="lazy">
+            <p>The selection becomes a <b>Distributed</b> group (a Sink that sends, a Source that receives) and the job starts. Double-click it to see its output live.</p></section>
+    </div>
+    <div class="scroll"><table class="t">
+        <tr><th>Mode</th><th>What it does</th></tr>
+        <tr><td>Stream</td><td>The selection runs on the target continuously; results stream back live. One node or several.</td></tr>
+        <tr><td>Render</td><td>Exactly one node: records its outputs to disk. <a href="#RenderToClip">Render to Clip</a></td></tr>
+        <tr><td>PyTorch Train / Test</td><td>Only for one PyTorch training or testing node: the whole run as one job. <a href="#DistributedPyTorch">PyTorch jobs</a></td></tr></table></div>
+    <details><summary>Profile, Suggest and how data crosses</summary><ul class="tight">
+        <li><b>Profile</b> on the schematic measures each node briefly so you see which are slow. After a profile, <b>Suggest</b> lists ready-to-send selections from the slowest node upwards, with the time saved and the data crossing the boundary; <b>Use this selection</b> takes one.</li>
+        <li>Every image output at the boundary gets a port on the local Source node, even unconnected ones. GPU memory is never shared between machines or processes: pixels cross the network as ordinary data.</li>
+        <li>Several jobs can run at once: any number on this machine, one per remote peer.</li>
+        <li>The group's connection is not saved with the workflow: after a restart a pulsing highlight marks it and the dialog offers <b>Resume</b> (or <b>Resume All</b>).</li></ul></details>
 
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle pull-left" data-toggle="collapse" data-target="#myNavbar">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#" style="display:flex; align-items:center; gap:8px;">
-                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFYElEQVR42s2aWYiVZRjHf2eWxjPmqOk4jWWRgVZug3mhEGahZhdRFGiEFRFEC0XQTd5FGxRRSXQRLWTRXl5EJWYbLq1mmjmaaZrLpGOpo87qWbrwd+DjcNbvbD3wMszw8X7P+n/+z/NNhOpKFGgBmvx9EDgB9Ie9MFIlxc8GFgCLgClAK5AEjgCdwDfAauAo/0MZA7wA/AskVDx4EkAPsBI4v1YRqAMu0sMLVWTI1JgCjCvwnrXADcCxanr4LOA2YBsQz+DhYs/jOqQqEgFuBA6VQfHU+RPoKFSB+pDpMgpoM12eDpO7OWQUMB34y4hGTMdkOWpgNHArMB+YbN43Vii6A8BeYIe18QFwoFQofAfoK2O6FHoGgHXAJaUYsBD4pwbKp04ceCo94sVU+2kvqZWkoDoa1oAfgDdraERStBsKi0KngTXAl+ZkHDhp0zkKxOwJ+e5MAKe8oz7wfFLljtmZB33ngH9bDzyhEWXpxI3AcH/WAxOB2cBlwO0a+LtKDRn+dmA78Cxw3LpaqvHvAVuA3zRgLDBSI7pslH3FKNigYhFgAnA/8Brwlp6Yr8fTU7JFjx0D5qp0O/CZXl6jcgB3Ar3AH/aSoh3akAUuHwLu1XM9ejea9twyYBfwlc/sVckDKjQLuFz4a9EJBAjdGLlTs97tytasipWbDG8YmHvfZrdMRQ8aqWuBbp/7FrgSeF7vD0i1y8ZtHvDSMFi9QYoxCdjp3w4blXigKXUZ3YSGNJQTrjqAH0WYfOzyJLAf2ANsBK63DhqAB/N07X7g3UA9pJhtq+nWLkhEiq2BzcBiC3Cy+b9YT3b6zBwL/D5gk7B43JOCxB2mSDQDjG62p6xUwWG+a4l3j9P4rcCHQvdgmGg06KFeCdUkYIYFO2S6ZJI5QmJ6BAeBl4TU0cByYfUnaXQsw7TWDTwmPDeFrYvPVfg5oa/HF9yV1s3rjFwmztSnIsN8dl6AJhdyYkbsnDBGLAD26ZGgV3cC1wQI1qWGPZnB84+mEbG51lAxILERGB82lRbJh2JpIT4kzV4KvJLFq+uB89LubAbuzpJqyQC1+AS4x3qbVSpi1evlJcAXtvl8XksALwZSJ10muBvaClxnj1gs1O4pdQbIJW3AM2J8Io8RbwMjMtzRCqzwmbXeORp40pp5tYITH+jVaWL+xhyGdOvZ9PH05UDTPAF8DPwsLO8O0I+qSJtELVsU/taIscAVwHdpBsdNyePWzIywZC6sHHFFeFWWmeBcO28nMNPtQ6rprbL7D+j5Dem8vxpS71IqXiQBXGFUIlXc1WZsdlOtg0KV77UTt9R6eTvWjvx9AWgUPMuduGri7UZzeJoT2qkiO2rMWhnlXZFKfB+ok3eMs3l1SObGi99Rvd8ccsOw3/f3CwAHneS2OqEdDqzkQxlwC3CzOXpYLtTly44Kdw/bPYuVPS6Fm02jMTplvNjfJiJ9BLyRvkopdIm0BfhUapwt1B0+s1vDUiPiYOAMyF4PAL+q1Lw8qTmbM19sOvORt1wRuENyFnM42eSFu2xKJ/TM6cAwntT4Ou9O5Xsi8ExEyG2U349QyYly/pkON1EZ7CO5hv1cjWyT+Tncdff0gJIxuUqvpz/g8ViAdqf6Q2rMbPJEvXe4adSQxZkbStlUXGhR1WqZO+hcnDfXs0mPW7JayS+F0IlcBpx0hzNYA+UTDv0lL7qmcuZTT7XTZztwcaFwmUu2Aa9XeaU+ZHffV64LR7qbiVfJ+6sqMchcYMNKVFj5dZWcwtpNp+4MC6hSv30dcf5trfS/GjS6z7naAm8N+a2ZgOLbga/1fl+1/lei0e8ITSXckWpWp6QjoeQ/WkHwFYAOVvMAAAAASUVORK5CYII=" alt="InfiniWorkflow" title="InfiniWorkflow" style="width:26px; height:26px;">
-                </a>
-            </div>
-            <div class="collapse navbar-collapse float-start pull-left" id="myNavbar">
-                <ul class="nav navbar-nav">
+    <h2 id="jobs">Running jobs</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_06_jobs.jpg" alt="The job picker: three finished script jobs, each with Cancel and Delete, and a New Job tile" loading="lazy">
+        <figcaption>With jobs active or finished, the dialog opens on a tile per job. Click one for its live status: each bridge's target, health (Connected, Stalled, Not connected), frames and data. <b>Delete</b> undistributes and restores the nodes; <b>Clear Completed</b> removes finished jobs (their files stay).</figcaption></figure>
 
-                    <li class="dropdown menu-start">
-                        <a class="dropdown-toggle start-glow" href="javascript:void(0);">Start <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#GettingStarted">Getting started</a></li>
-                            <li><a href="editions_guide.html#Editions">Editions and licences</a></li>
-                            <li><a href="editions_guide.html#Edition_Home">Edition homes</a></li>
-                            <li><a href="editions_guide.html#Editions_Licence">How a licence opens an edition</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">Installation</a>
-                                <ul class="dropdown-menu">
-                                    <li class=""><a href="install.html#SystemRequirements">System Requirements</a></li>
-                                    <li class=""><a href="install.html#DownloadablePackages">Where IW comes from</a></li>
-                                    <li class=""><a href="install.html#InstallationSteps">Installation Steps</a></li>
-                                    <li class=""><a href="install.html#FirewallAccess">Firewall Access</a></li>
-                                    <li class=""><a href="install.html#ServerBat">Server: INFINIWORKFLOW_SERVER.bat</a></li>
-                                    <li class=""><a href="install.html#AutoRestartService">Auto-Restart Service</a></li>
-                                    <li class=""><a href="install.html#InstallPatches">Installing Patches</a></li>
-                                    <li class=""><a href="install.html#InstallPackages">Installing Packages</a></li>
-                                    <li class=""><a href="install.html#PackageImportExport">Import &amp; Export Packages</a></li>
-                                    <li class=""><a href="install.html#UserAuthentication">User Authentication</a></li>
-                                    <li class=""><a href="install.html#Args">Command line arguments</a></li>
-                                    <li class=""><a href="install.html#EnvVars">Environment variables</a></li>
-                                    <li class=""><a href="install.html#KnownIssues">Known Issues</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="https://www.youtube.com/watch?v=JrbEY4tpkO4&list=PLaX3RR1jEUq0">Tutorial videos (YouTube)</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editions">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Editions <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Editions">All editions</a></li>
-                            <li class="dropdown-header">Start here</li>
-                            <li><a href="showcase_edition.html">Showcase</a></li>
-                            <li class="dropdown-header">AI &amp; Vision</li>
-                            <li><a href="ai_studio_edition.html">AI Studio</a></li>
-                            <li><a href="cad_edition.html">CAD</a></li>
-                            <li class="dropdown-header">Motion, Simulation &amp; 3D</li>
-                            <li><a href="motion_edition.html">Motion</a></li>
-                            <li><a href="simulation_edition.html">Simulation</a></li>
-                            <li><a href="digital_twin_edition.html">Digital Twin</a></li>
-                            <li><a href="volumetric.html">Volumetric</a></li>
-                            <li class="dropdown-header">Manufacturing</li>
-                            <li><a href="factory_automation_edition.html">Factory Automation</a></li>
-                            <li class="dropdown-header">Materials, Safety &amp; Aerospace</li>
-                            <li><a href="materials_edition.html">Materials &amp; Stress</a></li>
-                            <li><a href="crash_edition.html">Crash &amp; Safety</a></li>
-                            <li><a href="impact_edition.html">Impact &amp; Ballistics</a></li>
-                            <li class="dropdown-header">Fluids, Thermal &amp; Energy</li>
-                            <li><a href="flow_edition.html">Flow, Spray &amp; Combustion</a></li>
-                            <li><a href="thermal_edition.html">Thermal</a></li>
-                            <li class="dropdown-header">Physical Sciences</li>
-                            <li><a href="tomography_edition.html">Tomography</a></li>
-                            <li><a href="plasma_edition.html">Plasma</a></li>
-                            <li><a href="infinimath_edition.html">InfiniMath &amp; Paper Studio</a></li>
-                            <li><a href="astronomy_edition.html">Astronomy &amp; General Relativity</a></li>
-                            <li class="dropdown-header">Life Sciences</li>
-                            <li><a href="biological_sciences_edition.html">Biological Sciences</a></li>
-                            <li><a href="cardiac_edition.html">Cardiac &amp; Excitable Tissue</a></li>
-                            <li class="dropdown-header">More</li>
-                            <li><a href="sports_edition.html">Sports</a></li>
-                            <li><a href="road_edition.html">Road Inspection</a></li>
-                            <li><a href="broadcast_edition.html">Broadcast</a></li>
-                            <li><a href="education_edition.html">Education (free)</a></li>
-                            <li class="dropdown-header">Free camera editions</li>
-                            <li><a href="infinicam_edition.html">INFINICAM</a></li>
-                            <li><a href="camera_control_edition.html">Photron Camera Control</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ai">
-                        <a class="dropdown-toggle" href="javascript:void(0);">AI <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="editions_guide.html#Edition_Home">Asking in plain words (the prompt bar)</a></li>
-                            <li><a href="editions_guide.html#AI_Panel">The AI assistant panel</a></li>
-                            <li><a href="editions_guide.html#AI_Stop">Stop</a></li>
-                            <li><a href="showcase_edition.html#aipanel">Recent conversations, Edit and Refine</a></li>
-                            <li><a href="editions_guide.html#Clip_Ask_AI">Ask AI on a clip</a></li>
-                            <li><a href="showcase_edition.html#build">Build a solution by prompt</a></li>
-                            <li><a href="knowledge_studio.html">Knowledge Studio: ask your documents and clips</a></li>
-                            <li><a href="genai.html">Generative AI</a></li>
-                            <li><a href="mcp.html">MCP: AI agents drive IW</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-clips">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Clips <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="clips.html"><b>Clips guide</b></a></li>
-                            <li><a href="clips.html#import">Importing a clip</a></li>
-                            <li><a href="clips.html#index">Indexing</a></li>
-                            <li><a href="clips.html#found">What IW found</a></li>
-                            <li><a href="clips.html#size">Real-world size</a></li>
-                            <li><a href="clips.html#tags">Tags and naming objects with AI</a></li>
-                            <li><a href="clips.html#ask">Asking about clips</a></li>
-                            <li><a href="clips.html#askai">Ask AI on a clip</a></li>
-                            <li><a href="clips.html#use">Using a clip</a></li>
-                            <li class="divider"></li>
-                            <li><a href="motionstudio.html">Measuring motion (Motion Studio)</a></li>
-                            <li><a href="clip_analysis.html">High-speed clip analysis and reports</a></li>
-                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-dash">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Dashboards <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="live_boards.html#LiveBoards">Sheets, dashboards and documents</a></li>
-                            <li><a href="live_boards.html">Sheets, Dashboards &amp; Documents guide</a></li>
-                            <li><a href="live_boards.html#AlertStudio">Alerts</a></li>
-                            <li><a href="clip_analysis.html#report">Analysis reports</a></li>
-                            <li><a href="gui_designer.html#CodegenDashboards">A dashboard as its own app</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-ml">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Studios <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="motionstudio.html">Motion Studio</a></li>
-                            <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
-                            <li><a href="aistudio.html">AI Studio and Video Segmentation Studio</a></li>
-                            <li><a href="inspectionstudio.html">Inspection Studio</a></li>
-                            <li><a href="anomalystudio.html">Anomaly Studio</a></li>
-                            <li><a href="spcstudio.html">SPC &amp; Quality Studio</a></li>
-                            <li><a href="thermalstudio.html">Thermal Studio</a></li>
-                            <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="tomographystudio.html">Tomography Studio</a></li>
-                            <li><a href="cadstudio.html">3D CAD Studio</a></li>
-                            <li><a href="splatstudio.html">Splat Studio</a></li>
-                            <li><a href="planttwin.html">Plant Twin</a></li>
-                            <li><a href="camerastudio.html">Camera Studio</a></li>
-                            <li><a href="clip_analysis.html">High-speed clip analysis</a></li>
-                            <li><a href="sports_edition.html">Sports Coach Pro</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-cam">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Cameras <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="fastcam_guide.html#FASTCAM_Studio">Photron Camera Control (FASTCAM)</a></li>
-                            <li><a href="fastcam_guide.html">FASTCAM guide</a></li>
-                            <li class="dropdown-submenu">
-                                <a class="dropdown-toggle photron-link" href="javascript:void(0);">
-                                    INFINICAM
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="infinicam.html#INFINICAM_Studio">INFINICAM Studio</a></li>
-                                    <li><a href="infinicam_quickstart.html#INFINICAM_Setup">Quick Start Guide</a></li>
-                                    <li><a href="cameras_nodes.html#HighSpeedCameras">INFINICAM Tools</a></li>
-                                    <li><a href="cameras_nodes.html#NetworkCameras">Network (GbE) Cameras</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="infinicam.html">INFINICAM guide</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Editor <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="index.html#Introduction">The full IW: build any pipeline</a></li>
-                            <li class="dropdown-submenu">
-                                <a href="#">User Interface</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="index.html#hub">Hub</a></li>
-                                    <li><a href="app_menu.html#Menu">App Menu</a></li>
-                                    <li><a href="toolbox.html#Catalog">Toolbox</a></li>
-                                    <li><a href="toolbox.html#Layouts">Layouts</a></li>
-                                    <li><a href="parameter_editor.html#Editor">Parameter Editor</a></li>
-                                    <li><a href="browser.html#ImportExport">Browser</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">Workflow</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="flowgraph.html#Flowgraph">Flowgraph</a></li>
-
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">Gestures</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="toolbox.html#ToolboxGestures">Toolbox Gestures</a></li>
-                                            <li><a href="flowgraph.html#EdgeGestures">Edge Gestures</a></li>
-                                            <li><a href="flowgraph.html#NodeGestures">Node Gestures</a></li>
-                                            <li><a href="flowgraph.html#PortGestures">Port Gestures</a></li>
-                                            <li><a href="flowgraph.html#DynamicPorts">Adding and Removing Ports</a></li>
-                                            <li><a href="flowgraph.html#ViewportGestures">Viewport Gestures</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown-submenu">
-                                        <a href="#" class="submenu-title-case">Context Menu</a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="flowgraph.html#NodeMenu">Node</a></li>
-                                            <li><a href="flowgraph.html#InspectAdjustNodeMenuFuncs">Inspect & Adjust</a></li>
-                                            <li><a href="flowgraph.html#AttributeNodeMenuFuncs">Node Attributes</a></li>
-                                            <li><a href="flowgraph.html#PerformanceNodeMenuFuncs">Performance</a></li>
-                                            <li><a href="flowgraph.html#MLNodeNodeMenuFuncs">ML</a></li>
-                                            <li><a href="flowgraph.html#ExperimentalNodeMenuFuncs">Experimental</a></li>
-                                        </ul>
-                                    </li>
-
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">Network</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="#DistributionProcessing">Network Manager</a></li>
-                                    <li><a href="optimizationstudio.html#OptimizationStudio">Optimization Studio</a></li>
-                                    <li><a href="gpu_profiler.html#GpuProfiler">GPU Profiler (Nsight)</a></li>
-                                    <li><a href="#RenderToClip">Render to Clip</a></li>
-                                    <li><a href="#DistributedPyTorch">PyTorch Train and PyTorch Test</a></li>
-                                    <li><a href="#RemoteScriptExecution">Remote Script Execution</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">Viewer</a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="viewer.html#Viewer">Image Viewer</a></li>
-                                    <li><a href="viewer.html#LiveTiles">Live Tiles</a></li>
-                                    <li><a href="viewer.html#orbit">Orbit camera (3D)</a></li>
-                                    <li><a href="viewer.html#ProjectResolution">Project Resolution</a></li>
-                                    <li><a href="path_editor.html#PathEditor">Path Editor</a></li>
-                                    <li><a href="viewer.html#DataFrame">Data frames</a></li>
-                                    <li><a href="viewer.html#NumpyArrays">Numpy Arrays</a></li>
-                                    <li><a href="viewer.html#Tensors">Tensors</a></li>
-                                    <li><a href="utilities.html#Audio">Audio</a></li>
-                                    <li><a href="viewer.html#ThumbnailViewer">Thumbnail Flowgraph Viewer</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown-submenu">
-                                <a href="#">AI and ML</a>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">AI Studios</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="aistudio.html#AiLabeler">AI Labeling Studio</a></li>
-                            <li><a href="aistudio.html#VideoStudio">Video Segmentation Studio</a></li>
-                            <li><a href="aistudio.html#SplittingStudio">Video Splitting Studio</a></li>
-                            <li><a href="aistudio.html#FineTuning">Fine Tuning</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="anomalystudio.html">Anomaly Studio</a></li>
-                                    <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">Data Science</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#DataFrame">Data frames</a></li>
-                            <li><a href="data_science.html#DataScienceSection">Data Science with Pandas</a></li>
-                            <li><a href="data_science.html#PlotsSection">Plotting</a></li>
-                            <li><a href="viewer.html#NumpyArrays">Numpy Arrays</a></li>
-                            <li><a href="data_science.html#MLSection">Machine Learning with scikit-learn</a></li>
-                            <li><a href="data_science.html#JupyterNotebook">Jupyter Notebook</a></li>
-                            <li><a href="data_science.html#Shadertoy">Shadertoy</a></li>
-                            <li><a href="browser.html#Hyperparameters">Hyperparameters</a></li>
-                            <li><a href="browser.html#GridSearch">Grid Search</a></li>
-                        </ul>
-                    </li>
-                                    <li class="dropdown-submenu">
-                        <a href="#" class="submenu-title-case">Deep Learning</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="viewer.html#Tensors">Tensors</a></li>
-                            <li><a href="browser.html#PyTorchTutorial">PyTorch Deep Learning</a></li>
-                            <li><a href="browser.html#DeepLearningWizard">Deep Learning Wizard</a></li>
-                            <li><a href="browser.html#CreateMacro">Create Model Macro</a></li>
-                            <li><a href="browser.html#YOLOX">YOLOX</a></li>
-                        </ul>
-                    </li>
-                                    <li><a href="genai.html">Generative AI</a></li>
-                                    <li><a href="tools.html#Hugging Face">Hugging Face Hub</a></li>
-                                    <li><a href="mcp.html">MCP Server</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="codegen.html">Code generation and GUI Designer</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-tools">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Tools <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-
-                            <!-- START OF AUTO GENERATED TOC  -->
-<li><a href="tools.html#Actions">Actions Tools</a></li>
-<li><a href="tools.html#Agents">Agents Tools</a></li>
-<li><a href="tools.html#AI">AI Tools</a></li>
-<li><a href="tools.html#Audio">Audio Tools</a></li>
-<li><a href="tools.html#Color">Color Tools</a></li>
-<li><a href="tools.html#Composite">Composite Tools</a></li>
-<li><a href="tools.html#Database">Database Tools</a></li>
-<li><a href="tools.html#Datascience">Datascience Tools</a></li>
-<li><a href="tools.html#Experimental">Experimental Tools</a></li>
-<li><a href="tools.html#ImageProcessing">Image Processing Tools</a></li>
-<li><a href="tools.html#Grayscale">Grayscale Tools</a></li>
-<li><a href="tools.html#Hugging Face">Hugging Face Tools</a></li>
-<li><a href="tools.html#Inputs">Inputs Tools</a></li>
-<li><a href="tools.html#Live">Live Tools</a></li>
-<li><a href="tools.html#Logic">Logic Tools</a></li>
-<li><a href="tools.html#Math">Math Tools</a></li>
-<li><a href="tools.html#Matrix">Matrix Tools</a></li>
-<li><a href="tools.html#ML">ML Tools</a></li>
-<li><a href="tools.html#Outputs">Outputs Tools</a></li>
-<li><a href="tools.html#Photron">Photron Tools</a></li>
-<li><a href="tools.html#Plant Twin">Plant Twin Tools</a></li>
-<li><a href="tools.html#Plot">Plot Tools</a></li>
-<li><a href="tools.html#Pytorch">Pytorch Tools</a></li>
-<li><a href="tools.html#Recall">Recall Tools</a></li>
-<li><a href="tools.html#Rendering">Rendering Tools</a></li>
-<li><a href="tools.html#Simulation">Simulation Tools</a></li>
-<li><a href="tools.html#Statistics">Statistics Tools</a></li>
-<li><a href="tools.html#String">String Tools</a></li>
-<li><a href="tools.html#Thermal">Thermal Tools</a></li>
-<li><a href="tools.html#Tracking">Tracking Tools</a></li>
-<li><a href="tools.html#Tracking">Tracking Tools</a></li>
-<li><a href="tools.html#Transform">Transform Tools</a></li>
-<li><a href="tools.html#Triggers">Triggers Tools</a></li>
-<li><a href="tools.html#Utilities">Utilities Tools</a></li>
-<li><a href="tools.html#Verticals">Verticals Tools</a></li>
-<li><a href="tools.html#Widgets">Widgets Tools</a></li>
-
-                            <!-- END OF AUTO GENERATED TOC -->
-                            <li class="tools-manual-entry"><a href="cameras_nodes.html#HighSpeedCameras">High Speed Cameras</a></li>
-                            <li class="tools-manual-entry"><a href="plugin_sdk.html#CustomizingTools">Customizing your own Tools</a></li>
-                            <li class="tools-manual-entry"><a href="tools.html#SystemPerformance">System Performance</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#CreatingTriggers">Creating Triggers</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#LoopTriggers">Loop Triggers</a></li>
-                            <li class="tools-manual-entry"><a href="utilities.html#ROS">Robot Operating System (ROS)</a></li>
-
-
-                        </ul>
-                    </li>
-
-                    <li class="dropdown menu-sdk">
-                        <a class="dropdown-toggle" href="javascript:void(0);">SDK<span class="caret"></span></a>
-                        <ul class="dropdown-menu" style="left: auto; right: 0;">
-                            <li><a href="plugin_sdk.html#CustomizingTools">Customizing your own Tools</a></li>
-                            <li><a href="plugin_sdk.html#JsonSchema">JSON Schema</a></li>
-                            <li><a href="plugin_sdk.html#PythonSDK">Python SDK</a></li>
-                            <li><a href="plugin_sdk.html#CppSDK">C++ SDK</a></li>
-                            <li><a href="plugin_sdk.html#ShaderSDK">Shader SDK</a></li>
-                            <li><a href="plugin_sdk.html#AutomatedTesting">Automated Testing</a></li>
-                            <li><a href="app_sdk.html">App SDK (iw_app)</a></li>
-                            <li><a href="mcp.html">MCP / AI Agent</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-search-item" style="list-style: none; display: flex; align-items: center; margin: 10px 0 0 8px;">
-                        <form role="search" onsubmit="return false;" style="margin: 0;">
-                            <input type="text" id="node-doc-nav-search" class="form-control node-doc-search" placeholder="Search tools...">
-                        </form>
-                    </li>
-                </ul>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">Manual</a> &rsaquo; Network Manager</p>
-    <h2 id="DistributionProcessing">Network Manager</h2>
-    <p>
-        Network Manager runs part of your workflow in another process on this PC, or on another PC on the network. Use it to spread heavy
-        processing over more hardware, or to move GPU-heavy nodes to a dedicated machine. Open it from the toolbar's <a href="app_menu.html#PerformanceMenu">Performance</a> menu's
-        <i class="bi bi-hdd-network"></i> Network Manager button.
-    </p>
-    <h4>Picking nodes and a target</h4>
-    <p>
-        The dialog opens on a schematic of your workflow, with the nodes you had selected already selected. Click a node, or drag a box to select several, to build the set of nodes to send. The selection must form a
-        single, contiguous region of the graph (one boundary edge in, one boundary edge out). A <b>Profile</b> button on this
-        screen measures the speed of each node for a short time, so you can see which nodes are slow before you decide what to send. The sidebar lists the peers found on the network (other IWs started with <code>-distributed-listen</code>; such a peer also needs a matching <code>-distributed-token</code> and takes jobs on port 5099). Pick the target there, and the CUDA Device on it that runs the selected nodes.
-    </p>
-    <h4>Modes</h4>
-    <p>
-        The node-selection step also carries a <b>Mode</b> row. The modes are mutually exclusive, and which ones can be picked
-        depends on what is selected:
-    </p>
-    <ul>
-        <li><b>Stream</b>: the normal behavior described in this section: the selection runs on the target continuously and
-            its results stream back live. Works for a single node or several.</li>
-        <li><b>Render</b>: records one node's output(s) straight to disk instead. Exactly one node, so it is disabled as
-            soon as a second is selected. See <a href="#RenderToClip">Render to Clip</a>.</li>
-        <li><b>PyTorch Train</b> / <b>PyTorch Test</b>: hands one PyTorch node's whole training or test run over as a
-            single self-contained job. This chip only appears when the selection is a single PyTorch training or testing
-            node, and names whichever of the two it is. See
-            <a href="#DistributedPyTorch">PyTorch Train and PyTorch Test</a>.</li>
-    </ul>
-
-    <div class="mockdlg-caption">Example: picking a peer and device before sending a selection</div>
-    <div class="mockdlg-frame" style="margin-left:auto; margin-right:auto;">
-        <div class="mockdlg-header"><i class="bi bi-hdd-network"></i><span>Network Manager</span></div>
-        <div class="mockdlg-body" style="display:flex; gap:16px;">
-            <div style="flex:1; min-width:0; background:#0e0e10; border:1px solid #262626; border-radius:6px; min-height:110px; display:flex; align-items:center; justify-content:center; color:#555; font-size:0.8em;">
-                (workflow schematic - click nodes to select)
-            </div>
-            <div style="width:180px; flex-shrink:0;">
-                <div class="mockdlg-field"><label>Select Server</label>
-                    <div style="background:#1c1c1c; border:1px solid #3a3a3a; border-radius:4px; overflow:hidden;">
-                        <div style="padding:6px 8px; font-size:0.85em; color:#4fa3e3; background:rgba(79,163,227,0.18); font-weight:600;">This machine<br><span style="color:#888; font-weight:normal; font-size:0.9em;">127.0.0.1</span></div>
-                        <div style="padding:6px 8px; font-size:0.85em; color:#ccc; border-top:1px solid #2a2a2a;">GPU-WORKSTATION<br><span style="color:#888; font-size:0.9em;">192.168.1.42</span></div>
-                    </div>
-                </div>
-                <div class="mockdlg-field"><label>CUDA Device</label>
-                    <select class="mockdlg-select" disabled><option>Device 0 - RTX 4090</option></select>
-                </div>
-            </div>
-        </div>
-        <div style="padding:0 16px 14px; display:flex; justify-content:flex-end; gap:8px;">
-            <div class="mockdlg-btn cancel">Cancel</div>
-            <div class="mockdlg-btn send">Next</div>
-        </div>
+    <h2 id="RenderToClip">Render to Clip</h2>
+    <p>Freeze an expensive part of a workflow (a detector, optical flow) into files you can play back instead of recomputing. Select <b>one</b> node and choose <b>Render</b>; everything feeding it is found by itself.</p>
+    <div class="steps">
+        <section class="step"><h3><b>1</b>Outputs</h3><p>Image outputs record to video (format and codec per output); numbers to a one-column CSV; matrices to a CSV. Only the first image output is ticked; edit file names, <b>Save to</b> (default <code>clip_renders</code> under assets) and the frame range.</p></section>
+        <section class="step"><h3><b>2</b>Run</h3><p>A local render always runs in a separate IW process, never in your session. It shows as a tile with live progress and Cancel.</p></section>
+        <section class="step"><h3><b>3</b>Replace, Keep or Just Keep Files</h3><p><b>Replace</b> swaps the node (and inputs only it used) for reader nodes, offered only when safe. <b>Keep</b> adds the readers unconnected. <b>Just Keep Files</b> leaves the graph alone. You can decide later from the job tile.</p></section>
     </div>
 
-    <h4>Suggested distribution targets</h4>
-    <p>
-        Once a <a href="browser.html#ProfileMenuFunc">Profile</a> pass has produced real timing data for the open workflow, a
-        <i class="bi bi-lightbulb"></i> <b>Suggest</b> button appears alongside the schematic. It opens a small ranked list of
-        candidate selections, each pre-checked against every rule the dialog itself would enforce, so anything offered here is
-        guaranteed sendable. Candidates form a ladder from a single node up to a handful of nodes: the first entry is just the
-        single slowest node in the workflow, the next adds whichever directly-adjacent node is next slowest, and so on; always
-        one contiguous region, never a scattered pick. Each row shows a small preview of its nodes, the estimated time saved, and
-        the estimated data cut across its new boundary. Already-distributed (bridge) nodes and display/viewer nodes are never
-        offered, since neither can usefully be sent to a peer. Click <b>Use this selection</b> on any row to close the list and
-        carry that candidate straight into the normal node selection, ready to pick a peer and device as usual.
-    </p>
-    <p>
-        Every image output the selection exposes at its boundary gets a real port on the local Distributed Source node,
-        including one that isn't wired to anything yet, so there's always somewhere to connect something new later without
-        having to undistribute first. A CUDA-accelerated node's output is exposed locally as a plain image type rather than a
-        GPU buffer either way, since the actual pixels always cross the network as ordinary data; GPU memory itself is never
-        shared between machines (or processes). Double-clicking the Distributed Source node shows its current output live,
-        the same as any other image-producing node.
-    </p>
-
-    <h4>Asset checklist</h4>
-    <p>
-        Clicking <b>Next</b> builds a manifest of the files referenced by the selected nodes' file inputs (models, LUTs, media,
-        etc). For a <b>remote</b> target, each entry defaults to checked unless the target already appears to have a matching
-        copy (shown with a "target already has this" note and left unchecked). Uncheck any others you don't want copied, then
-        click <b>Copy</b> to actually transfer them. For a <b>local</b> target (this machine, whether in-thread or a separate
-        process), the same list is shown as read-only "Referenced Files" instead. Nothing is copied, since a local
-        target already reads every file from the exact same filesystem the checklist itself was built from; just click
-        <b>Next</b> to continue. Nodes that may not relocate safely are flagged here as warnings either way. If nothing is
-        referenced at all, this step is skipped automatically.
-    </p>
-    <p>
-        A <b>PyTorch Train</b> or <b>PyTorch Test</b> job builds this list differently, because the job carries its own copies
-        of everything rather than reading them where they are: the manifest covers the selected node <em>and everything feeding it</em> (the checkpoint a Load Torch Model reads, the folder a data loader was pointed at), and a folder
-        appears as a single entry with its file count and total size rather than as a list of everything inside it. For a
-        local target it is still shown and still copies nothing.
-    </p>
-
-    <h4>Sending and start-gated execution</h4>
-    <p>
-        Clicking <b>Copy</b> transfers the checked assets to the target with a live progress bar (cancellable). Once the copy
-        finishes (or at once, if nothing needed copying), the dialog reaches a <b>Ready</b> step; nothing has been sent
-        to the graph yet. Only when you click <b>Proceed</b> do the selected nodes actually get replaced with a pair of bridge
-        nodes, Distributed Sink and Distributed Source, and the job starts: the Sink sends data out from your system and the
-        Source receives the processed data back in. The two bridge nodes are placed where the selection was, the Sink stacked
-        just above the Source. Their connection settings (the client URL, and the Source's CUDA device) are filled in by the
-        job and hidden from the node, so there is nothing to set by hand. This lets you review the asset checklist and back out before anything
-        changes your workflow.
-    </p>
-    <div class="mockdlg-caption">Example: the three steps of the sidebar, left to right: the asset checklist, the copy in progress, and the final Ready confirmation</div>
-    <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:14px 0 22px;">
-        <div class="mockdlg-frame" style="width:230px; margin:0;">
-            <div class="mockdlg-body" style="font-size:0.8em;">
-                <div style="color:#eee; font-weight:600; margin-bottom:8px;">Assets to copy</div>
-                <div class="mockdlg-note" style="margin-bottom:8px;">Files referenced by the selected nodes' file inputs. Uncheck any you don't want copied.</div>
-                <div class="mockdlg-asset-card">
-                    <input type="checkbox" checked disabled style="margin-top:2px;">
-                    <div style="min-width:0;">
-                        <div style="word-break:break-all; color:#ddd;">${assets}/yolo8/yolov8n.onnx</div>
-                        <div class="mockdlg-note" style="margin:2px 0 0;">6.23 MB</div>
-                    </div>
-                </div>
-                <div class="mockdlg-asset-card">
-                    <input type="checkbox" disabled style="margin-top:2px;">
-                    <div style="min-width:0;">
-                        <div style="word-break:break-all; color:#ddd;">${assets}/yolo5/classes.txt</div>
-                        <div class="mockdlg-note" style="margin:2px 0 0;">0.01 MB <span class="mockdlg-badge">target already has this</span></div>
-                    </div>
-                </div>
-            </div>
-            <div style="padding:0 16px 14px; display:flex; justify-content:flex-end;">
-                <div class="mockdlg-btn send">Copy</div>
-            </div>
-        </div>
-        <div class="mockdlg-frame" style="width:230px; margin:0;">
-            <div class="mockdlg-body" style="font-size:0.8em;">
-                <div style="color:#eee; font-weight:600; margin-bottom:8px;">Copying assets...</div>
-                <div class="mockdlg-progress-track"><div class="mockdlg-progress-fill" style="width:64%;"></div></div>
-                <div class="mockdlg-note">1 / 2 files - 64%</div>
-                <div class="mockdlg-btn cancel" style="width:100%; text-align:center; margin-top:10px; box-sizing:border-box;">Cancel</div>
-            </div>
-        </div>
-        <div class="mockdlg-frame" style="width:230px; margin:0;">
-            <div class="mockdlg-body" style="font-size:0.8em;">
-                <div style="color:#eee; font-weight:600; margin-bottom:8px;">Ready</div>
-                <div class="mockdlg-note">Assets copied. 1 file(s). Clicking Proceed creates the distributed group and starts the job immediately.</div>
-            </div>
-            <div style="padding:0 16px 14px; display:flex; justify-content:flex-end;">
-                <div class="mockdlg-btn send">Proceed</div>
-            </div>
-        </div>
+    <h2 id="DistributedPyTorch">PyTorch Train and PyTorch Test</h2>
+    <p>A training or test run is not split up: the node makes a standalone script with everything it needs and that package runs on the target, in its own process. The node must have run once first.</p>
+    <div class="cards">
+        <section class="card"><h3>What is copied</h3><p>The node and everything feeding it (checkpoint, dataset folder, shown as one entry with file count and size). Nothing for this machine. A folder over 256 MB is not sent: put the dataset on the peer.</p></section>
+        <section class="card"><h3>Watching</h3><p>The job's tile tails its console: training draws loss per epoch; testing a ring of correct against wrong.</p></section>
+        <section class="card"><h3>Results</h3><p>Kept under <code>${assets}/.pytorch_results/&lt;workflow&gt;/&lt;node&gt;</code>. A remote job's <b>Copy</b> brings them home.</p></section>
+        <section class="card"><h3>GPU only</h3><p>The job refuses to run without CUDA on the target rather than fall back to a CPU run a hundred times slower.</p></section>
     </div>
 
-    <h4>Running more than one job at once</h4>
-    <p>
-        Multiple distributed jobs can run at the same time. A local target (this machine, used to test distribution without a
-        real second machine) allows any number of concurrent jobs; each distinct remote peer is capped at one job at a time, but
-        different peers can each run their own job concurrently. If a job's selection borders a node that's already part of
-        another active job's boundary, the connection is simply redirected to that other job's live bridge port when needed; nothing is rejected or dropped.
-    </p>
-
-    <h4>Monitoring running jobs</h4>
-    <p>
-        While one or more jobs are active, reopening the dialog opens on a job picker: a tile per job with its target and
-        status, plus per-job <b>Resume</b>/<b>Delete</b> buttons and <b>Resume All</b>/<b>Delete All</b> shortcuts. A
-        <b>Clear Completed</b> button removes every finished job at once (script, clip and export jobs alike), leaving
-        anything still running, and the files they produced, alone. Picking a tile
-        shows that job's live status table (refreshed every couple of seconds) with each bridge's role, target, health, frame
-        count and what data it's carrying. Health is derived from a per-tick heartbeat: <b>Connected</b> while frames have
-        arrived recently, <b>Stalled</b> if too much time has passed since the last one, or <b>Waiting...</b>/<b>Not connected</b>
-        before a connection is established. Click <b>Delete (Undistribute)</b> to tear a job down and restore its original
-        nodes.
-    </p>
-    <div class="mockdlg-caption">Example: the job picker, with a healthy local job and a remote job that needs resuming</div>
-    <div class="mockdlg-frame" style="margin-left:auto; margin-right:auto;">
-        <div class="mockdlg-header"><i class="bi bi-hdd-network"></i><span>Network Manager</span></div>
-        <div class="mockdlg-body">
-            <div class="mockdlg-note">2 distributed job(s) found in this workflow. Click a job to open it, or use its Resume/Delete directly.</div>
-            <div class="mockdlg-job-grid">
-                <div class="mockdlg-job-tile">
-                    <div class="mockdlg-job-title"><span class="mockdlg-dot local"></span>Canny + Find Contours</div>
-                    <div class="mockdlg-sub">127.0.0.1</div>
-                    <div class="mockdlg-row"><span>Sink + Source</span><span class="mockdlg-badge">Connected</span></div>
-                    <div class="mockdlg-actions">
-                        <div class="mockdlg-btn resume disabled" title="Already running - nothing to resume">Resume</div>
-                        <div class="mockdlg-btn delete">Delete</div>
-                    </div>
-                </div>
-                <div class="mockdlg-job-tile">
-                    <div class="mockdlg-job-title"><span class="mockdlg-dot remote"></span>YOLO Detect</div>
-                    <div class="mockdlg-sub">192.168.1.42</div>
-                    <div class="mockdlg-row"><span>Sink + Source</span><span class="mockdlg-warn">Not connected</span></div>
-                    <div class="mockdlg-resume-flag"><i class="bi bi-arrow-repeat"></i>Needs resume</div>
-                    <div class="mockdlg-actions">
-                        <div class="mockdlg-btn resume">Resume</div>
-                        <div class="mockdlg-btn delete">Delete</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div style="padding:0 16px 14px; display:flex; justify-content:flex-end; gap:8px;">
-            <div class="mockdlg-btn cancel">Delete All</div>
-            <div class="mockdlg-btn send"><i class="bi bi-arrow-repeat"></i> Resume All (1)</div>
-        </div>
+    <h2 id="RemoteScriptExecution">Remote Script Execution</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_05_script_jobs.jpg" alt="Script Jobs: Run Another Script, three finished jobs with View and Dismiss, console output" loading="lazy"></figure>
+        <div><p><b>Windows &gt; Remote Script Execution</b> runs a Python script on this machine or a peer without touching your nodes. Pick a <code>.py</code> file, or a folder (it runs the <code>batch.py</code> inside), choose the machine, <b>Run</b>.</p>
+            <p>The list shows each job's state with <b>View</b>, <b>Cancel</b> and <b>Dismiss</b>, and a live console. Only jobs started here are listed. The AI studios' <b>Distribute this job</b> option (<a href="aistudio.html">AI Studio</a>) uses the same mechanism.</p></div>
     </div>
 
-    <div class="mockdlg-caption">Example: the live status cards shown after picking the "YOLO Detect" job tile above, one card per bridge</div>
-    <div class="mockdlg-frame" style="width:260px; margin-left:auto; margin-right:auto;">
-        <div class="mockdlg-body">
-            <div class="mockdlg-status-card">
-                <div class="mockdlg-status-card-title">Distributed Sink</div>
-                <div class="mockdlg-status-card-row"><span>Role</span><span>Sink (sends data out)</span></div>
-                <div class="mockdlg-status-card-row"><span>Target</span><span>192.168.1.42</span></div>
-                <div class="mockdlg-status-card-row"><span>Health</span><span class="mockdlg-warn">Not connected</span></div>
-                <div class="mockdlg-status-card-row"><span>Frames</span><span>-</span></div>
-                <div class="mockdlg-status-card-row"><span>Carrying</span><span>source, confidenceThreshold</span></div>
-            </div>
-            <div class="mockdlg-status-card" style="margin-bottom:0;">
-                <div class="mockdlg-status-card-title">Distributed Source</div>
-                <div class="mockdlg-status-card-row"><span>Role</span><span>Source (receives data in)</span></div>
-                <div class="mockdlg-status-card-row"><span>Target</span><span>192.168.1.42</span></div>
-                <div class="mockdlg-status-card-row"><span>Health</span><span class="mockdlg-warn">Not connected</span></div>
-                <div class="mockdlg-status-card-row"><span>Frames</span><span>-</span></div>
-                <div class="mockdlg-status-card-row"><span>Carrying</span><span>out, numDetects</span></div>
-            </div>
-        </div>
-    </div>
-
-    <h4>Resuming after a restart</h4>
-    <p>
-        A distributed job's bridge nodes are saved as part of the workflow, so the job survives closing and reopening the app (or
-        loading a saved workflow), but the underlying connection itself is not, so it needs to be told to reconnect. A group node
-        whose job needs resuming shows a pulsing highlight on the flowgraph so it's easy to spot; opening the Network Manager
-        dialog shows a banner with a <b>Resume</b> button per job (or <b>Resume All</b> for every job at once) to
-        reconnect it.
-    </p>
-
-    <h3 id="RenderToClip">Render to Clip</h3>
-    <p>
-        Render to Clip captures one node's output(s) straight to disk (a video, or a CSV for a numeric or matrix value). This is useful for
-        "freezing" an expensive or slow part of a workflow (a detector, an optical-flow pass, anything GPU-heavy) into plain
-        files you can play back or read back instantly instead of recomputing every time. It's opened from the same
-        <a href="#DistributionProcessing">Network Manager</a> dialog, as one of the mutually-exclusive modes on the
-        node-selection step: <b>Stream</b> (the dialog's normal continuous distribute/streaming behavior), <b>Render</b>
-        (this feature), or <b>PyTorch Train</b>/<b>PyTorch Test</b> when a single PyTorch training or testing node is
-        selected (see <a href="#DistributedPyTorch">PyTorch Train and PyTorch Test</a>). Only one mode is ever active, and which ones are even selectable depends on the current selection:
-        Render requires selecting exactly one node, so it's disabled the moment more than one is selected; Stream stays
-        available for both single- and multi-node selections (whichever ones are valid for it in the first place, by the same
-        rules as always).
-    </p>
-    <h4>Selecting a node and its outputs</h4>
-    <p>
-        Unlike a normal distribute selection, Render always takes exactly one node: the one whose output(s) you want
-        recorded. Everything feeding it is discovered automatically by walking the graph backwards from that node, so there's
-        no need to also select its sources by hand. Once a single node is selected and Render is chosen, a picker appears
-        listing every capturable output on that node. Image/CUDA outputs record to a video file (with a Format/Codec choice
-        per output), numeric (double/int) outputs record to a single-column CSV, and matrix2D outputs record to a CSV padded
-        out to the largest matrix seen across the recording. Only the first image/CUDA output is checked by default (or the
-        first output of any kind, if the node has no image output at all). Check or uncheck any others you also want
-        captured, and edit each one's filename if you don't want the auto-generated one. A <b>Save to</b> field (with a folder
-        browse button) lets you pick a destination other than the default <code>clip_renders</code> subfolder under your
-        project's assets. Set a start/end frame range, then click <b>Next</b> to go on. As with Stream, Render still
-        goes through peer selection and (for a remote target) asset copying before the export actually starts.
-    </p>
-    <p>
-        A local Render always runs in a separate INFINIWORKFLOW process, never sharing this session's own live graph or threads; there's no "run in this session" choice the way a plain distribute job has, since interrupting your own
-        interactive session to record a clip would defeat the point. Remote targets work the same way they do for Stream:
-        pick a peer, and the export runs there instead.
-    </p>
-    <p>
-        Progress is shown live as the export proceeds, all the way up to 100%, and the job appears as
-        its own tile in the same picker as ordinary distribute and script jobs, with the usual Cancel option while it's
-        running.
-    </p>
-    <h4>Replace, Keep, or Just Keep Files</h4>
-    <p>
-        Once the export finishes, a dialog asks what to do with the recorded outputs; nothing is applied to the graph
-        automatically. Click a card to see what it does, then <b>Confirm</b>:
-    </p>
-    <ul>
-        <li><b>Replace</b>: deletes the recorded node (and anything upstream of it that becomes unused as a result;
-            anything still feeding something else in the graph is left alone) and adds a reader node per captured output
-            (Movie Reader for video, Numeric Reader or Matrix2D Reader for CSV outputs), rewiring whatever the original node
-            used to feed. Only offered when safe: if the node has any other live connection besides the outputs you captured,
-            Replace is disabled with an explanation, since removing the node would silently drop that connection.</li>
-        <li><b>Keep</b>: keeps the original node and every one of its existing connections completely untouched, and adds the
-            same reader nodes alongside it, unconnected. Wire one up yourself if you want a downstream node to switch over to
-            reading the recorded file instead.</li>
-        <li><b>Just Keep Files</b>: leaves the graph untouched entirely; the exported files are just left on disk.</li>
-    </ul>
-    <p>
-        Either way, a reader node added by Replace or Keep is named after its own output file rather than the generic tool
-        name, so several added at once (one per captured output) are still easy to tell apart on the canvas.
-    </p>
-    <p>
-        If you close the dialog without choosing, the job stays available: open its tile again from the Network Manager
-        job picker to make the same choice later; the exported files are on disk either way, regardless of what you
-        eventually pick.
-    </p>
-
-    <h3 id="DistributedPyTorch">PyTorch Train and PyTorch Test</h3>
-    <p>
-        Training and testing are not split across machines the way an ordinary distribute job is: the whole run is handed
-        over as one self-contained job. The selected node generates a standalone script plus everything it needs, that
-        package is sent to the target, and it runs there with no graph, no app and no network of its own. It is opened from
-        the same <a href="#DistributionProcessing">Network Manager</a> dialog as Stream and Render, as a third mode on the
-        node-selection step, one that only appears when the selection is a single PyTorch training or testing node, and is
-        labelled <b>PyTorch Train</b> or <b>PyTorch Test</b> to match whichever kind was selected.
-    </p>
-    <p>
-        The node has to have run at least once first. What travels is read from the node's live inputs (the model, the
-        optimizer and loss for a training run, the trained weights and the test set for a test run), so a graph that has not
-        produced them yet is refused rather than dispatched empty.
-    </p>
-    <h4>What gets copied</h4>
-    <p>
-        The job carries its own files, so the asset step lists everything the selected node <em>and everything feeding it</em>
-        reference: the checkpoint a Load Torch Model reads, the folder a data loader was pointed at, and so on. A folder is
-        listed as a single entry with its file count and total size rather than as a list of everything inside it.
-    </p>
-    <ul>
-        <li><b>A local target</b> reads the same filesystem this session already does, so nothing is copied. The list is
-            shown anyway, as what <em>would</em> be sent to another machine.</li>
-        <li><b>A remote peer</b> gets those files copied into the job itself, and the job re-points its dataset at its own
-            copies when it arrives. A folder larger than 256 MB is not copied: the job is sent as a single message, so a
-            dataset of any real size has to already exist on the peer. It is named, with its size, rather than silently
-            skipped.</li>
-    </ul>
-    <h4>Watching it run</h4>
-    <p>
-        The job appears as its own tile in the picker alongside distribute, clip and script jobs, and opening it tails the
-        job's console live. A training run's <code>loss</code> per epoch is drawn as a chart as it arrives; a test run
-        instead shows a ring of correct against wrong with the percentage in the middle, updated as each batch is scored.
-        The same summary is shown again when the job finishes.
-    </p>
-    <h4>Results</h4>
-    <p>
-        Every PyTorch node keeps its last run (the status, the loss history, the accuracy table and the weights) under
-        <code>${assets}/.pytorch_results/&lt;workflow&gt;/&lt;node&gt;</code>, which is what lets a reopened workflow show the
-        last run instead of "needs training".
-    </p>
-    <ul>
-        <li><b>A local job</b> writes straight into that folder as it goes, so the node simply fills in.</li>
-        <li><b>A remote job</b> writes on the peer. When it finishes, its dialog (<b>Training finished</b> or <b>Testing
-            finished</b>) offers <b>Copy</b>, which brings the results home into that same folder and names the node they
-            belong to. Until you copy them, nothing local changes; once you do, the node shows them and still will after a
-            restart.</li>
-    </ul>
-    <h4>Requirements</h4>
-    <ul>
-        <li>The peer must be started with <a href="install.html#DistributedListenArg"><code>-distributed-listen</code></a> and a matching
-            <code>-distributed-token</code>, the same as any other Network Manager job.</li>
-        <li>A job sent to this machine goes over the same control channel on purpose, so the local case exercises exactly the
-            code a remote one uses. If this instance is not listening it falls back to running the job directly here and says
-            so.</li>
-        <li>The job is told which device to use and <em>refuses to run</em> if CUDA is not available on the target, rather
-            than quietly falling back to a CPU run a hundred times slower.</li>
-        <li>Either way the run happens in its own process, never this session's, so it does not compete with the app for the
-            GPU.</li>
-    </ul>
-
-    <h3 id="RemoteScriptExecution">Remote Script Execution</h3>
-    <p>
-        Remote Script Execution is a separate, lighter entry point from Network Manager above. It is opened from its own
-        <i class="bi bi-file-earmark-play"></i> Remote Script Execution button in the <a href="app_menu.html#WindowsMenu">Windows</a>
-        menu, and simply runs a Python script on this machine or a peer, without touching your workflow's nodes at all.
-    </p>
-    <p>
-        Opening it browses straight to picking a <code>.py</code> file, or a folder; if you pick a folder, it runs
-        <code>batch.py</code> inside it (the fixed name Video Studio's export uses). Choose a target machine from the known
-        peers, then click <b>Run</b>. The dialog switches to a status view listing script jobs with their state (running,
-        finished, failed) and buttons to <b>View</b>, <b>Cancel</b> a running job, or <b>Dismiss</b> a finished one, plus a live
-        console pane streaming that job's output. Only jobs started from this machine are tracked and listed here; a script sent
-        to run on a remote peer runs there untracked by this dialog.
-    </p>
-    <p>
-        The same peer-dispatch mechanism also powers the "Distribute this job" checkbox in the AI Studios' Batch Preprocess and
-        Batch Train dialogs (see the <a href="aistudio.html">AI Studios manual</a> - which sends a generated batch script to a
-        remote peer instead of exiting INFINIWORKFLOW to run it locally.
-    </p>
-
-    <script>
-        // The navbar's tool search lives on tools.html: Enter, or a pause in typing, opens it with the query
-        (function () {
-            var s = document.getElementById('node-doc-nav-search');
-            if (!s) return;
-            var timer = null;
-            function go() {
-                var q = s.value.trim();
-                if (q) location.href = 'tools.html?q=' + encodeURIComponent(q);
-            }
-            s.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); go(); }
-            });
-            s.addEventListener('input', function () {
-                clearTimeout(timer);
-                if (s.value.trim().length >= 2) timer = setTimeout(go, 800);
-            });
-        })();
-    </script>
-    <script>
-        /* ─── Phone nav ───
-           The nav menus are hover-only above 768px. Touch devices never fire
-           hover, and no toggle carries data-toggle="dropdown", so below that
-           width nothing opened at all - these handlers do the opening. Desktop
-           returns early everywhere, leaving the hover behaviour untouched. */
-        (function () {
-            function phone() { return !window.matchMedia('(min-width: 768px)').matches; }
-
-            function closeAll() {
-                $('.navbar-nav > li.dropdown').removeClass('open');
-                $('.dropdown-submenu').removeClass('open');
-            }
-
-            $(function () {
-                // Top level: Start / Tools / ML / SDK
-                $('.navbar-nav > li.dropdown > a.dropdown-toggle').on('click', function (event) {
-                    if (!phone()) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var item = $(this).parent();
-                    var wasOpen = item.hasClass('open');
-                    closeAll();
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Submenu headings expand in place; only leaf links navigate
-                $('.dropdown-submenu > a').on('click', function (event) {
-                    if (!phone()) return;
-                    var item = $(this).parent();
-                    if (!item.children('.dropdown-menu').length) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    var wasOpen = item.hasClass('open');
-                    item.siblings('.dropdown-submenu').removeClass('open');
-                    item.toggleClass('open', !wasOpen);
-                });
-
-                // Following a link closes the menu behind it
-                $('.navbar-nav .dropdown-menu a').on('click', function () {
-                    if (!phone()) return;
-                    if ($(this).parent().hasClass('dropdown-submenu')) return;
-                    closeAll();
-                    $('#myNavbar').collapse('hide');
-                });
-
-                // Tapping the page outside the bar closes it too
-                $(document).on('click', function (event) {
-                    if (!phone()) return;
-                    if ($(event.target).closest('.navbar').length) return;
-                    closeAll();
-                });
-
-                $('#myNavbar').on('hidden.bs.collapse', closeAll);
-            });
-        })();
-    </script>
-<script>
-    // keep the page below the fixed navbar however many rows it wraps to
-    (function () {
-        function pad() { var n = document.querySelector('.navbar-fixed-top'); if (n) document.body.style.paddingTop = (n.offsetHeight + 8) + 'px'; }
-        window.addEventListener('load', pad); window.addEventListener('resize', pad); pad();
-    })();
-</script>
+    <h2 id="peers">Setting up a peer</h2>
+    <p>On the other PC start IW with <code>-distributed-listen</code> and the same <code>-distributed-token</code> as this one; it takes jobs on port 5099. See <a href="install.html#DistributedListenArg">-distributed-listen</a> and, to keep it running unattended, <a href="install.html#AutoRestartService">the auto-restart service</a>.</p>
+    <p>Related: <a href="app_menu.html#PerformanceMenu">Performance menu</a> &middot; <a href="browser.html#ProfileMenuFunc">Profile</a> &middot; <a href="install.html#Args">Arguments</a> &middot; <a href="index.html">User Guide</a></p>
+</div>
 <script src="../doc_lang.js"></script>
 </body>
 </html>
