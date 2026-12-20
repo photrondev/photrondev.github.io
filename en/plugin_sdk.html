@@ -75,7 +75,7 @@
                     </li>
 
                     <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">Workflow Editor <span class="caret"></span></a>
+                        <a class="dropdown-toggle" href="javascript:void(0);">Workflow <span class="caret"></span></a>
                         <ul class="dropdown-menu">
                             <li><a href="index.html#Introduction">Main window (overview)</a></li>
                             <li><a href="app_menu.html#Menu">App Menu</a></li>
@@ -420,28 +420,37 @@
 
     <h3 id="QuickStart">Write a tool in 5 minutes</h3>
     <ol>
-        <li>Write the JSON (below) and the code file, named as its <code>identifier</code>.</li>
+        <li>Write the JSON (below) and the code in two files with the same name: <code>day_of_week.json</code> and <code>day_of_week.py</code>. The JSON's <code>identifier</code> is the code file's name.</li>
         <li>Put both files in the <code>Extensions</code> folder of the IW installation (subfolders are fine).</li>
         <li>Restart IW. The tool appears in the Toolbox, on the tab its <code>category</code> names (<b>Extensions</b> if none).</li>
     </ol>
     <div class="sdk-cols">
-        <div><div class="sdk-cap">The JSON: one image in, one slider, one image out</div>
+        <div><div class="sdk-cap">The JSON: <code>sdk/examples/day_of_week</code> (English text only)</div>
         <pre><code>{
-  "identifier": "my_threshold.py",
-  "title": "My Threshold",
-  "description": "Marks the pixels brighter than a level",
+  "identifier": "day_of_week.py",
+  "title": "Days of the Week",
+  "description": "Day of the Week",
   "language": "python",
-  "category": { "id": "Extensions" },
+  "icon": "bi-filetype-py",
+  "category": { "id": "python_scripts",
+                "description": "User defined python scripts",
+                "icon": "bi-filetype-py" },
   "inputs": [
-    { "identifier": "source", "name": "source", "type": "image2D",
-      "mandatory": true, "description": "Input image" },
-    { "identifier": "level", "name": "level", "type": "int",
-      "default": "128", "min": "0", "max": "255", "look": "slider",
-      "description": "Brightness level" }
+    { "identifier": "year", "name": "year", "type": "int",
+      "default": "1990", "min": "1800", "max": "2100",
+      "mandatory": true, "description": "Year" },
+    { "identifier": "month", "name": "month", "type": "int",
+      "default": "0",
+      "permitted": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "mandatory": false, "description": "Month" },
+    { "identifier": "day", "name": "day", "type": "int",
+      "default": "1", "min": "1", "max": "31",
+      "mandatory": true, "description": "Day" }
   ],
   "outputs": [
-    { "identifier": "out", "name": "out", "type": "image2D",
-      "description": "White where brighter than the level" }
+    { "identifier": "weekdayName", "name": "weekdayName",
+      "type": "string", "description": "Week day name" }
   ]
 }</code></pre></div>
         <div><div class="sdk-cap">Python: <code>sdk/examples/day_of_week</code></div>
@@ -454,15 +463,19 @@ class DayOfWeekNode(PluginApi):
         self.value = None
 
     def execute(self, host):
-        year = host.get_input_int_value(0)
-        month = host.get_input_int_value(1)   # 0 = Jan
-        day = host.get_input_int_value(2)
-        date = datetime.date(year, month + 1, day)
-        self.value = date.strftime('%A')        # e.g. Monday
+        if not host.is_enabled():
+            self.value = False
+        else:
+            year = host.get_input_int_value(0)
+            month = host.get_input_int_value(1)   # 0 = Jan
+            day = host.get_input_int_value(2)
+
+            self.value = datetime.datetime.strptime(str(day) + "/" + str(month+1) + "/" + str(year), "%d/%m/%Y").strftime('%A')
+
         host.set_output_value(0, self.value)
 
-    def view_html(self, host, nth_output):
-        return f"&lt;div class='fullSizeText'&gt;{self.value}&lt;/div&gt;"
+    def view_html(self, host, output_port_num):
+        return "&lt;div class='fullSizeText'&gt;{}&lt;/div&gt;".format(self.value)
 
     def copy(self, host):
         return DayOfWeekNode()
@@ -509,14 +522,14 @@ bool PluginImpl::execute(PluginHost* host)
     <p>A Python plugin can do the same: set <code>result</code> to the identifier of an existing tool instead of a class, e.g. <code>result = "torch.generic_loader"</code>, and give the JSON the inputs you want to show.</p>
 
     <h3 id="JsonSchema">JSON schema</h3>
-    <p>Top-level keys of the tool JSON. Only <code>identifier</code> and <code>language</code> are required; the Toolbox uses defaults for the rest.</p>
+    <p>Top-level keys of the tool JSON. Only <code>identifier</code>, <code>language</code> and <code>description</code> are required; the Toolbox uses defaults for the rest.</p>
     <table class="sdk-ref">
         <thead><tr><th>Key</th><th>Type / default</th><th>What it does</th></tr></thead>
         <tbody>
             <tr><td class="k"><code>identifier</code></td><td class="t">string, required</td><td>The file the tool runs: <code>name.py</code> (Python), <code>name.plugin</code> (C++) or <code>name.glsl</code> (shader). To customize an existing tool, use <code>new_name:base_tool_id</code>.</td></tr>
             <tr><td class="k"><code>language</code></td><td class="t">string, required</td><td><code>python</code>, <code>c++</code>, <code>cuda</code> or <code>opengl</code> (a GLSL shader). <code>cuda</code> tools are hidden when CUDA is off.</td></tr>
             <tr><td class="k"><code>title</code></td><td class="t">string; default: the identifier</td><td>The tool name shown in the Toolbox. Text, or one text per language: <code>"title": { "en_US": "...", "ja-JP": "..." }</code>.</td></tr>
-            <tr><td class="k"><code>description</code></td><td class="t">string</td><td>One line on what the tool does, shown in the Toolbox and the editor. Text, or one text per language: <code>"description": { "en_US": "...", "ja-JP": "..." }</code>.</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">string, required</td><td>One line on what the tool does, shown in the Toolbox and the editor. Text, or one text per language: <code>"description": { "en_US": "...", "ja-JP": "..." }</code>.</td></tr>
             <tr><td class="k"><code>url</code></td><td class="t">string; default: photron.com</td><td>A page with more about the tool; the title in the Parameter Editor links to it.</td></tr>
             <tr><td class="k"><code>tags</code></td><td class="t">list of strings</td><td>Search words, e.g. <code>["opencv", "edges"]</code>. Can also be one list per language.</td></tr>
             <tr><td class="k"><code>icon</code></td><td class="t">string</td><td>A <a href="https://icons.getbootstrap.com/">Bootstrap icon</a> name, e.g. <code>"bi-star"</code>.</td></tr>
@@ -555,7 +568,7 @@ bool PluginImpl::execute(PluginHost* host)
             <tr><td class="k"><code>default</code></td><td class="t">string</td><td>The starting value, always written as a string: <code>"200.0"</code>. Not needed for images.</td></tr>
             <tr><td class="k"><code>mandatory</code></td><td class="t">bool; false</td><td>The input must be set or connected before the node runs.</td></tr>
             <tr><td class="k"><code>private</code></td><td class="t">bool; false</td><td>Not shown anywhere: a fixed setting of the tool.</td></tr>
-            <tr><td class="k"><code>hidden</code></td><td class="t">bool; false</td><td>No port on the node in the flowgraph.</td></tr>
+            <tr><td class="k"><code>hidden</code></td><td class="t">bool; false</td><td>No port on the node in the flowgraph. In a tool with an image (or any other non-number) input, <code>int</code>, <code>double</code>, <code>bool</code> and <code>string</code> inputs have no port unless you set <code>"hidden": false</code> (buttons keep theirs).</td></tr>
             <tr><td class="k"><code>editor_hidden</code></td><td class="t">bool; false</td><td>Not shown in the Parameter Editor.</td></tr>
             <tr><td class="k"><code>editable</code></td><td class="t">bool; true</td><td><code>false</code> shows the value but greys it out.</td></tr>
             <tr><td class="k"><code>tab</code></td><td class="t">string</td><td>Puts the input on a named tab of the Parameter Editor.</td></tr>
@@ -589,7 +602,7 @@ bool PluginImpl::execute(PluginHost* host)
             <tr><td class="k"><code>password</code></td><td class="t">bool; false</td><td>Hides the text as it is typed.</td></tr>
             <tr><td class="k"><code>look</code></td><td class="t">string</td><td><code>filebrowser</code> (pick a file), <code>path</code> (draw on the Viewer), <code>curve</code>, <code>map</code> (key/value pairs), <code>table</code>, <code>html</code> (rich text), or a date or time: <code>date</code>, <code>time</code>, <code>datetime-local</code>, <code>week</code>, <code>month</code>.</td></tr>
             <tr><td class="k"><code>maxrows, maxcols</code></td><td class="t">int; 100</td><td><code>table</code> look: the largest table size.</td></tr>
-            <tr><td class="k"><code>smooth</code></td><td class="t">bool; true</td><td><code>path</code> look: allow Bezier handles.</td></tr>
+            <tr><td class="k"><code>smooth</code></td><td class="t">bool; false</td><td><code>path</code> look: allow Bezier handles.</td></tr>
             <tr><td class="k"><code>moveonly</code></td><td class="t">bool; false</td><td><code>path</code> look: points can be moved but not added or deleted.</td></tr>
         </tbody>
     </table>
@@ -641,8 +654,8 @@ bool PluginImpl::execute(PluginHost* host)
         <div class="sig"><pre class="sig-code"><code>view_html(self, host, nth_output) -&gt; str</code></pre><div class="sig-d"><b>Required.</b> HTML for the Viewer when output <code>nth_output</code> is viewed. Compute in <code>execute</code>, keep the result on <code>self</code>, return it here.</div></div>
         <div class="sig"><pre class="sig-code"><code>has_dynamic_inputs(self, host) -&gt; bool</code></pre><div class="sig-d"><code>True</code> shows the input + and &minus; buttons under the node (see <a href="flowgraph.html#DynamicPorts">Adding and Removing Ports</a>). Default <code>False</code>.</div></div>
         <div class="sig"><pre class="sig-code"><code>has_dynamic_outputs(self, host) -&gt; bool</code></pre><div class="sig-d">The same for outputs.</div></div>
-        <div class="sig"><pre class="sig-code"><code>supervise_inputs(self, inputs_flags) -&gt; bool</code></pre><div class="sig-d">With <code>"supervise": true</code>: set each entry of <code>inputs_flags</code> (one per input) to a <a href="#sdk-supervise">supervise flag</a>; return <code>True</code>.</div></div>
-        <div class="sig"><pre class="sig-code"><code>supervise_value(self, nth_index) -&gt; str | None</code></pre><div class="sig-d">For inputs listed in <code>supervise_values</code>: return a new value as a string (e.g. <code>"0.0,0.0,1.0"</code>), or <code>None</code> to leave it.</div></div>
+        <div class="sig"><pre class="sig-code"><code>supervise_inputs(self, host, inputs_flags) -&gt; bool</code></pre><div class="sig-d">With <code>"supervise": true</code>: set each entry of <code>inputs_flags</code> (one per input) to a <a href="#sdk-supervise">supervise flag</a>; return <code>True</code>.</div></div>
+        <div class="sig"><pre class="sig-code"><code>supervise_value(self, host, nth_index) -&gt; str | None</code></pre><div class="sig-d">For inputs listed in <code>supervise_values</code>: return a new value as a string (e.g. <code>"0.0,0.0,1.0"</code>), or <code>None</code> to leave it.</div></div>
         <div class="sig"><pre class="sig-code"><code>reset_trigger_counters(self, host, nth_index) -&gt; None</code></pre><div class="sig-d">The trigger input at <code>nth_index</code> was reset: clear any count you keep.</div></div>
         <div class="sig"><pre class="sig-code"><code>get_adornment(self, host, output_port_num, output_type) -&gt; str | None</code></pre><div class="sig-d">Return <code>"1"</code> to show the slicing control on that output in the Viewer.</div></div>
         <div class="sig"><pre class="sig-code"><code>allows_inference_macro(self, host) -&gt; bool</code></pre><div class="sig-d"><code>True</code> if an inference macro can be made from the node (training tools).</div></div>
@@ -714,7 +727,7 @@ bool PluginImpl::execute(PluginHost* host)
 
 
     <h3 id="CreatingPluginsOnMacOrLunux">Build on Mac and Linux</h3>
-    <p>Start from <code>sdk/examples/Canny2</code> as on Windows. In your copy of its <code>CMakeLists.txt</code>, replace <code>canny2</code> with your plugin's name and leave the rest. Then, in the plugin's folder:</p>
+    <p>Start from <code>sdk/examples/Canny2</code> as on Windows. In your copy of its <code>CMakeLists.txt</code>, replace <code>Canny2</code> with your plugin's name and leave the rest. Then, in the plugin's folder:</p>
     <div class="sdk-cols">
         <div><div class="sdk-cap">Linux x64 and Jetson</div><pre><code>cmake -B build . -G "Unix Makefiles"
 cd build
@@ -822,7 +835,7 @@ test summary: 0 out of 2 pass</code></pre>
         <tbody>
             <tr><td class="k"><code>showMessage</code></td><td class="t"><code>message</code></td><td>Shows a message in the tip bar at the bottom.</td></tr>
             <tr><td class="k"><code>hideMessage</code></td><td class="t">&ndash;</td><td>Hides the message.</td></tr>
-            <tr><td class="k"><code>printOutput</code></td><td class="t"><code>node_name</code> <code>output_port</code></td><td>Prints a node output's value to the info dialog.</td></tr>
+            <tr><td class="k"><code>printOutput</code></td><td class="t"><code>node_name</code> <code>output_port</code></td><td>Prints a node output's value to the terminal and to Render Status.</td></tr>
             <tr><td class="k"><code>assertEquals</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>expected_rmse</code>? <code>prefix</code>?</td><td>Saves the output to <code>actuals_results</code> and compares it with the file in <code>expected_results</code>. Images compare within <code>expected_rmse</code>; <code>prefix</code> puts the files in a subfolder.</td></tr>
             <tr><td class="k"><code>saveOutputImage</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>path</code></td><td>Saves an image output to a file.</td></tr>
             <tr><td class="k"><code>saveOutputMatrix</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>path</code></td><td>Saves a matrix output to a file.</td></tr>
@@ -846,7 +859,7 @@ test summary: 0 out of 2 pass</code></pre>
             <tr><td class="k"><code>nextVisualization</code></td><td class="t">&ndash;</td><td>Shows the next view of a matrix in the Viewer. <span class="dim">(+duration)</span></td></tr>
             <tr><td class="k"><code>importWorkflow</code></td><td class="t"><code>workflow</code></td><td>Loads a workflow file.</td></tr>
             <tr><td class="k"><code>clearWorkflow</code></td><td class="t">&ndash;</td><td>Clears the workflow.</td></tr>
-            <tr><td class="k"><code>zoomFit</code></td><td class="t">&ndash;</td><td>Fits the flowgraph view around the selected nodes.</td></tr>
+            <tr><td class="k"><code>zoomFit</code></td><td class="t"><code>node_name</code></td><td>Selects the node and fits the flowgraph view around it.</td></tr>
             <tr><td class="k"><code>selectNode</code></td><td class="t"><code>node_name</code> <code>clear</code>?</td><td>Selects a node (<code>clear</code> first clears the selection).</td></tr>
             <tr><td class="k"><code>togglePlay</code></td><td class="t">&ndash;</td><td>Plays or pauses. <span class="dim">(+duration)</span></td></tr>
             <tr><td class="k"><code>firstFrame</code></td><td class="t">&ndash;</td><td>Goes to the first frame. <span class="dim">(+duration)</span></td></tr>
@@ -900,7 +913,7 @@ test summary: 0 out of 2 pass</code></pre>
 { "name": "nextVisualization", "duration": 200, "delay": 1000 }
 { "name": "importWorkflow", "workflow": "${demos}/PyTorch/CIFAR Classification/CIFAR Test/cifar test.json", "delay": 1000 }
 { "name": "clearWorkflow", "delay": 1000 }
-{ "name": "zoomFit", "delay": 1000 }
+{ "name": "zoomFit", "node_name" : "Add", "delay": 1000 }
 { "name": "selectNode", "node_name" : "Add", "delay": 1000 }
 { "name": "togglePlay", "duration": 1000, "delay": 2000 }
 { "name": "firstFrame", "duration": 1000, "delay": 2000 }

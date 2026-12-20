@@ -77,7 +77,7 @@
                     </li>
 
                     <li class="dropdown menu-editor">
-                        <a class="dropdown-toggle" href="javascript:void(0);">ワークフローエディター <span class="caret"></span></a>
+                        <a class="dropdown-toggle" href="javascript:void(0);">ワークフロー <span class="caret"></span></a>
                         <ul class="dropdown-menu">
                             <li><a href="index.html#Introduction">メイン画面（概要）</a></li>
                             <li><a href="app_menu.html#Menu">アプリメニュー</a></li>
@@ -420,28 +420,37 @@
 
     <h3 id="QuickStart">5 分でツールを作る</h3>
     <ol>
-        <li>JSON（下記）と、その隣にコードを書きます。コードのファイル名は <code>identifier</code> と同じにします。</li>
+        <li>JSON（下記）とコードを、同じ名前の 2つのファイルに書きます（<code>day_of_week.json</code> と <code>day_of_week.py</code>）。JSON の <code>identifier</code> にはコードのファイル名を指定します。</li>
         <li>両方のファイルを IW のインストール先の <code>Extensions</code> フォルダーに置きます（サブフォルダーでもかまいません）。</li>
         <li>IW を再起動します。ツールがツールボックスの、<code>category</code> で指定したタブ（指定がなければ<b>拡張機能</b>）に表示されます。</li>
     </ol>
     <div class="sdk-cols">
-        <div><div class="sdk-cap">JSON：画像入力 1つ、スライダー 1つ、画像出力 1つ</div>
+        <div><div class="sdk-cap">JSON：<code>sdk/examples/day_of_week</code>（英語のテキストのみ）</div>
         <pre><code>{
-  "identifier": "my_threshold.py",
-  "title": "My Threshold",
-  "description": "Marks the pixels brighter than a level",
+  "identifier": "day_of_week.py",
+  "title": "Days of the Week",
+  "description": "Day of the Week",
   "language": "python",
-  "category": { "id": "Extensions" },
+  "icon": "bi-filetype-py",
+  "category": { "id": "python_scripts",
+                "description": "User defined python scripts",
+                "icon": "bi-filetype-py" },
   "inputs": [
-    { "identifier": "source", "name": "source", "type": "image2D",
-      "mandatory": true, "description": "Input image" },
-    { "identifier": "level", "name": "level", "type": "int",
-      "default": "128", "min": "0", "max": "255", "look": "slider",
-      "description": "Brightness level" }
+    { "identifier": "year", "name": "year", "type": "int",
+      "default": "1990", "min": "1800", "max": "2100",
+      "mandatory": true, "description": "Year" },
+    { "identifier": "month", "name": "month", "type": "int",
+      "default": "0",
+      "permitted": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "mandatory": false, "description": "Month" },
+    { "identifier": "day", "name": "day", "type": "int",
+      "default": "1", "min": "1", "max": "31",
+      "mandatory": true, "description": "Day" }
   ],
   "outputs": [
-    { "identifier": "out", "name": "out", "type": "image2D",
-      "description": "White where brighter than the level" }
+    { "identifier": "weekdayName", "name": "weekdayName",
+      "type": "string", "description": "Week day name" }
   ]
 }</code></pre></div>
         <div><div class="sdk-cap">Python：<code>sdk/examples/day_of_week</code></div>
@@ -454,15 +463,19 @@ class DayOfWeekNode(PluginApi):
         self.value = None
 
     def execute(self, host):
-        year = host.get_input_int_value(0)
-        month = host.get_input_int_value(1)   # 0 = Jan
-        day = host.get_input_int_value(2)
-        date = datetime.date(year, month + 1, day)
-        self.value = date.strftime('%A')        # e.g. Monday
+        if not host.is_enabled():
+            self.value = False
+        else:
+            year = host.get_input_int_value(0)
+            month = host.get_input_int_value(1)   # 0 = Jan
+            day = host.get_input_int_value(2)
+
+            self.value = datetime.datetime.strptime(str(day) + "/" + str(month+1) + "/" + str(year), "%d/%m/%Y").strftime('%A')
+
         host.set_output_value(0, self.value)
 
-    def view_html(self, host, nth_output):
-        return f"&lt;div class='fullSizeText'&gt;{self.value}&lt;/div&gt;"
+    def view_html(self, host, output_port_num):
+        return "&lt;div class='fullSizeText'&gt;{}&lt;/div&gt;".format(self.value)
 
     def copy(self, host):
         return DayOfWeekNode()
@@ -509,14 +522,14 @@ bool PluginImpl::execute(PluginHost* host)
     <p>Python プラグインでも同じことができます。<code>result</code> にクラスの代わりに既存ツールの識別子（例：<code>result = "torch.generic_loader"</code>）を指定し、JSON には表示したい入力を記述します。</p>
 
     <h3 id="JsonSchema">JSON スキーマ</h3>
-    <p>ツール JSON の最上位のキーです。必須なのは <code>identifier</code> と <code>language</code> だけで、そのほかはツールボックスが既定値を使います。</p>
+    <p>ツール JSON の最上位のキーです。必須なのは <code>identifier</code>、<code>language</code>、<code>description</code> だけで、そのほかはツールボックスが既定値を使います。</p>
     <table class="sdk-ref">
         <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
         <tbody>
             <tr><td class="k"><code>identifier</code></td><td class="t">文字列、必須</td><td>ツールが実行するファイル：<code>name.py</code>（Python）、<code>name.plugin</code>（C++）、<code>name.glsl</code>（シェーダー）。既存のツールをカスタマイズする場合は <code>new_name:base_tool_id</code> を使います。</td></tr>
             <tr><td class="k"><code>language</code></td><td class="t">文字列、必須</td><td><code>python</code>、<code>c++</code>、<code>cuda</code>、または <code>opengl</code>（GLSL シェーダー）。<code>cuda</code> のツールは、CUDA がオフのときは表示されません。</td></tr>
             <tr><td class="k"><code>title</code></td><td class="t">文字列、既定値：識別子</td><td>ツールボックスに表示されるツール名。テキスト、または言語ごとのテキスト：<code>"title": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
-            <tr><td class="k"><code>description</code></td><td class="t">文字列</td><td>ツールの機能を説明する 1 行。ツールボックスとエディターに表示されます。テキスト、または言語ごとのテキスト：<code>"description": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">文字列、必須</td><td>ツールの機能を説明する 1 行。ツールボックスとエディターに表示されます。テキスト、または言語ごとのテキスト：<code>"description": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
             <tr><td class="k"><code>url</code></td><td class="t">文字列、既定値：photron.com</td><td>ツールの詳しい説明があるページ。パラメーターエディターのタイトルがこのページにリンクします。</td></tr>
             <tr><td class="k"><code>tags</code></td><td class="t">文字列のリスト</td><td>検索語（例：<code>["opencv", "edges"]</code>）。言語ごとのリストにすることもできます。</td></tr>
             <tr><td class="k"><code>icon</code></td><td class="t">文字列</td><td><a href="https://icons.getbootstrap.com/">Bootstrap アイコン</a>の名前（例：<code>"bi-star"</code>）。</td></tr>
@@ -555,7 +568,7 @@ bool PluginImpl::execute(PluginHost* host)
             <tr><td class="k"><code>default</code></td><td class="t">文字列</td><td>初期値。常に文字列で記述します：<code>"200.0"</code>。画像には不要です。</td></tr>
             <tr><td class="k"><code>mandatory</code></td><td class="t">bool、既定値：false</td><td>ノードを実行する前に、入力を設定または接続する必要があります。</td></tr>
             <tr><td class="k"><code>private</code></td><td class="t">bool、既定値：false</td><td>どこにも表示されない、ツールの固定設定です。</td></tr>
-            <tr><td class="k"><code>hidden</code></td><td class="t">bool、既定値：false</td><td>フローグラフのノードにポートを表示しません。</td></tr>
+            <tr><td class="k"><code>hidden</code></td><td class="t">bool、既定値：false</td><td>フローグラフのノードにポートを表示しません。画像（または数値以外）の入力があるツールでは、<code>int</code>、<code>double</code>、<code>bool</code>、<code>string</code> の入力は <code>"hidden": false</code> を指定しない限りポートがありません（ボタンにはポートがあります）。</td></tr>
             <tr><td class="k"><code>editor_hidden</code></td><td class="t">bool、既定値：false</td><td>パラメーターエディターに表示しません。</td></tr>
             <tr><td class="k"><code>editable</code></td><td class="t">bool、既定値：true</td><td><code>false</code> にすると、値は表示されますが淡色表示になります。</td></tr>
             <tr><td class="k"><code>tab</code></td><td class="t">文字列</td><td>入力をパラメーターエディターの名前付きタブに配置します。</td></tr>
@@ -589,7 +602,7 @@ bool PluginImpl::execute(PluginHost* host)
             <tr><td class="k"><code>password</code></td><td class="t">bool、既定値：false</td><td>入力中のテキストを隠します。</td></tr>
             <tr><td class="k"><code>look</code></td><td class="t">文字列</td><td><code>filebrowser</code>（ファイルを選択）、<code>path</code>（ビューアー上に描画）、<code>curve</code>、<code>map</code>（キーと値の組）、<code>table</code>、<code>html</code>（リッチテキスト）、または日付・時刻：<code>date</code>、<code>time</code>、<code>datetime-local</code>、<code>week</code>、<code>month</code>。</td></tr>
             <tr><td class="k"><code>maxrows, maxcols</code></td><td class="t">int、既定値：100</td><td><code>table</code> の外観：表の最大サイズ。</td></tr>
-            <tr><td class="k"><code>smooth</code></td><td class="t">bool、既定値：true</td><td><code>path</code> の外観：ベジェハンドルを使えるようにします。</td></tr>
+            <tr><td class="k"><code>smooth</code></td><td class="t">bool、既定値：false</td><td><code>path</code> の外観：ベジェハンドルを使えるようにします。</td></tr>
             <tr><td class="k"><code>moveonly</code></td><td class="t">bool、既定値：false</td><td><code>path</code> の外観：点は移動できますが、追加や削除はできません。</td></tr>
         </tbody>
     </table>
@@ -641,8 +654,8 @@ bool PluginImpl::execute(PluginHost* host)
         <div class="sig"><pre class="sig-code"><code>view_html(self, host, nth_output) -&gt; str</code></pre><div class="sig-d"><b>必須。</b>出力 <code>nth_output</code> を表示したときにビューアーに表示する HTML です。計算は <code>execute</code> で行い、結果を <code>self</code> に保持して、ここで返します。</div></div>
         <div class="sig"><pre class="sig-code"><code>has_dynamic_inputs(self, host) -&gt; bool</code></pre><div class="sig-d"><code>True</code> にすると、ノードの下に入力の + と − ボタンを表示します（<a href="flowgraph.html#DynamicPorts">ポートの追加と削除</a>を参照）。既定値は <code>False</code> です。</div></div>
         <div class="sig"><pre class="sig-code"><code>has_dynamic_outputs(self, host) -&gt; bool</code></pre><div class="sig-d">出力について同じことを行います。</div></div>
-        <div class="sig"><pre class="sig-code"><code>supervise_inputs(self, inputs_flags) -&gt; bool</code></pre><div class="sig-d"><code>"supervise": true</code> を指定した場合：<code>inputs_flags</code> の各項目（入力ごとに 1つ）に<a href="#sdk-supervise">監視フラグ</a>を設定し、<code>True</code> を返します。</div></div>
-        <div class="sig"><pre class="sig-code"><code>supervise_value(self, nth_index) -&gt; str | None</code></pre><div class="sig-d"><code>supervise_values</code> に記載した入力について：新しい値を文字列で返す（例：<code>"0.0,0.0,1.0"</code>）か、変更しない場合は <code>None</code> を返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>supervise_inputs(self, host, inputs_flags) -&gt; bool</code></pre><div class="sig-d"><code>"supervise": true</code> を指定した場合：<code>inputs_flags</code> の各項目（入力ごとに 1つ）に<a href="#sdk-supervise">監視フラグ</a>を設定し、<code>True</code> を返します。</div></div>
+        <div class="sig"><pre class="sig-code"><code>supervise_value(self, host, nth_index) -&gt; str | None</code></pre><div class="sig-d"><code>supervise_values</code> に記載した入力について：新しい値を文字列で返す（例：<code>"0.0,0.0,1.0"</code>）か、変更しない場合は <code>None</code> を返します。</div></div>
         <div class="sig"><pre class="sig-code"><code>reset_trigger_counters(self, host, nth_index) -&gt; None</code></pre><div class="sig-d"><code>nth_index</code> のトリガー入力がリセットされました。保持しているカウントがあれば消去します。</div></div>
         <div class="sig"><pre class="sig-code"><code>get_adornment(self, host, output_port_num, output_type) -&gt; str | None</code></pre><div class="sig-d"><code>"1"</code> を返すと、ビューアーでその出力にスライスのコントロールを表示します。</div></div>
         <div class="sig"><pre class="sig-code"><code>allows_inference_macro(self, host) -&gt; bool</code></pre><div class="sig-d">ノードから推論マクロを作成できる場合は <code>True</code>（学習ツール）。</div></div>
@@ -714,7 +727,7 @@ bool PluginImpl::execute(PluginHost* host)
 
 
     <h3 id="CreatingPluginsOnMacOrLunux">Mac と Linux でのビルド</h3>
-    <p>Windows と同じく <code>sdk/examples/Canny2</code> から始めます。コピーした <code>CMakeLists.txt</code> の <code>canny2</code> をプラグインの名前に置き換え、そのほかはそのままにします。続いて、プラグインのフォルダーで次を実行します。</p>
+    <p>Windows と同じく <code>sdk/examples/Canny2</code> から始めます。コピーした <code>CMakeLists.txt</code> の <code>Canny2</code> をプラグインの名前に置き換え、そのほかはそのままにします。続いて、プラグインのフォルダーで次を実行します。</p>
     <div class="sdk-cols">
         <div><div class="sdk-cap">Linux x64 と Jetson</div><pre><code>cmake -B build . -G "Unix Makefiles"
 cd build
@@ -822,7 +835,7 @@ test summary: 0 out of 2 pass</code></pre>
         <tbody>
             <tr><td class="k"><code>showMessage</code></td><td class="t"><code>message</code></td><td>下部のヒントバーにメッセージを表示します。</td></tr>
             <tr><td class="k"><code>hideMessage</code></td><td class="t">&ndash;</td><td>メッセージを非表示にします。</td></tr>
-            <tr><td class="k"><code>printOutput</code></td><td class="t"><code>node_name</code> <code>output_port</code></td><td>ノードの出力値を情報ダイアログに表示します。</td></tr>
+            <tr><td class="k"><code>printOutput</code></td><td class="t"><code>node_name</code> <code>output_port</code></td><td>ノードの出力値をターミナルとレンダリングステータスに出力します。</td></tr>
             <tr><td class="k"><code>assertEquals</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>expected_rmse</code>? <code>prefix</code>?</td><td>出力を <code>actuals_results</code> に保存し、<code>expected_results</code> 内のファイルと比較します。画像は <code>expected_rmse</code> の範囲内で比較します。<code>prefix</code> を指定するとファイルをサブフォルダーに置きます。</td></tr>
             <tr><td class="k"><code>saveOutputImage</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>path</code></td><td>画像出力をファイルに保存します。</td></tr>
             <tr><td class="k"><code>saveOutputMatrix</code></td><td class="t"><code>node_name</code> <code>output_port</code> <code>path</code></td><td>行列出力をファイルに保存します。</td></tr>
@@ -846,7 +859,7 @@ test summary: 0 out of 2 pass</code></pre>
             <tr><td class="k"><code>nextVisualization</code></td><td class="t">&ndash;</td><td>ビューアーで行列の次のビューを表示します。<span class="dim">(+duration)</span></td></tr>
             <tr><td class="k"><code>importWorkflow</code></td><td class="t"><code>workflow</code></td><td>ワークフローファイルを読み込みます。</td></tr>
             <tr><td class="k"><code>clearWorkflow</code></td><td class="t">&ndash;</td><td>ワークフローを消去します。</td></tr>
-            <tr><td class="k"><code>zoomFit</code></td><td class="t">&ndash;</td><td>選択したノードが収まるようにフローグラフの表示を合わせます。</td></tr>
+            <tr><td class="k"><code>zoomFit</code></td><td class="t"><code>node_name</code></td><td>ノードを選択し、そのノードが収まるようにフローグラフの表示を合わせます。</td></tr>
             <tr><td class="k"><code>selectNode</code></td><td class="t"><code>node_name</code> <code>clear</code>?</td><td>ノードを選択します（<code>clear</code> を指定すると、先に選択を解除します）。</td></tr>
             <tr><td class="k"><code>togglePlay</code></td><td class="t">&ndash;</td><td>再生または一時停止します。<span class="dim">(+duration)</span></td></tr>
             <tr><td class="k"><code>firstFrame</code></td><td class="t">&ndash;</td><td>最初のフレームに移動します。<span class="dim">(+duration)</span></td></tr>
@@ -900,7 +913,7 @@ test summary: 0 out of 2 pass</code></pre>
 { "name": "nextVisualization", "duration": 200, "delay": 1000 }
 { "name": "importWorkflow", "workflow": "${demos}/PyTorch/CIFAR Classification/CIFAR Test/cifar test.json", "delay": 1000 }
 { "name": "clearWorkflow", "delay": 1000 }
-{ "name": "zoomFit", "delay": 1000 }
+{ "name": "zoomFit", "node_name" : "Add", "delay": 1000 }
 { "name": "selectNode", "node_name" : "Add", "delay": 1000 }
 { "name": "togglePlay", "duration": 1000, "delay": 2000 }
 { "name": "firstFrame", "duration": 1000, "delay": 2000 }
