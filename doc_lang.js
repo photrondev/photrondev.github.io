@@ -5,7 +5,7 @@
 // Back included; it never changes IW's own language (the infiniworkflow/locale cookie), which decides only until a choice. The #anchor is kept both ways,
 // and on a Japanese page the links to other pages that have a Japanese version go to their ja/ page.
 (function () {
-    var JA_PAGES = ["app_menu.html","app_sdk.html","browser.html","camera_edition.html","cameras_nodes.html","clip_analysis.html","clips.html","codegen.html","data_science.html","editions_guide.html","fastcam_guide.html","flowgraph.html","genai.html","gpu_profiler.html","gui_designer.html","index.html","infinicam.html","infinicam_quickstart.html","install.html","knowledge_studio.html","live_boards.html","mcp.html","motionstudio.html","network_manager.html","parameter_editor.html","path_editor.html","planttwin.html","plugin_sdk.html","showcase_edition.html","simstudio.html","streamcam_guide.html","thermalstudio.html","toolbox.html","trackingstudio.html","user_guide.html","utilities.html","viewer.html"];   // pages with a Japanese version in ja/
+    var JA_PAGES = ["ai_studio_edition.html","aistudio.html","anomalystudio.html","app_menu.html","app_sdk.html","astronomy_edition.html","biological_sciences_edition.html","broadcast_edition.html","browser.html","cad_edition.html","cadstudio.html","camera_control_edition.html","camera_edition.html","cameras_nodes.html","camerastudio.html","cardiac_edition.html","clip_analysis.html","clips.html","codegen.html","crash_edition.html","data_science.html","digital_twin_edition.html","editions_guide.html","education_edition.html","factory_automation_edition.html","fastcam_guide.html","flow_edition.html","flowgraph.html","genai.html","gpu_profiler.html","gui_designer.html","impact_edition.html","index.html","infinicam.html","infinicam_edition.html","infinicam_quickstart.html","infinimath_edition.html","inspectionstudio.html","install.html","knowledge_studio.html","live_boards.html","materials_edition.html","mcp.html","motion_edition.html","motionstudio.html","network_manager.html","optimizationstudio.html","parameter_editor.html","path_editor.html","planttwin.html","plasma_edition.html","plugin_sdk.html","road_edition.html","showcase_edition.html","simstudio.html","simulation_edition.html","spcstudio.html","splatstudio.html","sports_edition.html","streamcam_guide.html","thermal_edition.html","thermalstudio.html","tomography_edition.html","tomographystudio.html","toolbox.html","tools.html","trackingstudio.html","user_guide.html","utilities.html","viewer.html","volumetric.html"];   // pages with a Japanese version in ja/
     var STORE = "iw-doc-lang";        // "en" or "ja", once chosen with this switch
     var JA = String.fromCharCode(0x65e5, 0x672c, 0x8a9e);   // the word Japanese in Japanese; ASCII here, the file may be served without a charset
     var path = location.pathname;
@@ -72,6 +72,15 @@
     function mount() {
         topBar();
         var box = document.getElementById("iw-doc-lang");
+        var navUl = !box && document.querySelector(".navbar-collapse ul.nav");
+        if (navUl) {   // a menu bar page without the switch's place (e.g. generated tools.html): add it at the end
+            var li = document.createElement("li");
+            li.className = "nav-lang-item";
+            li.style.cssText = "list-style:none;display:flex;align-items:center;margin:10px 0 0 8px";
+            li.innerHTML = '<span id="iw-doc-lang"></span>';
+            navUl.appendChild(li);
+            box = li.firstChild;
+        }
         if (!box || !hasJa) { if (box && box.parentNode) (box.parentNode.id === "iw-doc-top" ? box : box.parentNode).style.display = "none"; return; }
         box.innerHTML = '<span class="iw-doc-lang" role="group" aria-label="' + (isJaDoc ? String.fromCharCode(0x8a00, 0x8a9e) : "Language") + '">' +
             '<a href="#" data-lang="en" lang="en"' + (isJaDoc ? "" : ' aria-current="true"') + '>EN</a>' +
