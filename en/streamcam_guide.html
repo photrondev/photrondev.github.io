@@ -81,7 +81,7 @@
     <h1 id="Streaming_Camera_Studio"><i class="bi bi-webcam"></i> Streaming Camera Studio</h1>
     <p class="lede">See webcams and GenTL machine-vision cameras (CoaXPress, GigE Vision, USB3 Vision) live, set them up and record every frame in 8 or 16 bits,
         then play the takes back or open them in a workflow. Free; no camera needed to try it (the <a href="#demo">Demo camera</a>).</p>
-    <nav><a href="#start">5 steps</a><a href="#cameras">Cameras</a><a href="#live">Live view</a><a href="#setup">Set up</a><a href="#record">Record</a><a href="#takes">Takes</a>
+    <nav><a href="#start">5 steps</a><a href="#cameras">Cameras</a><a href="#wizard">Setup</a><a href="#live">Live view</a><a href="#setup">Set up</a><a href="#record">Record</a><a href="#takes">Takes</a>
         <a href="#multi">Several cameras</a><a href="#workflow">Workflow</a><a href="#files">Files</a><a href="#trouble">Troubleshooting</a></nav>
 
     <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_01_hero.jpg" alt="Streaming Camera Studio: the Demo camera live in a tile, device, format and record settings on the right" loading="eager">
@@ -111,6 +111,14 @@
     <p id="live"><b>Live view</b>: one tile per camera with its name and the frames per second on screen. The picture comes straight from the IW engine, so fast cameras keep up.
         The line under the view shows the current camera's size and the rate it really delivers. Click a tile to show its settings; <kbd>Ctrl</kbd> or <kbd>Shift</kbd> + click selects several.</p>
 
+    <h2 id="wizard">Connect a camera: Setup</h2>
+    <img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_setup_network.jpg" alt="Setup, GigE Vision network step: cable, Gigabit link, address, jumbo frames, receive buffers, firewall, Fix all" loading="lazy" style="display:block;width:100%;max-width:460px;margin:0 auto">
+    <p class="cap"><b>Setup</b> (top bar; <b>Connect a camera</b> when only the demo camera is found) checks this PC step by step and ends at <b>Camera found</b> &gt; <b>Open live view</b>.</p>
+    <div class="scroll"><table class="t"><tr><th>Camera</th><th>What Setup checks</th></tr>
+        <tr><td>Webcam</td><td>Windows sees the camera and its driver works; camera access is on for desktop apps (<b>Open Windows camera settings</b> if not); no other app is using it</td></tr>
+        <tr><td>GenTL (USB3 Vision, CoaXPress, Camera Link)</td><td>The GenTL producers (<code>.cti</code>) IW uses, each with its cameras. A producer found elsewhere on the PC gets <b>Use</b>; or type a <code>.cti</code> file or folder and <b>Add</b>. Kept for next time</td></tr>
+        <tr><td>GigE Vision</td><td>The producer, then the network port: cable, Gigabit link, an address, jumbo frames, receive buffers, firewall. <b>Fix all</b> sets jumbo frames, receive buffers and the firewall rule <i>IW GigE Vision</i> with one Windows prompt</td></tr></table></div>
+
     <h2 id="settings">Settings</h2>
     <div class="scroll"><table class="t"><tr><th>Camera</th><th>Settings</th></tr>
         <tr><td>Webcam</td><td>Resolution, frame rate and format (NV12, YUY2, MJPG, Any) from the camera's modes; exposure, gain, focus, white balance, each with <b>Auto</b> where offered.
@@ -118,6 +126,11 @@
         <tr><td>GenTL</td><td>Width, height, offset X / Y on the camera's steps; pixel format (Mono8-Mono16, packed 10 / 12-bit, Bayer, RGB); frame rate; exposure (&micro;s);
             gain (dB); trigger: free run, software or hardware. Device shows model, vendor, serial, producer and measured rate</td></tr></table></div>
     <p class="cap">Settings are kept per camera and come back next time. They cannot change while the camera records. A control the camera lacks says <i>Not supported by this camera</i>.</p>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_trigger_panel.jpg" alt="A GenTL camera on Software trigger: the Trigger button, 3 frames taken" loading="lazy">
+            <figcaption>The <b>Trigger</b> button, under <b>Trigger</b>.</figcaption></figure>
+        <p id="trigger">With <b>Trigger</b> on <b>Software trigger</b>, the <b>Trigger</b> button takes one frame per press, and the count beside it adds up. A <code>cv.gentl_camera</code> node in your own workflow triggers once per run instead.</p>
+    </div>
 
     <h2 id="formats">Record formats</h2>
     <div class="pair fit">
@@ -153,8 +166,8 @@
 
     <h2 id="trouble">Troubleshooting</h2>
     <div class="scroll"><table class="t"><tr><th>Problem</th><th>Do this</th></tr>
-        <tr><td>A GenTL camera is not listed</td><td>Install the camera's or frame grabber's driver (it brings the producer), or copy its <code>.cti</code> into <code>assets/gentl</code>, then <b>Refresh</b>. Close the vendor's viewer first</td></tr>
-        <tr><td>A webcam is missing or black</td><td>Close other programs using it (video calls); check <b>Windows Settings &gt; Privacy &gt; Camera</b></td></tr>
+        <tr><td>A GenTL camera is not listed</td><td>Open <a href="#wizard"><b>Setup</b></a> &gt; <b>GenTL</b>: it lists the producers on this PC; <b>Use</b> or <b>Add</b> the camera's. No producer: install the camera's or frame grabber's driver. Close the vendor's viewer first</td></tr>
+        <tr><td>A webcam is missing or black</td><td><a href="#wizard"><b>Setup</b></a> &gt; <b>Webcam</b> shows which check fails: camera access, another app using it (close video calls), or the driver</td></tr>
         <tr><td>Dropped frames (fast GenTL)</td><td>Record 8-bit, lower the rate or the region, or use a faster disk</td></tr>
         <tr><td>A 10 or 12-bit picture looks dark</td><td>The live view shows the values unscaled; the 16-bit take keeps them exactly</td></tr></table></div>
     <p>Related: <a href="camera_edition.html">Camera Edition</a> &middot; <a href="fastcam_guide.html">Photron Camera Control (FASTCAM)</a> &middot; <a href="infinicam.html">INFINICAM Studio</a> &middot;

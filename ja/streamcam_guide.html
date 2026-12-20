@@ -83,7 +83,7 @@
     <h1 id="Streaming_Camera_Studio"><i class="bi bi-webcam"></i> Streaming Camera Studio</h1>
     <p class="lede">Web カメラと GenTL マシンビジョンカメラ（CoaXPress、GigE Vision、USB3 Vision）の映像をライブで確認・設定し、全フレームを 8 ビットまたは 16 ビットで撮影して、
         テイクを再生したりワークフローで開いたりできます。無料で、カメラがなくても試せます（<a href="#demo">デモカメラ</a>）。</p>
-    <nav><a href="#start">5つの手順</a><a href="#cameras">カメラ</a><a href="#live">ライブビュー</a><a href="#setup">設定</a><a href="#record">撮影</a><a href="#takes">テイク</a>
+    <nav><a href="#start">5つの手順</a><a href="#cameras">カメラ</a><a href="#wizard">セットアップ</a><a href="#live">ライブビュー</a><a href="#setup">設定</a><a href="#record">撮影</a><a href="#takes">テイク</a>
         <a href="#multi">複数のカメラ</a><a href="#workflow">ワークフロー</a><a href="#files">ファイル</a><a href="#trouble">トラブルシューティング</a></nav>
 
     <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_01_hero.jpg" alt="Streaming Camera Studio：タイルにデモカメラのライブ映像、右側にデバイス、形式、撮影の設定" loading="eager">
@@ -113,6 +113,14 @@
     <p id="live"><b>ライブビュー</b>：カメラごとに 1つのタイルがあり、カメラ名と画面上の毎秒フレーム数が表示されます。映像は IW エンジンから直接届くため、高速なカメラでも遅れません。
         ビューの下の行には、現在のカメラのサイズと、実際に出ているレートが表示されます。タイルをクリックするとその設定が表示されます。<kbd>Ctrl</kbd> または <kbd>Shift</kbd> + クリックで複数選択できます。</p>
 
+    <h2 id="wizard">カメラを接続：セットアップ</h2>
+    <img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_setup_network.jpg" alt="セットアップの GigE Vision ネットワーク手順：ケーブル、ギガビット リンク、アドレス、ジャンボ フレーム、受信バッファー、ファイアウォール、すべて修正" loading="lazy" style="display:block;width:100%;max-width:460px;margin:0 auto">
+    <p class="cap">上部の<b>セットアップ</b>（デモカメラしか見つからないときは<b>カメラを接続</b>）で、この PC を順番に確認します。最後は<b>カメラが見つかりました</b> &gt; <b>ライブビューを開く</b>です。</p>
+    <div class="scroll"><table class="t"><tr><th>カメラ</th><th>セットアップが確認する内容</th></tr>
+        <tr><td>Web カメラ</td><td>Windows がカメラを認識し、ドライバーが動作していること。デスクトップ アプリのカメラへのアクセスがオンであること（オフなら<b>Windows のカメラ設定を開く</b>）。ほかのアプリが使っていないこと</td></tr>
+        <tr><td>GenTL（USB3 Vision、CoaXPress、Camera Link）</td><td>IW が使う GenTL プロデューサー（<code>.cti</code>）と、それぞれのカメラ。PC のほかの場所で見つかったプロデューサーは<b>使用</b>で追加できます。<code>.cti</code> ファイルやフォルダーを入力して<b>追加</b>することもできます。次回も使われます</td></tr>
+        <tr><td>GigE Vision</td><td>プロデューサーの次にネットワーク ポート：ケーブル、ギガビット リンク、アドレス、ジャンボ フレーム、受信バッファー、ファイアウォール。<b>すべて修正</b>で、ジャンボ フレーム、受信バッファー、ファイアウォール規則 <i>IW GigE Vision</i> を Windows の確認 1 回で設定します</td></tr></table></div>
+
     <h2 id="settings">設定</h2>
     <div class="scroll"><table class="t"><tr><th>カメラ</th><th>設定</th></tr>
         <tr><td>Web カメラ</td><td>解像度、フレームレート、形式（NV12、YUY2、MJPG、Any）をカメラのモードから選択。露光、ゲイン、フォーカス、ホワイトバランスは、対応していればそれぞれ<b>自動</b>も選べます。
@@ -120,6 +128,11 @@
         <tr><td>GenTL</td><td>幅、高さ、オフセット X / Y（カメラの刻みで設定）。ピクセルフォーマット（Mono8～Mono16、パック形式の 10 / 12 ビット、Bayer、RGB）。フレームレート。露光（&micro;s）。
             ゲイン（dB）。トリガー：フリーラン、ソフトウェア、ハードウェア。デバイスには、モデル、メーカー、シリアル、プロデューサー、実測レートが表示されます</td></tr></table></div>
     <p class="cap">設定はカメラごとに保存され、次回も使われます。撮影中は変更できません。カメラにない設定項目には<i>このカメラは対応していません</i>と表示されます。</p>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_trigger_panel.jpg" alt="ソフトウェアトリガーの GenTL カメラ：トリガー ボタン、3 フレーム撮影済み" loading="lazy">
+            <figcaption><b>トリガー</b>の下の<b>トリガー</b> ボタン。</figcaption></figure>
+        <p id="trigger"><b>トリガー</b>を<b>ソフトウェアトリガー</b>にすると、<b>トリガー</b> ボタンを押すたびに 1 フレームを撮り、横の数が増えます。自分のワークフローの <code>cv.gentl_camera</code> ノードは、実行のたびにトリガーします。</p>
+    </div>
 
     <h2 id="formats">記録形式</h2>
     <div class="pair fit">
@@ -155,8 +168,8 @@
 
     <h2 id="trouble">トラブルシューティング</h2>
     <div class="scroll"><table class="t"><tr><th>問題</th><th>対処</th></tr>
-        <tr><td>GenTL カメラが一覧にない</td><td>カメラまたはフレームグラバーのドライバー（プロデューサーが含まれます）をインストールするか、その <code>.cti</code> を <code>assets/gentl</code> にコピーしてから<b>更新</b>を押します。先にメーカーのビューアーを閉じてください</td></tr>
-        <tr><td>Web カメラが表示されない、または黒い</td><td>そのカメラを使っているほかのプログラム（ビデオ通話など）を閉じます。<b>Windows の設定 &gt; プライバシー &gt; カメラ</b>を確認します</td></tr>
+        <tr><td>GenTL カメラが一覧にない</td><td><a href="#wizard"><b>セットアップ</b></a> &gt; <b>GenTL</b> で、この PC にあるプロデューサーが一覧になります。カメラのものを<b>使用</b>または<b>追加</b>します。プロデューサーがなければ、カメラまたはフレームグラバーのドライバーをインストールします。先にメーカーのビューアーを閉じてください</td></tr>
+        <tr><td>Web カメラが表示されない、または黒い</td><td><a href="#wizard"><b>セットアップ</b></a> &gt; <b>Web カメラ</b>で、どの確認が失敗しているかがわかります：カメラへのアクセス、ほかのアプリの使用中（ビデオ通話を閉じる）、ドライバー</td></tr>
         <tr><td>フレームの欠落（高速な GenTL）</td><td>8 ビットで撮影する、レートや領域を小さくする、またはより高速なディスクを使います</td></tr>
         <tr><td>10 ビットや 12 ビットの画像が暗く見える</td><td>ライブビューは値をスケーリングせずに表示します。16 ビットのテイクには値がそのまま残ります</td></tr></table></div>
     <p>関連：<a href="camera_edition.html">Camera エディション</a> &middot; <a href="fastcam_guide.html">Photron カメラコントロール（FASTCAM）</a> &middot; <a href="infinicam.html">INFINICAM Studio</a> &middot;
