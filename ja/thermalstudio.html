@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="c681c6ea98848f4f5a125c1411067a9d2142cc26f88108eaff5bc05a65f42596">
-    <meta name="iw-source-sections" content="(top)=1a9aa2888a,ThermalStudio=bbd59c97fc,start=d819628e1d,h:1Source=15882e7093,h:2Emissivity=b4b1b37118,h:3Register IR ↔ visible=b0c804e70b,h:4Analyse=1460a84ed3,h:5Lock-in=aea79006b9,h:6Report and deploy=1a8349be62,h:What to watch for=04e9846ff5,budget=4b6d808e18,formats=b37cc87521,nodes=0025043e25,proof=5b924a79d3,keys=158c8c1dc3,videos=6d261bf484">
+    <meta name="iw-source-sha256" content="6f46dc9662a2e3f3a544a8eec638c575bbc17e7412e611fb66c917b5d67a23a2">
+    <meta name="iw-source-sections" content="(top)=1a9aa2888a,ThermalStudio=bbd59c97fc,start=d819628e1d,h:1Source=15882e7093,h:2Emissivity=b4b1b37118,h:3Register IR ↔ visible=b0c804e70b,h:4Analyse=1460a84ed3,h:5Lock-in=aea79006b9,h:6Report and deploy=1a8349be62,h:What to watch for=14ada18832,budget=4b6d808e18,formats=b37cc87521,nodes=0025043e25,proof=5b924a79d3,keys=158c8c1dc3,videos=6d261bf484">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thermal Studio - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -109,10 +109,10 @@
     <h2>注意すべき点</h2>
     <ul class="tight">
         <li><b>計測結果を決めるのは放射率です。</b>支配的な項が放射率の場合は、絶対温度を信頼する前に放射率を実測してください（接触式熱電対、放射率が既知のテープや塗料）。0.5 未満では不確かさが急に大きくなり、スタジオがそのことを表示します。</li>
-        <li><b>飽和した画素</b>（RAW 値がカメラの最大値）は数を数えたうえで統計から除外されます。カメラのレンジを切り替えてください。</li>
+        <li><b>飽和した画素</b>（RAW 値がカメラの最大値）は数を数えたうえで統計から除外されます。数が多い場合は、カメラをより高いレンジに切り替えてください。</li>
         <li><b>Isotherm &ge; T</b>（等温線）は、T 以上の面積を mm&sup2; で求めます（mm&sup2;/px はリグのスケールから設定）。&plusmn; は T &mp; u での面積から求めます。</li>
         <li><b>開始点</b>（Onset）：dT/dt（Savitzky-Golay）が 3 サンプル連続でしきい値を上回った最初の時刻を、補間して &plusmn; とともに求めます。単一フレームには時系列がありません。</li>
-        <li><b>エッジによる微調整</b>は、エッジの一致度が改善した場合だけ採用され、そうでなければスタジオに <i>not kept</i>（不採用）と表示されます。エッジの一致度は真値ではないため、オーバーレイで確認してください。ホモグラフィーが成り立つのは 1つの奥行きの近くだけです。実際のリグで IR 画素 0.5 以下の精度を得るには、Camera Studio で加熱ターゲットを使ったキャリブレーションが必要です。</li>
+        <li><b>エッジによる微調整</b>は、エッジの一致度が改善した場合だけ採用され、そうでなければスタジオに <i>not kept</i>（不採用）と表示されます。エッジの一致度は真値ではないため、オーバーレイで確認してください。ホモグラフィーが成り立つのは 1つの奥行きの近くだけです。実際のリグで位置合わせを IR 画素 0.5 以内に収めるには、Camera Studio で加熱ターゲットを使ったキャリブレーションが必要です。</li>
         <li>パレット（ironbow、rainbow、white hot、black hot、inferno、hot）とレベルは画像の見た目だけを変え、数値は変えません。</li>
     </ul>
 

@@ -408,7 +408,7 @@
 <h2 id="GpuProfiler">GPU Profiler (Nsight)</h2>
     <p>
         <b>Performance &gt; GPU Profiler (Nsight)</b> shows what the GPU really does, frame by frame, using NVIDIA's profilers.
-        For one node, right-click it and choose <b>Profile...</b>. IW saves the open workflow and runs it <i>headless</i> in its
+        For one node, right-click it and choose <b>Profile...</b>. IW saves the open workflow and runs it <i>headless</i> (with no window) in its
         own process (<code>nsight_runner.py</code>: the same IW runtime engine, no browser) for N frames under the profiler,
         then reads the report and explains every number. Your session is not profiled; opening the profiler pauses playback
         so the GPU is quiet. Each result has <b>Open in Nsight Systems</b> / <b>Open in Nsight Compute</b> for NVIDIA's full

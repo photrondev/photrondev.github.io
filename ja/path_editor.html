@@ -126,7 +126,7 @@
                             <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
                             <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
                             <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio：ドキュメントとクリップに質問</a></li>
                             <li><a href="genai.html">生成 AI</a></li>
                             <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
                         </ul>
@@ -147,7 +147,7 @@
                             <li class="divider"></li>
                             <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
                         </ul>
                     </li>
 
@@ -167,16 +167,16 @@
                         <ul class="dropdown-menu">
                             <li><a href="motionstudio.html">Motion Studio</a></li>
                             <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
+                            <li><a href="aistudio.html">AI Studio とビデオセグメンテーションスタジオ</a></li>
                             <li><a href="inspectionstudio.html">Inspection Studio</a></li>
                             <li><a href="anomalystudio.html">Anomaly Studio</a></li>
                             <li><a href="spcstudio.html">SPC &amp; Quality Studio</a></li>
                             <li><a href="thermalstudio.html">Thermal Studio</a></li>
                             <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="tomographystudio.html">Tomography Studio</a></li>
+                            <li><a href="cadstudio.html">3D CAD Studio</a></li>
+                            <li><a href="splatstudio.html">Splat Studio</a></li>
                             <li><a href="planttwin.html">プラントツイン</a></li>
                             <li><a href="camerastudio.html">Camera Studio</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
-                            <li><a href="streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
+                            <li><a href="streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
+                            <li><a href="streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -406,13 +406,13 @@
 
     <p class="manual-crumb" style="margin: 0 0 6px; font-size: 13px;"><a href="index.html">マニュアル</a> › パスエディター</p>
 <h2 id="PathEditor">パスエディター</h2>
-    <p>パスエディターでは、ビューアーの画像の上に図形を描きます。ノードは、これらの図形を関心領域、マスク、計測線として使います。パスパラメーターを持つノードを編集すると、ビューアーのツールバーに表示されます。表示されるボタンはノードによって異なり、点を 1つだけ受け取るノードでは<b>「挿入点」（Insert Point）</b>だけが表示されます。</p>
+    <p>パスエディターでは、ビューアーの画像の上に図形を描きます。ノードは、これらの図形を関心領域、マスク、計測線として使います。パスパラメーターを持つノードを編集すると、ビューアーのツールバーに表示されます。表示されるボタンはノードによって異なり、点を 1つだけ受け取るノードでは<b>点を挿入</b>だけが表示されます。</p>
 
     <div class="tool-section">
         <h3>作成ツール</h3>
         <ul class="viewer-help-list">
             <li>
-                <i class="bi bi-circle"></i> <strong>「挿入点」（Insert Point）</strong>（P）：クリックした位置に点を 1つ配置します。
+                <i class="bi bi-circle"></i> <strong>点を挿入</strong>（P）：クリックした位置に点を 1つ配置します。
             </li>
             <li>
                 <i class="bi bi-square-fill"></i> <strong>長方形の挿入</strong>（R）：ドラッグして長方形（閉じた 4 点）を描きます。
@@ -421,7 +421,7 @@
                 <i class="bi bi-circle-fill"></i> <strong>楕円の挿入</strong>（E）：ドラッグして円または楕円を描きます。
             </li>
             <li>
-                <i class="bi bi-pentagon-fill"></i> <strong>「インサート形状」（Insert Shape）</strong>（M）：クリックして角を配置します。最初の点をもう一度クリックすると、図形が閉じます。
+                <i class="bi bi-pentagon-fill"></i> <strong>図形を挿入</strong>（M）：クリックして角を配置します。最初の点をもう一度クリックすると、図形が閉じます。
             </li>
             <li>
                 <i class="bi bi-pencil"></i> <strong>フリーハンドで挿入</strong>（F）：マウスボタンを押したまま描きます。ボタンを長押しすると、塗りつぶし図形の代わりにブラシのストロークを描けます。
@@ -470,7 +470,7 @@
         <h4>パス編集の詳細</h4>
 
         <div class="tool-section">
-            <h3><i class="bi bi-pentagon-fill"></i> 「インサート形状」（Insert Shape）：多角形と曲線</h3>
+            <h3><i class="bi bi-pentagon-fill"></i> 図形を挿入：多角形と曲線</h3>
             <ul>
                 <li><strong>クリック：</strong>角を配置します。</li>
                 <li><strong>クリックしてドラッグ：</strong>曲線の点を配置してベジェハンドルを引き出します。描きながら曲線を作れます。</li>
@@ -504,7 +504,7 @@
                 <li><strong>移動：</strong>中央の十字をドラッグします。十字の棒の一方からドラッグを始めると、横方向だけ、または縦方向だけに移動します。</li>
                 <li><strong>サイズ変更：</strong>角または辺のハンドルをドラッグします。</li>
             </ul>
-            <p><b>カラーパス</b>ノードでは、図形の内側をクリックすると図形全体が選択され、ツールバーの<b>塗りつぶし</b>と<b>「目次」（Outline：輪郭線）</b>のコントロールで色と不透明度を設定します。辺を Ctrl + クリックすると、その位置に点を追加します。</p>
+            <p><b>カラーパス</b>ノードでは、図形の内側をクリックすると図形全体が選択され、ツールバーの<b>塗りつぶし</b>と<b>輪郭線</b>のコントロールで色と不透明度を設定します。辺を Ctrl + クリックすると、その位置に点を追加します。</p>
         </div>
     </div>
 

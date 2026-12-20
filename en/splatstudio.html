@@ -41,7 +41,7 @@
         <li>In the workflow editor: <b>Studios &gt; Additional studios</b>, group <i>3D, media and solutions</i> &gt; <b>Splat Studio</b>.</li>
         <li>The studio fills the window and hides the toolbox until it is closed.</li>
         <li>Demo: the studio's <b>Video</b> button plays its tutorial and offers <i>Train yard - splat from a rendered walk-around movie</i> (the movie is a rendered walk-around of a splat
-            scene, not camera footage). It opens on a trained scene (preview, splats, PSNR) without training. A demo replaces the open workflow.</li>
+            scene, not camera footage). The demo opens on an already trained scene (preview, splats, PSNR) without training. A demo replaces the open workflow.</li>
     </ul>
 
     <h2 id="videos">3. Videos</h2>
@@ -60,12 +60,12 @@
         <li>Pick a movie or a folder of images. Tips: move slowly around the subject, keep it sharp and in view, avoid moving people and reflections.</li>
         <li>Choose a quality (<b>Draft</b>, <b>Standard</b>, <b>Best</b>) and the machine to train on: <b>This machine</b> or any Network Manager peer, as for AI Studio fine-tuning.</li>
         <li>Train. It runs as a one-shot job: camera poses are solved from the frames (COLMAP), then the splats are trained (gsplat). The studio shows the stages, a live preview
-            (local jobs), the loss chart and the time left. Each run appears in the Network Manager's job list; a job that finishes while the studio is closed is brought home the
+            (local jobs), the loss chart and the time left. Each run appears in the Network Manager's job list; a job that finishes while the studio is closed is collected the
             next time it opens. On a peer only the scene comes back (<code>scene.ply</code>, its opening view and camera positions), never the frames.</li>
         <li>When it finishes the scene is saved to <code>${assets}/splats/&lt;name&gt;.ply</code>. <b>Open in viewer</b> adds a render node aimed like the first camera: drag to spin,
             wheel to zoom, right-drag to pan, double-click to reset. <b>Save .ply as...</b> copies it anywhere.</li>
     </ol>
-    <p>Needs the <b>digital_twin</b> package (<i>Splat Studio libraries (gsplat, pycolmap)</i>; see <a href="index.html#FeaturePackages">Downloadable Packages</a>) and a CUDA GPU.</p>
+    <p>Needs the <b>digital_twin</b> package (<i>Splat Studio libraries (gsplat, pycolmap)</i>; see <a href="index.html#FeaturePackages">Downloadable Packages</a>) and an NVIDIA (CUDA) GPU.</p>
 
     <h3 id="tiles">Digital twin tiles</h3>
     <p>Two dashboard tiles turn a scan from Splat Studio into a live site view, both bound to a <b>Gaussian Splat Render</b> node:</p>

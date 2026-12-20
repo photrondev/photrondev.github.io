@@ -117,3 +117,49 @@
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
+
+// Phones (below 600 px): a table whose cells get squeezed (a column a few characters wide, or wider than the screen) shows each row
+// as a small card instead, each value under its column name (manual CSS: table.iw-stack in doc_mobile.css). Wider screens keep the table.
+(function () {
+    var SKIP = ".ctl-table, .sdk-ref, .node-doc-table-el";
+    function squeezed(t) {
+        if (t.scrollWidth > t.clientWidth + 2) return true;
+        var cs = t.querySelectorAll("td, th");
+        for (var i = 0; i < cs.length; i++) {
+            var c = cs[i], b = c.getBoundingClientRect(), fs = parseFloat(getComputedStyle(c).fontSize) || 15;
+            if (b.width < fs * 7 && c.textContent.trim().length > 14 && b.height > fs * 6) return true;
+        }
+        return false;
+    }
+    function label(t) {
+        var head = t.tHead && t.tHead.rows[0];
+        if (!head && t.rows.length && !t.rows[0].querySelector("td")) head = t.rows[0];
+        if (!head || head.querySelector("[colspan]:not([colspan='1'])") || t.querySelector("[rowspan]:not([rowspan='1'])")) return;
+        head.classList.add("iw-stack-head");
+        var names = [].map.call(head.cells, function (c) { return c.textContent.replace(/\s+/g, " ").trim(); });
+        for (var r = 0; r < t.rows.length; r++) {
+            if (t.rows[r] === head) continue;
+            for (var k = 0, col = 0; k < t.rows[r].cells.length; k++) {   // a cell spanning columns gets no name
+                var c = t.rows[r].cells[k];
+                if (k > 0 && c.colSpan === 1 && names[col]) c.setAttribute("data-label", names[col]);
+                col += c.colSpan;
+            }
+        }
+    }
+    var lastW = 0;
+    function run() {
+        if (innerWidth === lastW) return;
+        lastW = innerWidth;
+        var ts = document.querySelectorAll("table");
+        for (var i = 0; i < ts.length; i++) {
+            var t = ts[i];
+            if (t.matches(SKIP) || t.closest("pre")) continue;
+            t.classList.remove("iw-stack");
+            if (innerWidth < 600 && t.rows.length > 1 && squeezed(t)) { label(t); t.classList.add("iw-stack"); }
+        }
+    }
+    var timer;
+    addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(run, 150); });
+    if (document.readyState === "loading") addEventListener("DOMContentLoaded", run); else run();
+    addEventListener("load", function () { lastW = 0; run(); });   // again once pictures have their size
+})();

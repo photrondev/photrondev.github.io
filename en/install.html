@@ -80,7 +80,7 @@
 <body>
 <div class="wrap">
     <h1><i class="bi bi-download"></i> Installation</h1>
-    <p class="lede">Install InfiniWorkflow on Windows, a Linux PC, an NVIDIA Jetson or an Apple silicon Mac. Everything comes from Photron's public GitHub releases; studios, AI models and demo clips arrive by themselves the first time you need them.</p>
+    <p class="lede">Install InfiniWorkflow on Windows, a Linux PC, an NVIDIA Jetson or an Apple silicon Mac. Everything comes from Photron's public GitHub releases; studios, AI models and demo clips download automatically the first time you need them.</p>
     <nav><a href="#SystemRequirements">Requirements</a><a href="#WindowsSetupGuide">Windows</a><a href="#UnixInstall">Linux, Jetson, Mac</a><a href="#PostInstallationSteps">First start</a><a href="#InstallPatches">Updates</a><a href="#PackageImportExport">Packages</a><a href="#RemoteBrowser">Remote browser</a><a href="#ServerBat">Server PC</a><a href="#Args">Arguments</a><a href="#KnownIssues">Known issues</a></nav>
     <span class="old-anchors"><a id="Installation"></a><a id="InstallationSteps"></a></span>
 
@@ -112,7 +112,7 @@
         <section class="step"><h3><b>4</b>Start</h3><p>Setup adds the firewall rules and five shortcuts: <b>InfiniWorkflow</b>, <b>InfiniWorkflow Editions</b>, <b>AI Studio Edition</b>, <b>Camera Edition</b> and <b>Showcase Edition</b>.</p></section>
     </div>
     <div class="scroll"><table class="t">
-        <tr><td>Already installed</td><td>Start menu &gt; InfiniWorkflow &gt; <b>Get the latest patch</b> or <b>Add packages</b> (also <b>Modify</b> in Windows Settings &gt; Apps). An older zip install is offered <b>Update</b> (keeps packages, models, assets) or a fresh copy.</td></tr>
+        <tr><td>Already installed</td><td>Start menu &gt; InfiniWorkflow &gt; <b>Get the latest patch</b> or <b>Add packages</b> (also <b>Modify</b> in Windows Settings &gt; Apps). Over an older zip install, Setup offers <b>Update</b> (keeps packages, models, assets) or a fresh copy.</td></tr>
         <tr><td>Uninstall</td><td>Start menu &gt; InfiniWorkflow &gt; <b>Uninstall InfiniWorkflow</b>. The assets folder stays unless you say Yes.</td></tr>
         <tr><td>"Windows protected your PC"</td><td>Only when the .exe is run directly: <b>More info</b>, <b>Run anyway</b>.</td></tr>
         <tr><td>Silent (IT)</td><td><code>InfiniWorkflow_Setup.exe /S [/MODE=patch|packages|reinstall] [/GROUPS=studios,models] [/PATCH=1] [/CUDA|/NONCUDA] [/DLDIR=folder] [/D=C:\Folder]</code></td></tr>
@@ -125,7 +125,7 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
 curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer-jetson/install_iw.sh | bash
 # macOS (Apple silicon)
 curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer-osx/install_iw.sh | bash</pre>
-    <p>It finds out what the computer is, downloads that package in checked parts to <code>~/infiniworkflow</code>, makes IW's own Python environment, installs PyTorch and the packages, adds a launcher (desktop and app menu; macOS <code>~/Applications</code>) and starts IW once. About 30 minutes; it asks for your password to install system libraries.
+    <p>The script detects the system, downloads the matching package in checked parts to <code>~/infiniworkflow</code>, makes IW's own Python environment, installs PyTorch and the packages, adds a launcher (desktop and app menu; macOS <code>~/Applications</code>) and starts IW once. About 30 minutes; it asks for your password to install system libraries.
         Start later from the icon or <code>~/infiniworkflow/INFINIWORKFLOW.sh</code> (macOS <code>INFINIWORKFLOW.command</code>). With no display (ssh), use <a href="#RemoteBrowser">a browser on another machine</a>.</p>
     <details><summary>Options (<code>curl ... | bash -s -- OPTIONS</code>)</summary><div class="scroll"><table class="t">
         <tr><td><code>--dir DIR</code></td><td>Install somewhere else</td></tr><tr><td><code>--offline FOLDER</code></td><td>Install from the parts on a USB stick</td></tr>
@@ -136,7 +136,7 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
 
     <h2 id="PostInstallationSteps">First start</h2>
     <p>IW opens in its own window (a built-in Chromium) after a splash; the first start takes a few minutes, only once. Closing the window exits IW. If the licence was not accepted during setup, IW asks first.
-        Without the IW window it opens in your default browser: use Google Chrome 131 or newer. Switch the window off or on in <b>Performance &gt; Settings &gt; Viewer &gt; IW window</b>, or for one run with <code>-nochromium</code> / <code>-chromium</code>.</p>
+        With the IW window switched off, IW opens in your default browser: use Google Chrome 131 or newer. Switch the window off or on in <b>Performance &gt; Settings &gt; Viewer &gt; IW window</b>, or for one run with <code>-nochromium</code> / <code>-chromium</code>.</p>
     <h3 id="FirewallAccess">Firewall (Windows)</h3>
     <div class="pair fit">
         <figure><img src="https://photrondev.github.io/iw_packages/assets/ui_windows_firewall.jpg" alt="Windows Allowed apps with python.exe ticked for Private and Public" loading="lazy"></figure>

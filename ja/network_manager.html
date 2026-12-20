@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="ad22380cdc0ff00335f51e4d4baeaf1b646f5fb0089e529e6fa81fbd89c16880">
-    <meta name="iw-source-sections" content="(top)=5c535f144c,h:Network Manager=0b6f018513,send=3dabaecf7a,h:1Pick the server=718934e065,h:2Select nodes and a mode=cfe5f9b4b2,h:3Files to copy=f1084e4445,h:4Proceed=073ae37efa,jobs=bfd3089be5,RenderToClip=ea5ac0c04f,h:1Outputs=963ba07fc0,h:2Run=b76030cb96,h:3Replace%2C Keep or Just Keep Files=7060ec7723,DistributedPyTorch=463d41d7ed,h:What is copied=735d1ddea3,h:Watching=3e81ff0443,h:Results=a7b5324f11,h:GPU only=470574cc69,RemoteScriptExecution=f898895424,peers=d4376d783c">
+    <meta name="iw-source-sha256" content="2fcd70b1fef5e1aa0718c20a972f957a98fe5b81f86a6d19a8f63fe9addc1b8a">
+    <meta name="iw-source-sections" content="(top)=5c535f144c,h:Network Manager=0b6f018513,send=3dabaecf7a,h:1Pick the server=718934e065,h:2Select nodes and a mode=cfe5f9b4b2,h:3Files to copy=f1084e4445,h:4Proceed=073ae37efa,jobs=b475e28f90,RenderToClip=ea5ac0c04f,h:1Outputs=963ba07fc0,h:2Run=b76030cb96,h:3Replace%2C Keep or Just Keep Files=7060ec7723,DistributedPyTorch=463d41d7ed,h:What is copied=a6ba88b072,h:Watching=3e81ff0443,h:Results=a7b5324f11,h:GPU only=470574cc69,RemoteScriptExecution=f898895424,peers=d4376d783c">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ネットワークマネージャー - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -85,7 +85,7 @@
     <span class="old-anchors"><a id="DistributionProcessing"></a></span>
 
     <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_01_hero.jpg" alt="ネットワークマネージャー：左にワークフローのスキーマティック、右に「このマシン」がある Select Server" loading="eager">
-        <figcaption>ダイアログはワークフローのスキーマティックを表示して開きます。右側で、サーバー、ノードとモード、ファイル、Ready（準備完了）の順に案内されます。</figcaption></figure>
+        <figcaption>ダイアログはワークフローのスキーマティックを表示して開きます。右側で、サーバー、ノードとモード、ファイル、準備完了の順に案内されます。</figcaption></figure>
 
     <h2 id="send">4つの手順でノードを別のマシンに送る</h2>
     <div class="steps">
@@ -94,7 +94,7 @@
         <section class="step"><h3><b>2</b>ノードとモードを選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_02_select_nodes.jpg" alt="青で選択された 3つのノード、Cudaデバイス、モードの行（ストリーム、レンダリング）" loading="lazy">
             <p>ノードをクリックするか、四角形をドラッグして選びます。選択は 1つのつながった領域（入るエッジ 1 本、出るエッジ 1 本）にします。<b>Cudaデバイス</b>と<b>モード</b>（ストリーム、レンダリング、PyTorch Train/Test）を選びます。</p></section>
         <section class="step"><h3><b>3</b>コピーするファイル</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_03_ready.jpg" alt="Ready：コピーが必要なアセットはありません。「続行」でジョブを開始" loading="lazy">
-            <p>リモートのピアの場合、ノードが使うモデルとメディアが一覧表示され、ピアがすでに持っているもの以外にチェックが入ります。<b>コピー</b>で送ります。続いて <b>Ready</b>（準備完了）になりますが、この時点ではまだ何も変わっていません。</p></section>
+            <p>リモートのピアの場合、ノードが使うモデルとメディアが一覧表示され、ピアがすでに持っているもの以外にチェックが入ります。<b>コピー</b>で送ります。続いて<b>準備完了</b>になりますが、この時点ではまだ何も変わっていません。</p></section>
         <section class="step"><h3><b>4</b>続行</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_04_distributed_group.jpg" alt="選択したノードが、フローグラフ上で 1つの Distributed グループノードに置き換わった状態" loading="lazy">
             <p>選択したノードは <b>Distributed</b>（分散）グループ（送信する Sink と受信する Source）になり、ジョブが始まります。ダブルクリックすると出力をライブで確認できます。</p></section>
     </div>
@@ -110,8 +110,8 @@
         <li>グループの接続はワークフローと一緒には保存されません。再起動後は点滅するハイライトでグループが示され、ダイアログが<b>再開</b>（または <b>Resume All</b>：すべて再開）を提案します。</li></ul></details>
 
     <h2 id="jobs">実行中のジョブ</h2>
-    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_06_jobs.jpg" alt="ジョブの選択画面：「キャンセル」と「消去」が付いた完了済みのスクリプトジョブ 3つと、New Job のタイル" loading="lazy">
-        <figcaption>実行中または完了したジョブがあると、ダイアログはジョブごとのタイルを表示して開きます。タイルをクリックするとライブの状態が表示されます：各ブリッジの実行先、状態（接続、Stalled：停滞、未接続）、フレーム数、データ量。<b>消去</b>で分散を解除してノードを元に戻します。<b>Clear Completed</b>（完了分を消去）で完了したジョブを取り除きます（ファイルは残ります）。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_06_jobs.jpg" alt="ジョブの選択画面：「キャンセル」と「削除」が付いた完了済みのスクリプトジョブ 3つと、New Job のタイル" loading="lazy">
+        <figcaption>実行中または完了したジョブがあると、ダイアログはジョブごとのタイルを表示して開きます。タイルをクリックするとライブの状態が表示されます：各ブリッジの実行先、状態（接続、Stalled：停滞、未接続）、フレーム数、データ量。<b>削除</b>でジョブを終了し、元のノードを戻します。<b>Clear Completed</b>（完了分を消去）で完了したジョブを取り除きます（ファイルは残ります）。</figcaption></figure>
 
     <h2 id="RenderToClip">Render to Clip（クリップへのレンダリング）</h2>
     <p>ワークフローの重い部分（検出器、オプティカルフロー）を、再計算する代わりに再生できるファイルとして固定します。ノードを <b>1つ</b>選んで<b>レンダリング</b>を選ぶと、そこにつながる上流はすべて自動で見つかります。</p>
@@ -134,7 +134,7 @@
     <div class="pair fit">
         <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_05_script_jobs.jpg" alt="Script Jobs：Run Another Script、「ビュー」と「閉じる」の付いた完了済みのジョブ 3つ、コンソール出力" loading="lazy"></figure>
         <div><p><b>ウィンドウ &gt; Remote Script Execution</b> は、ノードに手を加えずに、このマシンかピアで Python スクリプトを実行します。<code>.py</code> ファイルかフォルダー（中の <code>batch.py</code> を実行）を選び、マシンを選んで<b>実行</b>します。</p>
-            <p>一覧には各ジョブの状態と<b>ビュー</b>（表示）、<b>キャンセル</b>、<b>閉じる</b>、ライブのコンソールが表示されます。表示されるのはここで開始したジョブだけです。AI スタジオの<b>このジョブを分散実行</b>オプション（<a href="aistudio.html">AI Studio</a>）も同じ仕組みを使います。</p></div>
+            <p>一覧には各ジョブの状態と<b>ビュー</b>（表示）、<b>キャンセル</b>、<b>閉じる</b>、ライブのコンソールが表示されます。表示されるのはここで開始したジョブだけです。AI Studio の<b>このジョブを分散実行</b>オプション（<a href="aistudio.html">AI Studio</a>）も同じ仕組みを使います。</p></div>
     </div>
 
     <h2 id="peers">ピアを設定する</h2>

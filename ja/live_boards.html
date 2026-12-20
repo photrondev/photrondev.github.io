@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="3271bf516104bf0def0148374e66ac54878198ccbd465868ddca34df942aea7d">
-    <meta name="iw-source-sections" content="(top)=c6fa877532,LiveBoards=5dfa84b810,h:Dashboards=83331f0286,h:Sheets=0f0dae90d7,h:Documents=83080b90fc,dashboards=ab40b76237,h:1Open Analytics=e9c097e9fe,h:2Suggest a start=7c337715d7,h:3Arrange the blocks=5903eb4333,h:4Choose each block&#x27;s data=7299447239,AlertStudio=733bf16b3f,h:6Use it=b25a6d1437,sheets=b3d1aee404,h:1Bind a cell to the workflow=ca6bfe6057,h:2Record its history=768722b144,sheet-tools=35968d61e9,h:4Or describe it=d8060b1791,documents=88d1ae7bb8,recall=450d738d33,refresh=be21e3079f,recorders=95001b5f78,saving=df3696b0ea,scripting=b8060b125b,limits=00ce17c3fd">
+    <meta name="iw-source-sha256" content="3893aa5e82e37bb419a2b058ba7c364f51c0a92ac513dd080333d4b606689d0e">
+    <meta name="iw-source-sections" content="(top)=c6fa877532,LiveBoards=5dfa84b810,h:Dashboards=83331f0286,h:Sheets=0f0dae90d7,h:Documents=83080b90fc,dashboards=ab40b76237,h:1Open Analytics=e9c097e9fe,h:2Suggest a start=7c337715d7,h:3Arrange the blocks=5903eb4333,h:4Choose each block&#x27;s data=7299447239,AlertStudio=733bf16b3f,h:6Use it=b25a6d1437,sheets=b3d1aee404,h:1Bind a cell to the workflow=ca6bfe6057,h:2Record its history=768722b144,sheet-tools=35968d61e9,h:4Or describe it=6562caee76,documents=da9b0394b6,recall=450d738d33,refresh=be21e3079f,recorders=1703d58e86,saving=df3696b0ea,scripting=b8060b125b,limits=00ce17c3fd">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>シート、ダッシュボード、ドキュメント - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -147,7 +147,7 @@
         <section class="step" id="sheet-toolbar"><h3 id="sheet-tools"><b>3</b>数式とツールを使う</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_14_insert_function.jpg" alt="関数の挿入：引数と結果のプレビュー付きの、検索できる関数一覧" loading="lazy">
             <p><b>fx</b> にはすべての関数が例付きで並びます。シート上で範囲を選び、挿入する前に結果を確認できます。ツールバーから、グラフ、ピボット、表計算、アラート、<b>結果から</b>の値を追加できます。</p></section>
         <section class="step" id="sheet-describe"><h3><b>4</b>または説明して作成</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_12_history_chart.jpg" alt="履歴の列、集計セル、ライブのグラフがあるシート" loading="lazy">
-            <p><b>説明して作成</b>は、1 文（「1 分ごとの人数と、その平均とピーク、グラフ」など）からシートを作り、プレビューを表示します。<b>受け入れる</b>か<b>破棄</b>を選びます。<b>このワークフローから提案</b>はルールに基づいて動作します。</p></section>
+            <p><b>説明して作成</b>は、1 文（「1 分ごとの人数と、その平均とピーク、グラフ」など）からシートを作り、プレビューを表示します。<b>受け入れる</b>か<b>破棄</b>を選びます。<b>このワークフローから提案</b>は AI ではなく、決まったルールで提案します。</p></section>
     </div>
     <details id="formulas"><summary>数式、グラフ、Excel ファイル</summary>
         <p><b>関数</b>：SUM、AVERAGE、MIN、MAX、MEDIAN、STDEV、COUNT(A)、ROUND(UP/DOWN)、ABS、SQRT、PERCENTILE、RANK、IF、IFERROR、AND、OR、NOT、SUMIF(S)、COUNTIF(S)、AVERAGEIF(S)、
@@ -166,14 +166,14 @@
             <li><b>Insert live block</b>（ライブブロックを挿入）：数値、グラフ、表、ライブ画像、静止画、Recall の回答。ブロックには「ライブ」「固定」「静止画」のタグが付きます。</li>
             <li><b>Sign-off</b>（承認）：レビュー担当者を追加すると、順番に署名します。最後の署名でドキュメントが固定されます。値は固定値に、画像は保存された静止画になり、署名済みの版が保存されます。ライブの下書きは引き続き編集できます。</li>
             <li><b>Versions</b>（版）に、下書きとすべての署名済みの版が並びます。段落には <b>Comments</b>（コメント）を付けられます。</li>
-            <li><b>共有</b>、<b>PDF</b>（A4）、<b>Word (.docx)</b> のエクスポートとインポート。</li>
+            <li><b>共有</b>、<b>PDF</b>（A4）のエクスポート、<b>Word (.docx)</b> のエクスポートとインポート。</li>
         </ul></div>
     </div>
 
     <h2 id="recall">ライブデータの横に Recall の回答</h2>
     <div class="pair fit">
         <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_11_ask_dashboard.jpg" alt="このダッシュボードに質問：ライブデータ（D1、D2）と手順書を出典とする回答" loading="lazy"><figcaption><b>このダッシュボードに質問</b>は、ライブの値（D1、D2）とライブラリ（1、2）を出典として示します。</figcaption></figure>
-        <div><p id="ask-dashboard"><a href="knowledge_studio.html">ナレッジスタジオ</a>のライブラリを使うと、数値の横で質問に答えられます。</p>
+        <div><p id="ask-dashboard"><a href="knowledge_studio.html">Knowledge Studio</a>のライブラリを使うと、数値の横で質問に答えられます。</p>
             <ul class="tight">
             <li><b>Recall ブロック</b>：<b>回答</b>（AI アシスタントが書く出典付きの回答）、<b>ソース</b>（最も関連する箇所）、<b>個数</b>（映像から「何個あるか」）。</li>
             <li><b>このダッシュボードに質問</b>：ライブの値とライブラリをもとに、1つの質問に答えます。</li>
@@ -221,10 +221,10 @@
     <ul class="tight">
         <li>アラート、定期レポート、履歴の記録は、IW がそのワークフローを開いて動作している間だけ実行されます（送れなかった日次レポートは、次の起動時に送信されます）。</li>
         <li>ライブのセルやブロックが数百個になると、IW は更新の頻度を下げ、そのことを表示します。</li>
-        <li>未対応：ダッシュボードのソース選択でのシート範囲の選択（入力してください）、シートでの LLM による提案、行ごとのワークフロー、ドキュメントのコメントへの返信。</li>
+        <li>まだ対応していないもの：ダッシュボードのソース選択でのシート範囲の選択（入力してください）、シートでの LLM による提案、行ごとのワークフロー、ドキュメントのコメントへの返信。</li>
     </ul>
 
-    <p>関連：<a href="knowledge_studio.html">ナレッジスタジオ</a> &middot; <a href="clip_analysis.html">クリップ解析</a> &middot; <a href="mcp.html">MCP</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+    <p>関連：<a href="knowledge_studio.html">Knowledge Studio</a> &middot; <a href="clip_analysis.html">クリップ解析</a> &middot; <a href="mcp.html">MCP</a> &middot; <a href="index.html">ユーザーガイド</a></p>
 </div>
 <script>
 // a link to a section inside a closed <details> opens it

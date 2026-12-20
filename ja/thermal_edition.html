@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="28212d459d648a162c65ea526cea3baf89c04c35eeb93cec104534adad241918">
-<meta name="iw-source-sections" content="(top)=a88c247f7a,h:Thermal Edition=f16b696d33,for=9dc4dd67dc,start=8bddab39e6,videos=385f3f81c6,use=3f90c38675,h:1Open Heat Studio=6dffc40c2e,h:2Set it up%2C press Measure=605ea08d72,h:3Compare with the truth=8f6e237947,h:4Your own footage=cc948f8726,Heat_Studio=bb8d98598a,h:Two-colour pyrometry=d7aca97c08,h:Multi-wavelength pyrometry=b268e51325,h:Heat flux=c20d314f7d,h:Temperature on the 3D model=7d03db60d0,h:Boiling and critical heat flux=f27c52f04c,details=847632c290">
+<meta name="iw-source-sha256" content="2962e352d6c42a0d6e3bdaa83b6378f39e0d9e2d50763579c09618beb3537fa9">
+<meta name="iw-source-sections" content="(top)=a88c247f7a,h:Thermal Edition=f16b696d33,for=bdb518d987,start=8bddab39e6,videos=385f3f81c6,use=3f90c38675,h:1Open Heat Studio=6dffc40c2e,h:2Set it up%2C press Measure=605ea08d72,h:3Compare with the truth=8f6e237947,h:4Your own footage=cc948f8726,Heat_Studio=bb8d98598a,h:Two-colour pyrometry=d7aca97c08,h:Multi-wavelength pyrometry=b268e51325,h:Heat flux=a0e93804ed,h:Temperature on the 3D model=7d03db60d0,h:Boiling and critical heat flux=f27c52f04c,details=847632c290">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thermal Edition - ユーザーガイド</title>
@@ -108,11 +108,11 @@
         <figcaption>Thermal のホーム：真値が厳密にわかるシミュレーション試験の Heat Studio、手持ちの赤外線ファイル用の Thermal Studio、自分の映像用の Motion Studio と Sim Studio。</figcaption></figure>
 
     <h2 id="for">用途</h2>
-    <p>熱計測・伝熱の研究室向けです。<b>Heat Studio</b> には、厳密な真値を持つ 5つのシミュレーション試験（放射温度計測、熱流束、3D モデル上の温度、沸騰）があり、各手法がどこまで真値に近づくかを確認できます。<b>Thermal Studio</b> は、手持ちのラジオメトリック赤外線ファイルを読み込みます。</p>
+    <p>熱計測・伝熱の研究室向けです。<b>Heat Studio</b> には、厳密な真値を持つ 5つのシミュレーション試験（2色と多波長の放射温度計測、熱流束、3D モデル上の温度、沸騰）があり、各手法がどこまで真値に近づくかを確認できます。<b>Thermal Studio</b> は、手持ちのラジオメトリック赤外線ファイルを読み込みます。</p>
     <div class="facts"><div class="fact"><b>ライセンス</b>流体・熱・エネルギー。フルライセンスと 90 日間の試用版に含まれます</div><div class="fact"><b>エディション ID</b><code>thermal</code></div></div>
 
     <h2 id="start">起動</h2>
-    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>Thermal Edition</b> タイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_THERMAL_EDITION.bat</code>、または <code>app.py -edition thermal</code> を実行します。上の図のホームが開きます。</p><p>ホームの使い方はほかのエディションのホームと同じです（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。プロンプトバーに依頼を入力して<b>実行</b>を押すと、AI アシスタントが IW 自身のツールを使って作業し、その様子が AI パネルに表示されます。<b>クリップ</b>はクリップライブラリ、<b>質問</b>ではクリップについて質問できます（<a href="clips.html">マイクリップ</a>）。</p>
+    <p><b>InfiniWorkflow Editions</b>（デスクトップのショートカット）で <b>Thermal Edition</b> タイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_THERMAL_EDITION.bat</code>、または <code>app.py -edition thermal</code> を実行します。上の図のホームが開きます。</p><p>ホームの使い方はほかのエディションのホームと同じです（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。プロンプトバーに依頼を入力して<b>実行</b>を押すと、AI アシスタントが IW 自身のツールを使って作業し、その様子が AI パネルに表示されます。<b>クリップ</b>はクリップライブラリ、<b>質問</b>ではクリップについて質問できます（<a href="clips.html">マイクリップ</a>）。</p>
 
     <h2 id="videos">動画</h2>
     <div class="vids one">
@@ -126,7 +126,7 @@
     </div>
     <div class="steps duo">
         <section class="step"><h3><b>2</b>設定して「測定」を押す</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_03_settings_short.jpg" alt="2色パイロメトリのサイドパネル：設定、測定、結果" loading="lazy">
-            <p>サイドパネルで試験の条件（波長帯、表面、ノイズなど）を変え、<b>測定</b>を押します。<b>結果</b>に真値にどこまで近づいたかが表示され、緑なら良好です。</p></section>
+            <p>サイドパネルで試験の条件（波長帯、表面、ノイズなど）を変え、<b>測定</b>を押します。<b>結果</b>には、真値にどこまで近づいたかが表示されます。緑なら良好です。</p></section>
         <section class="step"><h3><b>3</b>真値と比較する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_thermal_14_boiling.jpg" alt="沸騰と限界熱流束：赤外線カメラ、警告レベルを超えるドライスポットの寿命、乾き面積、最高温度点" loading="lazy">
             <p>画像はサーマルカラーマップで、グラフは真値を破線、計測値を実線で表示します。この例では、沸騰の警告が危機の 211 ms 前に出ています。</p></section>
     </div>

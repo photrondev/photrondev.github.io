@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
     <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="1f0c5a479c77a6b79d333225e47c5883876eb39b381d72efbf28916954cab0a7">
-    <meta name="iw-source-sections" content="(top)=93423dd403,h:App SDK (iw_app)=bcc0f92d4e,h:1. Quick start=ef30ca327d,h:The script=6cd938d5c8,h:2. How it fits=2c6df7e6e0,h:3. API reference=9f9866179f,h:App and settings=8308321f65,h:Cameras%2C zones%2C lines=370f25a8f1,h:Detectors (Detect.*)=5ab314c054,h:Events and routing=65c31480f3,h:Notifiers (notify.*)=8dee8edf80,h:Dashboards%2C blocks%2C documents=6e76915083,h:todo%2C assume%2C review=e476028e65,h:4. Rules in Python and the trust gate=7b54bb3653,rules-drift=9a9891fa89,h:5. Command line=5a156ae4e5,h:Job recipes=3443a2ce69,h:6. Walkthrough: the security app=2b4596d302,h:7. Troubleshooting=0eff2984ca">
+    <meta name="iw-source-sha256" content="6d51ca0b3eda5f0f7a9e08f4d9d061a765192debfe6936ab28b09e92b509eaa7">
+    <meta name="iw-source-sections" content="(top)=93423dd403,h:App SDK (iw_app)=bcc0f92d4e,h:1. Quick start=0b6464c3e1,h:The script=6cd938d5c8,h:2. How it fits=2c6df7e6e0,h:3. API reference=9f9866179f,h:App and settings=5dd73e6e16,h:Cameras%2C zones%2C lines=370f25a8f1,h:Detectors (Detect.*)=5ab314c054,h:Events and routing=65c31480f3,h:Notifiers (notify.*)=8dee8edf80,h:Dashboards%2C blocks%2C documents=6e76915083,h:todo%2C assume%2C review=e476028e65,h:4. Rules in Python and the trust gate=7b54bb3653,rules-drift=9a9891fa89,h:5. Command line=5a156ae4e5,h:Job recipes=3443a2ce69,h:6. Walkthrough: the security app=2b4596d302,h:7. Troubleshooting=0eff2984ca">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>アプリ SDK（iw_app） - 開発者ガイド</title>
     <style>
@@ -395,7 +395,7 @@
 <body>
     <header>
         <h1>アプリ SDK（iw_app）</h1>
-        <p>IW アプリ全体（カメラ、検出器、イベント、通知、ダッシュボード、ルール）を 1つの Python スクリプトで記述します。スクリプトを実行すると、ソリューション スタジオ、AI ツール、コンパイラーが使うアプリ仕様の JSON が作られます。コードとして実行されるのは <code>@app.rule</code> 関数だけで、スクリプトを信頼したあとに IW の中で実行されます。</p>
+        <p>IW アプリ全体（カメラ、検出器、イベント、通知、ダッシュボード、ルール）を 1つの Python スクリプトで記述します。スクリプトを実行すると、ソリューションスタジオ、AI ツール、コンパイラーが使うアプリ仕様の JSON が作られます。コードとして実行されるのは <code>@app.rule</code> 関数だけで、スクリプトを信頼したあとに IW の中で実行されます。</p>
     </header>
 
     <div class="wrap">
@@ -436,13 +436,13 @@ db.add(blocks.kpis(blocks.event_count(&quot;alerts_today&quot;, &quot;Alerts tod
 
 if __name__ == &quot;__main__&quot;:
     app.cli()</pre><button class="copy-btn" data-target="code-2">コピー</button></div>
-            <p class="small">Linux / macOS では <code>export PYTHONPATH=/path/to/infini-workflow/app</code>。参考アプリ：<code>app/app_sdk/examples/security_app.py</code>。IW では<b>アナリティクス &gt; ソリューション スタジオ</b>を開きます。アプリのないワークフローでは、<b>Python の例を開く</b>でこれを読み込めます。</p>
+            <p class="small">Linux / macOS では <code>export PYTHONPATH=/path/to/infini-workflow/app</code>。参考アプリ：<code>app/app_sdk/examples/security_app.py</code>。IW では<b>アナリティクス &gt; ソリューションスタジオ</b>を開きます。アプリのないワークフローでは、<b>Python の例を開く</b>でこれを読み込めます。</p>
         </section>
 
         <section id="how-it-fits">
             <h2>2. 全体の構成</h2>
-            <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/appsdk2_03_solution_studio.jpg" width="1600" height="450" alt="「問題」と「要確認」が表示されたソリューション スタジオの Python タブ" loading="lazy"><figcaption><b>ソリューション スタジオ</b>（「アナリティクス」メニュー）で<b>ビルド</b>したあとの <b>Python</b> タブ：問題がその行に表示され、<code>todo()</code> が<b>要確認</b>に並びます。タブ：Python、JSON、スクリプト、ドリフト、プロンプト。（上と同じスクリプトで、名前は「Docs dev gate」です。）</figcaption></figure>
-            <div class="tbl"><table class="ref"><thead><tr><th>構成要素</th><th>関係</th></tr></thead><tbody><tr><td>JSON のアプリ仕様</td><td>コンパイルした結果（<code>spec_version 1</code>）と <code>source</code> ブロック（スクリプトとその sha256）。<code>python my_app.py spec</code> で出力し、<code>iw_app.codegen.spec_to_python(spec)</code> で仕様をスクリプトに戻せます。</td></tr><tr><td>ソリューション スタジオ</td><td>Python タブ：編集できるソースで、入力に合わせて別プロセスでビルドされます。JSON タブとスクリプトタブは読み取り専用の表示になります。</td></tr><tr><td>AI エージェントツール</td><td><code>app_python_schema</code>、<code>app_from_python</code>、<code>app_to_python</code>、<code>app_examples(name, form="python")</code>：<a href="mcp.html#tools">AI エージェントツール</a>を参照してください。</td></tr><tr><td>ノードプラグイン SDK</td><td><code>sdk/plugin_api.py</code> はノードを 1つ作ります。iw_app は、既存のノードとボードからアプリ全体を作ります。</td></tr></tbody></table></div>
+            <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/appsdk2_03_solution_studio.jpg" width="1600" height="450" alt="「問題」と「要確認」が表示されたソリューションスタジオの Python タブ" loading="lazy"><figcaption><b>ソリューションスタジオ</b>（「アナリティクス」メニュー）で<b>ビルド</b>したあとの <b>Python</b> タブ：問題がその行に表示され、<code>todo()</code> が<b>要確認</b>に並びます。タブ：Python、JSON、スクリプト、ドリフト、プロンプト。（上と同じスクリプトで、名前は「Docs dev gate」です。）</figcaption></figure>
+            <div class="tbl"><table class="ref"><thead><tr><th>構成要素</th><th>関係</th></tr></thead><tbody><tr><td>JSON のアプリ仕様</td><td>コンパイルした結果（<code>spec_version 1</code>）と <code>source</code> ブロック（スクリプトとその sha256）。<code>python my_app.py spec</code> で出力し、<code>iw_app.codegen.spec_to_python(spec)</code> で仕様をスクリプトに戻せます。</td></tr><tr><td>ソリューションスタジオ</td><td>Python タブ：編集できるソースで、入力に合わせて別プロセスでビルドされます。JSON タブとスクリプトタブは読み取り専用の表示になります。</td></tr><tr><td>AI エージェントツール</td><td><code>app_python_schema</code>、<code>app_from_python</code>、<code>app_to_python</code>、<code>app_examples(name, form="python")</code>：<a href="mcp.html#tools">AI エージェントツール</a>を参照してください。</td></tr><tr><td>ノードプラグイン SDK</td><td><code>sdk/plugin_api.py</code> はノードを 1つ作ります。iw_app は、既存のノードとボードからアプリ全体を作ります。</td></tr></tbody></table></div>
         </section>
 
         <section id="api">
@@ -467,7 +467,7 @@ def night_gate_loitering(event):
         event.assign(&quot;night-patrol&quot;, note=&quot;after hours&quot;)
         event.escalate(&quot;After-hours loitering&quot;)
         security_email.send(f&quot;After-hours loitering on {event.camera}&quot;)</pre><button class="copy-btn" data-target="code-4">コピー</button></div>
-            <div class="tbl"><table class="ref"><thead><tr><th>点</th><th>詳細</th></tr></thead><tbody><tr><td><code>event</code></td><td><code>type</code>、<code>camera</code>、<code>severity</code>、<code>label</code>、<code>event_id</code>、<code>start</code>、<code>value</code>、<code>clip</code>。アクション：<code>assign</code>、<code>escalate</code>、<code>note</code>、<code>node.send</code></td></tr><tr><td>信頼</td><td>フックが実行されるのは、そのスクリプトそのものを信頼した場合だけです（<code>${assets}/.live/trusted_python.json</code> の sha256）。信頼できるのはソリューション スタジオの Python タブだけで（<b>確認して信頼</b>）、AI エージェントツールからは信頼できません。スクリプトを少しでも編集すると、フックはオフになります。</td></tr><tr><td>ネットワーク</td><td>既定ではオフです（ソケットもプロセスも使えません）。<code>network=True</code> で有効にでき、それも信頼の対象に含まれます。</td></tr><tr><td>映像の処理経路では動かない</td><td>フックはタイムアウト付き（既定 5 秒、最大 30 秒）の別の <code>python -I</code> プロセスで実行されます。</td></tr><tr><td>記録</td><td>イベント履歴の <code>rule_ran</code>、<code>rule_timeout</code>、<code>rule_error</code>、<code>rule_blocked</code></td></tr></tbody></table></div>
+            <div class="tbl"><table class="ref"><thead><tr><th>項目</th><th>詳細</th></tr></thead><tbody><tr><td><code>event</code></td><td><code>type</code>、<code>camera</code>、<code>severity</code>、<code>label</code>、<code>event_id</code>、<code>start</code>、<code>value</code>、<code>clip</code>。アクション：<code>assign</code>、<code>escalate</code>、<code>note</code>、<code>node.send</code></td></tr><tr><td>信頼</td><td>フックが実行されるのは、そのスクリプトそのものを信頼した場合だけです（<code>${assets}/.live/trusted_python.json</code> の sha256）。信頼できるのはソリューションスタジオの Python タブだけで（<b>確認して信頼</b>）、AI エージェントツールからは信頼できません。スクリプトを少しでも編集すると、フックはオフになります。</td></tr><tr><td>ネットワーク</td><td>既定ではオフです（ソケットもプロセスも使えません）。<code>network=True</code> で有効にでき、それも信頼の対象に含まれます。</td></tr><tr><td>映像の処理経路では動かない</td><td>フックはタイムアウト付き（既定 5 秒、最大 30 秒）の別の <code>python -I</code> プロセスで実行されます。</td></tr><tr><td>記録</td><td>イベント履歴の <code>rule_ran</code>、<code>rule_timeout</code>、<code>rule_error</code>、<code>rule_blocked</code></td></tr></tbody></table></div>
             <p class="small">別プロセスは OS のサンドボックスではありません。自分で読んだスクリプトだけを信頼してください。</p>
             <h3 id="rules-drift">手動の変更をスクリプトに戻す（ドリフトタブ）</h3>
             <div class="cols stack">

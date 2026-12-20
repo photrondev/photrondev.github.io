@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="881e648ccfea7c10ee17961babc16bf1958f9dbf714f310c47ae69c512004750">
-<meta name="iw-source-sections" content="(top)=c2e47db922,h:3D CAD Studio=6ae4665c95,for=31c9d1c2b1,open=94b427c595,videos=6db7b0d28d,h:3D CAD Studio~2=4852a4e2fb,h:3D CAD Studio: drill 6D pose and depth=2a9ee7032e,h:CAD Edition tour=0eaf6a92df,steps=0693b541e7,pose=93bb3e41c6,samples=c070543ea3,mcp=b953f5ad8f">
+<meta name="iw-source-sha256" content="91057f26d205bd4809f6393c9fe528a5dacae5053a9c96cead3a1919796ad7b0">
+<meta name="iw-source-sections" content="(top)=c2e47db922,h:3D CAD Studio=6ae4665c95,for=31c9d1c2b1,open=94b427c595,videos=6db7b0d28d,h:3D CAD Studio~2=4852a4e2fb,h:3D CAD Studio: drill 6D pose and depth=2a9ee7032e,h:CAD Edition tour=0eaf6a92df,steps=1d45e60df7,pose=93bb3e41c6,samples=c070543ea3,mcp=b953f5ad8f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D CAD スタジオ - ユーザーガイド</title>
+<title>3D CAD Studio - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
 <style>
     body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
@@ -27,37 +27,37 @@
 </head>
 <body>
 <div class="wrap">
-    <h1><i class="bi bi-box"></i> 3D CAD スタジオ</h1>
+    <h1><i class="bi bi-box"></i> 3D CAD Studio</h1>
     <p class="lede">製品の 3D モデルから直接 AI モデルを学習します：セグメンテーション、深度、6D 姿勢。写真の撮影もラベル付けも不要です。</p>
     <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
 
     <h2 id="for">1. 用途</h2>
-    <p>3D CAD スタジオは、製品の 3D モデルから直接モデルを学習します。写真の撮影もラベル付けも不要です。部品をさまざまな部屋、照明、角度で正確なマスク付きでレンダリングし、セグメンテーション、深度、6D 姿勢のモデルを学習して、AI ノードとしてツールボックスに追加します。</p>
-    <p>INFINIWORKFLOW のフル版と、<a href="cad_edition.html">CAD エディション</a>、<a href="ai_studio_edition.html">AI Studio エディション</a>に含まれます（<b>3D CAD スタジオ</b>タイル）。</p>
+    <p>3D CAD Studio は、製品の 3D モデルから直接モデルを学習します。写真の撮影もラベル付けも不要です。部品をさまざまな部屋、照明、角度で正確なマスク付きでレンダリングし、セグメンテーション、深度、6D 姿勢のモデルを学習して、AI ノードとしてツールボックスに追加します。</p>
+    <p>INFINIWORKFLOW のフル版と、<a href="cad_edition.html">CAD エディション</a>、<a href="ai_studio_edition.html">AI Studio エディション</a>に含まれます（<b>3D CAD Studio</b>タイル）。</p>
 
     <h2 id="open">2. 開き方</h2>
     <ul>
-        <li>エディションのホームから：<b>3D CAD スタジオ</b>タイル。</li>
-        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b>、グループ <i>AI と検査</i> &gt; <b>3D CAD スタジオ</b>。どの目的で開くかを尋ねられます：
+        <li>エディションのホームから：<b>3D CAD Studio</b>タイル。</li>
+        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b>、グループ <i>AI と検査</i> &gt; <b>3D CAD Studio</b>。どの目的で開くかを尋ねられます：
             <b>セグメンテーション</b>（部品をピクセル単位で見つける。ボックスも同じマスクから求まります）、<b>深度</b>（部品上の画素ごとの距離）、
-            <b>6D姿勢</b>（各部品の位置と回転。姿勢ノードに必要な小さな部品検出器も学習します）。目的は後から Train ステップで変更できます。</li>
+            <b>6D姿勢</b>（各部品の位置と回転。姿勢ノードに必要な小さな部品検出器も学習します）。目的は後から学習（Train）ステップで変更できます。</li>
         <li>デモ：スタジオの<b>動画</b>ボタンでチュートリアルが再生され、<i>Drill - 6D pose (trained)</i>（ドリル：6D 姿勢、学習済み）と <i>Drill - segmentation (trained)</i>（ドリル：セグメンテーション、学習済み）を選べます。どちらもドリルのモデルを学習済みの結果とともに開きます（学習は不要）。デモは開いているワークフローを置き換えます。</li>
     </ul>
 
     <h2 id="videos">3. 動画</h2>
-    <h3>3D CAD スタジオ</h3>
-    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Q0BVeSPC2r8" title="3D CAD スタジオ" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <h3>3D CAD スタジオ：ドリルの 6D 姿勢と深度</h3>
-    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/u25dEq1eFLc" title="3D CAD スタジオ：ドリルの 6D 姿勢と深度" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>3D CAD Studio</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Q0BVeSPC2r8" title="3D CAD Studio" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>3D CAD Studio：ドリルの 6D 姿勢と深度</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/u25dEq1eFLc" title="3D CAD Studio：ドリルの 6D 姿勢と深度" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <h3>CAD エディションの紹介</h3>
     <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/HC8bk04cSx4" title="CAD エディションの紹介" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
     <h2 id="steps">4. 手順</h2>
     <!-- screenshots -->
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_01_model_loaded.jpg" alt="drill/drill.obj にチェックを入れて Load（読み込み）：CAD 表示のモデル（ドラッグで回転、ホイールでズーム）。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">drill/drill.obj にチェックを入れて Load（読み込み）：CAD 表示のモデル（ドラッグで回転、ホイールでズーム）。</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_02_classes.jpg" alt="Classes：+ でクラス drill を追加し、部品にそのクラスを割り当てます。Classes 表示ではクラスの色で表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Classes：+ でクラス drill を追加し、部品にそのクラスを割り当てます。Classes 表示ではクラスの色で表示されます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_02_classes.jpg" alt="Classes（クラス）：+ でクラス drill を追加し、部品にそのクラスを割り当てます。Classes 表示ではクラスの色で表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Classes（クラス）：+ でクラス drill を追加し、部品にそのクラスを割り当てます。Classes 表示ではクラスの色で表示されます。</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_03_training_samples.jpg" alt="Show 8 training samples：新しい部屋、照明、角度でパストレーシングしたレンダリング画像。それぞれに正確なマスクが付きます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Show 8 training samples：新しい部屋、照明、角度でパストレーシングしたレンダリング画像。それぞれに正確なマスクが付きます。</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_04_result.jpg" alt="Generate &amp; train：Done（完了）になると、Result に新しいレンダリング画像でのモデルの予測、Create node、Test detection on new footage が表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Generate &amp; train：Done（完了）になると、Result に新しいレンダリング画像でのモデルの予測、Create node、Test detection on new footage が表示されます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cadstudio_04_result.jpg" alt="Generate &amp; train：Done（完了）になると、Result（結果）に新しいレンダリング画像でのモデルの予測、Create node（ノードを作成）、Test detection on new footage が表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Generate &amp; train：Done（完了）になると、Result（結果）に新しいレンダリング画像でのモデルの予測、Create node（ノードを作成）、Test detection on new footage が表示されます。</figcaption></figure>
     <ol>
         <li><b>モデルの読み込み：</b>glTF / GLB、OBJ、STL、PLY、3MF、または <b>cad_studio</b> パッケージを使ってネイティブ CAD の STEP / IGES を読み込みます。複数のファイルにチェックを入れるとアセンブリになります。大きなアセンブリは材質ごとにまとめられ、部品数が少なく保たれます。モデルはインタラクティブな 3D ビューに表示されます：ドラッグで回転、ホイールでズーム、部品をクリックすると選択できます。</li>
         <li><b>表示：</b><b>Realistic</b> は実際の作業場の照明の下で GPU によるパストレーシング（Mitsuba 3）を行うため、レンダリング画像がカメラで撮った写真のように見えます。<b>CAD</b> はエッジ線付きの高速なシェーディング表示です。<b>Classes</b> は各部品をクラスの色で表示します。</li>
@@ -77,7 +77,7 @@
         （<a href="index.html#FeaturePackages">ダウンロード可能なパッケージ</a>を参照）。</p>
 
 <h2 id="mcp">5. MCP ツール</h2>
-    <p>スクリプトや AI エージェントは、次のツールで 3D CAD スタジオを操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
+    <p>スクリプトや AI エージェントは、次のツールで 3D CAD Studio を操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
     <table>
         <tr><th>ツール</th><th>機能</th></tr>
         <tr><td><code>cad_info()</code></td><td><code>${assets}/cad</code> にあるモデル、フォトリアル表示への対応状況、学習ジョブ。</td></tr>

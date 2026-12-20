@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="0b0452638d22efd17ded7cc0596b03751144b9cd0ade8c38d95ab083d4c98b2a">
-    <meta name="iw-source-sections" content="(top)=e45c267cca,h:Showcase Edition=171666d428,videos=6275d43e4d,h:Ready-made jobs=65c4cf3046,start=54043878e9,import=8ee9f42f8e,metadata=1574108c91,size=a7b214e5c2,ask=671c5f210b,build=afdfd14119,aipanel=c303f5cf76,measure=fa5116116a,analysis=b0854df66e,camera=65254a0ca3">
+    <meta name="iw-source-sha256" content="3c757216d1a3638e8b88aef968f372981e52c4ea0688f886aabdf738d446c216">
+    <meta name="iw-source-sections" content="(top)=e45c267cca,h:Showcase Edition=171666d428,videos=6275d43e4d,h:Ready-made jobs=65c4cf3046,start=382ba6e276,import=f8495f681e,metadata=1574108c91,size=a7b214e5c2,ask=671c5f210b,build=b80a95d6c3,aipanel=c303f5cf76,measure=fa5116116a,analysis=b0854df66e,camera=c133952dfd">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Showcase エディション - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
@@ -51,7 +51,7 @@
     </div>
 
     <h2 id="start">1. 起動</h2>
-    <p>Showcase エディションは、デスクトップのショートカット（<b>INFINIWORKFLOW Showcase</b>）、<code>INFINIWORKFLOW_SHOWCASE_EDITION.bat</code>、または <code>app.py -edition showcase</code> で起動します。INFINIWORKFLOW のフルライセンス（または 90 日間の試用版）が必要です。サイドバーには<b>ソリューション</b>、<b>クリップ</b>、<b>どのカメラが合う?</b>、<b>AI アシスタント</b>があり、言語の切り替えとチュートリアルはサイドバーの下部にあります。ワークフローエディターは表示されず、各機能はそれぞれ専用のウィンドウで開きます。</p>
+    <p>Showcase エディションは、デスクトップのショートカット（<b>Showcase Edition</b>）、<code>INFINIWORKFLOW_SHOWCASE_EDITION.bat</code>、または <code>app.py -edition showcase</code> で起動します。INFINIWORKFLOW のフルライセンス（または 90 日間の試用版）が必要です。サイドバーには<b>ソリューション</b>、<b>クリップ</b>、<b>どのカメラが合う?</b>、<b>AI アシスタント</b>があり、言語の切り替えとチュートリアルはサイドバーの下部にあります。ワークフローエディターは表示されず、各機能はそれぞれ専用のウィンドウで開きます。</p>
 
     <h2 id="import">2. クリップの取り込み</h2>
     <p class="note">クリップに関するすべての操作（取り込み、インデックス作成、実寸、タグ、質問、「AIに聞く」）は<a href="clips.html">クリップガイド</a>で説明しています。このセクションでは、Showcase エディションでの使い方を紹介します。</p>
@@ -64,7 +64,7 @@
         <li><b>クリップ</b>を開き、<b>クリップを読み込む</b>を押します。動画（mp4、avi、mov、mkv、wmv、m4v）、またはハイスピードの撮影データ（Photron の <b>.cihx / .cih</b>（FASTCAM）、INFINICAM の <b>.mdat</b>）を選びます。クリップは PC 上の元の場所に置いたままで、IW はそのクリップへのリンクを保持します。</li>
         <li>すぐにクリップのカードが表示されます（<i>クリップを追加中...</i>）。タグ入力欄でタグを 1つか 2つ付けます。入力して Enter キーかカンマを押すと追加され、x か Backspace キーで 1つ削除できます。一覧を貼り付けると複数まとめて追加でき、入力中には IW がクリップで見つけた内容を含む候補が表示されます。<b>AI で物体に名前を付ける</b>（任意）では、最大 4 フレーム（動画そのものは送りません）を AI アシスタントに送ります。送信前にフレームを確認でき、返ってきた名前には <i>AI による命名</i>の印が付きます。</li>
         <li>IW がクリップの<a href="#size">実寸</a>を尋ねます（<b>後で</b>を選ぶこともできます）。</li>
-        <li>次に、ナレッジスタジオがバックグラウンドでクリップの<b>インデックスを作成</b>します。カードには処理中のステップ、読み込んだフレーム数、経過時間が表示されます。その間もほかの作業を続けられます。カードの<b>停止</b>で中止すると（<i>インデックス作成を停止しました。「再インデックス」でやり直せます。</i>）、<b>再インデックス</b>で最初からやり直せます。失敗したカードには理由が表示されます（ポインターを合わせると全文を表示）。検出モデルをインストールする前に取り込んだクリップにはその旨が表示され、<b>再インデックス</b>を押すと先にモデルをインストールします。ファイルが移動または削除されたクリップには<i>ファイルがありません</i>と表示され、<b>削除</b>だけが選べます。</li>
+        <li>次に、Knowledge Studio がバックグラウンドでクリップの<b>インデックスを作成</b>します。カードには処理中のステップ、読み込んだフレーム数、経過時間が表示されます。その間もほかの作業を続けられます。カードの<b>停止</b>で中止します（カードには<i>インデックス作成を停止しました。「再インデックス」でやり直せます。</i>と表示されます）。<b>再インデックス</b>で最初からやり直せます。失敗したカードには理由が表示されます（ポインターを合わせると全文を表示）。検出モデルをインストールする前に取り込んだクリップにはその旨が表示され、<b>再インデックス</b>を押すと先にモデルをインストールします。ファイルが移動または削除されたクリップには<i>ファイルがありません</i>と表示され、<b>削除</b>だけが選べます。</li>
     </ol>
 
     <h2 id="metadata">3. IW が把握しているクリップの内容</h2>
@@ -99,7 +99,7 @@
         <li><b>床または面の上の長方形</b>：長方形のものの 4つの角をクリックし、幅 × 高さを入力します。斜めに見下ろすカメラ（遠近による歪み）にも対応します。グリッドは IW が地面をどのように捉えているかを示し、線が地面に沿っていれば、スケールは正しく設定されています。</li>
         <li><b>後で</b>を選ぶと、いったん閉じます（カードの<b>実寸を設定</b>で再び開けます）。<b>ピクセルのままでよい</b>を選ぶと、このクリップについては以後尋ねられません。</li>
     </ul>
-    <p>スケールはクリップと一緒に保存され（<i>クリップと一緒に保存しました</i>。<b>削除</b>、<b>変更内容</b>（Change：変更）、<b>完了</b>のボタン付き）、質問、Motion Studio、クリップ解析ノード、そのクリップで作成したすべてのソリューションで使われます。単位は mm、cm、m、in です。</p>
+    <p>スケールはクリップと一緒に保存され（<i>クリップと一緒に保存しました</i>。<b>削除</b>、<b>変更</b>、<b>完了</b>のボタン付き）、質問、Motion Studio、クリップ解析ノード、そのクリップで作成したすべてのソリューションで使われます。単位は mm、cm、m、in です。</p>
 
     <h2 id="ask">5. クリップについて質問する</h2>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_02_01_ask_question.jpg" alt="質問タブで、クリップについての質問をふだんの言葉で入力しているところ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">質問タブで、クリップについての質問をふだんの言葉で入力しているところ。</figcaption></figure>

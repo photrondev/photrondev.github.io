@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="d01884a3b140324368a8a1c031dbb228fbe80fa01e64f5005056977faaea0adf">
-<meta name="iw-source-sections" content="(top)=e2deb04c1d,h:Inspection Studio=f6b9f6c095,for=02c6c94735,open=bbb7daf803,videos=6db7b0d28d,h:Inspection Studio~2=66641049d8,h:Factory Automation Edition tour=3fe091c0c1,steps=b07750a17f,source=f57a727e8c,measure=7f8944f7d4,read=593cfbfd12,decide=b80071c8e4,deploy=1db19bc672,run=859be3f13a,mcp=49e8770293">
+<meta name="iw-source-sha256" content="833b1818c9addb5e120c5b381c61f55474a0d7758670e22b9a275a454c84d707">
+<meta name="iw-source-sections" content="(top)=e2deb04c1d,h:Inspection Studio=f6b9f6c095,for=02c6c94735,open=bbb7daf803,videos=6db7b0d28d,h:Inspection Studio~2=66641049d8,h:Factory Automation Edition tour=3fe091c0c1,steps=b07750a17f,source=f57a727e8c,measure=7f8944f7d4,read=f77cace32a,decide=e2f8ff5572,deploy=ac2012ab3b,run=45149eea51,mcp=49e8770293">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inspection Studio - ユーザーガイド</title>
@@ -57,11 +57,11 @@
 
     <h2 id="steps">4. 手順</h2>
     <!-- screenshots -->
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_01_source.jpg" alt="Source（ソース）：金属ナットのサンプルの良品画像、任意の既知の欠陥とテストクリップ、異常モデルの Vary と Train の設定。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Source（ソース）：金属ナットのサンプルの良品画像、任意の既知の欠陥とテストクリップ、異常モデルの Vary（バリエーション）と Train（学習）の設定。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_01_source.jpg" alt="Source（ソース）：金属ナットのサンプルの良品画像、既知の欠陥とテストクリップ（任意）、異常モデルの Vary と Train の設定。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Source（ソース）：金属ナットのサンプルの良品画像、既知の欠陥とテストクリップ（任意）、異常モデルの Vary（バリエーション）と Train（学習）の設定。</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_02_measure.jpg" alt="Metal nut のレシピでの Measure（測定）：任意の角度で位置決めされた部品、値と不確かさ付きの穴と先端の円ゲージ、異常スコア、規格に対する結果（PASS）。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Metal nut のレシピでの Measure（測定）：任意の角度で位置決めされた部品、値と不確かさ付きの穴と先端の円ゲージ、異常スコア、規格に対する結果（PASS）。</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/inspectionstudio_03_decide.jpg" alt="Decide（判定）でクリップ全体を実行：すべての部品を位置決め、計測、判定。特徴量ごとの管理限界付きのランチャート、PASS / FAIL / UNCERTAIN の件数、95 % 下限付きの Cpk。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Decide（判定）でクリップ全体を実行：すべての部品を位置決め、計測、判定します。特徴量ごとの限界線付きのランチャート、PASS / FAIL / UNCERTAIN の件数、95 % 下限付きの Cpk。</figcaption></figure>
     <h3 id="source">ソースと異常</h3>
-    <p>クリップを選び、必要に応じて良品画像から異常モデルを学習するか選択します。詳しくは <a href="anomalystudio.html#steps">Anomaly Studio</a> を参照してください。</p>
+    <p>クリップを選び、必要に応じて、良品画像から異常モデルを学習するか、既存のモデルを選びます。詳しくは <a href="anomalystudio.html#steps">Anomaly Studio</a> を参照してください。</p>
     <h3 id="measure">測定</h3>
     <p>まず<b>形状マッチ</b>：良品のフレームで部品を囲むように矩形をドラッグします。これがテンプレートになり、
         任意の角度の部品をすべて見つけ（<code>cv.shape_match</code>）、各ゲージを部品に固定します。次にフレーム上でゲージをドラッグします：
@@ -88,7 +88,7 @@
     <h3 id="decide">判定</h3>
     <p>特徴量ごとの規格（<code>50.00 +-0.05</code>、<code>7.9..8.1</code>、<code>&gt;= 12</code>）、k と
         判定規則、そして Anomaly Studio のモデル（規格の下で選択）による<b>異常</b>スコアとその上限を設定します（円と直線には<b>真円度</b> / <b>真直度</b>の上限も設定できます：すべてのエッジ点から求めた形状誤差で、キャリブレーション済みなら mm 単位）。1.0 は、
-        学習に使わなかったすべての良品画像のスコアをわずかに上回る値です。これにより、寸法、コードのグレード、AI の判定を 1つの判定にまとめられます。<b>Guard band</b>（ガードバンド、ISO 14253-1）：値 &plusmn; U（U = k &sigma;）が公差内に収まる場合だけ合格とし、
+        学習に使わなかったすべての良品画像のスコアをわずかに上回る値です。これにより、寸法、コードのグレード、AI の判定を 1つの判定にまとめられます。<b>ガードバンド</b>（ISO 14253-1）：値 &plusmn; U（U = k &sigma;）が公差内に収まる場合だけ合格とし、
         U が限界をまたぐ場合は UNCERTAIN とします。<b>クリップ全体で実行</b>ですべての部品を検査します：PASS / FAIL / UNCERTAIN の件数、特徴量ごとの
         95&nbsp;% 下限付きの Cpk、特徴量ごとの限界線付きのランチャート、部品ごとの行。行をクリックすると表の横にヒートマップ、異常スコア、判定が表示され、ダブルクリックすると
         測定の画面で開きます（フレーム上に同じヒートマップの小窓が表示されます）。

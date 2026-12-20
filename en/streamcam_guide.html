@@ -87,7 +87,7 @@
     <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_01_hero.jpg" alt="Streaming Camera Studio: the Demo camera live in a tile, device, format and record settings on the right" loading="eager">
         <figcaption>The Demo camera plays a factory clip from the install as if it were a camera: 1280 &times; 720 at 30 fps, with its settings on the right.</figcaption></figure>
     <p class="cap">Open it from the free <a href="camera_edition.html">Camera Edition</a>'s home (the third tile), from <b>Studios &gt; Additional studios (Cameras)</b> in full IW,
-        or with <code>app.py -streamcam</code>. <b>Home</b> goes back without closing anything; <b>Exit</b> closes IW after a confirm.</p>
+        or with <code>app.py -streamcam</code>. <b>Home</b> goes back without closing anything; <b>Exit</b> closes IW after asking first.</p>
 
     <h2 id="start">Record a camera in 5 steps</h2>
     <div class="steps">
@@ -100,7 +100,7 @@
         <section class="step wide" id="takes"><h3><b>4</b>Play the take</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_06_player.jpg" alt="IW's player on a take: recorded at 30.0 fps, frame 91 of 130" loading="lazy">
             <p><b>Play</b> steps through every frame (a 16-bit take is scaled to 8 bits on screen; the file is unchanged). <b>Show in a tile</b> puts it beside the live cameras.</p></section>
         <section class="step wide" id="workflow"><h3><b>5</b>Open as workflow</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_07_workflow.jpg" alt="The workflow editor: a Webcam node wired to an image viewer showing the demo clip" loading="lazy" style="max-height:260px">
-            <p>Each open camera (with its settings) wired to a viewer, plus a Movie Reader per recent take. Add filters, measurements, AI or a Movie Writer from there.</p></section>
+            <p>Builds a workflow: each open camera (with its settings) wired to a viewer, plus a Movie Reader per recent take. Add filters, measurements, AI or a Movie Writer from there.</p></section>
     </div>
 
     <h2 id="cameras">Cameras it finds</h2>
@@ -114,7 +114,7 @@
     <h2 id="settings">Settings</h2>
     <div class="scroll"><table class="t"><tr><th>Camera</th><th>Settings</th></tr>
         <tr><td>Webcam</td><td>Resolution, frame rate and format (NV12, YUY2, MJPG, Any) from the camera's modes; exposure, gain, focus, white balance, each with <b>Auto</b> where offered.
-            Exposure is usually in powers of two of a second (-6 = 1/64 s)</td></tr>
+            Exposure is usually a power of two in seconds (-6 means 1/64 s)</td></tr>
         <tr><td>GenTL</td><td>Width, height, offset X / Y on the camera's steps; pixel format (Mono8-Mono16, packed 10 / 12-bit, Bayer, RGB); frame rate; exposure (&micro;s);
             gain (dB); trigger: free run, software or hardware. Device shows model, vendor, serial, producer and measured rate</td></tr></table></div>
     <p class="cap">Settings are kept per camera and come back next time. They cannot change while the camera records. A control the camera lacks says <i>Not supported by this camera</i>.</p>
@@ -128,7 +128,7 @@
         <tr><td>16-bit lossless (.iwraw)</td><td>Every value exactly as sent, uncompressed: 10, 12 and 16-bit data keep all bits; a Bayer camera keeps its raw mosaic. <b>Export MP4</b> for a movie</td></tr></table></div>
     </div>
     <p>Each take also stores every frame's camera frame number and time, so a lost frame is counted. Per take: <b>Play</b>, <b>Show in a tile</b> (the play bar drives all
-        selected take tiles), <b>Export MP4</b> (16-bit) or <b>Open in a workflow</b>, and <b>Delete</b> after a confirm.</p>
+        selected take tiles), <b>Export MP4</b> (16-bit) or <b>Open in a workflow</b>, and <b>Delete</b> (it asks first).</p>
 
     <h2 id="multi">Several cameras</h2>
     <p><b>+ Add camera</b> opens up to 4 at once, any mix of webcams, GenTL cameras and the Demo camera. With several selected, <b>Record</b> records them all: one take each,

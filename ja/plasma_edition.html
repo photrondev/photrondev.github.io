@@ -105,19 +105,19 @@
     <span class="old-anchors"><a id="home"></a><a id="Plasma_Edition"></a></span>
 
     <figure class="hero"><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_plasma_01_home_m.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_plasma_01_home.jpg" alt="Plasma のホーム：プラズマモード数、プラズマ断面、Camera Studio、INFINICAM Studio、Photron カメラコントロール、ワークフローエディター" loading="eager"></picture>
-        <figcaption>Plasma のホーム：<b>プラズマモード数</b>（Sim Studio）、<b>プラズマ断面</b>（トモグラフィー スタジオ）、カメラ用のスタジオ、ワークフローエディター。</figcaption></figure>
+        <figcaption>Plasma のホーム：<b>プラズマモード数</b>（Sim Studio）、<b>プラズマ断面</b>（Tomography Studio）、カメラ用のスタジオ、ワークフローエディター。</figcaption></figure>
 
     <h2 id="for">用途</h2>
     <p>複数のハイスピードカメラを使う核融合研究向けです。回転する周辺モードのトロイダルモード数 n を読み取り、カメラの視線からプラズマの断面を再構成します。どちらもシミュレーションの厳密な真値と照合済みです。</p>
     <div class="facts"><div class="fact"><b>ライセンス</b>物理科学。フルライセンスと 90 日間の試用版にも含まれます</div><div class="fact"><b>エディション ID</b><code>plasma</code></div><div class="fact"><b>状態</b>現時点ではシミュレーションデータのみで検証済み。実際のプラズマで検証するには実機のショットが必要です</div></div>
 
     <h2 id="start">起動</h2>
-    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>Plasma エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_PLASMA_EDITION.bat</code>、または <code>app.py -edition plasma</code> を実行します。上のホーム画面が開きます。</p><p>ホームのプロンプトには <i>どのプラズマモードを解析しますか？</i> と表示されます（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。このエディションでは、Sim Studio にはプラズマのテンプレートだけがあり、トモグラフィー スタジオはプラズマのアプリだけを表示して開きます。</p>
+    <p><b>InfiniWorkflow Editions</b>（デスクトップのショートカット）で <b>Plasma エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_PLASMA_EDITION.bat</code>、または <code>app.py -edition plasma</code> を実行します。上のホーム画面が開きます。</p><p>ホームのプロンプトには <i>どのプラズマモードを解析しますか？</i> と表示されます（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。このエディションでは、Sim Studio にはプラズマのテンプレートだけがあり、Tomography Studio はプラズマのアプリだけを表示して開きます。</p>
 
     <h2 id="videos">動画</h2>
     <div class="vids">
         <a class="yt" data-id="CJPW_xacX88" href="https://youtu.be/CJPW_xacX88" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/CJPW_xacX88/hqdefault.jpg')"><span>Plasma エディション：モード数と断面</span></a>
-        <a class="yt" data-id="k5ooNhmKyRs" href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/k5ooNhmKyRs/hqdefault.jpg')"><span>トモグラフィー スタジオのアプリ紹介（プラズマ断面の章）</span></a>
+        <a class="yt" data-id="k5ooNhmKyRs" href="https://youtu.be/k5ooNhmKyRs" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/k5ooNhmKyRs/hqdefault.jpg')"><span>Tomography Studio のアプリ紹介（プラズマ断面の章）</span></a>
     </div>
 
     <h2 id="use">手順</h2>
@@ -128,8 +128,8 @@
             <p><b>シミュレーション</b>：各 n のスコア、カメラ角度に対するクロス位相（傾き n の直線）、<b>判定</b>が表示されます。この例では n = 3 を検出（真値 3、信頼度 0.99）。</p></section>
         <section class="step wide"><h3><b>3</b>カメラの映像を見る</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_plasma_04_quick_render.jpg" alt="カメラのプレビュー：6 台のカメラを 1つのモザイクにまとめ、4 フレームごとに表示、モードをスロー再生" loading="lazy">
             <p><b>クイックレンダー</b>は 6 台のカメラを 1つのモザイクにまとめ、4 フレームごとに再生します。<b>フルレンダー</b>はカメラごとに 1 本のムービーを書き出し、そのままワークフローで使えます。</p></section>
-        <section class="step wide" id="cross"><h3 id="plasma_steps"><b>4</b>断面を再構成する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_04_cross_section.jpg" alt="トモグラフィー スタジオのプラズマ断面：視線付きの真値、再構成した断面、その差" loading="lazy">
-            <p><b>プラズマ断面</b>で<a href="tomographystudio.html#plasma_cross_section">トモグラフィー スタジオ</a>が開きます。ビュー、視線、手法を選んで<b>再構成</b>を押すと、<b>結果</b>に真値との誤差が表示されます。</p></section>
+        <section class="step wide" id="cross"><h3 id="plasma_steps"><b>4</b>断面を再構成する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/plasma_edition_04_cross_section.jpg" alt="Tomography Studioのプラズマ断面：視線付きの真値、再構成した断面、その差" loading="lazy">
+            <p><b>プラズマ断面</b>で<a href="tomographystudio.html#plasma_cross_section">Tomography Studio</a>が開きます。ビュー、視線、手法を選んで<b>再構成</b>を押すと、<b>結果</b>に真値との誤差が表示されます。</p></section>
     </div>
 
     <h2 id="real">実際の映像で</h2>
@@ -139,15 +139,15 @@
     <div class="scroll"><table class="t">
         <tr><th>タイル</th><th>開くもの</th></tr>
         <tr><td>プラズマモード数</td><td>プラズマのテンプレートを開いた Sim Studio（<a href="simstudio.html">Sim Studio</a>）</td></tr>
-        <tr><td>プラズマ断面</td><td>そのアプリだけを表示したトモグラフィー スタジオ（<a href="tomographystudio.html#plasma_cross_section">プラズマ断面</a>）</td></tr>
+        <tr><td>プラズマ断面</td><td>そのアプリだけを表示した Tomography Studio（<a href="tomographystudio.html#plasma_cross_section">プラズマ断面</a>）</td></tr>
         <tr><td>Camera Studio、INFINICAM Studio、Photron カメラコントロール</td><td>カメラのキャリブレーションとテイクの撮影（<a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM ガイド</a>、<a href="fastcam_guide.html">Photron カメラコントロール</a>）</td></tr>
         <tr><td>ワークフローエディター</td><td>プラズマモード数ノードと、カメラ、リーダー、ライターの基本ノード（<a href="flowgraph.html">ワークフローエディター</a>）</td></tr>
     </table></div>
     <details id="Plasma_Mode_Number"><summary>モード数の読み取り方</summary>
-        <p>各カメラはトーラスの周りを回転させた同じ視野を見ているので、ある画素でのちらつきは、2 台のカメラ間で「n × 角度差」だけずれます。これはポロイダルモード数 m によりません。IW はモードの周波数を求め、そのずれを全カメラで比較し、n = 1～5 を両方の回転方向で試して最も当てはまるものを採用します。当てはまりの良さが信頼度（0～1）、向きが回転方向（+1 / -1）です。0.45 未満ではモードなしと報告します。トモグラフィーは必要ありません。</p>
+        <p>各カメラはトーラスの周りを回転させた同じ視野を見ているので、ある画素でのちらつきは、2 台のカメラ間で「n × 角度差」だけずれます。このずれはポロイダルモード数 m に依存しません。IW はモードの周波数を求め、そのずれを全カメラで比較し、n = 1～5 を両方の回転方向で試して最も当てはまるものを採用します。当てはまりの良さが信頼度（0～1）、向きが回転方向（+1 / -1）です。0.45 未満ではモードなしと報告します。トモグラフィーは必要ありません。</p>
         <p>ノードの入力：2～8 台のカメラとその角度（既定値 0、40、95、150、210、290 度）、1 回の解析に使うフレーム数（256）、最大の n（5、最大 12）、モードなしのしきい値、解析幅。GPU があれば GPU で動作します。n = 1～5、両方のカメラ配置、モードなし、逆回転について真値と照合済みです。</p></details>
 
-    <p>関連：<a href="simstudio.html">Sim Studio</a> &middot; <a href="tomographystudio.html">トモグラフィー スタジオ</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+    <p>関連：<a href="simstudio.html">Sim Studio</a> &middot; <a href="tomographystudio.html">Tomography Studio</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
 </div>
 <script>
 // lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)

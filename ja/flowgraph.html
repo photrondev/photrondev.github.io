@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="4bf7f7483b20f694ae81beb73bf7b498b7cacb8126458df15576280fba51d361">
-    <meta name="iw-source-sections" content="(top)=c6ec615994,h:Flowgraph=b0ea20a419,connect=5e854e906f,h:1Drag from an output to an input=5efdee7a79,h:2Red means the types do not fit=9e2e8313fa,h:3Cut several edges: Ctrl+drag=2f340ecff0,h:4Remove one edge%2C read the flow=472e9e4d19,NodeGestures=acc8ad762b,h:Shake to unplug=c6a3757963,h:Touch to connect=43c2cc5026,h:Box select and stacking=c03bc14e60,PortGestures=5bc0eeee8d,h:View one output=003343b542,h:Trigger=19550ed997,h:Mandatory or optional=7ff2dc7d5c,DynamicPorts=9eadea1ec3,ViewportGestures=e42ee45d5e,NodeMenu=3ee3e01622,SelectionMenu=3fc6ccb145,RecallSection=4d89b318c3,h:Recall=7f5bdd7df1,h:Recall on footage=d0921a3388,h:Knowledge Studio=c0ca510d7e,h:In dashboards%2C documents%2C sheets=4c37541554,h:Roadmap=40bcf54ec0">
+    <meta name="iw-source-sha256" content="320c5df67789824eed7a4931ba699bf19afd051b1fad1100b4aaa602684fd5e9">
+    <meta name="iw-source-sections" content="(top)=c6ec615994,h:Flowgraph=b0ea20a419,connect=5e854e906f,h:1Drag from an output to an input=5efdee7a79,h:2Red means the types do not fit=9e2e8313fa,h:3Cut several edges: Ctrl+drag=2f340ecff0,h:4Remove one edge%2C read the flow=472e9e4d19,NodeGestures=acc8ad762b,h:Shake to unplug=c6a3757963,h:Touch to connect=43c2cc5026,h:Box select and stacking=dd5bb0f34c,PortGestures=5bc0eeee8d,h:View one output=003343b542,h:Trigger=19550ed997,h:Mandatory or optional=7ff2dc7d5c,DynamicPorts=9eadea1ec3,ViewportGestures=421fbd47a7,NodeMenu=3ee3e01622,SelectionMenu=3fc6ccb145,RecallSection=586eca7721,h:Recall=7f5bdd7df1,h:Recall on footage=d0921a3388,h:Knowledge Studio=c0ca510d7e,h:In dashboards%2C documents%2C sheets=4c37541554,h:Roadmap=40bcf54ec0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>フローグラフ - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -96,7 +96,7 @@
     <div class="steps">
         <section class="step"><h3><b>1</b>出力から入力へドラッグ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_02_connect_ok.jpg" alt="合うポートへドラッグ中の緑の線と、表示されたポートの型" loading="lazy">
             <p>型が合うと線が<b>緑</b>になります。ツールチップにポートの名前と型が表示されます。</p></section>
-        <section class="step"><h3><b>2</b>赤は型が合わないしるし</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_03_connect_bad.jpg" alt="型の違うポートへドラッグ中の赤い線" loading="lazy">
+        <section class="step"><h3><b>2</b>赤は型が合わないことを示す</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_03_connect_bad.jpg" alt="型の違うポートへドラッグ中の赤い線" loading="lazy">
             <p>赤いポートで離しても何も接続されません。一部の組み合わせは自動で変換されます（下の表）。</p></section>
         <section class="step" id="KnifeCut"><h3><b>3</b>複数のエッジを切る：<kbd>Ctrl</kbd>+ドラッグ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_04_knife.jpg" alt="ナイフ：はさみの付いた赤い破線が 2 本のエッジを横切り、エッジが赤くなる" loading="lazy">
             <p>線が横切ったエッジはすべて赤くなり、離すと切断されます。<b>元に戻す</b> 1 回ですべて元に戻ります。ノードの上ではなく、空いたキャンバスかエッジの上から始めてください。</p></section>
@@ -128,7 +128,7 @@
     <div class="cards">
         <section class="card" id="rip-feature"><img src="https://photrondev.github.io/iw_packages/assets/ui_node_rip_edge.gif" alt="ノードを振るとエッジから外れる" loading="lazy"><h3>振って外す</h3><p>ノードをすばやく振ると、エッジから外れます。</p></section>
         <section class="card" id="kiss-feature"><img src="https://photrondev.github.io/iw_packages/assets/ui_kiss_node.gif" alt="ポートを別のポートに触れさせると接続される" loading="lazy"><h3>触れさせて接続</h3><p>ノードをドラッグして、そのポートを別のノードのポートに触れさせます。</p></section>
-        <section class="card" id="SelectionStacking"><img src="https://photrondev.github.io/iw_packages/assets/ui_boundbox_select.gif" alt="Alt+ドラッグで四角形を描き、中のノードを選択" loading="lazy"><h3>範囲選択と重なり順</h3><p>グループを選択すると、その枠、エッジ、ノードがまとめて前面に来ます。</p></section>
+        <section class="card" id="SelectionStacking"><img src="https://photrondev.github.io/iw_packages/assets/ui_boundbox_select.gif" alt="Alt+ドラッグで四角形を描き、中のノードを選択" loading="lazy"><h3>範囲選択と重なり順</h3><p>Alt+ドラッグで四角形を描くと、中のノードを選択します。グループを選択すると、その枠、エッジ、ノードがまとめて前面に来ます。</p></section>
     </div>
     <p class="tip">入力中も安全です：ノードのテキスト欄にカーソルがある間は、1 キーのショートカット（<kbd>F</kbd>、<kbd>P</kbd>、<kbd>1</kbd>～<kbd>4</kbd>、<kbd>-</kbd>、<kbd>=</kbd>、<kbd>Delete</kbd>）は無視されます。</p>
 
@@ -139,7 +139,7 @@
         <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_mandatory_optional_node.jpg" alt="必須の入力は四角い枠、任意の入力は丸い枠" loading="lazy"><h3>必須か任意か</h3><p>四角い枠：必須。丸い枠：任意。ポートにマウスを重ねると型が表示されます。</p></section>
     </div>
     <h3 id="DynamicPorts" style="margin-top:16px">ポートの追加と削除</h3>
-    <p>入力や出力の数を自由に変えられるノード（たとえば PyTorch の<b>「一連」</b>（Sequential）ノードや、<b>「そして」</b>（And）、<b>または</b>（Or）、<b>文字列形式</b>（String Format））は、単独で選択すると下に小さな <b>+</b> / <b>&minus;</b> の組が表示されます。左の組は最後の入力を、右の組は最後の出力を追加・削除します。最後の入力が必須か接続済みの場合、<b>&minus;</b> はグレー表示になります。元に戻せます。</p>
+    <p>入力や出力の数を自由に変えられるノード（たとえば PyTorch の<b>シーケンシャル</b>（Sequential）ノードや、<b>AND</b>（And）、<b>または</b>（Or）、<b>文字列形式</b>（String Format））は、単独で選択すると下に小さな <b>+</b> / <b>&minus;</b> の組が表示されます。左の組は最後の入力を、右の組は最後の出力を追加・削除します。最後の入力が必須か接続済みの場合、<b>&minus;</b> はグレー表示になります。元に戻せます。</p>
 
     <h2 id="ViewportGestures">パン、ズーム、ブックマーク</h2>
     <div class="pair">
@@ -170,21 +170,21 @@
     <div class="pair fit"><figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_flowgraph_08_bg_menu.jpg" alt="背景を右クリック：すべて選択" loading="lazy"></figure>
         <p>空いたキャンバスを右クリック：<b>すべて選択</b>ですべてのノードを選択します。</p></div>
 
-    <h2 id="RecallSection">Recall、ナレッジスタジオ、ロードマップ</h2>
-    <p>フローグラフの操作ではありませんが、ほかのページからリンクされています。詳しいガイドは<a href="knowledge_studio.html">ナレッジスタジオ</a>です。</p>
+    <h2 id="RecallSection">Recall、Knowledge Studio、ロードマップ</h2>
+    <p>フローグラフの操作ではありませんが、ほかのページからリンクされています。詳しいガイドは<a href="knowledge_studio.html">Knowledge Studio</a>です。</p>
     <div class="cards">
-        <section class="card" id="Recall"><h3>Recall</h3><p><b>Recall Add</b>（リコール ドキュメント追加）で PDF、Word、HTML、テキストをライブラリーにインデックスします。<b>Recall Ask</b>（リコール 質問）はすべての記述に引用を付けて答え、当てはまるものがなければそう答えます。<code>iw_help</code> ライブラリーはこのマニュアルから作られています。</p></section>
+        <section class="card" id="Recall"><h3>Recall</h3><p><b>Recall ドキュメント追加</b>（Recall Add Documents）ノードで PDF、Word、HTML、テキストをライブラリにインデックスします。<b>Recall 質問</b>（Recall Ask）ノードはすべての記述に引用を付けて答え、当てはまるものがなければそう答えます。<code>iw_help</code> ライブラリはこのマニュアルから作られています。</p></section>
         <section class="card" id="RecallFootage"><h3>映像の Recall</h3><p>ムービー、音声、画像、CSV も扱えます：サンプリングしたフレームごとの物体、CPU で文字起こしした音声。回答には瞬間が引用されます（例：<code>clip.mp4 @0.0-1.0s</code>）。フレームが AI モデルに送られることはありません。</p></section>
-        <section class="card" id="KnowledgeStudio"><h3>ナレッジスタジオ</h3><p><b>アナリティクス &gt; ナレッジスタジオ</b>：ライブラリー、ソース、クリックできる引用付きの質問、クリップの説明とキャリブレーション。</p></section>
+        <section class="card" id="KnowledgeStudio"><h3>Knowledge Studio</h3><p><b>アナリティクス &gt; Knowledge Studio</b>：ライブラリ、ソース、クリックできる引用付きの質問、クリップの説明とキャリブレーション。</p></section>
         <section class="card" id="RecallEverywhere"><h3>ダッシュボード、ドキュメント、シートで</h3><p>ダッシュボードの Recall ブロック、ドキュメントの <b>Insert live block &gt; Recall の回答</b>（ライブブロックを挿入）、シートの <code>=RECALL("library", "question")</code>。<a href="live_boards.html#recall">ガイド</a>を参照してください。</p></section>
         <section class="card" id="Roadmap"><h3>ロードマップ</h3><p><b>アナリティクス &gt; ロードマップ</b>：アイデアのバックログとモックアップ。各アイデアの優先度（キー <kbd>1</kbd>～<kbd>4</kbd>）と重要度（<kbd>H</kbd> <kbd>M</kbd> <kbd>L</kbd>）を評価し、同僚のために評価をエクスポートできます。</p></section>
     </div>
     <details><summary>Recall の詳細</summary>
         <ul class="tight"><li>Recall Add はバックグラウンドでインデックスを作成し、進捗と残り時間を表示します。<b>cancel</b> 入力できれいに停止でき、変更のないファイルは次回スキップされます。</li>
-        <li>ライブラリーは <code>${assets}/.recall</code> にあります。ドキュメントはコピーではなく参照されます。スクリプトや AI エージェントも <code>recall_*</code> MCP ツールで同じライブラリーを使います（<a href="mcp.html">MCP</a>）。</li>
-        <li>ムービーは既定で 1 秒あたり 2 フレームでサンプリングされます。<b>リコール 行を追加</b>（Recall Add Rows）はワークフローが作った表を追加します（<code>t</code> 列か <code>frame</code> 列で行を瞬間に結び付けます）。<b>リコール 文字起こし</b>（Recall Transcribe）はタイムスタンプ付きの文字起こしのセグメントを作ります。</li>
-        <li>ライブラリーごとの音声モデル（ナレッジスタジオの<b>ソース &gt; 音声の文字起こし</b>）：既定は Small、雑音の多い音声や英語以外の音声には Medium。ほかに Tiny、Base、Large-v3、オフ。<b>再文字起こし</b>で既存のファイルをやり直します。</li>
-        <li>ダッシュボード、ドキュメント、シートの回答はキャッシュされます。ライブラリーが変わったとき、更新したとき、10 分たったときに改めて質問されます。</li></ul></details>
+        <li>ライブラリは <code>${assets}/.recall</code> にあります。ドキュメントはコピーではなく参照されます。スクリプトや AI エージェントも <code>recall_*</code> MCP ツールで同じライブラリを使います（<a href="mcp.html">MCP</a>）。</li>
+        <li>ムービーは既定で 1 秒あたり 2 フレームでサンプリングされます。<b>Recall 行を追加</b>（Recall Add Rows）はワークフローが作った表を追加します（<code>t</code> 列か <code>frame</code> 列で行を瞬間に結び付けます）。<b>Recall 文字起こし</b>（Recall Transcribe）はタイムスタンプ付きの文字起こしのセグメントを作ります。</li>
+        <li>ライブラリごとの音声モデル（Knowledge Studio の<b>ソース &gt; 音声の文字起こし</b>）：既定は Small、雑音の多い音声や英語以外の音声には Medium。ほかに Tiny、Base、Large-v3、オフ。<b>再文字起こし</b>で既存のファイルをやり直します。</li>
+        <li>ダッシュボード、ドキュメント、シートの回答はキャッシュされます。ライブラリが変わったとき、更新したとき、10 分たったときに改めて質問されます。</li></ul></details>
     <p>関連：<a href="app_menu.html">アプリメニュー</a> &middot; <a href="viewer.html">ビューアー</a> &middot; <a href="browser.html">ブラウザーとエディターのツール</a> &middot; <a href="index.html">ユーザーガイド</a></p>
 </div>
 <script src="../doc_lang.js"></script>

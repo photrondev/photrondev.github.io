@@ -77,14 +77,14 @@
         part by its CIEDE2000 &Delta;E. <b>Parts / frame</b> finds several parts in one frame (a tray) and inspects each one on its own row,
         with an optional expected count.</p>
     <h3 id="read">Read</h3>
-    <p>drag a <b>Code region</b> around a DataMatrix or Code128 code (<code>cv.code_reader</code>); the text and its
+    <p>Drag a <b>Code region</b> around a DataMatrix or Code128 code (<code>cv.code_reader</code>); the text and its
         print-quality grade (A-F) are shown, with the lowest grade that passes. The region is in the part's coordinates: it follows the
         found part, also in the deployed workflow (the shape match's pose goes into the code reader's <b>pose</b> input).
         <b>Text (OCR)</b> reads a printed line in a box that follows the part (<code>cv.text_spotting</code> in region mode) with a confidence
         graded A-F, and verifies it (OCV) against the expected text taught from the first part; <code>#</code> stands for a digit,
         <code>@</code> for a letter and <code>?</code> for any character.</p>
     <h3 id="decide">Decide</h3>
-    <p>a spec per feature (<code>50.00 +-0.05</code>, <code>7.9..8.1</code>, <code>&gt;= 12</code>), k and the
+    <p>A spec per feature (<code>50.00 +-0.05</code>, <code>7.9..8.1</code>, <code>&gt;= 12</code>), k and the
         rule, and the <b>anomaly</b> score of an Anomaly Studio model (pick it under the spec) with its upper limit (circles and lines also take a <b>roundness</b> / <b>straightness</b> limit: the form error from every edge point, in mm when calibrated): 1.0 is just above
         every held-out good image, so one decision combines the dimensions, the code grades and the AI's verdict. <b>Guard band</b> (ISO 14253-1): a part passes only when its value &plusmn; U (U = k &sigma;) is inside the tolerance, and is
         UNCERTAIN when U straddles a limit. <b>Run on the whole clip</b> inspects every part: PASS / FAIL / UNCERTAIN counts, Cpk per feature
@@ -92,12 +92,12 @@
         Measure (which shows the same heat-map inset on the frame). When the
         clip has a truth file the result is also scored against it. <b>CSV</b> exports the per-part table. <b>Open in SPC</b> sends the features to the <a href="spcstudio.html">SPC &amp; Quality Studio</a>.</p>
     <h3 id="deploy">Deploy</h3>
-    <p>the chain the recipe becomes (source &rarr; locate &rarr; one gauge per tool &rarr; code readers &rarr;
+    <p>The chain the recipe becomes (source &rarr; locate &rarr; one gauge per tool &rarr; code readers &rarr;
         <b>Tolerance Check</b> &rarr; <b>OPC UA Server</b>), <b>Create the workflow</b> to add it wired, the OPC UA endpoint and tags
         (Pass, Status, Parts, Rejects), and <b>Measure the reject latency</b>: how long a result takes to reach a subscriber (the PLC side)
         on this PC, added to the time per part. The deployed decision reads the same numbers as the studio: each gauge's <b>form</b> output (roundness / straightness), the region tools, the anomaly score and the shape match's count (a part that is not found fails), so the studio, the batch, the line and the deployed workflow decide every part identically. The tools read the shape match's <b>frame</b> output with its pose, so while the workflow plays (every node on its own thread, the reader running ahead) a pose is never paired with a later frame's pixels, and a live chart labels each value with the frame it was measured on. A part's reason names every feature that caused its status, the worst first.</p>
     <h3 id="run">Run</h3>
-    <p>the operator's screen: a big PASS / FAIL, the counts, the yield, the cycle time and the last reject's frame.
+    <p>The operator's screen: a big PASS / FAIL, the counts, the yield, the cycle time and the last reject's frame.
         <b>Free-run on the clip</b>, or <b>Triggered by the PLC (OPC UA)</b>: the PLC writes <code>Trigger</code> (a part arrived) and
         <code>Recipe</code> (a changeover, by recipe name); the studio answers <code>PartID</code>, <code>Pass</code>, <code>Status</code>,
         <code>Parts</code>, <code>Rejects</code>, <code>CycleMs</code> and <code>ActiveRecipe</code>, and the stopwatch button measures the

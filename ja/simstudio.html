@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="86a6b2a12da8b2b84f8bccbe270f3397fed70a9038ff21901afac2c7e0bb8c34">
-    <meta name="iw-source-sections" content="(top)=7309320d7b,h:Sim Studio=9fe90002c0,steps=2d0b59b7be,h:1Start from a template=bbdaf07ef6,h:2Pick one=6b4ca1b0bb,h:3Fill in the form=a63796b741,h:4Simulate=28d65c3baf,h:5Render the cameras=e5f5f0ef17,h:6Measure in Motion Studio=cce7629a84,for=dedabd6258,layout=88dc46b472,templates=62b0433018,prompt=40938f936e,cell=7236e58ca6,cameras=b4747b731c,trials=c684065871,ansys=a5e9fb3ca7,mcp=9757c4c5bf,videos=d14e64621f">
+    <meta name="iw-source-sha256" content="bbd7611bd15b5c81ea632d268f6f0487da09e20d91f8f6e8c4ba9365e947d4eb">
+    <meta name="iw-source-sections" content="(top)=7309320d7b,h:Sim Studio=9fe90002c0,steps=2d0b59b7be,h:1Start from a template=bbdaf07ef6,h:2Pick one=6b4ca1b0bb,h:3Fill in the form=a63796b741,h:4Simulate=28d65c3baf,h:5Render the cameras=e5f5f0ef17,h:6Measure in Motion Studio=cce7629a84,for=dedabd6258,layout=88dc46b472,templates=327ade99f6,prompt=40938f936e,cell=7236e58ca6,cameras=b4747b731c,trials=c684065871,ansys=a5e9fb3ca7,mcp=9757c4c5bf,videos=d14e64621f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sim Studio - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -97,18 +97,18 @@
     <h2 id="for">収録エディション</h2>
     <div class="scroll"><table class="t" id="open"><tr><th>エディション</th><th>使える範囲</th></tr>
         <tr><td>フル版 IW、Simulation エディション</td><td>スタジオ全体：<b>スタジオ &gt; Sim Studio</b>、または Sim Studio のタイル</td></tr>
-        <tr><td>衝突・安全</td><td>衝突スレッド試験、エアバッグ展開</td></tr>
-        <tr><td>衝撃・弾道</td><td>爆風と破片、落下・梱包試験</td></tr>
+        <tr><td>Crash &amp; Safety</td><td>衝突スレッド試験、エアバッグ展開</td></tr>
+        <tr><td>Impact &amp; Ballistics</td><td>爆風と破片、落下・梱包試験</td></tr>
         <tr><td>流体・噴霧・燃焼</td><td>スプレー、燃料噴霧、水素火炎、光学エンジン</td></tr>
-        <tr><td>工場自動化</td><td>カバー範囲、ロボットセル、AGV のニアミス、コンベア、照明、レーザー溶接</td></tr>
-        <tr><td>サーマル（熱画像）</td><td>電池の熱暴走、レーザー溶接</td></tr>
-        <tr><td>道路点検</td><td>道路のテンプレート</td></tr>
-        <tr><td>プラズマ</td><td>プラズマのモード数</td></tr></table></div>
+        <tr><td>Factory Automation</td><td>カバー範囲、ロボットセル、AGV のニアミス、コンベア、照明、レーザー溶接</td></tr>
+        <tr><td>Thermal</td><td>電池の熱暴走、レーザー溶接</td></tr>
+        <tr><td>Road Inspection</td><td>道路のテンプレート</td></tr>
+        <tr><td>Plasma</td><td>プラズマのモード数</td></tr></table></div>
     <p>テンプレートのタイルからは、そのテンプレートでスタジオが開きます。スタジオの<b>動画</b>ボタンでチュートリアルを再生できます。</p>
 
     <h2 id="layout">画面</h2>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_05_cell.jpg" alt="セルエディター：左にシーンツリー、中央に 3D ビュー、右に 6つの手順と結果" loading="lazy">
-        <figcaption>左がシーンツリー、中央が 3D ビュー（IW ランタイムエンジンがライブで描画）、右が手順と結果です。タブ：<b>+ 新規</b>、<b>シミュレーション</b>、<b>カメラ</b>、<b>試行</b>、<b>実測との照合</b>、<b>自律</b>。上部のバーには、元に戻す、やり直し、<b>シミュレーション</b>、<b>再生</b>、ソルバーのチップがあります。</figcaption></figure>
+        <figcaption>左がシーンツリー、中央が 3D ビュー（IW ランタイムエンジンがライブで描画）、右が手順と結果です。タブ：<b>+ 新規</b>、<b>シミュレーション</b>、<b>カメラ</b>、<b>試行</b>、<b>実測との照合</b>、<b>自律</b>。上部のバーには、元に戻す、やり直す、<b>シミュレーション</b>、<b>再生</b>、ソルバーのチップがあります。</figcaption></figure>
 
     <h2 id="templates">テンプレート</h2>
     <p>ギャラリーには、インストールされているすべてのテンプレート（フルインストールで 35 個）が並びます。テンプレートは<b>設定値</b> &gt; 適用で変更するか、3D で部品のサイズを変えて変更します（ロータリーのハウジングで R が、ベルでその直径が決まります）。設計が成り立たないサイズは受け付けられず、元に戻ります。以前にシミュレーションしたことのある値なら、結果がすぐに開きます。</p>
@@ -150,7 +150,7 @@
     <table class="t">
         <tr><td>追加</td><td>直方体、円柱、球、平面（mm）、または CAD ファイル（STEP、IGES、glTF、OBJ、STL）。質量は体積と密度から求めます。</td></tr>
         <tr><td>編集</td><td><kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> で移動 / 回転 / 拡大縮小。10 mm と 15° でスナップ（<kbd>Ctrl</kbd> で解除）、<kbd>End</kbd> で床に落とす、<kbd>Ctrl</kbd>+<kbd>D</kbd> で複製、<kbd>F</kbd> で全体を表示。</td></tr>
-        <tr><td>ビュー</td><td>透視、上面、「先端前線」（Front：正面）、側面、4 分割（<kbd>Space</kbd> でペインを最大化）。元に戻す <kbd>Ctrl</kbd>+<kbd>Z</kbd>、保存 <kbd>Ctrl</kbd>+<kbd>S</kbd>。</td></tr>
+        <tr><td>ビュー</td><td>透視、上面、正面、側面、4 分割（<kbd>Space</kbd> でペインを最大化）。元に戻す <kbd>Ctrl</kbd>+<kbd>Z</kbd>、保存 <kbd>Ctrl</kbd>+<kbd>S</kbd>。</td></tr>
         <tr><td>背景</td><td>実際の部屋をガウシアンスプラットでスキャンしたもので、深さで合成されます。</td></tr>
         <tr><td>エージェント</td><td>ウェイポイントの経路を移動する人、フォークリフト、AMR（レンダリングのみで、物理計算は行いません）。ニアミスの確認用に、真値が書き出されます。</td></tr></table>
 
@@ -171,7 +171,7 @@
         <figure id="check"><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_10_check.jpg" alt="実測との照合：「ショットを追加」と「シミュレーションをショットにフィット」" loading="lazy">
             <figcaption><b>実測との照合</b>：実際の試験の計測値を追加すると、シミュレーションとの差が z で表示されます（|z| ≤ 2 なら緑）。<b>シミュレーションをショットにフィット</b>でパラメーターをフィットします。</figcaption></figure>
         <figure id="autonomy"><img src="https://photrondev.github.io/iw_packages/assets/manual/sim2_11_autonomy.jpg" alt="自律：タスクのレベル 3、「タスクを昇格」、許容範囲、ハッシュチェーンのログ" loading="lazy">
-            <figcaption><b>自律</b>：各タスクは、シミュレーションの ± 内に収まるショットが n 回続くとレベルが上がります（3 は承認、2 は許容範囲内、1 は完全自律）。範囲外のショットが 1 回あるとレベルが下がります。すべての手順がハッシュチェーンのログに記録されます。</figcaption></figure>
+            <figcaption><b>自律</b>：各タスクは、シミュレーションの ± 内に収まるショットが n 回続くとレベルが上がります（3 は承認が必要、2 は許容範囲内で自律、1 は完全自律）。範囲外のショットが 1 回あるとレベルが下がります。すべての手順がハッシュチェーンのログに記録されます。</figcaption></figure>
     </div>
 
     <h2 id="ansys">Ansys のエクスポートとインポート</h2>
@@ -183,8 +183,8 @@
         <tr><td><code>sim_template_form(path)</code></td><td>テンプレートの入力（キー、単位、既定値、範囲）</td></tr>
         <tr><td><code>sim_create(path, values, name)</code></td><td>セルを作成して開きます</td></tr>
         <tr><td><code>sim_cells()</code> / <code>sim_open(path, setup, values)</code></td><td>以前に作成したセル。開くか作り直します</td></tr>
-        <tr><td><code>sim_step(action, force, args)</code></td><td>6つの手順：シミュレーション、状態、曲線、プレビュー、レンダリング、開く、キャンセル</td></tr>
-        <tr><td><code>sim_trials(action, n, seed, metrics)</code></td><td>モンテカルロ試行：実行、状態、停止、ステート</td></tr>
+        <tr><td><code>sim_step(action, force, args)</code></td><td>6つの手順：simulate、status、curves、preview、render、open、cancel</td></tr>
+        <tr><td><code>sim_trials(action, n, seed, metrics)</code></td><td>モンテカルロ試行：run、status、stop、state</td></tr>
         <tr><td><code>sim_view(pane, w, h)</code></td><td>あるビューからレンダリングしたセル（JPEG）</td></tr></table></div>
     <p><a href="mcp.html">MCP ツール</a>を参照してください。</p>
 

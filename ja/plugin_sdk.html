@@ -3,8 +3,8 @@
 <head>
     <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
     <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="b8c8a628bc4e5df9e5730157b08515cff21387d6fd6c0e90d21d63796ebb4c20">
-    <meta name="iw-source-sections" content="(top)=60bb474ecf,PluginSDK=8baecc11d4,QuickStart=815c500134,CustomizingTools=adaea483eb,JsonSchema=6756ecd30c,PythonSDK=00e556cf6f,CppSDK=4aafebb10e,CreatingPluginsOnMacOrLunux=9528565bd7,ShaderSDK=3a20983d2c,AutomatedTesting=cafdded02a">
+    <meta name="iw-source-sha256" content="3706749c91f65c96abda63000060fd8b762b9e001611396687d979790451ce32">
+    <meta name="iw-source-sections" content="(top)=60bb474ecf,PluginSDK=8baecc11d4,QuickStart=00852ee263,CustomizingTools=adaea483eb,JsonSchema=6756ecd30c,PythonSDK=00e556cf6f,CppSDK=4aafebb10e,CreatingPluginsOnMacOrLunux=9528565bd7,ShaderSDK=3a20983d2c,AutomatedTesting=cafdded02a">
     <title>プラグイン SDK - INFINIWORKFLOW マニュアル</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -127,7 +127,7 @@
                             <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
                             <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
                             <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio：ドキュメントとクリップに質問</a></li>
                             <li><a href="genai.html">生成 AI</a></li>
                             <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
                         </ul>
@@ -148,7 +148,7 @@
                             <li class="divider"></li>
                             <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
                         </ul>
                     </li>
 
@@ -168,16 +168,16 @@
                         <ul class="dropdown-menu">
                             <li><a href="motionstudio.html">Motion Studio</a></li>
                             <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
+                            <li><a href="aistudio.html">AI Studio とビデオセグメンテーションスタジオ</a></li>
                             <li><a href="inspectionstudio.html">Inspection Studio</a></li>
                             <li><a href="anomalystudio.html">Anomaly Studio</a></li>
                             <li><a href="spcstudio.html">SPC &amp; Quality Studio</a></li>
                             <li><a href="thermalstudio.html">Thermal Studio</a></li>
                             <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="tomographystudio.html">Tomography Studio</a></li>
+                            <li><a href="cadstudio.html">3D CAD Studio</a></li>
+                            <li><a href="splatstudio.html">Splat Studio</a></li>
                             <li><a href="planttwin.html">プラントツイン</a></li>
                             <li><a href="camerastudio.html">Camera Studio</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
@@ -504,19 +504,19 @@ bool PluginImpl::execute(PluginHost* host)
         <tbody>
             <tr><td class="k"><code>identifier</code></td><td class="t">文字列、必須</td><td>ツールが実行するファイル：<code>name.py</code>（Python）、<code>name.plugin</code>（C++）、<code>name.glsl</code>（シェーダー）。既存のツールをカスタマイズする場合は <code>new_name:base_tool_id</code> を使います。</td></tr>
             <tr><td class="k"><code>language</code></td><td class="t">文字列、必須</td><td><code>python</code>、<code>c++</code>、<code>cuda</code>、または <code>opengl</code>（GLSL シェーダー）。<code>cuda</code> のツールは、CUDA がオフのときは表示されません。</td></tr>
-            <tr><td class="k"><code>title</code></td><td class="t">文字列。既定値：識別子</td><td>ツールボックスに表示されるツール名。テキスト、または言語ごとのテキスト：<code>"title": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
-            <tr><td class="k"><code>description</code></td><td class="t">string</td><td>ツールの機能を説明する 1 行。ツールボックスとエディターに表示されます。テキスト、または言語ごとのテキスト：<code>"description": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
-            <tr><td class="k"><code>url</code></td><td class="t">文字列。既定値：photron.com</td><td>ツールの詳しい説明があるページ。パラメーターエディターのタイトルがこのページにリンクします。</td></tr>
+            <tr><td class="k"><code>title</code></td><td class="t">文字列、既定値：識別子</td><td>ツールボックスに表示されるツール名。テキスト、または言語ごとのテキスト：<code>"title": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">文字列</td><td>ツールの機能を説明する 1 行。ツールボックスとエディターに表示されます。テキスト、または言語ごとのテキスト：<code>"description": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
+            <tr><td class="k"><code>url</code></td><td class="t">文字列、既定値：photron.com</td><td>ツールの詳しい説明があるページ。パラメーターエディターのタイトルがこのページにリンクします。</td></tr>
             <tr><td class="k"><code>tags</code></td><td class="t">文字列のリスト</td><td>検索語（例：<code>["opencv", "edges"]</code>）。言語ごとのリストにすることもできます。</td></tr>
-            <tr><td class="k"><code>icon</code></td><td class="t">string</td><td><a href="https://icons.getbootstrap.com/">Bootstrap アイコン</a>の名前（例：<code>"bi-star"</code>）。</td></tr>
-            <tr><td class="k"><code>category</code></td><td class="t">オブジェクト。既定値：Extensions</td><td>ツールボックスのタブ。既存のタブ：<code>{ "id": "Color" }</code>（ID は <code>app/catalog/toc.json</code> にあります）。新しいタブ：<code>description</code> と <code>icon</code> を追加します。</td></tr>
-            <tr><td class="k"><code>gpu</code></td><td class="t">bool。false</td><td>CUDA GPU で最もよく動作するツールであることを示します。</td></tr>
-            <tr><td class="k"><code>os</code></td><td class="t">リスト。すべて</td><td>ツールを特定のシステムに限定します：<code>["windows", "osx", "linux"]</code>。</td></tr>
-            <tr><td class="k"><code>supervise</code></td><td class="t">bool。false</td><td>ユーザーが編集している間に、ツールが入力を非表示または無効にします（<a href="#sdk-supervise">入力の監視</a>を参照）。きっかけとなる入力にも <code>"supervise": true</code> を付けます。</td></tr>
-            <tr><td class="k"><code>supervise_values</code></td><td class="t">リスト。[]</td><td>ユーザーが編集している間に、ツールが値を設定する入力の識別子（例：<code>["color", "opacity"]</code>）。</td></tr>
-            <tr><td class="k"><code>inputs</code></td><td class="t">リスト。[]</td><td>入力（順番どおり）。インデックス 0 が最初の入力です。<a href="#InputSchema">入力</a>を参照してください。</td></tr>
-            <tr><td class="k"><code>outputs</code></td><td class="t">リスト。[]</td><td>出力（順番どおり）。<a href="#OutputSchema">出力</a>を参照してください。</td></tr>
-            <tr><td class="k"><code>overlay</code></td><td class="t">リスト。[]</td><td>ノードを表示したときにビューアー上に描画する SVG 要素。<code>inputs</code> 属性で、点を与える入力を指定します（例：<code>"&lt;polygon stroke='yellow' fill='none' inputs='src[0],src[1],src[2]' /&gt;"</code>）。</td></tr>
+            <tr><td class="k"><code>icon</code></td><td class="t">文字列</td><td><a href="https://icons.getbootstrap.com/">Bootstrap アイコン</a>の名前（例：<code>"bi-star"</code>）。</td></tr>
+            <tr><td class="k"><code>category</code></td><td class="t">オブジェクト、既定値：Extensions</td><td>ツールボックスのタブ。既存のタブ：<code>{ "id": "Color" }</code>（ID は <code>app/catalog/toc.json</code> にあります）。新しいタブ：<code>description</code> と <code>icon</code> を追加します。</td></tr>
+            <tr><td class="k"><code>gpu</code></td><td class="t">bool、既定値：false</td><td>CUDA GPU で最もよく動作するツールであることを示します。</td></tr>
+            <tr><td class="k"><code>os</code></td><td class="t">リスト、既定値：すべて</td><td>ツールを特定のシステムに限定します：<code>["windows", "osx", "linux"]</code>。</td></tr>
+            <tr><td class="k"><code>supervise</code></td><td class="t">bool、既定値：false</td><td>ユーザーが編集している間に、ツールが入力を非表示または無効にします（<a href="#sdk-supervise">入力の監視</a>を参照）。きっかけとなる入力にも <code>"supervise": true</code> を付けます。</td></tr>
+            <tr><td class="k"><code>supervise_values</code></td><td class="t">リスト、既定値：[]</td><td>ユーザーが編集している間に、ツールが値を設定する入力の識別子（例：<code>["color", "opacity"]</code>）。</td></tr>
+            <tr><td class="k"><code>inputs</code></td><td class="t">リスト、既定値：[]</td><td>入力（順番どおり）。インデックス 0 が最初の入力です。<a href="#InputSchema">入力</a>を参照してください。</td></tr>
+            <tr><td class="k"><code>outputs</code></td><td class="t">リスト、既定値：[]</td><td>出力（順番どおり）。<a href="#OutputSchema">出力</a>を参照してください。</td></tr>
+            <tr><td class="k"><code>overlay</code></td><td class="t">リスト、既定値：[]</td><td>ノードを表示したときにビューアー上に描画する SVG 要素。<code>inputs</code> 属性で、点を与える入力を指定します（例：<code>"&lt;polygon stroke='yellow' fill='none' inputs='src[0],src[1],src[2]' /&gt;"</code>）。</td></tr>
         </tbody>
     </table>
 
@@ -538,17 +538,17 @@ bool PluginImpl::execute(PluginHost* host)
         <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
         <tbody>
             <tr><td class="k"><code>identifier</code></td><td class="t">文字列、必須</td><td>ツール内で一意の入力名。</td></tr>
-            <tr><td class="k"><code>name</code></td><td class="t">string</td><td>エディターとノードに表示されるラベル。テキスト、または言語ごとのテキスト：<code>"name": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
-            <tr><td class="k"><code>description</code></td><td class="t">string</td><td>ツールチップ。言語ごとのテキストにすることもできます。</td></tr>
+            <tr><td class="k"><code>name</code></td><td class="t">文字列</td><td>エディターとノードに表示されるラベル。テキスト、または言語ごとのテキスト：<code>"name": { "en_US": "...", "ja-JP": "..." }</code>。</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">文字列</td><td>ツールチップ。言語ごとのテキストにすることもできます。</td></tr>
             <tr><td class="k"><code>type</code></td><td class="t">文字列、必須</td><td>標準の型：<code>int</code>、<code>double</code>、<code>numeric</code>、<code>int2</code>、<code>double2</code>、<code>int3</code>、<code>double3</code>、<code>bool</code>、<code>string</code>、<code>color</code>、<code>image2D</code>、<code>cuda2D</code>、<code>matrix2D</code>、<code>texture2D</code>。または独自の型名（同じ型の出力だけが接続できます）。</td></tr>
-            <tr><td class="k"><code>default</code></td><td class="t">string</td><td>初期値。常に文字列で記述します：<code>"200.0"</code>。画像には不要です。</td></tr>
-            <tr><td class="k"><code>mandatory</code></td><td class="t">bool。false</td><td>ノードを実行する前に、入力を設定または接続する必要があります。</td></tr>
-            <tr><td class="k"><code>private</code></td><td class="t">bool。false</td><td>どこにも表示されない、ツールの固定設定です。</td></tr>
-            <tr><td class="k"><code>hidden</code></td><td class="t">bool。false</td><td>フローグラフのノードにポートを表示しません。</td></tr>
-            <tr><td class="k"><code>editor_hidden</code></td><td class="t">bool。false</td><td>パラメーターエディターに表示しません。</td></tr>
-            <tr><td class="k"><code>editable</code></td><td class="t">bool。true</td><td><code>false</code> にすると、値は表示されますが淡色表示になります。</td></tr>
-            <tr><td class="k"><code>tab</code></td><td class="t">string</td><td>入力をパラメーターエディターの名前付きタブに配置します。</td></tr>
-            <tr><td class="k"><code>supervise</code></td><td class="t">bool。false</td><td>この入力を変更すると、ツールの supervise メソッドが呼ばれます（ツール側にも <code>"supervise": true</code> が必要です）。</td></tr>
+            <tr><td class="k"><code>default</code></td><td class="t">文字列</td><td>初期値。常に文字列で記述します：<code>"200.0"</code>。画像には不要です。</td></tr>
+            <tr><td class="k"><code>mandatory</code></td><td class="t">bool、既定値：false</td><td>ノードを実行する前に、入力を設定または接続する必要があります。</td></tr>
+            <tr><td class="k"><code>private</code></td><td class="t">bool、既定値：false</td><td>どこにも表示されない、ツールの固定設定です。</td></tr>
+            <tr><td class="k"><code>hidden</code></td><td class="t">bool、既定値：false</td><td>フローグラフのノードにポートを表示しません。</td></tr>
+            <tr><td class="k"><code>editor_hidden</code></td><td class="t">bool、既定値：false</td><td>パラメーターエディターに表示しません。</td></tr>
+            <tr><td class="k"><code>editable</code></td><td class="t">bool、既定値：true</td><td><code>false</code> にすると、値は表示されますが淡色表示になります。</td></tr>
+            <tr><td class="k"><code>tab</code></td><td class="t">文字列</td><td>入力をパラメーターエディターの名前付きタブに配置します。</td></tr>
+            <tr><td class="k"><code>supervise</code></td><td class="t">bool、既定値：false</td><td>この入力を変更すると、ツールの supervise メソッドが呼ばれます（ツール側にも <code>"supervise": true</code> が必要です）。</td></tr>
         </tbody>
     </table>
 
@@ -557,11 +557,11 @@ bool PluginImpl::execute(PluginHost* host)
         <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
         <tbody>
             <tr><td class="k"><code>min, max</code></td><td class="t">数値</td><td>範囲。<code>"look": "slider"</code> を指定すると、コントロールはスライダーになります。</td></tr>
-            <tr><td class="k"><code>softmin, softmax</code></td><td class="t">bool。false</td><td>制限はドラッグ時にだけ適用され、入力した値は範囲を超えることができます。</td></tr>
+            <tr><td class="k"><code>softmin, softmax</code></td><td class="t">bool、既定値：false</td><td>制限はドラッグ時にだけ適用され、入力した値は範囲を超えることができます。</td></tr>
             <tr><td class="k"><code>step</code></td><td class="t">数値</td><td>矢印とスライダーのステップ。</td></tr>
-            <tr><td class="k"><code>look</code></td><td class="t">string</td><td><code>"slider"</code>。<code>"button"</code>（1 回だけ実行する <code>int</code>。<code>icon</code> は任意）。<code>"point"</code>（2 値の型：ビューアー上で点を選択）。</td></tr>
-            <tr><td class="k"><code>icon</code></td><td class="t">文字列。bi-fire</td><td><code>button</code> 入力のアイコン。</td></tr>
-            <tr><td class="k"><code>random</code></td><td class="t">bool。false</td><td>既定値ではなくランダムな値から始めます（<code>color</code> と数値型）。</td></tr>
+            <tr><td class="k"><code>look</code></td><td class="t">文字列</td><td><code>"slider"</code>。<code>"button"</code>（1 回だけ実行する <code>int</code>。<code>icon</code> は任意）。<code>"point"</code>（2 値の型：ビューアー上で点を選択）。</td></tr>
+            <tr><td class="k"><code>icon</code></td><td class="t">文字列、既定値：bi-fire</td><td><code>button</code> 入力のアイコン。</td></tr>
+            <tr><td class="k"><code>random</code></td><td class="t">bool、既定値：false</td><td>既定値ではなくランダムな値から始めます（<code>color</code> と数値型）。</td></tr>
             <tr><td class="k"><code>ganged</code></td><td class="t">bool</td><td>2 値のスライダー：2つの値を連動させる鍵アイコンを表示します。</td></tr>
             <tr><td class="k"><code>permitted</code></td><td class="t">リスト</td><td>名前のリストを持つ <code>int</code> はメニューになります。値はインデックスです。</td></tr>
         </tbody>
@@ -572,14 +572,14 @@ bool PluginImpl::execute(PluginHost* host)
         <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
         <tbody>
             <tr><td class="k"><code>permitted</code></td><td class="t">リスト</td><td>これらの値のメニュー。言語ごとのリストにすることもできます。</td></tr>
-            <tr><td class="k"><code>multiple</code></td><td class="t">bool。false</td><td><code>permitted</code> と組み合わせると、複数の値を選べます。選んだ値はタグとして表示されます。</td></tr>
-            <tr><td class="k"><code>userOptionAllowed</code></td><td class="t">bool。false</td><td><code>multiple</code> と組み合わせると、一覧にない値をユーザーが入力できます。</td></tr>
-            <tr><td class="k"><code>multiline</code></td><td class="t">bool。false</td><td>1 行のフィールドの代わりにテキストボックスを表示します。サイズは <code>rows</code> と <code>cols</code> で設定します。</td></tr>
-            <tr><td class="k"><code>password</code></td><td class="t">bool。false</td><td>入力中のテキストを隠します。</td></tr>
-            <tr><td class="k"><code>look</code></td><td class="t">string</td><td><code>filebrowser</code>（ファイルを選択）、<code>path</code>（ビューアー上に描画）、<code>curve</code>、<code>map</code>（キーと値の組）、<code>table</code>、<code>html</code>（リッチテキスト）、または日付・時刻：<code>date</code>、<code>time</code>、<code>datetime-local</code>、<code>week</code>、<code>month</code>。</td></tr>
-            <tr><td class="k"><code>maxrows, maxcols</code></td><td class="t">int。100</td><td><code>table</code> の外観：表の最大サイズ。</td></tr>
-            <tr><td class="k"><code>smooth</code></td><td class="t">bool。true</td><td><code>path</code> の外観：ベジェハンドルを使えるようにします。</td></tr>
-            <tr><td class="k"><code>moveonly</code></td><td class="t">bool。false</td><td><code>path</code> の外観：点は移動できますが、追加や削除はできません。</td></tr>
+            <tr><td class="k"><code>multiple</code></td><td class="t">bool、既定値：false</td><td><code>permitted</code> と組み合わせると、複数の値を選べます。選んだ値はタグとして表示されます。</td></tr>
+            <tr><td class="k"><code>userOptionAllowed</code></td><td class="t">bool、既定値：false</td><td><code>multiple</code> と組み合わせると、一覧にない値をユーザーが入力できます。</td></tr>
+            <tr><td class="k"><code>multiline</code></td><td class="t">bool、既定値：false</td><td>1 行のフィールドの代わりにテキストボックスを表示します。サイズは <code>rows</code> と <code>cols</code> で設定します。</td></tr>
+            <tr><td class="k"><code>password</code></td><td class="t">bool、既定値：false</td><td>入力中のテキストを隠します。</td></tr>
+            <tr><td class="k"><code>look</code></td><td class="t">文字列</td><td><code>filebrowser</code>（ファイルを選択）、<code>path</code>（ビューアー上に描画）、<code>curve</code>、<code>map</code>（キーと値の組）、<code>table</code>、<code>html</code>（リッチテキスト）、または日付・時刻：<code>date</code>、<code>time</code>、<code>datetime-local</code>、<code>week</code>、<code>month</code>。</td></tr>
+            <tr><td class="k"><code>maxrows, maxcols</code></td><td class="t">int、既定値：100</td><td><code>table</code> の外観：表の最大サイズ。</td></tr>
+            <tr><td class="k"><code>smooth</code></td><td class="t">bool、既定値：true</td><td><code>path</code> の外観：ベジェハンドルを使えるようにします。</td></tr>
+            <tr><td class="k"><code>moveonly</code></td><td class="t">bool、既定値：false</td><td><code>path</code> の外観：点は移動できますが、追加や削除はできません。</td></tr>
         </tbody>
     </table>
 
@@ -601,13 +601,13 @@ bool PluginImpl::execute(PluginHost* host)
         <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
         <tbody>
             <tr><td class="k"><code>identifier</code></td><td class="t">文字列、必須</td><td>ツール内で一意の出力名。</td></tr>
-            <tr><td class="k"><code>name</code></td><td class="t">string</td><td>ノードに表示されるラベル。言語ごとのテキストにすることもできます。</td></tr>
-            <tr><td class="k"><code>description</code></td><td class="t">string</td><td>ツールチップ。</td></tr>
+            <tr><td class="k"><code>name</code></td><td class="t">文字列</td><td>ノードに表示されるラベル。言語ごとのテキストにすることもできます。</td></tr>
+            <tr><td class="k"><code>description</code></td><td class="t">文字列</td><td>ツールチップ。</td></tr>
             <tr><td class="k"><code>type</code></td><td class="t">文字列、必須</td><td>入力と同じ型、および <code>map</code>。</td></tr>
-            <tr><td class="k"><code>hidden</code></td><td class="t">bool。false</td><td>フローグラフのノードにポートを表示しません。</td></tr>
+            <tr><td class="k"><code>hidden</code></td><td class="t">bool、既定値：false</td><td>フローグラフのノードにポートを表示しません。</td></tr>
             <tr><td class="k"><code>column_names</code></td><td class="t">リスト</td><td><code>matrix2D</code>：ビューアーに表示する列名（例：<code>["x", "y"]</code>）。</td></tr>
-            <tr><td class="k"><code>graph</code></td><td class="t">bool。false</td><td><code>matrix2D</code>：既定でグラフとして表示します。</td></tr>
-            <tr><td class="k"><code>look</code></td><td class="t">string</td><td><code>"DataFrame"</code>：<code>string</code> 出力を表として表示します。</td></tr>
+            <tr><td class="k"><code>graph</code></td><td class="t">bool、既定値：false</td><td><code>matrix2D</code>：既定でグラフとして表示します。</td></tr>
+            <tr><td class="k"><code>look</code></td><td class="t">文字列</td><td><code>"DataFrame"</code>：<code>string</code> 出力を表として表示します。</td></tr>
         </tbody>
     </table>
 
@@ -798,8 +798,8 @@ test summary: 0 out of 2 pass</code></pre>
     <table class="sdk-ref">
         <thead><tr><th>キー</th><th>型 / 既定値</th><th>説明</th></tr></thead>
         <tbody>
-            <tr><td class="k"><code>workflow</code></td><td class="t">string</td><td>最初のタスクの前に読み込むワークフロー。</td></tr>
-            <tr><td class="k"><code>on_error</code></td><td class="t">string</td><td><code>"exit"</code> は最初にアサートが失敗した時点で停止し、<code>"continue"</code> はそのまま続行します。</td></tr>
+            <tr><td class="k"><code>workflow</code></td><td class="t">文字列</td><td>最初のタスクの前に読み込むワークフロー。</td></tr>
+            <tr><td class="k"><code>on_error</code></td><td class="t">文字列</td><td><code>"exit"</code> は最初にアサートが失敗した時点で停止し、<code>"continue"</code> はそのまま続行します。</td></tr>
             <tr><td class="k"><code>verbose</code></td><td class="t">bool</td><td>各タスクと出力をターミナルに表示します。</td></tr>
             <tr><td class="k"><code>tasks</code></td><td class="t">リスト</td><td>タスク（順番どおり）。最後のタスクは <code>exitTests</code> でなければなりません。</td></tr>
         </tbody>

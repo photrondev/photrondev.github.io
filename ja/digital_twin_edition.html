@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="8cce42218f6b206fa000faacc8606538329d71622d4b175bc36aade8b4239414">
-<meta name="iw-source-sections" content="(top)=31350faef9,h:Digital Twin Edition=2a82f3d3b7,for=8f68ec339c,start=8ddb5b3a85,videos=096cda3891,home=dacec733af,use=72a7d2aa79,details=f8f3fcaef3,h:The Digital Twin Edition row of the edit=bb0fd6f2be">
+<meta name="iw-source-sha256" content="5a0ab126f13222736cb526cf9775c294c90b992217413d0374e8a3de244b0f5e">
+<meta name="iw-source-sections" content="(top)=31350faef9,h:Digital Twin Edition=2a82f3d3b7,for=8f68ec339c,start=2ff1fbd8da,videos=096cda3891,home=0ad04c48fe,use=7508e828e7,details=fb301ae624,h:The Digital Twin Edition row of the edit=bb0fd6f2be">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Twin エディション - ユーザーガイド</title>
@@ -41,9 +41,8 @@
     <p><b>モーション・シミュレーション・3D</b> ライセンス、INFINIWORKFLOW のフルライセンス、または 90 日間の試用版が必要です。CUDA 対応 GPU が必要です。</p>
 
     <h2 id="start">2. 起動</h2>
-    <p><b>INFINIWORKFLOW エディション</b>を開き、<b>Digital Twin エディション</b>をクリックします。このエディション用のインストールには、専用のデスクトップショートカット
-        <b>Digital Twin Edition</b> もあります。または <code>INFINIWORKFLOW_DIGITAL_TWIN_EDITION.bat</code> か <code>app.py -edition twin</code> を実行します。
-        初回起動時に、IW がデジタルツイン、Motion Studio、ナレッジスタジオのパッケージのインストールを提案します。</p>
+    <p><b>INFINIWORKFLOW エディション</b>を開き、<b>Digital Twin エディション</b>をクリックします。Digital Twin Edition 専用のデスクトップショートカットはありません。または <code>INFINIWORKFLOW_DIGITAL_TWIN_EDITION.bat</code> か <code>app.py -edition twin</code> を実行します。
+        初回起動時に、IW がデジタルツイン、Motion Studio、Knowledge Studio のパッケージのインストールを提案します。</p>
 
     <h2 id="videos">3. 動画</h2>
     <div class="vid">
@@ -52,26 +51,26 @@
     </div>
 
     <h2 id="home">4. ホーム</h2>
-    <p>プロンプトバーには <i>What do you want to capture or compare?</i>（何を取り込み、または比較しますか?）と表示されます（例：<i>a 3D scan of this part from my video</i>（この部品を動画から 3D スキャン））。
-        AI アシスタントが映像を探し、デジタルツインスタジオやプラントツインを実行します。プロンプトの下に<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>があります。</p>
+    <p>プロンプトバーには <i>何を取り込み、または比較しますか？</i>と表示されます（例：<i>動画からこの部品の3Dスキャン</i>）。
+        AI アシスタントが映像を探し、Splat Studio やプラントツインを実行します。プロンプトの下に<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>があります。</p>
     <table>
         <tr><th>タイル</th><th>機能</th><th>ガイド</th></tr>
-        <tr><td><b>デジタルツインスタジオ</b></td><td>シーンや部品のガウシアンスプラット：3D で表示、計測、比較します。</td><td><a href="splatstudio.html">デジタルツインスタジオ（マニュアル）</a></td></tr>
+        <tr><td><b>Splat Studio</b></td><td>シーンや部品のガウシアンスプラット：3D で表示、計測、比較します。</td><td><a href="splatstudio.html">Splat Studio（マニュアル）</a></td></tr>
         <tr><td><b>プラントツイン</b></td><td>カメラとセンサーを載せた、プラントのライブ 3D ツイン。</td><td><a href="planttwin.html">プラントツイン ガイド</a></td></tr>
         <tr><td><b>高密度 3D 再構成</b></td><td>複数カメラのテイクを開き、フレームごとに表面メッシュを作成します。シミュレーションのテイクでは誤差で色分けされます。</td><td><a href="motionstudio.html#multicam-dense">Motion Studio：高密度サーフェス</a></td></tr>
         <tr><td><b>ワークフローエディター</b></td><td>このエディションのノードでワークフローを作成・実行します。</td><td><a href="parameter_editor.html#Editor">ワークフローエディター（マニュアル）</a></td></tr>
     </table>
-    <p>Motion Studio のカスタムアプリケーションはこのエディションでのみ使え、高密度 3D 再構成に使われます。</p>
+    <p>このエディションの Motion Studio にはカスタムアプリケーションだけがあり、高密度 3D 再構成に使います。</p>
 
     <h2 id="use">5. 手順：周囲を歩いて撮った動画からライブのプラントまで</h2>
     <!-- screenshots -->
-<figure><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_01_home_m.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_01_home.jpg" alt="Digital Twin のホーム：デジタルツインスタジオ（Splat Studio）、プラントツイン、高密度 3D 再構成、ワークフローエディター" loading="lazy"></picture><figcaption style="color:#8b95a5;font-size:13px">Digital Twin のホーム：デジタルツインスタジオ（Splat Studio）、プラントツイン、高密度 3D 再構成、ワークフローエディター。</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_02_splat_studio.jpg" alt="デジタルツインスタジオ：動画または画像フォルダー、品質、学習に使うマシンを選び、Train splat（スプラットを学習）を押す" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">デジタルツインスタジオ：動画または画像フォルダー、品質、学習に使うマシンを選び、「Train splat」（スプラットを学習）を押します。</figcaption></figure>
+<figure><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_01_home_m.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_01_home.jpg" alt="Digital Twin のホーム：Splat Studio、プラントツイン、高密度 3D 再構成、ワークフローエディター" loading="lazy"></picture><figcaption style="color:#8b95a5;font-size:13px">Digital Twin のホーム：Splat Studio、プラントツイン、高密度 3D 再構成、ワークフローエディター。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_02_splat_studio.jpg" alt="Splat Studio：動画または画像フォルダー、品質、学習に使うマシンを選び、Train splat（スプラットを学習）を押す" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Splat Studio：動画または画像フォルダー、品質、学習に使うマシンを選び、「Train splat」（スプラットを学習）を押します。</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_03_plant_twin_3d.jpg" alt="プラントツイン：スキャン（ここでは列車のサンプル）を選び、3D（周回）で表示。ドラッグで周回、ホイールでズーム" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">プラントツイン：スキャン（ここでは列車のサンプル）を選び、3D（周回）で表示します。ドラッグで周回、ホイールでズームします。</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_04_scale_floor.jpg" alt="スケールと床面：巻尺の距離を 2つ以上追加し、原点と +x 軸を置いてから、サイト座標系を当てはめてスキャンをメートル単位にする" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「スケールと床面」：巻尺の距離を 2つ以上追加し、原点と +x 軸を置いてから「サイト座標系を当てはめる」を押すと、スキャンがメートル単位になります。</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_05_splat_training.jpg" alt="周囲を歩いて撮った動画から新しいスキャンを学習中のデジタルツインスタジオ（Draft）：実際のフレームと並べたレンダリング結果、各段階、損失のグラフ、残り時間（このマニュアル用に作成した合成の周回動画）" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">周囲を歩いて撮った動画から新しいスキャンを学習中のデジタルツインスタジオ（「Draft」（ドラフト））：実際のフレームと並べたスプラットのレンダリング、各段階、損失のグラフ、残り時間（このマニュアル用に作成した合成の周回動画）。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_05_splat_training.jpg" alt="周囲を歩いて撮った動画から新しいスキャンを学習中のSplat Studio（Draft）：実際のフレームと並べたレンダリング結果、各段階、損失のグラフ、残り時間（このマニュアル用に作成した合成の周回動画）" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">周囲を歩いて撮った動画から新しいスキャンを学習中の Splat Studio（「Draft」（ドラフト））：実際のフレームと並べたスプラットのレンダリング、各段階、損失のグラフ、残り時間（このマニュアル用に作成した合成の周回動画）。</figcaption></figure>
     <ol>
-        <li><b>デジタルツインスタジオ</b>：動画または画像のフォルダー、品質（<b>Draft</b>（ドラフト）、<b>標準</b>、<b>最高</b>）、学習に使うマシンを選んで学習します。
+        <li><b>Splat Studio</b>：動画または画像のフォルダー、品質（<b>ドラフト</b>、<b>標準</b>、<b>最高</b>）、学習に使うマシンを選んで学習します。
             シーンは <code>.ply</code> として保存され、<b>Open in viewer</b>（ビューアーで開く）で 3D 表示できます。撮影時は被写体の周りをゆっくり移動し、ピントを合わせ、動く人や反射を避けてください。
             <a href="splatstudio.html">詳細</a></li>
         <li><b>プラントツイン</b>：スキャンを開き（<b>スキャン</b>）、巻尺の距離 2つ以上でメートル単位にし（<b>スケールと床面</b>）、固定カメラを配置し
@@ -82,9 +81,9 @@
     </ol>
     <p>保存したシーンは、<a href="live_boards.html#DigitalTwinTiles">デジタルツインのタイル</a>でダッシュボードにも配置できます。</p>
 
-<h2 id="details">7. 詳細</h2>
+<h2 id="details">6. 詳細</h2>
     <h3>エディション一覧表の Digital Twin エディションの行</h3>
-    <p>デジタルツインスタジオ（ガウシアンスプラット）、プラントツイン、複数カメラのテイクの高密度 3D 再構成（Motion Studio）、このエディションのノードを使う
+    <p>Splat Studio（ガウシアンスプラット）、プラントツイン、複数カメラのテイクの高密度 3D 再構成（Motion Studio）、このエディションのノードを使う
         ワークフローエディター。エディターには、アナリティクス、パフォーマンス、スタジオ、AI の各メニューはありません。</p>
 
 </div>

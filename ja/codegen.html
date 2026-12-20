@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
     <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="0fa5c493cf8b6e839de757f85bacca026a303edecac295556e83caccdad7e1ca">
-    <meta name="iw-source-sections" content="(top)=47676de214,h:Code Generation=33f31af48b,h:What you get=075c8967d7,h:Quick start=a49bc4d288,h:Choices=b719bf450c,dashboards-app=0a8ff31c67,h:GUI Designer=84126dd535,h:Canvas=9d6a6c039d,h:Views=0060b8d71d,h:Features=c8b8678bf9,h:Style=6eebbc4053,h:Build=eb350c3345,h:Build &amp; Run=a13ac6ad90,h:Typical workflow and tips=6d1ae24488,h:Reference=f4e1165548,build-installer=9b6d5fa5e8,localization=7aedd5eac6,app-ui-features=ac80625084,architecture-api=520656be98,cuda-live-apis=9dd3669def">
+    <meta name="iw-source-sha256" content="376f7bd78aee19dc2495e39be3ff97c0cef26ec8331f9b0f4a5ff7b89e94139c">
+    <meta name="iw-source-sections" content="(top)=47676de214,h:Code Generation=33f31af48b,h:What you get=075c8967d7,h:Quick start=a49bc4d288,h:Choices=b719bf450c,dashboards-app=5dc807c9e9,h:GUI Designer=84126dd535,h:Canvas=9d6a6c039d,h:Views=0060b8d71d,h:Features=c8b8678bf9,h:Style=6eebbc4053,h:Build=eb350c3345,h:Build &amp; Run=515ffe7bdc,h:Typical workflow and tips=6d1ae24488,h:Reference=f4e1165548,build-installer=9b6d5fa5e8,localization=7aedd5eac6,app-ui-features=ac80625084,architecture-api=520656be98,cuda-live-apis=9dd3669def">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>CodeGen と GUI デザイナー - ユーザーガイド</title>
     <style>
@@ -391,7 +391,7 @@
                 <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/codegen2_09_dashboards_tile.jpg" width="900" height="752" alt="Dashboards タイルのある Code Generator" loading="lazy"><figcaption><b>Dashboards</b> タイル（「Alerts, dashboard, sheet and report as an app with no Python」：アラート、ダッシュボード、シート、レポートを Python なしのアプリに）。「続行」で構成要素のパネルが開きます。</figcaption></figure>
                 <figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/codegen2_10_dashboards_parts.jpg" width="840" height="318" alt="Dashboards の構成要素パネル" loading="lazy"><figcaption>このワークフローで見つかった構成要素にチェックを入れ、<b>App title</b>（アプリのタイトル）と<b>アイコン</b>を設定します。各 Python ノードには、置き換え、アプリ自身が送信、除外（除外で止まる機能も表示）のどれになるかが表示されます。</figcaption></figure>
             </div>
-            <p class="small">Dashboard または Sheet を選ぶと、ウィンドウのランタイム（約 340 MB）が加わります。Alerts または Report だけならウィンドウなしで動作します。Report だけの場合は HTML と CSV を書き出し、ウィンドウのランタイムがあれば PDF を書き出します。IW の Python を必要とするブロック（Recall、履歴、パラメーターのコントロール、静止画、スプラットのビュー、クリップ解析）には「このアプリにないもの」と表示されます。ビルドのあと、<b>インストーラーを作成</b>でユーザー単位の Windows インストーラーを作れます。ラインジョブについては <a href="mcp.html#line-jobs">AI ラインジョブ</a>を参照してください。</p>
+            <p class="small">Dashboard または Sheet を選ぶと、ウィンドウのランタイム（約 340 MB）が加わります。Alerts または Report だけならウィンドウなしで動作します。Report だけの場合は HTML と CSV を書き出し、ウィンドウのランタイムがあれば PDF を書き出します。IW の Python を必要とするブロック（Recall、履歴、パラメーターのコントロール、静止画、スプラットのビュー、クリップ解析）には「このアプリでは使えません」と表示されます。ビルドのあと、<b>インストーラーを作成</b>でユーザー単位の Windows インストーラーを作れます。ラインジョブについては <a href="mcp.html#line-jobs">AI ラインジョブ</a>を参照してください。</p>
         </section>
 
         <section id="designer">
@@ -414,7 +414,7 @@
             <h2>Build &amp; Run</h2>
             <div class="cols">
                 <div id="source"><figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/codegen2_07_source_code.jpg" width="1360" height="720" alt="ソースコードのダイアログ" loading="lazy"><figcaption><b>Source code</b>（ソースコード）：ファイル一覧、<b>戻る</b>、<b>Build &amp; Run</b>、<b>すべてダウンロード</b>（「ダウンロード」フォルダーに zip を保存）、<b>閉じる</b>。PFV4：<b>Build PFV4 Plugin</b>（qmake + jom）。</figcaption></figure></div>
-                <div><figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/codegen2_08_build_progress.jpg" width="700" height="420" alt="Compile &amp; Execute Workspace" loading="lazy"><figcaption><b>Compile &amp; Execute Workspace</b>：ワークスペース、CMake、コンパイル、デプロイ、実行。ビルドが失敗したら<b>ログをコピー</b>を使います。<code>{{PLACEHOLDER}}</code> が埋まっていない場合は、テンプレートがジェネレーターより新しいと報告されます。</figcaption></figure></div>
+                <div><figure class="shot"><img src="https://photrondev.github.io/iw_packages/assets/manual/codegen2_08_build_progress.jpg" width="700" height="420" alt="Compile &amp; Execute Workspace" loading="lazy"><figcaption><b>Compile &amp; Execute Workspace</b>：ワークスペース、CMake、コンパイル、デプロイ、実行。ビルドが失敗したら<b>ログをコピー</b>を使います。<code>{{PLACEHOLDER}}</code> が埋まっていない場合は、テンプレートがジェネレーターより新しいことを意味します。</figcaption></figure></div>
             </div>
         </section>
 

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="29b313ee50ff65b7bb9d4e2599ba3363fa471d6e174ac034041f224566099808">
-<meta name="iw-source-sections" content="(top)=69da8b7cca,h:Impact &amp; Ballistics Edition=a299a07022,for=9d5a51fc7e,start=a9559f62af,videos=b1355e7ced,home=8a3c2f0ac4,use=5ec5fa5ec8,details=3b488534ff">
+<meta name="iw-source-sha256" content="ff0aed3ddf5f39b621c7302c00e5f614a17760751c9aa4159c060b3ca9696059">
+<meta name="iw-source-sections" content="(top)=69da8b7cca,h:Impact &amp; Ballistics Edition=a299a07022,for=9d5a51fc7e,start=fcec96426b,videos=b1355e7ced,home=f7c2dc103a,use=5ec5fa5ec8,details=f11e256b3c">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impact &amp; Ballistics エディション - ユーザーガイド</title>
@@ -33,16 +33,16 @@
 
     <h2 id="for">1. 用途</h2>
     <p>衝撃・弾道の研究室向けです。飛翔体の速度と抗力、爆風の衝撃波速度と破片、ボールとクラブの速度、落下とはね返り、き裂先端の速度と分岐を計測します。
-        このエディションに専用のスタジオはありません。Motion Studio の<b>弾道</b>、<b>爆発</b>、<b>ボールインパクト</b>、<b>落下・衝撃</b>、<b>fracture</b>（破壊）のアプリケーション、
-        Sim Studio の爆風と落下のテンプレート、爆発のダッシュボード、カメラスタジオ、このエディションのノードを使うワークフローエディターを利用します。材料・応力エディションにも、
+        このエディションに専用のスタジオはありません。Motion Studio の<b>弾道</b>、<b>爆発</b>、<b>ボールインパクト</b>、<b>落下・衝撃</b>、<b>破壊・き裂</b>のアプリケーション、
+        Sim Studio の爆風と落下のテンプレート、爆発のダッシュボード、カメラ用のスタジオ、このエディションのノードを使うワークフローエディターを利用します。材料・応力エディションにも、
         材料試験と並んで同じアプリケーションの一部があります。</p>
     <p>ライセンス：<b>材料・安全・航空宇宙</b>または<b>モーション・シミュレーション・3D</b>。フルライセンスと 90 日間の試用版にも含まれます。無料ではありません。</p>
 
     <h2 id="start">2. 起動</h2>
-    <p>このエディションには専用のデスクトップショートカットがありません。<b>INFINIWORKFLOW エディション</b>のデスクトップショートカット（タイルを選択）、
+    <p>このエディションには専用のデスクトップショートカットがありません。<b>InfiniWorkflow Editions</b> のデスクトップショートカット（タイルを選択）、
         インストールフォルダーの <code>INFINIWORKFLOW_IMPACT_EDITION.bat</code>、または <code>app.py -edition impact</code> で起動します。</p>
-    <p>エディションはホームで開きます。<b>設定</b>（左下）には、エディションとライセンス、アップデートを確認、パッケージ、<b>リモートブラウザー</b>、ユーザーガイドがあります。
-        <b>チュートリアル</b>（上部）でエディションの動画を再生します。<b>終了</b>（右下）は確認のうえ INFINIWORKFLOW を閉じます。エディションのショートカットから起動した場合は、
+    <p>エディションはホームで開きます。<b>設定</b>（左上）には、エディションとライセンス、アップデートを確認、パッケージ、<b>リモートブラウザー</b>、ユーザーガイドがあります。
+        <b>チュートリアル</b>（上部）でエディションの動画を再生します。<b>終了</b>（右上）は確認のうえ INFINIWORKFLOW を閉じます。エディションのショートカットから起動した場合は、
         <b>設定</b>の横の<b>エディション</b>ボタンでエディションのタイル一覧に戻れます。</p>
 
     <h2 id="videos">3. 動画</h2>
@@ -57,7 +57,7 @@
 
     <p>ボールインパクトスタジオの動画はまだありません。</p>
     <h2 id="home">4. ホーム</h2>
-    <p>プロンプトバーには<i>何を計測しますか? 例：飛翔体の速度、この衝撃波面が進む速さ</i>と表示されます。<b>実行</b>を押すと依頼が AI アシスタントに渡され、
+    <p>プロンプトバーには<i>何を測定しますか？ 例：飛翔体の速度、この衝撃波面の速さ</i>と表示されます。<b>実行</b>を押すと依頼が AI アシスタントに渡され、
         AI アシスタントが適切なアプリケーションで Motion Studio を開いて設定します。その下に<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>があります。</p>
     <ul>
         <li><b>弾道スタジオ</b>：速度、抗力、弾道（<a href="motionstudio.html#app-ballistics">弾道スタジオ</a>）。</li>
@@ -69,10 +69,10 @@
         <li><b>落下・梱包試験（シミュレーション）</b>：Sim Studio で製品や段ボール箱を落下させ、衝突速度、はね返り、回転を求めます。</li>
         <li><b>爆発のダッシュボード</b>：AI が爆風の輪郭を抽出し、その広がりをフレームごとに計測してライブダッシュボードに表示します（デモのワークフローがダッシュボード付きで開きます。<a href="live_boards.html#dashboards">ダッシュボード</a>を参照）。</li>
         <li><b>Camera Studio</b>：カメラをキャリブレーションし、各カメラの撮影範囲を確認します（<a href="camerastudio.html">Camera Studio</a>）。</li>
-        <li><b>INFINICAM Studio</b>：INFINICAM のテイクをメモリーに撮影し、撮影後に保存します（<a href="infinicam.html">INFINICAM Studio ガイド</a>）。</li>
-        <li><b>Photron カメラコントロール</b>：FASTCAM のテイクを撮影します。カメラごとに録画待機、トリガー、メモリのダウンロードを行います（<a href="fastcam_guide.html">Photron カメラコントロール ガイド</a>）。</li>
+        <li><b>INFINICAM Studio</b>：INFINICAM のテイクをメモリに記録し、撮影後に保存します（<a href="infinicam.html">INFINICAM Studio ガイド</a>）。</li>
+        <li><b>Photron カメラコントロール</b>：FASTCAM のテイクを撮影します。カメラごとに撮影待機、トリガー、メモリのダウンロードを行います（<a href="fastcam_guide.html">Photron カメラコントロール ガイド</a>）。</li>
         <li><b>ワークフローエディター</b>：このエディションのノードだけでワークフローを作成・実行します（<a href="flowgraph.html">フローグラフ</a>）。</li>
-        <li><b>クリップ</b>：ナレッジスタジオや Showcase と共有のクリップライブラリです。取り込み、サムネイル、再生、タグ付けができます。取り込んだ直後に、IW がクリップの
+        <li><b>クリップ</b>：Knowledge Studio や Showcase と共有のクリップライブラリです。取り込み、サムネイル、再生、タグ付けができます。取り込んだ直後に、IW がクリップの
             <a href="showcase_edition.html#size">実寸</a>を尋ねます（<b>自動測定</b>、<b>定規</b>、<b>床または面の上の長方形</b>、<b>後で</b>、<b>ピクセルのままでよい</b>）。
             各カードには<b>AIに聞く</b>があり、クリップ名がプロンプトバーに入るので、そのクリップを対象に依頼できます。<a href="knowledge_studio.html#myclips">マイクリップ</a>を参照してください。</li>
         <li><b>質問</b>：1つのクリップ、または<b>すべてのクリップ</b>について、ふだんの言葉で質問できます。各回答には根拠となるフレームが示されます。<a href="knowledge_studio.html#ask">質問</a>を参照してください。</li>
@@ -89,16 +89,16 @@
         <li>現象に合うタイルを開くか、プロンプトバーに計測したい内容を入力して<b>実行</b>を押します。</li>
         <li>アプリケーションが求める点を置くか、自動で置かせます：<b>飛翔体</b>（弾道。<b>質量</b>を入れるとエネルギーと運動量も求めます）、<b>対象物</b>と
             <b>2 点目</b>（落下）、<i>ボールを検出</i>の後にクラブフェースをクリック（ボールインパクト）、<i>亀裂先端を検出</i>（破壊）。</li>
-        <li>トラッキングを実行し、Results（結果）を &plusmn; とともに確認します。CSV、Excel、PDF レポートでエクスポートできます。</li>
+        <li>トラッキングを実行し、結果を &plusmn; とともに確認します。CSV、Excel、PDF レポートでエクスポートできます。</li>
         <li>シミュレーション試験では、<b>爆風と破片（シミュレーション）</b>または<b>落下・梱包試験（シミュレーション）</b>を開き、<i>シミュレーションを作成</i>し、レンダリングして
-            <i>Motion Studio で開く</i>を押します。<a href="motionstudio.html#vs-sim">シミュレーションとの比較</a>カードが、計測値を真値と照合して評価します。</li>
+            <i>Motion Studio で開く</i>を押します。<a href="motionstudio.html#vs-sim">シミュレーションと比較</a>カードが、計測値を真値と照合して評価します。</li>
     </ol>
-    <p>各手順の詳細：<a href="motionstudio.html">Motion Studio ガイド</a>（<a href="motionstudio.html#points">Points</a>（点）、<a href="motionstudio.html#scale">時間とスケール</a>、
-        <a href="motionstudio.html#results">Results</a>（結果））と <a href="simstudio.html">Sim Studio</a>。</p>
+    <p>各手順の詳細：<a href="motionstudio.html">Motion Studio ガイド</a>（<a href="motionstudio.html#points">点</a>、<a href="motionstudio.html#scale">時間とスケール</a>、
+        <a href="motionstudio.html#results">結果</a>）と <a href="simstudio.html">Sim Studio</a>。</p>
     <p>AI が作業している間、<b>AI アシスタント</b>パネル（右下）に、依頼、AI が呼び出した IW ツール、回答が表示されます。<b>停止</b>を押すと作業がすぐに終わります。
         <b>実行</b>の横の時計ボタンで<b>最近の AI との会話</b>を一覧できます（再起動後も残ります）。完了したパネルの最後には<b>調整</b>ボックスがあり、同じ会話の続きとして依頼できます。</p>
 
-<h2 id="details">7. 詳細</h2>
+<h2 id="details">6. 詳細</h2>
     <p>ホームから開けるもの：Motion Studio の<b>弾道</b>、<b>爆発</b>、<b>ボールインパクト</b>、<b>落下・衝撃</b>、<b>破壊・き裂</b>の各スタジオ、Sim Studio の爆風と
         落下のテンプレート（真値が既知）、爆発のダッシュボード、Camera Studio、INFINICAM Studio、Photron カメラコントロール、このエディションのノードを使うワークフローエディター。
         Motion Studio ではこの 5つのアプリケーションとカスタムだけが、Sim Studio ではこの 2つのテンプレートだけが表示されます。Sports Coach Pro はこのエディションには含まれません。</p>

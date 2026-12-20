@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="a46491807a45a512a19b0a6c4dce7ad9b0ea3b84ae2eb62820cdb3ff79ae054f">
-    <meta name="iw-source-sections" content="(top)=24e94bc6bc,Streaming_Camera_Studio=fa5b5fcb83,start=6bacd7b954,h:1Pick a camera=b1e0e295c7,h:2Set it up=ae5187758f,h:3Record%2C then Stop=3a717c2181,h:4Play the take=ce43a908f3,h:5Open as workflow=81b884f74d,cameras=cfe3af4024,settings=9f3467f8e7,formats=1b316da8b2,multi=6ebdfb5730,files=15440c7316,demo=1cc850ed52,trouble=268e07fe9a">
+    <meta name="iw-source-sha256" content="ed207fec1ed7f6b83561f859fad16b5f61fea0c2edb068ad03c083a05a07c2f2">
+    <meta name="iw-source-sections" content="(top)=24e94bc6bc,Streaming_Camera_Studio=e5aeb7a348,start=6bacd7b954,h:1Pick a camera=b1e0e295c7,h:2Set it up=ae5187758f,h:3Record%2C then Stop=3a717c2181,h:4Play the take=ce43a908f3,h:5Open as workflow=9f7fb2968b,cameras=cfe3af4024,settings=defcccc347,formats=d9a5aa1ecf,multi=6ebdfb5730,files=15440c7316,demo=1cc850ed52,trouble=268e07fe9a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ストリーミングカメラスタジオ - ユーザーガイド</title>
+<title>Streaming Camera Studio - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 <style>
     :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
@@ -80,18 +80,18 @@
 </head>
 <body>
 <div class="wrap">
-    <h1 id="Streaming_Camera_Studio"><i class="bi bi-webcam"></i> ストリーミングカメラスタジオ</h1>
+    <h1 id="Streaming_Camera_Studio"><i class="bi bi-webcam"></i> Streaming Camera Studio</h1>
     <p class="lede">Web カメラと GenTL マシンビジョンカメラ（CoaXPress、GigE Vision、USB3 Vision）の映像をライブで確認・設定し、全フレームを 8 ビットまたは 16 ビットで撮影して、
         テイクを再生したりワークフローで開いたりできます。無料で、カメラがなくても試せます（<a href="#demo">デモカメラ</a>）。</p>
     <nav><a href="#start">5つの手順</a><a href="#cameras">カメラ</a><a href="#live">ライブビュー</a><a href="#setup">設定</a><a href="#record">撮影</a><a href="#takes">テイク</a>
         <a href="#multi">複数のカメラ</a><a href="#workflow">ワークフロー</a><a href="#files">ファイル</a><a href="#trouble">トラブルシューティング</a></nav>
 
-    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_01_hero.jpg" alt="ストリーミングカメラスタジオ：タイルにデモカメラのライブ映像、右側にデバイス、形式、撮影の設定" loading="eager">
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_01_hero.jpg" alt="Streaming Camera Studio：タイルにデモカメラのライブ映像、右側にデバイス、形式、撮影の設定" loading="eager">
         <figcaption>デモカメラは、インストールに含まれる工場のクリップをカメラのように再生します（1280 &times; 720、30 fps）。右側にその設定が表示されます。</figcaption></figure>
     <p class="cap">無料の <a href="camera_edition.html">Camera エディション</a>のホーム（3 番目のタイル）、フル版 IW の<b>スタジオ &gt; 追加スタジオ（カメラ）</b>、
         または <code>app.py -streamcam</code> で開きます。<b>ホーム</b>は何も閉じずに戻り、<b>終了</b>は確認のあと IW を閉じます。</p>
 
-    <h2 id="start">5つの手順でカメラを撮影</h2>
+    <h2 id="start">5つの手順でカメラの映像を撮影</h2>
     <div class="steps">
         <section class="step wide" id="pick"><h3><b>1</b>カメラを選ぶ</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_02_cameras_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_02_cameras.jpg" alt="ヘッダー：カメラの一覧、+ カメラを追加、言語、更新、ガイド、ワークフローとして開く、ホーム、終了" loading="lazy"></picture>
             <p><b>カメラ</b>には、PC から見えるすべてのカメラが、開かずに一覧表示されます。<b>+ カメラを追加</b>で横にもう 1 台開き、<b>更新</b>で再検索します。</p></section>
@@ -116,7 +116,7 @@
     <h2 id="settings">設定</h2>
     <div class="scroll"><table class="t"><tr><th>カメラ</th><th>設定</th></tr>
         <tr><td>Web カメラ</td><td>解像度、フレームレート、形式（NV12、YUY2、MJPG、Any）をカメラのモードから選択。露光、ゲイン、フォーカス、ホワイトバランスは、対応していればそれぞれ<b>自動</b>も選べます。
-            露光は通常、2 のべき乗分の 1 秒で指定します（-6 = 1/64 s）</td></tr>
+            露光は通常、秒単位の 2 のべき乗で指定します（-6 は 1/64 s）</td></tr>
         <tr><td>GenTL</td><td>幅、高さ、オフセット X / Y（カメラの刻みで設定）。ピクセルフォーマット（Mono8～Mono16、パック形式の 10 / 12 ビット、Bayer、RGB）。フレームレート。露光（&micro;s）。
             ゲイン（dB）。トリガー：フリーラン、ソフトウェア、ハードウェア。デバイスには、モデル、メーカー、シリアル、プロデューサー、実測レートが表示されます</td></tr></table></div>
     <p class="cap">設定はカメラごとに保存され、次回も使われます。撮影中は変更できません。カメラにない設定項目には<i>このカメラは対応していません</i>と表示されます。</p>

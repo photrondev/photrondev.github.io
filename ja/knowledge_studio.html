@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="dd8e528ce90428a971f07c97c1567746ca1da76d579c0d19f2ebe68d28a2e21f">
-    <meta name="iw-source-sections" content="(top)=ba2ab05760,h:Knowledge Studio=d59e437dbc,start=af51cc5c5e,h:1Pick or create a library=4b483ed510,h:2Add sources=fd99e6cf87,h:3Ask=092ccd150f,h:4Open the citations=6ebb42a346,h:5Describe a clip=b27532f236,h:6Calibrate it=5e104fb6e3,look=3e9eebb48e,tags=5f6748fcc6,everywhere=893d4b2498,myclips=e2361779f4,h:Import a clip=16b8555507,h:Real-world size=3a18fec276,h:What IW found=031d4c9596,limits=06b3759d68,h:Speech transcription=719bd8c87a,h:Text recognition (OCR)=59e68a91c3,scripting=5d0bc1ba3b">
+    <meta name="iw-source-sha256" content="0eaef0f94e113de5c037dcec27b0e0de6051e05a1e25d6cd9f9baaa7e0b35e85">
+    <meta name="iw-source-sections" content="(top)=ba2ab05760,h:Knowledge Studio=d59e437dbc,start=af51cc5c5e,h:1Pick or create a library=d4f359f323,h:2Add sources=fd99e6cf87,h:3Ask=092ccd150f,h:4Open the citations=6ebb42a346,h:5Describe a clip=b27532f236,h:6Calibrate it=5e104fb6e3,look=3e9eebb48e,tags=5f6748fcc6,everywhere=893d4b2498,myclips=e2361779f4,h:Import a clip=16b8555507,h:Real-world size=3a18fec276,h:What IW found=031d4c9596,limits=06b3759d68,h:Speech transcription=719bd8c87a,h:Text recognition (OCR)=59e68a91c3,scripting=5d0bc1ba3b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ナレッジスタジオ - ユーザーガイド</title>
+<title>Knowledge Studio - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 <style>
     :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
@@ -79,12 +79,12 @@
 </head>
 <body>
 <div class="wrap">
-    <h1><i class="bi bi-journal-bookmark"></i> ナレッジスタジオ</h1>
-    <p class="lede">自分のドキュメントや映像に質問し、すべての主張に出典が付いた回答を得られます。出典をクリックすると、該当するページ、セクション、動画の場面がそのまま開きます。ナレッジスタジオ（Knowledge Studio）は、IW のナレッジインデックスである Recall のウィンドウです。<b>アナリティクス &gt; ナレッジスタジオ</b>から開きます。</p>
+    <h1><i class="bi bi-journal-bookmark"></i> Knowledge Studio</h1>
+    <p class="lede">自分のドキュメントや映像に質問し、すべての主張に出典が付いた回答を得られます。出典をクリックすると、該当するページ、セクション、動画の場面がそのまま開きます。Knowledge Studio は、IW のナレッジインデックスである Recall のウィンドウです。<b>アナリティクス &gt; Knowledge Studio</b>から開きます。</p>
     <nav><a href="#start">6つの手順</a><a href="#look">AI に映像を見せる</a><a href="#tags">タグ</a><a href="#everywhere">ダッシュボード、ドキュメント、シート</a><a href="#myclips">マイクリップ</a><a href="#limits">インデックスの対象</a><a href="#scripting">スクリプト</a></nav>
     
 
-    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_01_cited_passages.jpg" alt="ナレッジスタジオ：現場の安全手順書についての質問、番号付きの出典チップ、それに答える箇所" loading="eager">
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_01_cited_passages.jpg" alt="Knowledge Studio：現場の安全手順書についての質問、番号付きの出典チップ、それに答える箇所" loading="eager">
         <figcaption>完成形：デモライブラリ <b>site_safety_procedures</b> への質問と、番号付きの出典、それに答える箇所。クリックすると、出典がそのセクションで開きます。
             <b>回答の作成:</b>（Answer written by）にチェックを入れると、同じ番号を出典として示す文章の回答が先頭に表示されます。</figcaption></figure>
 
@@ -104,7 +104,7 @@
             <p><b>キャリブレーション</b>で、画素を mm、cm、m、インチに換算します。<b>面</b>：既知の長方形の 4 隅をクリックします（斜めから撮ったカメラにも対応）。<b>スケールバー</b>：2 点。正面から撮った場合のみ使えます。チェック点を追加して当てはめの精度を評価し、<b>キャリブレーションを保存</b>を押します。</p></section>
     </div>
     <p>保存したメモは動画の横の <code>clips.json</code> に書き込まれ、クリップが再インデックスされるため、質問で見つかり、ソリューションスタジオでも使われます。キャリブレーションを保存すると、
-        <i>1 px = 90.7 mm on the car park plane (RMS 36 mm)</i>（駐車場の面で 1 px = 90.7 mm、RMS 36 mm）のような行が説明に加わります。正しく計測できるのはキャリブレーションした面上の点だけで、面より上にあるものは長めに読まれます。
+        <i>1 px = 90.7 mm on the car park plane (RMS 36 mm)</i>（駐車場の面で 1 px = 90.7 mm、RMS 36 mm）のような行が説明に加わります。正しく計測できるのはキャリブレーションした面上の点だけで、面より上にあるものは実際より長く計測されます。
         Camera Studio でキャリブレーションしたレンズを<b>レンズ</b>で選ぶと、広角レンズでも画像の端まで精度が保たれます。</p>
 
     <h2 id="look">AI にクリップを見せる</h2>
@@ -138,7 +138,7 @@
         <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_11_clip_size.jpg" alt="クリップとともに保存された実寸" loading="lazy"><h3>実寸</h3><p>自動測定、定規、または床上の長方形で設定すると、計測結果が mm、cm、m、インチで出るようになります。</p></div>
         <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_12_what_iw_found.jpg" alt="IWが見つけたもの：カウントの推移と該当箇所" loading="lazy"><h3>IWが見つけたもの</h3><p>インデックス作成が終わると開きます。物体、カウントの推移、ジャンプできる箇所が表示されます。</p></div>
     </div>
-    <p>エディションのホーム、Showcase のクリップページ、Motion Studio と Sim Studio のマイクリップのグリッドは、ナレッジスタジオがバックグラウンドでインデックスする 1つの映像ライブラリを共有しています
+    <p>エディションのホーム、Showcase のクリップページ、Motion Studio と Sim Studio のマイクリップのグリッドは、Knowledge Studio がバックグラウンドでインデックスする 1つの映像ライブラリを共有しています
         （ライブラリ名は <code>showcase_</code> で始まります）。<b>AIで物体に名前を付ける</b>は、検出器が知らない物体に名前を付けるために最大 4 フレームを送ります。カードでは<b>停止</b>、<b>再インデックス</b>、
         <b>削除</b>（ファイル自体は削除しません）ができます。取り込みから質問までは<a href="clips.html">クリップのガイド</a>で説明しています。</p>
 
@@ -155,7 +155,7 @@
     <p>どちらの設定も、変更後に追加したソースに適用されます。</p>
 
     <h2 id="scripting">スクリプトとワークフロー</h2>
-    <p>ワークフローからは <b>Recall Add</b> ノードと <b>Recall Ask</b> ノードで、スクリプトや AI エージェントからは <a href="mcp.html">MCP のページ</a>にある <code>recall_*</code> ツールで、同じライブラリを使えます。</p>
+    <p>ワークフローからは <b>Recall ドキュメント追加</b>ノードと <b>Recall 質問</b>ノードで、スクリプトや AI エージェントからは <a href="mcp.html">MCP のページ</a>にある <code>recall_*</code> ツールで、同じライブラリを使えます。</p>
 
     <p>関連：<a href="live_boards.html">シート、ダッシュボード、ドキュメント</a> &middot; <a href="clips.html">マイクリップ</a> &middot; <a href="showcase_edition.html">Showcase エディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
 </div>

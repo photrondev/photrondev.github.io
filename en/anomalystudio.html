@@ -60,8 +60,8 @@
         trained on.</li>
         <li><b>Vary:</b> rotated, shifted, scaled and re-lit copies of the good images are added as extra good images (small ranges by
         default), so a part that sits a little off is still good.</li>
-        <li><b>Train:</b> Quick, Standard or Best, on <b>This machine</b> or a Network Manager peer, as a one-shot job. A teacher network that
-        knows images and a student that learns only good parts; where they disagree, something is wrong. Exported as one ONNX model. Training needs a CUDA GPU and 8 or more good images.</li>
+        <li><b>Train:</b> Quick, Standard or Best, on <b>This machine</b> or a Network Manager peer, as a one-shot job. A student network learns to copy a pretrained
+        teacher on good parts only; where they disagree, something is wrong. Exported as one ONNX model. Training needs a CUDA GPU and 8 or more good images.</li>
         <li><b>Result:</b> a <b>Scores</b> histogram of the held-out good and defect images, a heatmap viewer (arrow keys; All / Defects /
         Good) and the threshold: drag it to see how many defects are caught and how many good parts would be rejected (1.0 is the suggested
         threshold). <b>Create node</b> adds the tool; <b>Test on the clip</b> builds the clip &rarr; the new node and plays it.</li>

@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="3208f826ce6764324df6d9b32316d03822bc6ef5ec2ef6482e6d75dcd60ae395">
-    <meta name="iw-source-sections" content="(top)=8f096355c6,h:Installation=d11e46e3c7,SystemRequirements=44e33c5ce7,h:Windows 10 / 11=b960552faf,h:Linux PC=079f86c517,h:NVIDIA Jetson=fa4bff3488,h:Mac%2C Apple silicon=df643393f6,DownloadablePackages=568ed00346,WindowsSetupGuide=f0a59687d7,h:1Run Setup=5dca9dacb5,h:2Build%2C licence%2C folder%2C patch=ffc0d952b4,h:3Wait 30–60 minutes=5ef3bc0ff7,h:4Start=62f2d2edd5,UnixInstall=1ed2959159,PostInstallationSteps=a8449c8f1c,FirewallAccess=9b7ea88b54,InstallPatches=1c3d95d7ed,InstallPackages=ae62d1ec41,PackageImportExport=5ba573c396,h:1File &gt; Export Package...=8d9c0658fd,h:2File &gt; Import Package... on the other P=20dfcc5216,RemoteBrowser=13eceb8d01,ServerBat=d0530c1a16,UserAuthentication=9ca3cdbe79,Args=fd865339a9,EnvVars=f581023c5f,KnownIssues=141cf220eb">
+    <meta name="iw-source-sha256" content="c2bc2a38f28e4f1eafd350d6a57bba979e0b69cd9905dcd010096675ccfd60af">
+    <meta name="iw-source-sections" content="(top)=8f096355c6,h:Installation=6b0ff2d84c,SystemRequirements=44e33c5ce7,h:Windows 10 / 11=b960552faf,h:Linux PC=079f86c517,h:NVIDIA Jetson=fa4bff3488,h:Mac%2C Apple silicon=df643393f6,DownloadablePackages=568ed00346,WindowsSetupGuide=f0a59687d7,h:1Run Setup=5dca9dacb5,h:2Build%2C licence%2C folder%2C patch=ffc0d952b4,h:3Wait 30–60 minutes=5ef3bc0ff7,h:4Start=cd06cbcafc,UnixInstall=31ae310ff4,PostInstallationSteps=e71fedf7ce,FirewallAccess=9b7ea88b54,InstallPatches=1c3d95d7ed,InstallPackages=ae62d1ec41,PackageImportExport=5ba573c396,h:1File &gt; Export Package...=8d9c0658fd,h:2File &gt; Import Package... on the other P=20dfcc5216,RemoteBrowser=13eceb8d01,ServerBat=d0530c1a16,UserAuthentication=9ca3cdbe79,Args=fd865339a9,EnvVars=f581023c5f,KnownIssues=141cf220eb">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>インストール - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -134,7 +134,7 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
         <p>コンパイル済みのアプリは 1つの Python バージョン向けにビルドされています。お使いのバージョンが異なる場合、スクリプトは何かを変更する前にそのことを知らせます。</p></details>
 
     <h2 id="PostInstallationSteps">初回起動</h2>
-    <p>スプラッシュ画面のあと、IW は専用のウィンドウ（内蔵の Chromium）で開きます。初回の起動だけ数分かかります。ウィンドウを閉じると IW は終了します。セットアップ中にライセンスに同意していない場合は、最初に確認されます。IW ウィンドウを使わない場合は既定のブラウザーで開きます。Google Chrome 131 以降を使ってください。ウィンドウのオン／オフは<b>パフォーマンス &gt; 設定 &gt; 「閲覧者」（Viewer） &gt; IW ウィンドウ (Chromium)</b> で切り替えます。1 回の起動だけなら <code>-nochromium</code> / <code>-chromium</code> を指定します。</p>
+    <p>スプラッシュ画面のあと、IW は専用のウィンドウ（内蔵の Chromium）で開きます。初回の起動だけ数分かかります。ウィンドウを閉じると IW は終了します。セットアップ中にライセンスに同意していない場合は、最初に確認されます。IW ウィンドウを使わない場合は既定のブラウザーで開きます。Google Chrome 131 以降を使ってください。ウィンドウのオン／オフは<b>パフォーマンス &gt; 設定 &gt; ビューアー &gt; IW ウィンドウ (Chromium)</b> で切り替えます。1 回の起動だけなら <code>-nochromium</code> / <code>-chromium</code> を指定します。</p>
     <h3 id="FirewallAccess">ファイアウォール（Windows）</h3>
     <div class="pair fit">
         <figure><img src="https://photrondev.github.io/iw_packages/assets/ui_windows_firewall.jpg" alt="Windows の「許可されたアプリ」で python.exe のプライベートとパブリックにチェックが入った状態" loading="lazy"></figure>
@@ -245,7 +245,7 @@ nssm start InfiniWorkflowWatchdog</pre></details>
             <tr><td><code>-mcp</code></td><td><a href="mcp.html#mcp">MCP サーバー</a>を起動</td><td></td></tr>
             <tr><td><code>-test</code></td><td><a href="plugin_sdk.html#AutomatedTesting">自動テスト</a></td><td><code>-test yolo</code></td></tr>
             <tr><td><code>-label</code></td><td>学習用にワークフローにラベルを付ける</td><td></td></tr>
-            <tr><td><code>-label_variations, -movie, -clean, -clean_batch</code></td><td>ラベルのバリエーションをバッチで前処理（AI スタジオ）</td><td><code>-batch -label_variations ..\assets\my_dataset</code></td></tr>
+            <tr><td><code>-label_variations, -movie, -clean, -clean_batch</code></td><td>ラベルのバリエーションをバッチで前処理（AI Studio）</td><td><code>-batch -label_variations ..\assets\my_dataset</code></td></tr>
             <tr><td><code>-multi-instance</code></td><td>実行中の IW を閉じるか尋ねない</td><td></td></tr>
             <tr><td><code>-edition</code></td><td>この起動でそのエディションを開始</td><td><code>-edition motion</code></td></tr>
             <tr><td><code>-editions</code></td><td>エディションの選択画面を開く（InfiniWorkflow Editions ショートカット）</td><td></td></tr>

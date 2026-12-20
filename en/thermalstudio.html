@@ -107,10 +107,10 @@
     <h2>What to watch for</h2>
     <ul class="tight">
         <li><b>The emissivity is the measurement.</b> When the dominant term is emissivity, measure it (contact thermocouple, tape or paint of known emissivity) before trusting absolute temperatures. Below 0.5 the uncertainty grows fast and the studio says so.</li>
-        <li><b>Saturated pixels</b> (raw at the camera maximum) are counted and left out of the statistics: switch the camera range.</li>
+        <li><b>Saturated pixels</b> (raw at the camera maximum) are counted and left out of the statistics; if there are many, switch to a higher camera range.</li>
         <li><b>Isotherm &ge; T</b> gives the area at or above T in mm&sup2; (set mm&sup2;/px from the rig scale), with a &plusmn; from the area at T &mp; u.</li>
         <li><b>Onset</b>: the first time dT/dt (Savitzky-Golay) stays above the threshold for three samples, interpolated, with its &plusmn;. A single frame has no time series.</li>
-        <li><b>Edge refinement</b> is kept only when edge agreement improves, otherwise the studio says <i>not kept</i>. Edge agreement is not ground truth: check the overlay. A homography holds near one depth; &le; 0.5 IR pixel on a real rig needs a heated-target calibration in Camera Studio.</li>
+        <li><b>Edge refinement</b> is kept only when edge agreement improves, otherwise the studio says <i>not kept</i>. Edge agreement is not ground truth: check the overlay. A homography holds near one depth; registration within 0.5 IR pixel on a real rig needs a heated-target calibration in Camera Studio.</li>
         <li>The palette (ironbow, rainbow, white hot, black hot, inferno, hot) and the level change only the picture, never the numbers.</li>
     </ul>
 

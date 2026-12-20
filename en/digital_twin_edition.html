@@ -39,8 +39,7 @@
     <p>It needs the <b>Motion, Simulation &amp; 3D</b> licence, the full INFINIWORKFLOW licence, or the 90-day trial. It needs a CUDA GPU.</p>
 
     <h2 id="start">2. Starting</h2>
-    <p>Open <b>InfiniWorkflow Editions</b> and click <b>Digital Twin Edition</b>. An install made for this edition also has its own desktop shortcut,
-        <b>Digital Twin Edition</b>. Or run <code>INFINIWORKFLOW_DIGITAL_TWIN_EDITION.bat</code>, or <code>app.py -edition twin</code>.
+    <p>Open <b>InfiniWorkflow Editions</b> and click <b>Digital Twin Edition</b>. There is no separate Digital Twin Edition desktop shortcut. Or run <code>INFINIWORKFLOW_DIGITAL_TWIN_EDITION.bat</code>, or <code>app.py -edition twin</code>.
         On the first start IW offers to install the digital twin, Motion Studio and Knowledge Studio packages.</p>
 
     <h2 id="videos">3. Videos</h2>
@@ -59,13 +58,13 @@
         <tr><td><b>Dense 3D reconstruction</b></td><td>Open a multi-camera take: a surface mesh every frame, coloured by its error on a simulated take.</td><td><a href="motionstudio.html#multicam-dense">Motion Studio: dense surface</a></td></tr>
         <tr><td><b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="parameter_editor.html#Editor">Workflow editor (manual)</a></td></tr>
     </table>
-    <p>Motion Studio has its custom application only in this edition, used for the dense 3D reconstruction.</p>
+    <p>In this edition Motion Studio offers only its custom application, used for the dense 3D reconstruction.</p>
 
     <h2 id="use">5. Step by step: from a walk-around movie to a live plant</h2>
     <!-- screenshots -->
 <figure><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_01_home_m.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_01_home.jpg" alt="The Digital Twin home: Splat Studio, Plant Twin, Dense 3D reconstruction and the workflow editor." loading="lazy"></picture><figcaption style="color:#8b95a5;font-size:13px">The Digital Twin home: Splat Studio, Plant Twin, Dense 3D reconstruction and the workflow editor.</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_02_splat_studio.jpg" alt="Splat Studio: pick a movie or an image folder, a quality and the machine to train on, then Train splat." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Splat Studio: pick a movie or an image folder, a quality and the machine to train on, then Train splat.</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_03_plant_twin_3d.jpg" alt="Plant Twin: pick a scan (here the train sample) and view it in 3D (orbit); drag to orbit, the wheel zooms." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Plant Twin: pick a scan (here the train sample) and view it in 3D (orbit); drag to orbit, the wheel zooms.</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_03_plant_twin_3d.jpg" alt="Plant Twin: pick a scan (here the train sample) and view it in 3D: drag to orbit, wheel to zoom." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Plant Twin: pick a scan (here the train sample) and view it in 3D: drag to orbit, wheel to zoom.</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_04_scale_floor.jpg" alt="Scale &amp; floor: add two or more tape distances, place the origin and +x axis, then Fit site frame to put the scan in metres." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Scale &amp; floor: add two or more tape distances, place the origin and +x axis, then Fit site frame to put the scan in metres.</figcaption></figure>
 <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/digital_twin_edition_05_splat_training.jpg" alt="Splat Studio training a new scan from a walk-around movie (Draft): the rendered splats beside the real frame, the stages, the loss chart and the time left (a synthetic orbit movie made for this manual)." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Splat Studio training a new scan from a walk-around movie (Draft): the rendered splats beside the real frame, the stages, the loss chart and the time left (a synthetic orbit movie made for this manual).</figcaption></figure>
     <ol>
@@ -80,7 +79,7 @@
     </ol>
     <p>A saved scene can also go on a dashboard with the <a href="live_boards.html#DigitalTwinTiles">digital twin tiles</a>.</p>
 
-<h2 id="details">7. Details</h2>
+<h2 id="details">6. Details</h2>
     <h3>The Digital Twin Edition row of the editions table</h3>
     <p>Splat Studio (Gaussian splats), Plant Twin, the dense 3D reconstruction of a multi-camera take (Motion Studio), and the workflow editor
         with this edition's nodes. The editor has no Analytics, Performance, Studios or AI menus.</p>

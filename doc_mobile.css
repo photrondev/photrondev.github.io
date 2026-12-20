@@ -55,3 +55,35 @@ li > img[style*="scale("] { transform: none !important; }
 @media (min-width: 601px) and (max-width: 960px) {
     .steps { grid-template-columns: 1fr !important; }
 }
+
+/* Japanese tables on tablets and laptops too: the first column keeps room for a short label (was two characters per line at 820 px) */
+@media (min-width: 768px) {
+    html:lang(ja) td:first-child, html:lang(ja) th:first-child { min-width: 6em; }
+}
+
+/* Slide-deck pages (Optimization Studio): below 1040 px the 1400 px slide is not scaled down to a tiny picture;
+   the slide flows as a page instead: title, full-width screenshot, then the text, with the slide bar kept at the bottom */
+@media (max-width: 1040px) {
+    html:has(#stage), body:has(#stage) { height: auto !important; overflow: auto !important; }
+    #stage { position: static !important; transform: none !important; width: auto !important; height: auto !important; margin: 0 12px; padding-bottom: 64px; }
+    #stage .slide { position: static; inset: auto; padding: 14px 16px 12px; }
+    #stage .row { flex-direction: column; }
+    #stage .shot { flex: none; }
+    #stage .shot img { width: 100%; height: auto; }
+    #stage .foot { position: static; margin-top: 10px; }
+    body:has(#stage) #bar { background: rgba(7, 9, 12, 0.95); border-top: 1px solid #1f2937; }
+}
+
+/* Phones: a squeezed table becomes one card per row (doc_lang.js adds .iw-stack and puts each column name on its cells) */
+@media (max-width: 599px) {
+    table.iw-stack, table.iw-stack > thead, table.iw-stack > tbody, table.iw-stack tr, table.iw-stack td, table.iw-stack th { display: block; width: auto !important; min-width: 0 !important; max-width: none; }
+    table.iw-stack { border: none !important; overflow: visible; margin: 10px 0 18px; }
+    table.iw-stack tr.iw-stack-head { display: none; }
+    table.iw-stack tr { border: 1px solid #222a36; border-radius: 8px; padding: 6px 10px; margin: 0 0 8px; background: #0f141c; }
+    table.iw-stack td, table.iw-stack th { border: none !important; padding: 2px 0 !important; text-align: left; background: none; word-break: normal; }
+    table.iw-stack tr > :first-child { font-weight: 600; color: #e6e9ef; }
+    table.iw-stack td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 400; color: #8b95a5; }
+}
+
+/* Japanese headings and table headers break between phrases, not inside a word (Factory Automation エディシ / ョン), and wrap evenly */
+html:lang(ja) h1, html:lang(ja) h2, html:lang(ja) h3, html:lang(ja) h4, html:lang(ja) th { word-break: auto-phrase; text-wrap: balance; }

@@ -109,7 +109,7 @@
 
     <h2 id="jobs">Running jobs</h2>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_network_06_jobs.jpg" alt="The job picker: three finished script jobs, each with Cancel and Delete, and a New Job tile" loading="lazy">
-        <figcaption>With jobs active or finished, the dialog opens on a tile per job. Click one for its live status: each bridge's target, health (Connected, Stalled, Not connected), frames and data. <b>Delete</b> undistributes and restores the nodes; <b>Clear Completed</b> removes finished jobs (their files stay).</figcaption></figure>
+        <figcaption>With jobs active or finished, the dialog opens on a tile per job. Click one for its live status: each bridge's target, health (Connected, Stalled, Not connected), frames and data. <b>Delete</b> ends the job and puts the original nodes back; <b>Clear Completed</b> removes finished jobs (their files stay).</figcaption></figure>
 
     <h2 id="RenderToClip">Render to Clip</h2>
     <p>Freeze an expensive part of a workflow (a detector, optical flow) into files you can play back instead of recomputing. Select <b>one</b> node and choose <b>Render</b>; everything feeding it is found by itself.</p>
@@ -122,7 +122,7 @@
     <h2 id="DistributedPyTorch">PyTorch Train and PyTorch Test</h2>
     <p>A training or test run is not split up: the node makes a standalone script with everything it needs and that package runs on the target, in its own process. The node must have run once first.</p>
     <div class="cards">
-        <section class="card"><h3>What is copied</h3><p>The node and everything feeding it (checkpoint, dataset folder, shown as one entry with file count and size). Nothing for this machine. A folder over 256 MB is not sent: put the dataset on the peer.</p></section>
+        <section class="card"><h3>What is copied</h3><p>The node and everything feeding it (checkpoint, dataset folder, shown as one entry with file count and size). Nothing is copied when the target is this machine. A folder over 256 MB is not sent: put the dataset on the peer.</p></section>
         <section class="card"><h3>Watching</h3><p>The job's tile tails its console: training draws loss per epoch; testing a ring of correct against wrong.</p></section>
         <section class="card"><h3>Results</h3><p>Kept under <code>${assets}/.pytorch_results/&lt;workflow&gt;/&lt;node&gt;</code>. A remote job's <b>Copy</b> brings them home.</p></section>
         <section class="card"><h3>GPU only</h3><p>The job refuses to run without CUDA on the target rather than fall back to a CPU run a hundred times slower.</p></section>

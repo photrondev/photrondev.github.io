@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="2f5656ffffda3d6f47a38a7a889d417b797a953640238bf3c862cde51bbde555">
-    <meta name="iw-source-sections" content="(top)=c7ec93bae5,INFINICAM_Studio=87220e5612,Start=ead566d885,steps=338925aeb6,h:1Connect the camera=7bb5b71ba2,h:2Let the wizard check this PC=bff8429514,h:3Frame rate and height=04821715ed,h:4Shutter=5ec93ba5ea,h:5Record=e9f2f8bcbb,h:6Play the take=c2aa9c5996,Wizard=9be26d88a4,Live=1c66ce534f,Settings=a9303f109c,Takes=9eff21b258,Multi=c9cdf819ee,Workflow=e5dbd6be26,Troubleshooting=46937dec2a,videos=82b7882a0d">
+    <meta name="iw-source-sha256" content="1bf386cb026270772a17cb6a6eb42f6368a816c539c94a31397724e2be42ab18">
+    <meta name="iw-source-sections" content="(top)=c7ec93bae5,INFINICAM_Studio=87220e5612,Start=ead566d885,steps=338925aeb6,h:1Connect the camera=7bb5b71ba2,h:2Let the wizard check this PC=dc016286ed,h:3Frame rate and height=04821715ed,h:4Shutter=5ec93ba5ea,h:5Record=e9f2f8bcbb,h:6Play the take=c2aa9c5996,Wizard=9be26d88a4,Live=1c66ce534f,Settings=a9303f109c,Takes=9eff21b258,Multi=c9cdf819ee,Workflow=e5dbd6be26,Troubleshooting=46937dec2a,videos=82b7882a0d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INFINICAM Studio - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -94,7 +94,7 @@
     <div class="scroll"><table class="t"><tr><th>起動元</th><th>方法</th></tr>
         <tr><td>Camera エディション</td><td><b>Camera Edition</b> ショートカット（またはエディションの選択画面の Camera タイル）を開き、<b>INFINICAM Studio</b> タイルを選びます。</td></tr>
         <tr><td>スタジオ単独</td><td>IW フォルダーの <code>INFINIWORKFLOW_INFINICAM_STUDIO.bat</code>（<code>app.py -infinicam</code>）。</td></tr>
-        <tr><td>ワークフローエディター</td><td><b>「窓」（Windows）&gt; INFINICAM Studio</b>（または「スタジオ」メニュー）。スタジオはエディターの上に開き、ワークフローは動作し続けます。</td></tr></table></div>
+        <tr><td>ワークフローエディター</td><td><b>ウィンドウ &gt; INFINICAM Studio</b>（または「スタジオ」メニュー）。スタジオはエディターの上に開き、ワークフローは動作し続けます。</td></tr></table></div>
     <p class="cap">Windows 専用です。Linux、Jetson、Mac では INFINICAM ノードはビルドされません。INFINICAM はモノクロカメラのため、画像はグレースケールです。</p>
 
     <h2 id="steps">6つの手順でテイクを撮影</h2>
@@ -129,7 +129,7 @@
 
     <h2 id="Live">ライブビュー</h2>
     <ul class="tight">
-        <li><b>撮影レート</b>（画像の下）はカメラのレートです。画面にはモニターのレートで最新のフレームが描画されますが、その間のフレームも取り込まれ、撮影時にはすべて記録されます。</li>
+        <li><b>撮影レート</b>（画像の下）はカメラのレートです。画面にはモニターのレートで最新のフレームを描画しますが、その間のフレームも取り込まれ、撮影中はすべて保存されます。</li>
         <li>ステータス行には、カメラが<b>受け入れた</b>値（例：<i>1000 fps、1/1000 s、1246 &times; 1008</i>）、またはカメラがある値を<b>拒否</b>して別の値を使ったことが表示されます。</li>
         <li><b>白飛び・黒つぶれ</b>（Clipping）をオンにすると、白飛びした画素（レベル 250 以上）が赤く表示されます。露出の調整に使います。</li>
     </ul>
@@ -147,7 +147,7 @@
             <tr><td>録画と再生</td><td>プリトリガーとポストトリガーのフレーム数（それぞれ 1～5,000、INFINICAM ムービー保存ノード用）、記録形式、テイク</td></tr>
             <tr id="Transfer"><td>転送（GB2）</td><td>IP、MAC、データレート</td></tr>
             <tr id="Device"><td>デバイス</td><td>モデル、シリアル、ファームウェア、温度、<b>初期設定に戻す</b></td></tr>
-            <tr id="Presets"><td>プリセット</td><td>名前を入力して<b>プリセットを保存</b>。「負荷」（Load：読み込み）で適用します。<code>infinicam_studio.json</code> に保存されます</td></tr></table></div>
+            <tr id="Presets"><td>プリセット</td><td>名前を入力して<b>プリセットを保存</b>。「読み込み」で適用します。<code>infinicam_studio.json</code> に保存されます</td></tr></table></div>
     </div>
     <details><summary>UC1：フレームレートごとの最大の画像の高さ</summary>
         <table class="t"><tr><th>フレームレート（以下）</th><th>最大の高さ</th></tr><tr><td>1,000 fps</td><td>1008</td></tr><tr><td>2,000 fps</td><td>496</td></tr><tr><td>5,000 fps</td><td>176</td></tr>
@@ -205,7 +205,7 @@
             <tr><td>ライブストリームに接続できません</td><td>別の PC からスタジオを開いている場合です。IW の PC で TCP 8078～8087 の受信を許可します（<a href="install.html#FirewallAccess">ファイアウォールのアクセス</a>）。</td></tr>
             <tr><td>カメラノードがありません</td><td>エディターでワークフローが変更されました。カメラを切り替えるか、再読み込みします。</td></tr>
             <tr><td>同時に使えるカメラは 4 台までです。</td><td>別のカメラを追加するには、カメラを 1 台取り外します（タイルの &times;）。</td></tr>
-            <tr><td>先に録画を停止してください。</td><td>停止を押し、「保存されました」と表示されるのを待ってから、カメラを取り外します。</td></tr>
+            <tr><td>先に撮影を停止してください。</td><td>停止を押し、「保存されました」と表示されるのを待ってから、カメラを取り外します。</td></tr>
             <tr><td>Stop recording to play a take<br>（テイクを再生するには撮影を停止）</td><td>テイクは、どのカメラも撮影していないときだけ再生できます。</td></tr></table></details>
 
     <details id="Header"><summary>ヘッダーのボタン</summary>
@@ -220,7 +220,7 @@
     <h2 id="videos">動画</h2>
     <div class="vids"><a class="yt" data-id="Fx9ofsmiVOc" href="https://youtu.be/Fx9ofsmiVOc" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Fx9ofsmiVOc/hqdefault.jpg')"><span>INFINICAM Studio のチュートリアル（スタジオのチュートリアルボタンからも再生できます）</span></a></div>
     <p>関連：<a href="infinicam_quickstart.html#INFINICAM_Setup">INFINICAM クイックスタート</a> &middot; <a href="camera_edition.html">Camera エディション</a> &middot;
-        <a href="fastcam_guide.html">Photron カメラコントロール（FASTCAM）</a> &middot; <a href="streamcam_guide.html">ストリーミングカメラスタジオ</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+        <a href="fastcam_guide.html">Photron カメラコントロール（FASTCAM）</a> &middot; <a href="streamcam_guide.html">Streaming Camera Studio</a> &middot; <a href="index.html">ユーザーガイド</a></p>
 </div>
 <script>
 // lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)

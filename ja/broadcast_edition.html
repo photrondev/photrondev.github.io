@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="d09163e6bf2ba2c3827d213d3f3c6a4f8536813915c20aeb08ecb6f7386d5a8f">
-<meta name="iw-source-sections" content="(top)=11388de588,h:Broadcast Edition=e3fe09cbbc,for=d86063f0aa,start=431b5faf51,videos=57f4b34bba,use=d54fcb1edd,h:1Watch one stream (Broadcast Anomaly)=5ec8e19196,h:2Open a bad frame=6db2b69d6b,h:3Cut a program (Live Director)=17477d1e47,Broadcast_Studio=a3b3d6763f,details=541586eec3">
+<meta name="iw-source-sha256" content="df4d3ef21c0948561338e5bf4c3260901469f3ab930b23e162a2a2049c43e0a3">
+<meta name="iw-source-sections" content="(top)=11388de588,h:Broadcast Edition=e3fe09cbbc,for=d86063f0aa,start=318fb39eff,videos=57f4b34bba,use=d54fcb1edd,h:1Watch one stream (Broadcast Anomaly)=5ec8e19196,h:2Open a bad frame=6db2b69d6b,h:3Cut a program (Live Director)=aca33043e3,Broadcast_Studio=a3b3d6763f,details=541586eec3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broadcast エディション - ユーザーガイド</title>
@@ -112,7 +112,7 @@
     <div class="facts"><div class="fact"><b>ライセンス</b>INFINIWORKFLOW のフルライセンスまたは 90 日間の試用版。IW の機能はすべて表示されます</div><div class="fact"><b>必要なもの</b>CUDA GPU（NVDEC / NVENC）</div><div class="fact"><b>エディション ID</b><code>broadcast</code></div></div>
 
     <h2 id="start">起動</h2>
-    <p><b>InfiniWorkflow Editions</b>（デスクトップのショートカット）で <b>Broadcast エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code>、または <code>app.py -edition broadcast</code> を実行します。上のホームが開きます。このエディション用にインストールした場合は、専用の <b>Broadcast Edition</b> ショートカットもあります。</p><p>Broadcast Studio は <code>app.py -broadcast</code> や、フル版エディターの<b>スタジオ &gt; Broadcast Studio</b> からも開けます。ホームのプロンプトには <i>What do you want to watch for?</i>（何を監視しますか?）と表示されます。たとえば <i>カメラ 2 が 2 秒以上黒画面になったら知らせて</i> と入力すると、AI アシスタントがスタジオのワークフローを変更します（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
+    <p><b>InfiniWorkflow Editions</b>（デスクトップのショートカット）で <b>Broadcast エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code>、または <code>app.py -edition broadcast</code> を実行します。上のホームが開きます。<b>Broadcast Edition</b> という専用のデスクトップショートカットはありません。</p><p>Broadcast Studio は <code>app.py -broadcast</code> や、フル版エディターの<b>スタジオ &gt; Broadcast Studio</b> からも開けます。ホームのプロンプトには <i>What do you want to watch for?</i>（何を監視しますか?）と表示されます。たとえば <i>カメラ 2 が 2 秒以上黒画面になったら知らせて</i> と入力すると、AI アシスタントがスタジオのワークフローを変更します（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
 
     <h2 id="videos">動画</h2>
     <div class="vids one">
@@ -135,7 +135,7 @@
     <div class="facts">
         <div class="fact" id="Broadcast_Single"><b>シングルチャンネル</b>1 本のストリームを NVDEC でデコードしてすぐに表示し、同じ GPU 上のフレームで解析します（1080p で 1 ms 未満）。入力：SRT のリスナーまたはコーラー、UDP / RTP MPEG-TS、RTP 上の生の H.264 / HEVC。</div>
         <div class="fact" id="Broadcast_Multi"><b>マルチカメラ</b>最大 16 の入力（それぞれメーターとタリー付き）、実測レイテンシ付きの番組、UDP / RTP、SRT（AES 暗号化は任意）、RTMP（YouTube、Twitch、Facebook、カスタム）への<b>番組出力</b>。</div>
-        <div class="fact"><b>ディレクター（Gemma）</b><b>手動</b>は提案だけを行います。<b>ディレクター</b>は、入力がアラーム状態か、ショットが短すぎる場合を除いてカットします。<b>ディレクター + 保護</b>は、アラーム状態になった入力から別の入力に切り替えることもします。<b>プロンプト</b>に組み込みのプロンプトが 6つあります。</div>
+        <div class="fact"><b>ディレクター（Gemma）</b><b>手動</b>は提案だけを行います。<b>ディレクター</b>は、入力がアラーム状態か、ショットが短すぎる場合を除いてカットします。<b>ディレクター + 保護</b>は、アラーム状態になった入力から別の入力に切り替えることもします。<b>プロンプト</b>には組み込みのプロンプトが 6つあります。</div>
     </div>
 
     <h2 id="details">詳細</h2>
@@ -148,7 +148,7 @@
         <tr><td>LOSS / FPS / BITRATE</td><td>パケットロス、フレームレートやビットレートの低下</td><td>ロス 0.5 % 超</td></tr>
         <tr><td>UNUSUAL</td><td>任意の AI チェック：このフィードらしくない映像</td><td>「標準」でスコア 1.00</td></tr>
     </table></div>
-    <p>チェックごとの<b>感度</b>「下限」/「標準」/「上限」（Low / Normal / High：低・標準・高）で、これらの値が変わり（ブロックノイズは低で 1.6、高で 1.2）、ワークフローと一緒に保存されます。</p>
+    <p>チェックごとの<b>感度</b>（「下限」/「標準」/「上限」、つまり低・標準・高）でこれらの値が変わります（ブロックノイズは下限で 1.6、上限で 1.2）。設定はワークフローと一緒に保存されます。</p>
     <details id="Broadcast_AI"><summary>AI チェック</summary>
         <p>シングルチャンネルのみで、既定ではオフです。映像が正常なうちに<b>このフィードを学習</b>を押し（約 200 フレーム、<a href="anomalystudio.html">Anomaly Studio</a> と同じ方式で学習）、<b>AI チェック</b>にチェックを入れます。約 1 秒間フィードらしくないフレームが続くと、ヒートマップ付きで<b>いつもと違う映像</b>が出ます。<b>学習済みモデル</b>にすべてのモデルが保存されます。デモストリームには専用のモデルがあります。</p></details>
     <details id="Broadcast_Recording"><summary>記録</summary>

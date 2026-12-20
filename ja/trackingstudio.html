@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="da756a16f0eb07fcaaeded2c819171e402adf54f6a6912a50e79b7e0d52280d9">
-    <meta name="iw-source-sections" content="(top)=069636b0d0,h:Object Tracking Studio=d5273db56a,steps=8a5fc7eeb8,h:1Source: pick a clip=3e7cbaf206,h:2Detector=80c007254f,h:3Tracker: choose and run=9f73a11297,h:4Zones &amp; lines=21e2865b83,h:5Evaluate=799123ef39,h:6Deploy=94031ee70c,tracker=b9c1134742,evaluate=bfe1e3d60d,deploy=37a90e0df2,node=a0ee10fab7,privacy=ab6053eba5,proof=e53718e111,keys=9c523c457e">
+    <meta name="iw-source-sha256" content="951b1ca65d5db79e1e11264fb331a4a50b116ae9dcc750558299c0728eb23ad3">
+    <meta name="iw-source-sections" content="(top)=069636b0d0,h:Object Tracking Studio=d5273db56a,steps=8a5fc7eeb8,h:1Source: pick a clip=3e7cbaf206,h:2Detector=80c007254f,h:3Tracker: choose and run=9f73a11297,h:4Zones &amp; lines=21e2865b83,h:5Evaluate=799123ef39,h:6Deploy=94031ee70c,tracker=ff751e4e74,evaluate=bfe1e3d60d,deploy=37a90e0df2,node=a0ee10fab7,privacy=ab6053eba5,proof=b498a68048,keys=9c523c457e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Object Tracking Studio - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -101,7 +101,7 @@
     <div class="scroll"><table class="t"><tr><th>プリセット</th><th>追加される機能</th></tr>
         <tr><td>SORT</td><td>カルマンフィルター + IoU の 1 段階方式。古典的なベースラインです。</td></tr>
         <tr><td>ByteTrack（既定）</td><td>2 段階方式。まず信頼度の高いボックスを割り当て、次に信頼度の低いボックスで、ほかの人の陰にいる人物を再び結び付けます。</td></tr>
-        <tr><td>OC-SORT</td><td>途切れた区間をまたいで速度を学習し直します。運動量と復帰に強い方式です。</td></tr>
+        <tr><td>OC-SORT</td><td>途切れたあとに速度を推定し直すため、見失った人をもう一度捉えます。</td></tr>
         <tr><td>BoT-SORT</td><td>ボックスサイズのカルマンフィルター（x、y、w、h）と、パンや揺れに対するカメラの動きの補正。</td></tr>
         <tr><td>BoT-SORT + 再識別</td><td>数秒間途切れたあとに外観で再識別します。再識別モデル（.onnx）が必要です。</td></tr></table></div>
     <p>プリセットの下の数値で、プリセットの値を上書きできます：<b>高信頼度</b>、<b>IoU しきい値</b>、<b>最大保持（フレーム）</b>、<b>確定までのヒット数</b>、<b>再リンク時間 (s)</b>、<b>外観しきい値</b>、<b>Class agnostic (one ID across a class flip)</b>（クラス非依存：クラスが入れ替わっても同じ ID）。ヘッダーのチップに、1 フレームあたりのトラッカー本体の処理時間とグラフの fps が表示されます。</p>
@@ -137,7 +137,7 @@
     <div class="note">検出器のライセンス：YOLOX は Apache-2.0 です。YOLOv5/8/10（AGPL）と YOLOv7/9（GPL）は評価には使えますが、出荷するアプリには使えません。</div>
 
     <h2 id="keys">キー操作</h2>
-    <p><kbd>Space</kbd> 再生 / 一時停止 · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> 前 / 次のフレーム · <kbd>Esc</kbd> 押すたびに、描画の取り消し、ツールの解除、閉じる、の順に動作。</p>
+    <p><kbd>Space</kbd> 再生 / 一時停止 · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> 前 / 次のフレーム · <kbd>Esc</kbd> 描画中の取り消し → ツールの解除 → スタジオを閉じる（押すたびに順に）。</p>
 
     <p>関連：<a href="motionstudio.html">Motion Studio</a> · <a href="clips.html">マイクリップ</a> · <a href="index.html">ユーザーガイド</a></p>
 </div>

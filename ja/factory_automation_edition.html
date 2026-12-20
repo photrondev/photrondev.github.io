@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="6404455cd01959cf6d1e7f0e7c4502d44e236de7a30bf824a47466e3215d475f">
-<meta name="iw-source-sections" content="(top)=a09e21d824,h:Factory Automation Edition=f2c0df1c5e,for=d433e781bd,start=7b462b872d,videos=f16a78d031,use=3ff37aee5f,Assembly_Lines=ef16128e34,h:2Build it: its live dashboard=e941c94a35,h:3Inspect a part=6824203bad,h:4Learn what good looks like=59fdab5bea,h:5Chart the results=eabf5a2b8c,setup=4e88a24d68,prompt=8801745013,studios=61385c83b6,details=9775caacc8">
+<meta name="iw-source-sha256" content="a7d62428c5423e72375a757a48793193410da15c4cd983a3d239b76143f45d87">
+<meta name="iw-source-sections" content="(top)=a09e21d824,h:Factory Automation Edition=f2c0df1c5e,for=d433e781bd,start=e535d61bd4,videos=f16a78d031,use=3ff37aee5f,Assembly_Lines=ef16128e34,h:2Build it: its live dashboard=e941c94a35,h:3Inspect a part=6824203bad,h:4Learn what good looks like=8b7ed14e74,h:5Chart the results=eabf5a2b8c,setup=4e88a24d68,prompt=8801745013,studios=61385c83b6,details=40d66573ba">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Factory Automation エディション - ユーザーガイド</title>
@@ -115,10 +115,10 @@
 
     <h2 id="for">用途</h2>
     <p>品質エンジニア、ライン・保全チーム、システムインテグレーター向けです。ラインのカメラから、部品ごとの合否、異常、SPC の管理図、ロボットや機械のサイクル、ガードゾーン、キャップ、ブリスターのポケットを監視します。</p>
-    <div class="facts"><div class="fact"><b>ライセンス</b>製造、フルライセンス、または 90 日間の試用版</div><div class="fact"><b>Edition id</b>（エディション ID）<code>inspection</code>（旧称 Inspection Edition）</div></div>
+    <div class="facts"><div class="fact"><b>ライセンス</b>製造、フルライセンス、または 90 日間の試用版</div><div class="fact"><b>エディション ID</b><code>inspection</code>（旧称 Inspection Edition）</div></div>
 
     <h2 id="start">起動</h2>
-    <p><b>INFINIWORKFLOW エディション</b>（デスクトップのショートカット）で <b>Factory Automation エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_INSPECTION_EDITION.bat</code> を実行するか、<code>app.py -edition inspection</code> を実行します。上のホーム画面が開きます。このエディション用のインストールには、専用の <b>Factory Automation Edition</b> ショートカットもあります。</p><p>初回起動時に<b>このエディションに必要なものをすべてインストール</b>が表示されます（Motion Studio、Sim Studio、ナレッジスタジオ、ラインシーンのパッケージ）。ホームのプロンプトには <i>What do you want to check on the line?</i>（ラインで何を確認しますか?）と表示されます。タブは<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>、<b>組立ライン</b>です（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
+    <p>デスクトップのショートカット <b>InfiniWorkflow Editions</b> で <b>Factory Automation エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_INSPECTION_EDITION.bat</code> を実行するか、<code>app.py -edition inspection</code> を実行します。上のホーム画面が開きます。<b>Factory Automation Edition</b> という専用のデスクトップショートカットはありません。</p><p>初回起動時に「<b>このエディションに必要なものをすべてインストール</b>」が表示されます（Motion Studio、Sim Studio、Knowledge Studio、ラインシーンのパッケージ）。ホームのプロンプトには <i>ラインで何を確認しますか?</i> と表示されます。タブは<b>スタジオ</b>、<b>クリップ</b>、<b>質問</b>、<b>組立ライン</b>です（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
 
     <h2 id="videos">動画</h2>
     <div class="vids">
@@ -153,20 +153,21 @@
         <section class="step"><h3><b>3</b>部品を検査する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_04_inspection_measure.jpg" alt="Inspection Studio：金属ナットを位置決めし、穴と先端を不確かさ付きで計測して PASS と判定" loading="lazy">
             <p><a href="inspectionstudio.html">Inspection Studio</a>：部品ごとのレシピで、すべてのフレームについて位置決め、寸法計測、合否判定を行い、監査証跡を残します。</p></section>
         <section class="step"><h3><b>4</b>良品の状態を学習する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_06_anomaly.jpg" alt="Anomaly Studio の Source（ソース）の手順：良品画像、任意の既知の欠陥、テストクリップ、バリエーション生成と学習" loading="lazy">
-            <p><a href="anomalystudio.html">Anomaly Studio</a> は良品だけで学習し、それと違って見えるものをすべて検出します。サンプルが組み込まれています。</p></section>
+            <p><a href="anomalystudio.html">Anomaly Studio</a> は良品だけで学習し、それと違って見えるものをすべて検出します。サンプルが組み込まれています。</p>
+            <p class="credit" style="font-size:12px;opacity:.75">基板のサンプル: VisA データセット（Zou ほか、ECCV 2022）、<a href="https://github.com/amazon-science/spot-diff">amazon-science/spot-diff</a>、ライセンス <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。</p></section>
         <section class="step"><h3><b>5</b>結果をグラフにする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_05_spc.jpg" alt="SPC &amp; Quality Studio の Data（データ）の手順：検査からの特徴量、参照データ、ライブフィード。グラフ化の準備完了" loading="lazy">
             <p><a href="spcstudio.html">SPC &amp; Quality Studio</a> は、すべての結果を管理図と工程能力に変換し、不良品が出る前にドリフトを捉えます。</p></section>
     </div>
 
     <h2 id="setup">ジョブの設定</h2>
     <div class="facts">
-        <div class="fact" id="goodruns"><b>Cycle check</b>（サイクルチェック）ロボット、熱間鍛造、ブロー成形機：ダッシュボードの<b>正常な運転</b>パネルで<b>正常な運転を記録</b>を押して正常なサイクルを 3 回以上記録し、<b>停止</b>を押します。<b>範囲を選択</b>または<b>自動</b>で、機械が動作する範囲を設定します。</div>
-        <div class="fact" id="guard"><b>Guard zone</b>（ガードゾーン）エアゾール用カルーセル：物が動いてよい範囲を<b>エリアを描く</b>で描き（または<b>自動</b>）、<b>適用</b>、<b>エリアを保存</b>を押します。その範囲の外に現れて留まるものがあるとアラームになります。</div>
-        <div class="fact" id="cap"><b>Cap and pocket checks</b>（キャップとポケットの確認）キャッパーはすべてのボトルを 1 回ずつ判定し（キャップあり、欠落、傾き、浮き）、ブリスターラインはすべてのポケットを確認します（空、割れ、色違い）。設定は不要です。</div>
+        <div class="fact" id="goodruns"><b>サイクルチェック</b>ロボット、熱間鍛造、ブロー成形機：ダッシュボードの<b>正常な運転</b>パネルで<b>正常な運転を記録</b>を押して正常なサイクルを 3 回以上記録し、<b>停止</b>を押します。<b>範囲を選択</b>または<b>自動</b>で、機械が動作する範囲を設定します。</div>
+        <div class="fact" id="guard"><b>ガードゾーン</b>エアゾール用カルーセル：物が動いてよい範囲を<b>エリアを描く</b>で描き（または<b>自動</b>）、<b>適用</b>、<b>エリアを保存</b>を押します。その範囲の外に現れて留まるものがあるとアラームになります。</div>
+        <div class="fact" id="cap"><b>キャップとポケットの確認</b>キャッパーはすべてのボトルを 1 回ずつ判定し（キャップあり、欠落、傾き、浮き）、ブリスターラインはすべてのポケットを確認します（空、割れ、色違い）。設定は不要です。</div>
     </div>
     <p>どのチェックにも<b>感度</b>があります：<b>より敏感</b>、<b>標準</b>、<b>アラートを減らす</b>。</p>
 
-    <h2 id="prompt">プロンプトでラインジョブ</h2>
+    <h2 id="prompt">プロンプトで操作するラインジョブ</h2>
     <p>このエディションは MCP サーバーがオンの状態で起動するため、AI アシスタント（Claude Desktop、Claude Code）がプロンプトで同じ作業を行えます。クリップを追加し、ジョブを選んで作成・設定し、印を付けた不良でテストし、アラートを CSV、Modbus、OPC UA、MQTT、シリアルでラインに送ります。自社ラインの学習用クリップをレンダリングし、そのモデルを学習させることもできます。<a href="mcp.html#line-jobs">ラインジョブ</a>と<a href="mcp.html#line-scenes">ラインシーン</a>を参照してください。</p>
 
     <h2 id="studios">スタジオ</h2>
@@ -181,7 +182,7 @@
         <tr><td>測定</td><td>Motion Studio の工場向けアプリケーション：生産ラインの品質保証、ロボットと機構、振動、回転機械など（<a href="motionstudio.html#apps">Motion Studio</a>）</td></tr>
         <tr><td>シミュレーション</td><td>Sim Studio のロボットセルとコンベヤー検査。このエディションでは工場向けテンプレートのみ（<a href="simstudio.html">Sim Studio</a>）</td></tr>
         <tr><td>カメラ</td><td><a href="camerastudio.html">Camera Studio</a>、<a href="infinicam.html">INFINICAM Studio</a>、<a href="fastcam_guide.html">Photron カメラコントロール</a></td></tr>
-        <tr><td>ツール</td><td><a href="knowledge_studio.html">ナレッジスタジオ</a>、モデルをテスト（Anomaly Studio で学習したモデル）、このエディションのノードを使う<a href="flowgraph.html">ワークフローエディター</a></td></tr>
+        <tr><td>ツール</td><td><a href="knowledge_studio.html">Knowledge Studio</a>、モデルをテスト（Anomaly Studio で学習したモデル）、このエディションのノードを使う<a href="flowgraph.html">ワークフローエディター</a></td></tr>
     </table></div>
     <details id="CycleCheckTrainings"><summary>サイクルチェック：正常な運転、範囲、感度</summary>
         <p>保存した運転は<b>正常な運転</b>に新しい順に 1 行ずつ並び、正常なサイクルの画像、日付、サイクル長、コメントが表示されます。使用中のものには<i>使用中</i>と表示されます。<b>使用</b>で別の運転（それぞれ独自の範囲と感度を持つ）に切り替え、<b>詳細を編集</b>で名前を変更し、<b>消去</b>は確認のうえ削除します。新しい範囲は古い運転に合わないため、範囲を変えたら正常な運転を記録し直してください。1つの不良は 1つの不良サイクルになり、1 サイクルより長い詰まりはサイクルごとに 1 回数えられます。運転は <code>${assets}/.live/trainings/&lt;workflow&gt;/&lt;node&gt;</code> に保存されます。</p></details>

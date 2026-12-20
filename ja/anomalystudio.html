@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="7f91c88d01014ecb4b732451213b54e86223b1739996d4f496e9fc2a4a202211">
-<meta name="iw-source-sections" content="(top)=a4b54aeb82,h:Anomaly Studio=e92745e8e2,for=f56a8ed674,open=777538c3a3,videos=6db7b0d28d,h:Anomaly Studio~2=fdff43bab1,steps=39ad6d71bc,h:The Anomaly Detection node=5a26dfa22b,mcp=e6fc0ddd18">
+<meta name="iw-source-sha256" content="56b376b67cb8f41779c027551172076f26fcdab9f7e6de301e5e32b6df2bdf16">
+<meta name="iw-source-sections" content="(top)=a4b54aeb82,h:Anomaly Studio=e92745e8e2,for=f56a8ed674,open=777538c3a3,videos=6db7b0d28d,h:Anomaly Studio~2=fdff43bab1,steps=e1a4d6e1bb,h:The Anomaly Detection node=5a26dfa22b,mcp=e6fc0ddd18">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anomaly Studio - ユーザーガイド</title>
@@ -52,15 +52,15 @@
 
     <h2 id="steps">4. 手順</h2>
     <!-- screenshots -->
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_01_good_images.jpg" alt="Source：「Sample: pcb4」で良品画像 320 枚と既知の欠陥 60 枚が読み込まれ、テストクリップはコンベヤーラインです。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Source：「Sample: pcb4」で良品画像 320 枚と既知の欠陥 60 枚が読み込まれ、テストクリップはコンベヤーラインです。</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_02_training.jpg" alt="Train（Quick、This machine）：進捗バー、損失曲線、ログがリアルタイムで表示されます。Stop で終了します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Train（Quick、This machine）：進捗バー、損失曲線、ログがリアルタイムで表示されます。Stop で終了します。</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_03_scores.jpg" alt="学習完了後：学習に使わなかった良品画像と欠陥画像の Scores ヒストグラムと、検出できる欠陥数・誤って不合格になる良品数を示すしきい値。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">学習完了後：学習に使わなかった良品画像と欠陥画像の Scores ヒストグラムと、検出できる欠陥数・誤って不合格になる良品数を示すしきい値。</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_04_heatmaps.jpg" alt="Heatmaps：学習に使わなかった各画像とそのヒートマップを並べ、スコアとともに REJECT または OK を表示。All、Defects、Good で絞り込めます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Heatmaps：学習に使わなかった各画像とそのヒートマップを並べ、スコアとともに REJECT または OK を表示。All、Defects、Good で絞り込めます。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_01_good_images.jpg" alt="「ソース」（Source）：「Sample: pcb4」で良品画像 320 枚と既知の欠陥 60 枚が読み込まれ、テストクリップはコンベヤーラインです。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「ソース」（Source）：「Sample: pcb4」で良品画像 320 枚と既知の欠陥 60 枚が読み込まれ、テストクリップはコンベヤーラインです。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_02_training.jpg" alt="「学習」（高速、このマシン）：進捗バー、損失曲線、ログがリアルタイムで表示されます。「停止」で終了します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「学習」（高速、このマシン）：進捗バー、損失曲線、ログがリアルタイムで表示されます。「停止」で終了します。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_03_scores.jpg" alt="学習完了後：学習に使わなかった良品画像と欠陥画像の「スコア」ヒストグラムと、検出できる欠陥数・誤って不合格になる良品数を示すしきい値。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">学習完了後：学習に使わなかった良品画像と欠陥画像の「スコア」ヒストグラムと、検出できる欠陥数・誤って不合格になる良品数を示すしきい値。</figcaption></figure>
+<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/anomalystudio_04_heatmaps.jpg" alt="「ヒートマップ」：学習に使わなかった各画像とそのヒートマップを並べ、スコアとともに REJECT または OK を表示。「すべて」「欠陥」「良品」で絞り込めます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「ヒートマップ」：学習に使わなかった各画像とそのヒートマップを並べ、スコアとともに REJECT または OK を表示。「すべて」「欠陥」「良品」で絞り込めます。</figcaption></figure>
     <ol>
         <li><b>良品画像：</b>ラインのカメラそのもので撮った良品のフォルダーです（ノードが見るのと同じ視野、照明、切り抜き）。</li>
         <li><b>既知の欠陥とテストクリップ（任意）：</b>学習に使わない欠陥画像とクリップは、性能の評価だけに使われます。学習には一切使われません。</li>
         <li><b>バリエーション：</b>良品画像を回転、移動、拡大縮小、照明変更したコピーを追加の良品画像として加えます（既定では小さい範囲）。これにより、少しずれて置かれた部品も良品と判定されます。</li>
-        <li><b>学習：</b>「高速」「標準」「最高」のいずれかを選び、<b>このマシン</b>またはネットワークマネージャーのピアで、1 回限りのジョブとして学習します。画像を知っている教師ネットワークと、良品だけを学ぶ生徒ネットワークの判断が食い違う場所に異常があります。モデルは 1つの ONNX ファイルとしてエクスポートされます。学習には CUDA GPU と 8 枚以上の良品画像が必要です。</li>
+        <li><b>学習：</b>「高速」「標準」「最高」のいずれかを選び、<b>このマシン</b>またはネットワークマネージャーのピアで、1 回限りのジョブとして学習します。生徒ネットワークが、良品だけを使って事前学習済みの教師ネットワークをまねるように学習します。両者の判断が食い違う場所に異常があります。モデルは 1つの ONNX ファイルとしてエクスポートされます。学習には CUDA GPU と 8 枚以上の良品画像が必要です。</li>
         <li><b>結果：</b>学習に使わなかった良品画像と欠陥画像の<b>スコア</b>ヒストグラム、ヒートマップビューアー（矢印キー、すべて / 欠陥 / 良品）、しきい値が表示されます。しきい値をドラッグすると、検出できる欠陥の数と、不合格になる良品の数がわかります（推奨しきい値は 1.0）。
         <b>ノードを作成</b>でツールを追加し、<b>クリップでテスト</b>でクリップ &rarr; 新しいノードのワークフローを作って再生します。</li>
     </ol>

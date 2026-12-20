@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="d597f7eb08344a44e205460ba108f1f6715ff42604f8c13eb077d71f55628986">
-<meta name="iw-source-sections" content="(top)=074b081cf6,h:Camera Studio=cde0fea2a7,for=288f64028f,open=7b38d6a93d,videos=6db7b0d28d,h:Camera Studio~2=957a622671,h:Camera Studio: three INFINICAMs under a =4196839f3f,steps=318414c5f9,setup=20b39a84e2,lens=437735a56a,plane=704dd6b43c,stitch=988ababbea,rig3d=d06c6c1813,capture=6085d3541a,mcp=a649d49766">
+<meta name="iw-source-sha256" content="46bb2065e8de4bbbeb3df76cfd3089efa87d7f6f62729c7ec3e6b772a725b9ec">
+<meta name="iw-source-sections" content="(top)=074b081cf6,h:Camera Studio=cde0fea2a7,for=321d65117b,open=7b38d6a93d,videos=6db7b0d28d,h:Camera Studio~2=957a622671,h:Camera Studio: three INFINICAMs under a =4196839f3f,steps=318414c5f9,setup=20b39a84e2,lens=437735a56a,plane=704dd6b43c,stitch=988ababbea,rig3d=90037ce4ae,capture=6085d3541a,mcp=a649d49766">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camera Studio - ユーザーガイド</title>
@@ -34,14 +34,14 @@
     <h2 id="for">1. 用途</h2>
     <p>Camera Studio はピクセルをミリメートルに変換します。セットアップと照明を確認し、カメラのレンズと計測する平面をキャリブレーションし、複数のカメラを 1 枚の画像にスティッチし、
         2 台以上のカメラのリグを実際の 3D 計測用にキャリブレーションし、1 回のトリガーで複数のカメラから同期したテイクを撮影します。結果はクリップと一緒に（またはファイルとして）保存され、
-        <a href="motionstudio.html">Motion Studio</a>、<a href="knowledge_studio.html">ナレッジスタジオ</a>、<a href="simstudio.html">Sim Studio</a>、
+        <a href="motionstudio.html">Motion Studio</a>、<a href="knowledge_studio.html">Knowledge Studio</a>、<a href="simstudio.html">Sim Studio</a>、
         <a href="inspectionstudio.html">Inspection Studio</a>、計測ノードで使われます。</p>
-    <p>フル版の INFINIWORKFLOW と、次のエディションに含まれています（<b>Camera Studio</b> タイル、またはワークフローエディターから利用）：<a href="astronomy_edition.html">天文・一般相対論エディション</a>、<a href="biological_sciences_edition.html">生物科学エディション</a>、<a href="cardiac_edition.html">心臓・興奮性組織エディション</a>、<a href="crash_edition.html">Crash &amp; Safety エディション</a>、<a href="education_edition.html">Education エディション</a>、<a href="flow_edition.html">流体・噴霧・燃焼エディション</a>、<a href="impact_edition.html">Impact &amp; Ballistics エディション</a>、<a href="infinimath_edition.html">InfiniMath エディション</a>、<a href="factory_automation_edition.html">Factory Automation エディション</a>、<a href="materials_edition.html">材料・応力エディション</a>、<a href="plasma_edition.html">Plasma エディション</a>、<a href="road_edition.html">Road Inspection エディション</a>、<a href="thermal_edition.html">Thermal Edition</a>、<a href="tomography_edition.html">Tomography エディション</a>、<a href="infinicam_edition.html">Infinicam エディション</a>、<a href="camera_control_edition.html">Photron カメラコントロール エディション</a>。</p>
+    <p>フル版の INFINIWORKFLOW と、次のエディションに含まれています（<b>Camera Studio</b> タイル、またはワークフローエディターから利用）：<a href="astronomy_edition.html">天文・一般相対論エディション</a>、<a href="biological_sciences_edition.html">生物科学エディション</a>、<a href="cardiac_edition.html">心臓・興奮性組織エディション</a>、<a href="crash_edition.html">Crash &amp; Safety エディション</a>、<a href="education_edition.html">Education エディション</a>、<a href="flow_edition.html">流体・噴霧・燃焼エディション</a>、<a href="impact_edition.html">Impact &amp; Ballistics エディション</a>、<a href="infinimath_edition.html">InfiniMath エディション</a>、<a href="factory_automation_edition.html">Factory Automation エディション</a>、<a href="materials_edition.html">材料・応力エディション</a>、<a href="plasma_edition.html">Plasma エディション</a>、<a href="road_edition.html">Road Inspection エディション</a>、<a href="thermal_edition.html">Thermal Edition</a>、<a href="tomography_edition.html">Tomography エディション</a>、<a href="infinicam_edition.html">Camera エディション</a>（<a href="camera_control_edition.html">FASTCAM + INFINICAM</a>）。</p>
 
     <h2 id="open">2. 開き方</h2>
     <ul>
         <li>エディションのホームから：<b>Camera Studio</b> タイル。</li>
-        <li>ワークフローエディターから：<b>「窓」（Windows）&gt; Camera Studio</b>。ソースの選択画面が開きます。開いているワークフローのカメラノードまたはムービーノード、Trio、デモ Trio から選びます。</li>
+        <li>ワークフローエディターから：<b>ウィンドウ &gt; Camera Studio</b>。ソースの選択画面が開きます。開いているワークフローのカメラノードまたはムービーノード、Trio、デモ Trio から選びます。</li>
         <li><a href="simstudio.html">Sim Studio</a> の道路テンプレートから：<b>Camera Studio でキャリブレーション</b>。</li>
         <li>タブは <b>リグ</b>、<b>設定と照明</b>、<b>レンズ</b>、<b>平面</b>、<b>スティッチ</b>（Trio のみ）、<b>色</b>、<b>確認と保存</b> です。各タブに
             <i>未完了</i>、<i>完了</i>、<i>要再確認</i> のいずれかが表示されます（平面やスティッチを解いた後にレンズを変更すると、それらは要再確認になります）。</li>
@@ -82,11 +82,11 @@
     <h3 id="capture">撮影</h3>
     <p>（最大 8 台のカメラ、1 回のトリガー）：<b>カメラ</b>（グラフ上のライブカメラノード、またはデモのシミュレーションカメラ）、
         <b>設定</b>（全カメラ共通の撮影レート、シャッター、撮影ウィンドウ、トリガー前の区間、LED チェック、3D 用のリグ）、
-        <b>待機とトリガー</b>（全カメラを録画待機にして 1 回トリガー。各カメラは自身のメモリに記録し、イベント区間はカメラごとに個別にダウンロードされます）、
+        <b>待機とトリガー</b>（全カメラを撮影待機にして 1 回トリガー。各カメラは自身のメモリに記録し、イベント区間はカメラごとに個別にダウンロードされます）、
         <b>保存と確認</b>（カメラごとに：フレーム数、トリガーフレーム t0、フレームのタイムスタンプから求めた同期ずれ（&plusmn; 付き）、LED 発光によるサブフレーム精度の独立した確認、
         フレームカウンターから求めた欠落フレーム。テイクライブラリ）、<b>スタジオへ送る</b>（Motion Studio 3D が、リグのカメラ、テイクのクリップ、オフセット、t0、撮影レートを設定した状態で開きます）。
         テイクは <code>assets/takes</code> 内のフォルダーで、カメラごとに 1 本のクリップ、<code>run.json</code>、<code>frames.json</code> を含みます。INFINICAM、Web カメラ、RTSP はエンジンの
-        フレームリングを通して撮影します。FASTCAM はそのノードを通して録画待機とトリガーを行います（メモリはカメラからダウンロードされます）。</p>
+        フレームリングを通して撮影します。FASTCAM はそのノードを通して撮影待機とトリガーを行います（メモリはカメラからダウンロードされます）。</p>
 
 <h2 id="mcp">5. MCP ツール</h2>
     <p>スクリプトや AI エージェントは、次のツールで Camera Studio を操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）：</p>

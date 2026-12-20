@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="0b8f6fc5d6c5cab0e242abc2428264b5bcedb5c8df1acdb5300435ec6820fd2c">
-<meta name="iw-source-sections" content="(top)=8099feac62,h:Tomography Studio=e3c2118564,for=0416d81308,open=a5eeb992cf,videos=6db7b0d28d,h:Tomography Studio: every app%2C one chapte=5223f25a3a,steps=77a6c21185,view=402b24dfb4,reconstruct=84ecfac1ce,3d_flow=1ad25bb35a,plasma_cross_section=9a6b28d953,industrial_ct=45b7ccef39,brain=f12031becf,photoacoustic=da271be710,flame=347b99d80b,xray_bone_motion=82cbc58aac,mcp=d40566cce0">
+<meta name="iw-source-sha256" content="13aca019ddcf01ebb6e9bf2789ceaeb00ce23d8ab569f8a2db39146b589f97f4">
+<meta name="iw-source-sections" content="(top)=8099feac62,h:Tomography Studio=e3c2118564,for=0416d81308,open=a5eeb992cf,videos=6db7b0d28d,h:Tomography Studio: every app%2C one chapte=5223f25a3a,steps=77a6c21185,view=992c11986a,reconstruct=84ecfac1ce,3d_flow=1ad25bb35a,plasma_cross_section=9a6b28d953,industrial_ct=a893f7121c,brain=f12031becf,photoacoustic=da271be710,flame=347b99d80b,xray_bone_motion=82cbc58aac,mcp=d40566cce0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>トモグラフィー スタジオ - ユーザーガイド</title>
+<title>Tomography Studio - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
 <style>
     body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
@@ -27,18 +27,18 @@
 </head>
 <body>
 <div class="wrap">
-    <h1><i class="bi bi-layers"></i> トモグラフィー スタジオ</h1>
+    <h1><i class="bi bi-layers"></i> Tomography Studio</h1>
     <p class="lede">GPU でボリュームの内部を見ます：脳の MRI と CT、DICOM シリーズ、投影からの再構成、さらに 3D の流れ、火炎、プラズマ、工業部品、動く骨のためのアプリ。どれも厳密な真値で検証しています。研究用であり、診断用ではありません。</p>
     <nav><a href="#for">用途</a><a href="#open">開き方</a><a href="#videos">動画</a><a href="#steps">手順</a><a href="#mcp">MCP ツール</a><a href="index.html">ユーザーガイド</a></nav>
 
     <h2 id="for">1. 用途</h2>
-    <p>トモグラフィー スタジオは、GPU でボリュームの内部を見るためのスタジオです。CT や MRI のスキャン、DICOM シリーズ、その他の 3D ファイルを開き、連動する断面と 3D レンダリングを表示し、
+    <p>Tomography Studio は、GPU でボリュームの内部を見るためのスタジオです。CT や MRI のスキャン、DICOM シリーズ、その他の 3D ファイルを開き、連動する断面と 3D レンダリングを表示し、
         長さ、面積、角度を計測し、投影からボリュームを再構成します。アプリでは、カメラや X 線の画像から流れ、火炎、プラズマ、工業部品、動く骨を再構成し、
         それぞれを厳密な真値で評価します。研究用であり、診断用ではありません。</p>
     <p>このスタジオを含むエディションと、それぞれで開けるアプリは次のとおりです。</p>
     <table>
         <tr><th>エディション</th><th>開けるもの</th></tr>
-        <tr><td>フル版の INFINIWORKFLOW と <a href="tomography_edition.html">Tomography エディション</a></td><td>スタジオ全体：ビュー、再構成、すべてのアプリ（<b>トモグラフィー スタジオ</b>タイル）。</td></tr>
+        <tr><td>フル版の INFINIWORKFLOW と <a href="tomography_edition.html">Tomography エディション</a></td><td>スタジオ全体：ビュー、再構成、すべてのアプリ（<b>Tomography Studio</b>タイル）。</td></tr>
         <tr><td><a href="plasma_edition.html">Plasma エディション</a></td><td><a href="#plasma_cross_section">プラズマ断面</a>アプリのみ（<b>プラズマ断面</b>タイル）。</td></tr>
         <tr><td><a href="biological_sciences_edition.html">生物科学エディション</a></td><td><a href="#brain">脳の解析</a>アプリのみ（<b>脳画像</b>タイル）。</td></tr>
         <tr><td><a href="materials_edition.html">材料・応力エディション</a></td><td><a href="#industrial_ct">産業用 CT</a> アプリのみ（<b>産業用 CT</b> タイル）。</td></tr>
@@ -46,18 +46,18 @@
 
     <h2 id="open">2. 開き方</h2>
     <ul>
-        <li>エディションのホームから：<b>トモグラフィー スタジオ</b>タイル、またはエディションのアプリのタイル（そのアプリだけでスタジオを開きます）。</li>
-        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b>、グループ <i>トモグラフィー</i> &gt; <b>トモグラフィー スタジオ</b>（グループ <i>プラズマ</i> &gt; <b>プラズマ断面</b>でそのアプリを開きます）。</li>
+        <li>エディションのホームから：<b>Tomography Studio</b>タイル、またはエディションのアプリのタイル（そのアプリだけでスタジオを開きます）。</li>
+        <li>ワークフローエディターから：<b>スタジオ &gt; 追加スタジオ</b>、グループ <i>トモグラフィー</i> &gt; <b>Tomography Studio</b>（グループ <i>プラズマ</i> &gt; <b>プラズマ断面</b>でそのアプリを開きます）。</li>
         <li>スタジオは専用のページで、<b>スタート</b>画面から開きます。</li>
         <li><b>スタート</b>：ボリュームファイル（NIfTI <code>.nii</code> / <code>.nii.gz</code>、3D Slicer が書き出す形式の NRRD <code>.nrrd</code> / <code>.nhdr</code>、MetaImage
-            <code>.mhd</code> / <code>.mha</code>、NumPy <code>.npy</code>）、<b>DICOM series</b>（DICOM シリーズ）のフォルダー（非圧縮の CT または MR：断面は位置順に並べ、間隔は位置から求め、
+            <code>.mhd</code> / <code>.mha</code>、NumPy <code>.npy</code>）、<b>DICOM シリーズ</b>のフォルダー（非圧縮の CT または MR：断面は位置順に並べ、間隔は位置から求め、
             CT の値は HU に変換します。圧縮されたシリーズはその旨を表示します）、貼り付けたパス、例、最近のボリュームを開きます。ボリュームは反転と軸の入れ替えだけで RAS 順（患者の右、前、上）に揃えられ、
             リサンプリングはしません。</li>
         <li>アプリはスタート画面の<b>アプリ</b>にあります。</li>
     </ul>
     <p><b>例</b>：<b>脳 MRI（T1）</b>（OpenNeuro ds000001 sub-01、CC0）、HU 単位の<b>頭部 CT</b> と<b>頭部 MRI</b>（3D Slicer のサンプルデータ、
         制限なしで使えるよう提供されたもの）、厳密な真値付きで生成する <b>Shepp-Logan ファントム（3D）</b>。スキャンデータは
-        <i>Tomography Studio demo library</i>（トモグラフィー スタジオのデモライブラリ）パッケージに含まれます。この PC にない例にはサイズが表示され、最初のクリックでダウンロードしてから開きます
+        <i>Tomography Studio demo library</i>（Tomography Studio のデモライブラリ）パッケージに含まれます。この PC にない例にはサイズが表示され、最初のクリックでダウンロードしてから開きます
         （通常のダウンロードダイアログとキューを使い、sha256 で検証します）。同じパッケージには、アプリ用の実データ（再構成用のクルミの CT スキャン、産業用 CT 用の金属積層造形品の CT スキャン、
         fMRI シリーズ、脳アトラス）も入っており、それぞれ初めて使うときにダウンロードされます。</p>
     <p id="gpu"><b>GPU と CPU</b>：ビュー、再構成、3D の流れ、火炎、X 線による骨の動き、フライスルー、光音響、アトラスの処理は
@@ -66,8 +66,8 @@
         CPU で実行し、1 秒以内で終わります。</p>
 
     <h2 id="videos">3. 動画</h2>
-    <h3>トモグラフィー スタジオ：すべてのアプリを 1 章ずつ</h3>
-    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/k5ooNhmKyRs" title="トモグラフィー スタジオ：すべてのアプリを 1 章ずつ" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h3>Tomography Studio：すべてのアプリを 1 章ずつ</h3>
+    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/k5ooNhmKyRs" title="Tomography Studio：すべてのアプリを 1 章ずつ" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
     <p>一部のアプリだけを開くエディションでは、スタジオの動画ボタンでそのエディション専用のチュートリアルを再生します。<a href="plasma_edition.html">Plasma エディション</a>、<a href="biological_sciences_edition.html">生物科学エディション</a>、<a href="materials_edition.html">材料・応力エディション</a>の各ページを参照してください。</p>
 
@@ -85,7 +85,7 @@
         Soft tissue、Bone、Lung）もあります。3D ビューはドラッグで回転、ホイールで近づきます。ダブルクリック（またはキー 1～4）で 1つのビューを大きく表示し、Escape で
         4 画面に戻り、R でビューをリセットします。ステータス行には、ポインター位置の値（CT では HU）、そのボクセル、mm 単位の位置が表示されます。
         <b>スナップショット</b>で 4つのビューを PNG で保存します。研究用であり、診断用ではありません。</p>
-    <p><b>測定中</b>（Measuring：計測。View パネル）：<b>定規</b> - 断面上をドラッグすると、長さ（mm）と線に沿った値（プロファイル）が得られます。
+    <p><b>測定中</b>（計測。View パネル）：<b>定規</b> - 断面上をドラッグすると、長さ（mm）と線に沿った値（プロファイル）が得られます。
         <b>領域</b> - 円をドラッグすると、面積（mm&sup2;）、平均、ばらつき、最小値と最大値が実単位（CT では HU）で得られます。
         <b>角度</b> - 頂点から 1本目の辺をドラッグし、続いて 2本目の辺をドラッグ（またはクリック）すると、角度（度）と両辺の長さ（mm）が得られます。
         <b>十字線</b>で十字線の移動に戻り、計測を消去します。計測はその断面上に残ります。<b>STL</b> は、
@@ -99,7 +99,7 @@
     <p id="4d"><b>Volumes over time</b>（時系列ボリューム）：4D の NIfTI ファイル（fMRI や動的 CT のようなボリュームの系列）は、ビューの下に時間バーが付いて開きます。
         再生するか、ドラッグして時点を選びます。ウィンドウ、十字線、3D ビューはそのまま維持されます。
         例の <i>脳 fMRI (4D)</i>（OpenNeuro ds000001、sub-01、CC0）は、64 x 64 x 33 のボリュームが 2 秒ごとに 300 個あります。
-        時間バーの<b>信号</b> / <b>変更</b>（Change：変化率）：<i>変更</i> は、各ボクセルを系列全体での自身の平均に対する変化（%）として表示します
+        時間バーの<b>信号</b> / <b>変更</b>（変化率）：<i>変更</i> は、各ボクセルを系列全体での自身の平均に対する変化（%）として表示します
         （遅い変化がノイズより目立つよう 3 x 3 x 3 ボクセルと 9 時点で平均し、頭部の内側だけを対象とします）。0.8～3 % をヒートカラーで表示し、3D ビューは MIP になります。
         信号が上がった場所が光り、系列の再生に合わせて動きます。これは生の変化であり、タスクの統計マップではありません。</p>
     <h3 id="reconstruct">2 再構成</h3>
@@ -145,7 +145,7 @@
         （実在しないものがあればその数）、検出できた最小の気孔、気孔サイズの誤差、最も薄い肉厚（設計値と比較）、最大の余肉
         （実際の膨らみと比較）。<b>検出した気孔</b>に各気孔の直径が一覧表示され、クリックするとその気孔に移動します。既定の設定では、
         すべての気孔を誤検出なしで検出し、サイズは約 0.06 mm 以内、0.8 mm の底と 0.4 mm の膨らみも正しく計測します。</p>
-        <p id="real_cube"><b>データ &gt; Real printed cube</b>（実際の積層造形キューブ）：レーザー粉末床溶融結合で作った金属キューブ内部の一領域を、実際の産業用マイクロ CT（Nikon MCT 225、9.4 &micro;m ボクセル、
+        <p id="real_cube"><b>データ &gt; 実際の造形キューブ</b>（Real printed cube）：レーザー粉末床溶融結合で作った金属キューブ内部の一領域を、実際の産業用マイクロ CT（Nikon MCT 225、9.4 &micro;m ボクセル、
         250<sup>3</sup>）でスキャンしたデータです（STFC、英国、CC BY 4.0。初回使用時にダウンロード、10.9 MB）。
         <b>検査</b>で、造形時に残った気孔を検出します。気孔とは、金属自身のノイズでは説明できないほど暗い点です（金属の中央値の灰色から、ロバストな標準偏差の 5 倍以上暗い点）。
         <b>結果</b>：検出した気孔の数（約 800）、気孔率（体積の約 0.08 %）、最大の気孔（直径約 70 &micro;m）、ボクセルサイズ。<b>検出した気孔</b>には大きい順に 200 個が並びます。
@@ -189,7 +189,7 @@
         1 フレームあたりの処理時間が表示されます。既定の設定では、骨を約 0.03 mm、0.05 度の精度で追跡します。</p>
 
 <h2 id="mcp">5. MCP ツール</h2>
-    <p>スクリプトや AI エージェントは、次のツールでトモグラフィー スタジオを操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
+    <p>スクリプトや AI エージェントは、次のツールで Tomography Studio を操作します（<a href="mcp.html#tools">MCP のページ</a>を参照）。</p>
     <table>
         <tr><th>ツール</th><th>機能</th></tr>
         <tr><td><code>tomography_info()</code></td><td>例のボリューム、最近のボリューム、このエディションで開けるアプリとそのパラメーター。</td></tr>

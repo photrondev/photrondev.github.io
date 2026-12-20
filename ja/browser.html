@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="46ed78e0c310141a2fad97e6d3474a96788ac70a8b993496fdeef375ee8ff501">
-    <meta name="iw-source-sections" content="(top)=8e3c2bcb39,h:Browser and editor tools=ce04af2d97,ImportExport=c021ce8da4,h:1Filter=12ebd9ae78,h:2List view=c4a902734a,h:3Preview before you open=8e75c013e5,Customize=2f60e8fc44,Grouping=843856f042,h:Group g=248cec16c8,h:Collapse=8711c438aa,h:Ungroup u=be924e1b28,h:Export Group...=306b29b2ea,ProfileMenuFunc=a1f3b7003c,Synchronize=ab05dbd48d,ThreadControl=2b8ce5b214,Hyperparameters=e2e961c2c4,h:1. Hyperparameters...=1b09daba3b,h:2. Grid Search...=bcd4224f4b,h:3. Watch it=6fd0058bf9,h:4. Select=107cd4c058,DeepLearningWizard=4780fce805,PyTorchTutorial=4ee2290e05,h:1Model=9bab99769f,h:2Optimizer and loss=49d82ff8f3,h:3Data=1d0bb585a5,h:4Train%2C test%2C reuse=9ba880f707,CreateMacro=79634e9e3a,YOLOX=df79b4a22b">
+    <meta name="iw-source-sha256" content="f28411b51e609d8c56c58aa55a5ea18a53c2df2cf3e5308b48a69781489bc5ae">
+    <meta name="iw-source-sections" content="(top)=8e3c2bcb39,h:Browser and editor tools=3e2be349b7,ImportExport=c021ce8da4,h:1Filter=12ebd9ae78,h:2List view=c4a902734a,h:3Preview before you open=8e75c013e5,Customize=2f60e8fc44,Grouping=843856f042,h:Group g=248cec16c8,h:Collapse=8711c438aa,h:Ungroup u=be924e1b28,h:Export Group...=306b29b2ea,ProfileMenuFunc=a1f3b7003c,Synchronize=ab05dbd48d,ThreadControl=2b8ce5b214,Hyperparameters=e2e961c2c4,h:1. Hyperparameters...=1b09daba3b,h:2. Grid Search...=bcd4224f4b,h:3. Watch it=6fd0058bf9,h:4. Select=107cd4c058,DeepLearningWizard=4eac2cdfd3,PyTorchTutorial=4ee2290e05,h:1Model=9bab99769f,h:2Optimizer and loss=49d82ff8f3,h:3Data=1d0bb585a5,h:4Train%2C test%2C reuse=9ba880f707,CreateMacro=79634e9e3a,YOLOX=df79b4a22b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ブラウザー - ユーザーガイド</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -133,7 +133,7 @@
         <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_progress.gif" alt="グリッドサーチの進捗" loading="lazy"><h3>3. 経過を見る</h3><p><b>ウィンドウ &gt; グリッド検索を表示</b>：進捗と、その時点の最良・最悪の結果。</p></section>
         <section class="card"><img src="https://photrondev.github.io/iw_packages/assets/ui_gridsearch_optimize.gif" alt="最良の組み合わせを選ぶ" loading="lazy"><h3>4. 選択</h3><p>行の<b>選択</b>でその組み合わせを適用します。<b>インポート</b>は保存されたモデルをワークフローのフォルダーにコピーします。</p></section>
     </div>
-    <p class="tip">グリッドサーチで学習したモデルをすべて残すには、<b>「バッチ」</b>（Is Batch）ノードをモデルの <code>save</code> 入力に接続します。このノードはグリッドサーチのプロセスの中でだけ true になります。</p>
+    <p class="tip">グリッドサーチで学習したモデルをすべて残すには、<b>バッチか</b>（Is Batch）ノードをモデルの <code>save</code> 入力に接続します。このノードはグリッドサーチのプロセスの中でだけ true になります。</p>
 
     <h2 id="DeepLearningWizard">ディープラーニングウィザード</h2>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/sp3_browser_06_dl_wizard.jpg" alt="ディープラーニングウィザード：何を学習しますか？回帰から生成までの 8つのタイル" loading="lazy">
@@ -143,15 +143,15 @@
         <tr><td>セグメンテーション</td><td>ピクセルごとのクラス（マスクが必要）</td></tr><tr><td>検出</td><td>物体を囲むボックス（ボックスが必要）</td></tr>
         <tr><td>異常</td><td>正常を学習し、それ以外をスコア化</td></tr><tr><td>Restoration（復元）</td><td>ノイズ除去やアップスケール</td></tr>
         <tr><td>Similarity（類似度）</td><td>似た画像が近くなるように画像を埋め込む</td></tr><tr><td>Generative（生成）</td><td>ノイズから新しい画像を生成</td></tr></table></div>
-    <p>ほとんどのデータセットは初回の実行時にダウンロードされます（サイズが表示され、ローダーには進捗バーと<b>アボート</b>があります）。ウィザードは既定で、取り分けておいた分割データに対する Test ノードも追加します。省略するには <b>Also score the trained model</b>（学習済みモデルのスコアも求める）のチェックを外します。</p>
+    <p>ほとんどのデータセットは初回の実行時にダウンロードされます（サイズが表示され、ローダーには進捗バーと<b>中止</b>があります）。ウィザードは既定で、取り分けておいた分割データに対する Test ノードも追加します。省略するには <b>Also score the trained model</b>（学習済みモデルのスコアも求める）のチェックを外します。</p>
 
     <h2 id="PyTorchTutorial">PyTorch ノードを手で組む</h2>
-    <figure class="mid"><img src="https://photrondev.github.io/iw_packages/assets/ui_torch_regression.jpg" alt="回帰の学習ワークフロー：「一連」（Sequential）モデル、オプティマイザー、損失、データ、回帰トレイン" loading="lazy"></figure>
+    <figure class="mid"><img src="https://photrondev.github.io/iw_packages/assets/ui_torch_regression.jpg" alt="回帰の学習ワークフロー：シーケンシャルモデル、オプティマイザー、損失、データ、回帰学習" loading="lazy"></figure>
     <div class="steps">
-        <section class="step"><h3><b>1</b>モデル</h3><p><b>「一連」</b>（Sequential）はレイヤーのノード（Linear、ReLU、Conv2D、MaxPooling2D、LogSoftmax...）を受け取り、1つのモデルにします。<a href="flowgraph.html#DynamicPorts">+ / &minus;</a> ボタンでレイヤーの数を決めます。</p></section>
-        <section class="step"><h3><b>2</b>オプティマイザーと損失</h3><p>オプティマイザーのノード（モデル、学習率、重み減衰）と損失のノードを<b>回帰トレイン</b>に入力します。<b>パラメータごとのオプティマイザー</b>は学習ノードではなく、標準のオプティマイザーに入力します。</p></section>
-        <section class="step"><h3><b>3</b>データ</h3><p>整った数値データは<b>「列車のテストの分割」</b>（Train Test Split）を通します。CIFAR10、MNIST、FashionMNIST、Cityscapes には専用のノードがあり、<b>汎用データセット</b>は自分のフォルダーを読み込みます。</p></section>
-        <section class="step"><h3><b>4</b>学習、テスト、再利用</h3><p>学習ノードのトリガーを押します。<b>ウィンドウ &gt; レンダリングステータス</b>に進捗とアボートが表示されます。テストは Test ノードか <b>Torch モデルを読み込む</b>で行います。学習済みのノードを右クリックして<b>推論ツールを作成する...</b>を選びます。</p></section>
+        <section class="step"><h3><b>1</b>モデル</h3><p><b>シーケンシャル</b>はレイヤーのノード（Linear、ReLU、Conv2D、MaxPooling2D、LogSoftmax...）を受け取り、1つのモデルにします。<a href="flowgraph.html#DynamicPorts">+ / &minus;</a> ボタンでレイヤーの数を決めます。</p></section>
+        <section class="step"><h3><b>2</b>オプティマイザーと損失</h3><p>オプティマイザーのノード（モデル、学習率、重み減衰）と損失のノードを<b>回帰学習</b>に入力します。<b>パラメータごとのオプティマイザー</b>は学習ノードではなく、標準のオプティマイザーに入力します。</p></section>
+        <section class="step"><h3><b>3</b>データ</h3><p>整った数値データは<b>学習/テスト分割</b>を通します。CIFAR10、MNIST、FashionMNIST、Cityscapes には専用のノードがあり、<b>汎用データセット</b>は自分のフォルダーを読み込みます。</p></section>
+        <section class="step"><h3><b>4</b>学習、テスト、再利用</h3><p>学習ノードのトリガーを押します。<b>ウィンドウ &gt; レンダリングステータス</b>に進捗と中止が表示されます。テストは Test ノードか <b>Torch モデルを読み込む</b>で行います。学習済みのノードを右クリックして<b>推論ツールを作成する...</b>を選びます。</p></section>
     </div>
     <details><summary>PyTorch の詳細</summary><ul class="tight">
         <li>テンソルは既定で <code>torch.float32</code> です。<b>デフォルトタイプを設定</b>ノードをどこかに（接続せずに）置くと、すべてのテンソルを float64、float16、bfloat16 に変えられます。</li>
@@ -159,14 +159,14 @@
         <li>分類とセグメンテーションも回帰と同じ手順です。データセットのノードの <code>train</code> を Train、Test、Validate のいずれかに設定します。</li>
         <li><b>畳み込みニューラルネット</b>は、手早く試すための固定の CNN を作ります（畳み込み + ReLU + 最大プーリングの層のあと、クラス数まで半分ずつ減る全結合層）。</li>
         <li>学習済みモデルを残すには <code>save state dict</code> をオンにします。<b>ONNXに変換する</b>（Export to ONNX）では、ツールを作る代わりに ONNX にエクスポートします。</li>
-        <li><b>テンソルボードの視覚化</b>（Tensorboard Visualization）：実行の出力フォルダーとポート（6006）を指定してトリガーを押し、<code>localhost:6006</code> を開きます。</li>
+        <li><b>TensorBoard の可視化</b>：実行の出力フォルダーとポート（6006）を指定してトリガーを押し、<code>localhost:6006</code> を開きます。</li>
         <li>独自のデータセットはプラグインにもできます：<a href="plugin_sdk.html#CustomizingTools">ツールのカスタマイズ</a>。</li></ul></details>
     <h3 id="CreateMacro" style="margin-top:16px">モデルマクロを作成</h3>
     <div class="pair fit"><figure><img src="https://photrondev.github.io/iw_packages/assets/ui_create_macro.gif" alt="モデルマクロを作成のダイアログ" loading="lazy"></figure>
-        <p><b>「一連」</b>（Sequential）ノードを右クリックして<b>モデルマクロを作成します...</b>を選び、名前とメモを入力すると、ネットワーク全体が 1つの再利用できるツールになります。別のテスト用ワークフローで同じモデルを組むときに使います。</p></div>
+        <p><b>シーケンシャル</b>ノードを右クリックして<b>モデルマクロを作成...</b>を選び、名前とメモを入力すると、ネットワーク全体が 1つの再利用できるツールになります。別のテスト用ワークフローで同じモデルを組むときに使います。</p></div>
 
     <h2 id="YOLOX">YOLOX</h2>
-    <p>IW は ONNX にエクスポートした YOLOX の検出器を実行できます（<b>YOLOX推論</b>または <b>ONNXランタイムYolox</b>：<code>.onnx</code> モデル、COCO 以外ならクラス、入力サイズは軽量モデルで 416&times;416、それ以外は 640&times;640）。YOLOX の学習ノードはありません。独自の検出器は <a href="aistudio.html#uc-detect">AI Studio</a> か、ウィザードの「検出」で学習してください。出力：検出結果（<code>out</code>）とプレビュー画像。</p>
+    <p>IW は ONNX にエクスポートした YOLOX の検出器を実行できます（<b>YOLOX推論</b>または <b>ONNX Runtime YOLOX</b>：<code>.onnx</code> モデル、COCO 以外ならクラス、入力サイズは軽量モデルで 416&times;416、それ以外は 640&times;640）。YOLOX の学習ノードはありません。独自の検出器は <a href="aistudio.html#uc-detect">AI Studio</a> か、ウィザードの「検出」で学習してください。出力：検出結果（<code>out</code>）とプレビュー画像。</p>
     <p>関連：<a href="flowgraph.html">フローグラフ</a> &middot; <a href="app_menu.html">アプリメニュー</a> &middot; <a href="aistudio.html">AI Studio</a> &middot; <a href="install.html#PackageImportExport">パッケージ</a> &middot; <a href="index.html">ユーザーガイド</a></p>
 </div>
 <script src="../doc_lang.js"></script>

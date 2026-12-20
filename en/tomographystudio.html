@@ -79,8 +79,8 @@
     <h3 id="view">1 View</h3>
     <p><b>1 View</b>: axial, coronal and sagittal slices
         (radiological: the patient's right on the screen's left; letters at the edges, a scale bar, the slice and its position in mm) linked by one
-        cross-hair, and a 3D view: <b>MIP</b>, <b>Volume</b> (shaded by the gradient; Opacity) or <b>Surface</b> (the first point above
-        <i>Surface at</i>, lit; for CT it starts at bone, +300 HU), with <b>Cut away at the cross-hair</b> to open the octant facing you.</p>
+        cross-hair, and a 3D view: <b>MIP</b>, <b>Volume</b> (shaded by the gradient; Opacity) or <b>Surface</b> (the lit surface where values first reach
+        <i>Surface at</i>; for CT it starts at bone, +300 HU), with <b>Cut away at the cross-hair</b> to open the octant facing you.</p>
     <p>Click or drag on a slice to move the cross-hair, wheel for the next slice (arrow keys, Page Up / Down by 10), Ctrl + wheel to zoom,
         middle-drag to pan, right-drag for window and level, drag on the histogram for a new window, presets (Auto, Full range; for CT also Brain,
         Soft tissue, Bone, Lung). Drag the 3D view to turn it, wheel to come closer. Double-click (or keys 1-4) shows one view large, Escape goes
@@ -152,7 +152,7 @@
         with the part as designed: blue on size, red where there is extra material). <b>Result</b>: the pores found against the real number
         (and any that are not real), the smallest pore found, the error in the pores' size, the thinnest wall (against the design) and the most
         extra material (against the real bulge). <b>Pores found</b> lists each pore's diameter: click one to go to it. With the defaults every
-        pore is found with no false ones, sized to within about 0.06 mm, the 0.8 mm floor and the 0.4 mm bulge measured right.</p>
+        pore is found with no false ones, sized to within about 0.06 mm, the 0.8 mm floor and the 0.4 mm bulge measured correctly.</p>
         <p id="real_cube"><b>Data &gt; Real printed cube</b>: a real industrial micro-CT scan (Nikon MCT 225, 9.4 &micro;m voxels,
         250<sup>3</sup>) of a region inside a metal cube made by laser powder-bed printing (STFC, UK, CC BY 4.0; downloaded on first use, 10.9 MB).
         <b>Inspect</b> finds the pores the printing left: a pore is a spot darker than the metal's own noise can make it (five robust standard

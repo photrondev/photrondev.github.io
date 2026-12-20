@@ -3,8 +3,8 @@
 <head>
     <!-- Copyright (c) 2025 Photron USA Inc. - All rights reserved. -->
     <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="b9c83fcbd611e551089f027fb15a70b35de90fe64a1eb77e6268cba1188c8776">
-    <meta name="iw-source-sections" content="(top)=55e9469079,GuiDesignerCodegen=ab3065791a,CodegenDashboards=3796344de4">
+    <meta name="iw-source-sha256" content="851a8109863465cb972a23c6ca190fb0f0af4e9dc7831d1c9ae4a3c1420a96dc">
+    <meta name="iw-source-sections" content="(top)=55e9469079,GuiDesignerCodegen=ab3065791a,CodegenDashboards=33fdfbe107">
     <title>GUI デザイナーとコード生成 - INFINIWORKFLOW マニュアル</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -126,7 +126,7 @@
                             <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
                             <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
                             <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio：ドキュメントとクリップに質問</a></li>
                             <li><a href="genai.html">生成 AI</a></li>
                             <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
                         </ul>
@@ -147,7 +147,7 @@
                             <li class="divider"></li>
                             <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
                         </ul>
                     </li>
 
@@ -167,16 +167,16 @@
                         <ul class="dropdown-menu">
                             <li><a href="motionstudio.html">Motion Studio</a></li>
                             <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
+                            <li><a href="aistudio.html">AI Studio とビデオセグメンテーションスタジオ</a></li>
                             <li><a href="inspectionstudio.html">Inspection Studio</a></li>
                             <li><a href="anomalystudio.html">Anomaly Studio</a></li>
                             <li><a href="spcstudio.html">SPC &amp; Quality Studio</a></li>
                             <li><a href="thermalstudio.html">Thermal Studio</a></li>
                             <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="tomographystudio.html">Tomography Studio</a></li>
+                            <li><a href="cadstudio.html">3D CAD Studio</a></li>
+                            <li><a href="splatstudio.html">Splat Studio</a></li>
                             <li><a href="planttwin.html">プラントツイン</a></li>
                             <li><a href="camerastudio.html">Camera Studio</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
-                            <li><a href="streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
+                            <li><a href="streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
+                            <li><a href="streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -410,7 +410,7 @@
         GUI デザイナーは、ワークフローをスタンドアロンのアプリケーションに変換します。生成されるのは、専用のウィンドウ、ビューアー、パラメーターのサイドバーを備えた C++ または Python のプログラムで、IW なしで動作します。GUI デザイナーは CodeGen から開きます。CodeGen では、OFX プラグインや PFV4 プラグイン、そのほかのコードのエクスポートも行えます。<a href="codegen.html">CodeGen と GUI デザイナーのガイド</a>では、Canvas、Views、Features、Style、Build の各タブと、プログラムの生成と実行について説明しています。
     </p>
     <p>
-        GUI の設定はワークフローファイルに保存されます。ノードを削除して再追加した場合や、同じ種類のノードに置き換えた場合、コントロールは自動的に再接続されます。対応関係がはっきりしない場合は、デザイナーが確認を求めます。デザイナーの <b>GUI 設定をエクスポート</b>と <b>GUI 設定をインポート</b>で、設定をファイルに保存し、別のワークフローにも読み込めます。
+        GUI の設定はワークフローファイルに保存されます。ノードを削除して再追加した場合や、同じ種類のノードに置き換えた場合、コントロールは自動的に再接続されます。対応関係がはっきりしない場合は、デザイナーが確認を求めます。デザイナーの <b>GUI設定をエクスポート</b>と <b>GUI設定をインポート</b>で、設定をファイルに保存し、別のワークフローにも読み込めます。
     </p>
     <p>
         <b>アプリ設定をエクスポート...</b>（「ファイル」メニュー）は、開いているワークフローから生成したアプリ用の設定ファイルを、最後に生成した言語で書き出します：<code>&lt;folder&gt;/&lt;name&gt;/&lt;name&gt;.ini</code>。アプリでは「File」&gt;「Load Settings...」で読み込みます。先にアプリに含まれていないノード（たとえば別のモデルとマスクを使う 2つ目の U-Net）を選択しておくと、その値を、アプリ内の同じ種類のノードの値としてエクスポートできます。そのノードが使うファイルは .ini の隣にコピーされます。これにより、1つのアプリで複数のラインに対応でき、ラインごとに 1つの設定フォルダーを使えます。U-Net のモデルとマスクは設定ファイルに含まれますが、アプリには表示されません。<b>Settings from: Choose package zip...</b>（設定の取得元：パッケージ zip を選択...）では、パッケージ内の学習済みノードから、インポートせずに同じことを行えます。
@@ -428,10 +428,10 @@
         <li><code>--data &lt;folder&gt;</code>：結果の出力先（既定は <code>%LOCALAPPDATA%\&lt;app&gt;</code>）：<code>results\events.sqlite</code>（IW が書き込むのと同じ events、rule_fires、event_actions テーブルで、IW から読み取れます）、<code>evidence\</code> クリップ、CSV ログ。</li>
     </ul>
     <p>
-        <b>Dashboard</b> にチェックを入れると、アプリは IW 自身のダッシュボードページを、壁面スクリーンと同様に読み取り専用で表示します。エンジンは <code>127.0.0.1</code> だけでページを提供し（実行のたびに新しいトークン）、ウィンドウのランタイムがそれを表示するため、カメラタイルはネイティブの映像になります。KPI、グラフ、証拠クリップ付きのアラートフィード、結果ストアのクエリは IW と同じように動作します。ジョブのレコーダーは、同じテーブルに書き込む C++ の Metrics Logger ノードになります。IW の Python を必要とするブロック（Recall、3D スプラット、履歴、シートのセルなど）は、その場所に<i>このアプリにないもの</i>と表示され、タイルに一覧表示されます。ウィンドウを閉じるとアプリが終了します。オプション：<code>--no-window</code>（提供のみ）、<code>--port N</code>、<code>--board &lt;name&gt;</code>、<code>--hold</code>（<code>--every-frame</code> の後も提供を継続）。タイルで指定したタイトルとアイコンが、ウィンドウのタイトルとアイコンになります。
+        <b>Dashboard</b> にチェックを入れると、アプリは IW 自身のダッシュボードページを、壁面スクリーンと同様に読み取り専用で表示します。エンジンは <code>127.0.0.1</code> だけでページを提供し（実行のたびに新しいトークン）、ウィンドウのランタイムがそれを表示するため、カメラタイルはネイティブの映像になります。KPI、グラフ、証拠クリップ付きのアラートフィード、結果ストアのクエリは IW と同じように動作します。ジョブのレコーダーは、同じテーブルに書き込む C++ の Metrics Logger ノードになります。IW の Python を必要とするブロック（Recall、3D スプラット、履歴、シートのセルなど）は、その場所に<i>このアプリでは使えません</i>と表示され、タイルに一覧表示されます。ウィンドウを閉じるとアプリが終了します。オプション：<code>--no-window</code>（提供のみ）、<code>--port N</code>、<code>--board &lt;name&gt;</code>、<code>--hold</code>（<code>--every-frame</code> の後も提供を継続）。タイルで指定したタイトルとアイコンが、ウィンドウのタイトルとアイコンになります。
     </p>
     <p>
-        <b>Sheet</b> にチェックを入れると、アプリは IW 自身のシートページを、同じウィンドウに読み取り専用で表示します（アプリに複数のダッシュボードやシートがある場合は、右下の小さな切り替えボタンで移動します。<code>--sheet &lt;name&gt;</code> では最初にシートを開きます）。数式は IW と同じようにページ内で計算されます。ワークフローにバインドされたセルは同じエンジンサーバーから値を取得します：<code>=IW("node", port)</code> の読み取り、結果ストアのクエリ（集計、グループ、時間区分、ピボット）、行列出力のライブ表、2つのソースの結合、ライブ画像、パラメーターセル（アプリ作成時の値で表示）。キャプチャした静止画はアプリにコピーされます。IW の Python を必要とするセルは、その場所に<i>このアプリにないもの</i>と表示され、タイルに一覧表示されます：<code>=IW.HISTORY</code>、<code>=RECALL</code>、Recall のバインド、シート間のバインド、Python 専用ノードの読み取り。編集、保存、提案、プロンプトはアプリにはありません。
+        <b>Sheet</b> にチェックを入れると、アプリは IW 自身のシートページを、同じウィンドウに読み取り専用で表示します（アプリに複数のダッシュボードやシートがある場合は、右下の小さな切り替えボタンで移動します。<code>--sheet &lt;name&gt;</code> では最初にシートを開きます）。数式は IW と同じようにページ内で計算されます。ワークフローにバインドされたセルは同じエンジンサーバーから値を取得します：<code>=IW("node", port)</code> の読み取り、結果ストアのクエリ（集計、グループ、時間区分、ピボット）、行列出力のライブ表、2つのソースの結合、ライブ画像、パラメーターセル（アプリ作成時の値で表示）。キャプチャした静止画はアプリにコピーされます。IW の Python を必要とするセルは、その場所に<i>このアプリでは使えません</i>と表示され、タイルに一覧表示されます：<code>=IW.HISTORY</code>、<code>=RECALL</code>、Recall のバインド、シート間のバインド、Python 専用ノードの読み取り。編集、保存、提案、プロンプトはアプリにはありません。
     </p>
     <p>
         <b>Report</b> にチェックを入れると、アプリは IW と同じように、ワークフローのレポートをスケジュールに従って C++ で書き出します：すべてのレポートドキュメント（それぞれのスケジュール。なければ毎日 07:00）と、すべてのダッシュボードレポート（<i>daily at</i>（毎日指定時刻）または <i>every N hours</i>（N 時間ごと））。ファイルはアプリのデータフォルダー内の <code>reports\</code> に（別の場所にする場合は <code>--reports &lt;folder&gt;</code>）、<code>&lt;report&gt;_&lt;date&gt;_&lt;time&gt;</code> という名前で出力され、各実行は結果ストアに記録されます。ダッシュボードまたはシートにチェックを入れた場合（ウィンドウのランタイム）、レポートは IW 自身のドキュメントページまたはダッシュボードページから印刷した <b>PDF</b> になり、画面と同じ見た目になります。アラートとレポートだけの場合（ウィンドウなし）は、<b>HTML</b> ファイル（KPI、静的なグラフ、各クリップの 1 フレームとそのリンク付きのアラートフィード）と、グラフおよびアラートフィードごとの <b>CSV</b> になります。ワークフローがレポートやアラートを Webhook に送信する場合、アプリはレポートのファイルパスをそこに送信します。メールやその他の通知手段では送信されません（タイルに一覧表示されます）。オプション：<code>--report-now</code>（すべてのレポートを今すぐ 1 回書き出す）、<code>--report-every-hours H</code> または <code>--report-at HH:MM</code>（テスト用に、すべてのレポートに別のスケジュールを適用）。

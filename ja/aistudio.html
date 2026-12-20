@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="15de881f03f6476902486f05ce7091fc87677e9d3f34a92cfd3b5571273ed617">
-<meta name="iw-source-sections" content="(top)=5843c72964,overview=8c6cda9b7f,uc-segment=ca60db0742,h:1Import the movie=be33939575,h:2Turn it into frames=27c4888fd9,h:3Name your labels=9f55ea96e3,h:4Label one frame by name=9faf559323,h:5Or click on the object=2fb8bea516,h:6Track with SAM 2=254a2b3e55,h:7Fine-tune=862a97a115,h:8Use the model=5f778d0f54,uc-detect=02b7b67e8e,h:1Pick Detection=11f22c079a,h:2Label boxes=d8832a1aad,h:3Test it=5af84561a1,Reference=4b95340cf3,h:AI Labeling Studio=21a56e56ff,h:Video Segmentation Studio=a2005a82a2,h:Tracking (SAM 2)=3488b95840,h:Video Splitting Studio=0a5f7b5a4f,h:Variations=1e16dc94a0,h:Batch Preprocess=fcd8ac1d2f,h:Fine Tuning=aedddddb6e,h:Region Mask=4d181586e7,Videos=1cf1279183,Related=3e91261354">
+<meta name="iw-source-sha256" content="95dc503c241fe7838e27cb1549bf3df6b6772551fa5f9d1908c7a277452193e6">
+<meta name="iw-source-sections" content="(top)=5843c72964,overview=8c6cda9b7f,uc-segment=ca60db0742,h:1Import the movie=be33939575,h:2Turn it into frames=27c4888fd9,h:3Name your labels=9f55ea96e3,h:4Label one frame by name=9faf559323,h:5Or click on the object=2fb8bea516,h:6Track with SAM 2=254a2b3e55,h:7Fine-tune=862a97a115,h:8Use the model=972e430ba3,uc-detect=02b7b67e8e,h:1Pick Detection=11f22c079a,h:2Label boxes=d8832a1aad,h:3Test it=5af84561a1,Reference=4b95340cf3,h:AI Labeling Studio=21a56e56ff,h:Video Segmentation Studio=a2005a82a2,h:Tracking (SAM 2)=3488b95840,h:Video Splitting Studio=0a5f7b5a4f,h:Variations=1e16dc94a0,h:Batch Preprocess=fcd8ac1d2f,h:Fine Tuning=aedddddb6e,h:Region Mask=4d181586e7,Videos=1cf1279183,Related=3e91261354">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIスタジオ - ユーザーガイド</title>
+<title>AI Studio - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
 <style>
     :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #3987e5; --acc2: #93c5fd; }
@@ -69,7 +69,7 @@
 <body>
     <!-- TRANSLATION  -->
 <div class="wrap">
-    <h1 id="overview"><i class="bi bi-bookmark"></i> AIスタジオ</h1>
+    <h1 id="overview"><i class="bi bi-bookmark"></i> AI Studio</h1>
     <p class="lede">動画の中から自分の対象物を見つけるよう IW に教えます。1 フレームを AI で数回クリックしてラベル付けし、残りは SAM 2 に任せ、この PC でモデルを学習してノードとして実行します。エディションについては <a href="ai_studio_edition.html">AI Studio エディション</a>を参照してください。</p>
     <nav><a href="#uc-segment">動画のセグメンテーション</a><a href="#uc-detect">検出器の学習</a><a href="#Reference">スタジオ</a><a href="#Videos">動画</a><a href="#Related">関連ページ</a></nav>
 
@@ -109,7 +109,7 @@
     <h2 id="uc-detect">検出器（ボックス）を学習する</h2>
     <div class="steps">
         <section class="step"><h3><b>1</b>Detection を選ぶ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_16_label_type.jpg" alt="「ラベルの種類を選択」：Detection (YOLO)" loading="lazy">
-            <p>エディションのホームで <b>AIスタジオ</b>をクリックし、<b>Detection (YOLO)</b>（検出）を選んでから画像フォルダーを選びます。</p></section>
+            <p>エディションのホームで <b>AI Studio</b>をクリックし、<b>Detection (YOLO)</b>（検出）を選んでから画像フォルダーを選びます。</p></section>
         <section class="step"><h3><b>2</b>ボックスでラベルを付ける</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_17_detect_frames.jpg" alt="ラベル car と街のフレームが表示された AI Labeling Studio" loading="lazy">
             <p>ラベル（<i>car</i>、<i>person</i>）を追加します。ビューアーでボックスを描くか、<b>AI Smart Find</b> に描かせてから、<b>今すぐトレーニングする</b>をクリックします。</p></section>
         <section class="step wide"><h3><b>3</b>テストする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_18_test_model.jpg" alt="「モデルをテスト」ダイアログ" loading="lazy">
@@ -118,7 +118,7 @@
 
     <h2 id="Reference">スタジオ</h2>
     <div class="cards">
-        <div class="card" id="AiLabeler-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_04_labels.jpg" style="object-position: right top" alt="Track と Spot Check がある AI Labeling Studio のフレーム一覧" loading="lazy"><h3>AI Labeling Studio</h3><p>ラベル、フレーム一覧、Track、Spot Check。フレームを編集すると、ビューアーでラベルを付けられます。</p><details><summary>詳しく</summary><p>ビューアーのキー：<b>s</b> 保存、<b>d</b> 次の画像、<b>r</b> 矩形。ツール：「インサート形状」（Insert Shape）、Freehand（フリーハンド）、Lasso（なげなわ）、AI Smart Segment / Smart Find、AI Point Segment、Go to Frame（フレームへ移動）。<b>AUTO</b> はトラッキングで付いたラベルを削除し、<b>ALL</b> はすべてのラベルを削除します。マスクは PNG ファイルとして <code>.labels/segmentation</code>（キーフレーム）と <code>.labels/auto</code>（トラッキング結果）に保存されます。</p></details></div>
+        <div class="card" id="AiLabeler-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_04_labels.jpg" style="object-position: right top" alt="Track と Spot Check がある AI Labeling Studio のフレーム一覧" loading="lazy"><h3>AI Labeling Studio</h3><p>ラベル、フレーム一覧、「追跡」（Track）、Spot Check。フレームを編集すると、ビューアーでラベルを付けられます。</p><details><summary>詳しく</summary><p>ビューアーのキー：<b>s</b> 保存、<b>d</b> 次の画像、<b>r</b> 矩形。ツール：「図形を挿入」（Insert Shape）、Freehand（フリーハンド）、Lasso（なげなわ）、AI Smart Segment / Smart Find、AI Point Segment、Go to Frame（フレームへ移動）。<b>AUTO</b> はトラッキングで付いたラベルを削除し、<b>ALL</b> はすべてのラベルを削除します。マスクは PNG ファイルとして <code>.labels/segmentation</code>（キーフレーム）と <code>.labels/auto</code>（トラッキング結果）に保存されます。</p></details></div>
         <div class="card" id="VideoStudio-card"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_02_import.jpg" alt="ビデオセグメンテーションスタジオ" loading="lazy"><h3>ビデオセグメンテーションスタジオ</h3><p>ムービーをまとめたプロジェクトフォルダーです。各タイルから処理、ラベリングの起動、バリエーションの表示ができます。</p><details><summary>詳しく</summary><p>ツールバー：<b>New Project</b>（新規プロジェクト）、<b>Open Project</b>（プロジェクトを開く）、<b>Import Media</b>（メディアをインポート）、<b>レポート</b>（ムービーごとのフレーム数とラベル数）、<b>設定</b>、<b>Batch Preprocess</b>（一括前処理）、<b>Extract</b>（抽出）、<b>Archive</b>（フレームとマスクを zip にまとめる）。</p></details></div>
         <div class="card" id="Tracking"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_08_tracking.jpg" alt="トラッキング（SAM 2）" loading="lazy"><h3>トラッキング（SAM 2）</h3><p>キーフレームのマスクをムービーの最後まで伝播します。</p><details><summary>詳しく</summary><p><b>Run in Background</b>（バックグラウンドで実行）でウィンドウが閉じ、バナーに進捗と <b>Cancel Tracking</b>（トラッキングを中止）が表示されます。途中から画面に入ってくる対象物には、別にキーフレームが必要です。</p></details></div>
         <div class="card" id="SplittingStudio"><img src="https://photrondev.github.io/iw_packages/assets/manual/aistudio2_19_splitter.jpg" alt="Video Splitting Studio" loading="lazy"><h3>Video Splitting Studio</h3><p>1024 フレームを超えるムービーで自動的に開き、短いパートに分けて書き出します。</p><details><summary>詳しく</summary><p>開始と終了のピン、<b>Chunk Size</b>（パートあたりのフレーム数、既定値 240）、<b>Frame Skip</b>（N フレームごとに 1 フレームを残す）を設定し、<b>分割</b>をクリックします。各パートがそれぞれタイルになります。</p></details></div>
@@ -140,7 +140,7 @@
     </div>
 
     <h2 id="Related">関連ページ</h2>
-    <p><a href="ai_studio_edition.html">AI Studio エディション</a> · <a href="cadstudio.html">3D CAD スタジオ</a>（CAD モデルから学習用画像を作成） · <a href="anomalystudio.html">Anomaly Studio</a>（良品だけで学習） ·
+    <p><a href="ai_studio_edition.html">AI Studio エディション</a> · <a href="cadstudio.html">3D CAD Studio</a>（CAD モデルから学習用画像を作成） · <a href="anomalystudio.html">Anomaly Studio</a>（良品だけで学習） ·
         <a href="trackingstudio.html">Object Tracking Studio</a> · <a href="clips.html">マイクリップ</a> · <a href="tools.html">ツール</a> · <a href="index.html">ユーザーガイド</a></p>
 </div>
 <script>

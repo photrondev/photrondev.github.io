@@ -101,7 +101,7 @@
     <div class="scroll"><table class="t"><tr><th>Preset</th><th>What it adds</th></tr>
         <tr><td>SORT</td><td>Kalman filter + IoU, one stage: the classic baseline.</td></tr>
         <tr><td>ByteTrack (default)</td><td>Two stages: high-confidence boxes first, then low-confidence ones re-attach people behind others.</td></tr>
-        <tr><td>OC-SORT</td><td>Re-learns the velocity across a gap; momentum and recovery.</td></tr>
+        <tr><td>OC-SORT</td><td>Re-estimates the velocity after a gap, so a lost person is picked up again.</td></tr>
         <tr><td>BoT-SORT</td><td>Box-size Kalman (x, y, w, h) and camera-motion compensation for pans and shake.</td></tr>
         <tr><td>BoT-SORT + re-ID</td><td>Appearance re-identification after gaps of seconds. Needs a re-ID model (.onnx).</td></tr></table></div>
     <p>The numbers under the presets override them: <b>High confidence</b>, <b>IoU threshold</b>, <b>Max age (frames)</b>, <b>Probation (hits)</b>, <b>Re-link window (s)</b>,
@@ -134,7 +134,7 @@
     <ul class="tight">
         <li>HOTA, CLEAR and IDF1 equal TrackEval on frozen outputs; truth against itself scores 1.0.</li>
         <li>Synthetic scenes with exact IDs: 20 frames of full occlusion, speed changes across gaps, camera pan, re-ID swaps, counts, dwell, floor speed within its &sigma;.</li>
-        <li>Speed gates on the IW runtime engine with 50 and 150 objects per frame.</li>
+        <li>Speed tests pass on the IW runtime engine with 50 and 150 objects per frame.</li>
         <li>Not proven yet: camera-motion gain on moving footage, unique-count bias on labelled site clips, metres on a surveyed walk.</li></ul>
     <div class="note">Detector licences: YOLOX is Apache-2.0. YOLOv5/8/10 (AGPL) and YOLOv7/9 (GPL) are fine for evaluation, not for a shipped app.</div>
 

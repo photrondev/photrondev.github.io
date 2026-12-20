@@ -145,7 +145,7 @@
         <section class="step" id="sheet-toolbar"><h3 id="sheet-tools"><b>3</b>Use formulas and tools</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_14_insert_function.jpg" alt="Insert function: a searchable function list with arguments and a previewed result" loading="lazy">
             <p><b>fx</b> lists every function with an example; pick ranges on the sheet and see the result before inserting. The toolbar adds charts, pivots, table calculations, alerts and <b>From results</b> values.</p></section>
         <section class="step" id="sheet-describe"><h3><b>4</b>Or describe it</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_12_history_chart.jpg" alt="A sheet with a history column, summary cells and a live chart" loading="lazy">
-            <p><b>Describe it</b> builds a sheet from one sentence ("people count per minute with average and peak and a chart") and shows a preview to <b>Accept</b> or <b>Discard</b>. <b>Suggest from this workflow</b> works by rules.</p></section>
+            <p><b>Describe it</b> builds a sheet from one sentence ("people count per minute with average and peak and a chart") and shows a preview to <b>Accept</b> or <b>Discard</b>. <b>Suggest from this workflow</b> uses fixed rules, not AI.</p></section>
     </div>
     <details id="formulas"><summary>Formulas, charts and Excel files</summary>
         <p><b>Functions</b>: SUM, AVERAGE, MIN, MAX, MEDIAN, STDEV, COUNT(A), ROUND(UP/DOWN), ABS, SQRT, PERCENTILE, RANK, IF, IFERROR, AND, OR, NOT, SUMIF(S), COUNTIF(S), AVERAGEIF(S),
@@ -164,7 +164,7 @@
             <li><b>Insert live block</b>: a number, chart, table, live picture, still or Recall answer. Blocks are tagged LIVE, FIXED or STILL.</li>
             <li><b>Sign-off</b>: add reviewers; each signs in turn. The last signature freezes the document: values become fixed, pictures become stored stills, and a signed version is saved. The live draft stays editable.</li>
             <li><b>Versions</b> lists the draft and every signed copy. <b>Comments</b> on paragraphs.</li>
-            <li><b>Share</b>, <b>PDF</b> (A4) and <b>Word (.docx)</b> export and import.</li>
+            <li><b>Share</b>, <b>PDF</b> (A4) export; <b>Word (.docx)</b> export and import.</li>
         </ul></div>
     </div>
 
@@ -195,7 +195,7 @@
     <ul class="tight" id="data">
         <li id="MetricsLogger"><b>Metrics Logger</b> writes any wired output (numbers, text, tables, even from C++ nodes) as rows with time and frame into the workflow's results store. Charts over time, worst-frame blocks, pivots and alerts read from it.</li>
         <li id="DashboardRecorder">IW adds hidden loggers for you when you bind a C++ number: they are not drawn, saved or exported, and are rebuilt when a board needs them. On close, IW may ask <b>Keep recording in the background?</b></li>
-        <li id="ObjectTrackerCounts">A detector's count is per frame (occupancy, not visitors). For unique counts, dwell and line crossings add an <b>Object Tracker</b>.</li>
+        <li id="ObjectTrackerCounts">A detector's count is per frame (occupancy, not visitors). For unique counts, dwell time and line crossings, add an <b>Object Tracker</b>.</li>
         <li id="ExportPDF">The <b>Export PDF</b> node prints a board when triggered.</li>
     </ul>
 

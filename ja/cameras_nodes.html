@@ -126,7 +126,7 @@
                             <li><a href="showcase_edition.html#aipanel">最近の会話、編集と調整</a></li>
                             <li><a href="editions_guide.html#Clip_Ask_AI">クリップについて AI に質問</a></li>
                             <li><a href="showcase_edition.html#build">プロンプトでソリューションを作成</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ：ドキュメントとクリップに質問</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio：ドキュメントとクリップに質問</a></li>
                             <li><a href="genai.html">生成 AI</a></li>
                             <li><a href="mcp.html">MCP：AI エージェントが IW を操作</a></li>
                         </ul>
@@ -147,7 +147,7 @@
                             <li class="divider"></li>
                             <li><a href="motionstudio.html">動きの計測（Motion Studio）</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析とレポート</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
                         </ul>
                     </li>
 
@@ -167,16 +167,16 @@
                         <ul class="dropdown-menu">
                             <li><a href="motionstudio.html">Motion Studio</a></li>
                             <li><a href="simstudio.html">Sim Studio</a></li>
-                            <li><a href="knowledge_studio.html">ナレッジスタジオ</a></li>
-                            <li><a href="aistudio.html">AI スタジオとビデオセグメンテーションスタジオ</a></li>
+                            <li><a href="knowledge_studio.html">Knowledge Studio</a></li>
+                            <li><a href="aistudio.html">AI Studio とビデオセグメンテーションスタジオ</a></li>
                             <li><a href="inspectionstudio.html">Inspection Studio</a></li>
                             <li><a href="anomalystudio.html">Anomaly Studio</a></li>
                             <li><a href="spcstudio.html">SPC &amp; Quality Studio</a></li>
                             <li><a href="thermalstudio.html">Thermal Studio</a></li>
                             <li><a href="trackingstudio.html">Object Tracking Studio</a></li>
-                            <li><a href="tomographystudio.html">トモグラフィー スタジオ</a></li>
-                            <li><a href="cadstudio.html">3D CAD スタジオ</a></li>
-                            <li><a href="splatstudio.html">デジタルツインスタジオ</a></li>
+                            <li><a href="tomographystudio.html">Tomography Studio</a></li>
+                            <li><a href="cadstudio.html">3D CAD Studio</a></li>
+                            <li><a href="splatstudio.html">Splat Studio</a></li>
                             <li><a href="planttwin.html">プラントツイン</a></li>
                             <li><a href="camerastudio.html">Camera Studio</a></li>
                             <li><a href="clip_analysis.html">ハイスピードクリップ解析</a></li>
@@ -189,8 +189,8 @@
                         <ul class="dropdown-menu">
                             <li><a href="fastcam_guide.html#FASTCAM_Studio">Photron カメラコントロール（FASTCAM）</a></li>
                             <li><a href="fastcam_guide.html">FASTCAM ガイド</a></li>
-                            <li><a href="streamcam_guide.html#Streaming_Camera_Studio">ストリーミングカメラスタジオ（Web カメラ、GenTL）</a></li>
-                            <li><a href="streamcam_guide.html">ストリーミングカメラスタジオ ガイド</a></li>
+                            <li><a href="streamcam_guide.html#Streaming_Camera_Studio">Streaming Camera Studio（Web カメラ、GenTL）</a></li>
+                            <li><a href="streamcam_guide.html">Streaming Camera Studio ガイド</a></li>
                             <li class="dropdown-submenu">
                                 <a class="dropdown-toggle photron-link" href="javascript:void(0);"> INFINICAM </a>
                                 <ul class="dropdown-menu">
@@ -421,21 +421,21 @@
 
     <p>トリガーされると、トリガーの前（プリロール）とあと（ポストロール）のフレームを保存します。例：部品がコンベアから落ち始めた時点で、ワークフローがトリガーをかけるとします。プリロール 2000、ポストロール 1000 の場合、落下前の 2000 フレームと落下後の 1000 フレーム、合計 3000 フレームが得られます。</p>
 
-    <p><b>形式</b>（format）入力で、<b>.avi</b>、<b>.mp4</b>、<b>.mdat (compressed)</b>（圧縮）のいずれかを選びます。.avi と .mp4 は、すべてのフレームをデコードし、選んだコーデックで再エンコードするため、時間がかかります。.mdat はカメラ自身が圧縮したフレームをそのまま保存するので、保存が速く、細部もすべて保たれます。画像を含む .mdat と、撮影の設定を含む .cih の 2つのファイルが書き出されます。2 秒の .mdat は数百メガバイトになることがあります。.mdat は <b>Infinicam ムービーリーダー</b>ノードで開きます。</p>
+    <p><b>形式</b>（format）入力で、<b>.avi</b>、<b>.mp4</b>、<b>.mdat (compressed)</b>（圧縮）のいずれかを選びます。.avi と .mp4 は、すべてのフレームをデコードし、選んだコーデックで再エンコードするため、時間がかかります。.mdat はカメラ自身が圧縮したフレームをそのまま保存するので、保存が速く、細部もすべて保たれます。画像を含む .mdat と、撮影の設定を含む .cih の 2つのファイルが書き出されます。2 秒の .mdat は数百メガバイトになることがあります。.mdat は <b>Infinicamムービーリーダー</b>ノードで開きます。</p>
 
     <p>保存中にもう一度トリガーすると、途中で停止します。それまでに集めたフレームが書き出されます。</p>
 
-    <p>.mdat の場合、<b>constant saving</b>（連続保存）を使うと、プリロールとポストロールの分で停止せずに、ファイルが <b>file size (mb)</b>に達するまでトリガー後も撮影を続けます。</p>
+    <p>.mdat の場合、<b>常時保存</b>（constant saving）を使うと、プリロールとポストロールの分で停止せずに、ファイルが<b>ファイルサイズ</b>（file size (mb)）に達するまでトリガー後も撮影を続けます。</p>
 
     <h4>3. INFINICAM Trio（3 台のカメラによる RGB 合成）ノード：</h4>
 
-    <p>INFINICAM を 3 台以上接続すると、ツールボックスに<b>「インフィニカム トリオ」（Infinicam Trio）</b>も表示されます。3 台のモノクロカメラを 1つの同期したユニットとして動作させ、それぞれのフレームを 1 枚のカラー画像にまとめます。左が赤、中央が緑、右が青です。3 台のカメラは 1 組の設定（フレームレート、シャッター、解像度、露光）を共有します。</p>
+    <p>INFINICAM を 3 台以上接続すると、ツールボックスに<b>「INFINICAM Trio」（Infinicam Trio）</b>も表示されます。3 台のモノクロカメラを 1つの同期したユニットとして動作させ、それぞれのフレームを 1 枚のカラー画像にまとめます。左が赤、中央が緑、右が青です。3 台のカメラは 1 組の設定（フレームレート、シャッター、解像度、露光）を共有します。</p>
 
     <p>Trio ノードをキャンバスにドロップすると選択画面が開くので、左、中央、右の各スロットにカメラをドラッグします。この選択はそのノードで固定されます。別のカメラを使うには、ノードを削除して新しい Trio ノードを追加します。カラーカメラは使用できません。左のカメラが同期のマスターで、中央と右はそれに従います。フレームの同期がずれた場合（フレーム落ち、ケーブルの緩みなど）、ノードは最後の正常な画像を保持し、同期が乱れていることを通知します。</p>
 
     <p>出力：<b>out</b>（カラー合成画像）、<b>strip</b>（3つのフレームを横に並べたもの）、<b>stitched</b>（Camera Studio の <b>stitch</b> 行列を使った 1 枚の横長画像）。strip と stitched は、何かが使っている間だけ計算されます。</p>
 
-    <p>Trio を撮影するには、出力を <b>Infinicam Trio Save Movie</b> に接続し、トリガーをかけます。カラーの .avi または .mp4（上記と同じくプリロールとポストロール付き）、または静止画の .png を保存します。合成画像は PC 上で作られるため、Trio には .mdat はありません。</p>
+    <p>Trio を撮影するには、出力を「<b>INFINICAM Trio ムービー保存</b>」（Infinicam Trio Save Movie）に接続し、トリガーをかけます。カラーの .avi または .mp4（上記と同じくプリロールとポストロール付き）、または静止画の .png を保存します。合成画像は PC 上で作られるため、Trio には .mdat はありません。</p>
 
     <h4 id="NetworkCameras">4. ネットワーク（GbE）カメラ：</h4>
 
