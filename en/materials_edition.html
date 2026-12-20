@@ -6,19 +6,91 @@
 <title>Materials &amp; Stress Edition - User Guide</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
 <style>
-    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
-    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
-    .lede { color: #8b95a5; max-width: 75ch; }
-    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
-    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
-    a { color: #93c5fd; }
-    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
-    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
-    ol li, ul li { margin: 4px 0; }
-    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
-    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
-  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
 </style>
 <script src="/iw_external.js"></script>
     <link rel="stylesheet" href="../doc_mobile.css">
@@ -26,123 +98,76 @@
 <body>
 <div class="wrap">
     <h1><i class="bi bi-bricks"></i> Materials &amp; Stress Edition</h1>
-    <p class="lede">Strain, stress, vibration and impact from high-speed footage: Materials Studio's five simulated tests with exact truth, Motion Studio's material applications on your own clips, and industrial CT.</p>
-    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#use">Step by step</a><a href="#details">Details</a></nav>
+    <p class="lede">Strain, stress, vibration and impact from high-speed footage, every result checked against the truth.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Video</a><a href="#use">Step by step</a><a href="#Materials_Studio">The 5 tests</a><a href="#details">Details</a></nav>
+    <span class="old-anchors"><a id="home"></a><a id="Materials_Edition"></a></span>
 
-    <h2 id="for">1. What it is for</h2>
-    <p>For materials and structures labs: strain, stress, vibration and impact from high-speed footage, every result checked against the truth.
-        Licence area <b>Materials, Safety &amp; Aerospace</b>. It is not free: a full licence and the 90-day trial include it.</p>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_01_home.jpg" alt="The Materials &amp; Stress Edition home: Materials Studio, the Motion Studio material applications, Industrial CT, the camera studios and the workflow editor" loading="eager">
+        <figcaption>The Materials &amp; Stress home: Materials Studio for simulated tests with exact truth, Motion Studio applications for your own footage, Industrial CT.</figcaption></figure>
 
-    <h2 id="start">2. Starting</h2>
-    <p>Start IW from the <b>InfiniWorkflow Editions</b> desktop shortcut and pick this edition's tile (the installer makes one Editions shortcut, not one per edition),
-        or run <code>INFINIWORKFLOW_MATERIALS_EDITION.bat</code> in the IW folder, or <code>app.py -edition materials</code>. It opens on the edition's home.</p>
+    <h2 id="for">What it is for</h2>
+    <p>For materials and structures labs. <b>Materials Studio</b> has five simulated tests (fringe projection, photoelasticity, video vibration, Hopkinson bar, board drop) with the exact truth. Motion Studio measures your own clips: strain, vibration, fracture, impact.</p>
+    <div class="facts"><div class="fact"><b>Licence</b>Materials, Safety &amp; Aerospace; a full licence and the 90-day trial include it</div><div class="fact"><b>Edition id</b><code>materials</code></div></div>
 
-    <h2 id="videos">3. Videos</h2>
-    <p>The Materials &amp; Stress Edition and Materials Studio, app by app.</p>
-    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/YfWk7ieibps" title="Materials &amp; Stress Edition" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h2 id="start">Starting</h2>
+    <p>Pick the <b>Materials &amp; Stress Edition</b> tile in <b>InfiniWorkflow Editions</b> (the desktop shortcut), or run <code>INFINIWORKFLOW_MATERIALS_EDITION.bat</code> in the IW folder, or <code>app.py -edition materials</code>. It opens on the home above.</p><p>The home works like every edition home (<a href="editions_guide.html#Edition_Home">Edition homes</a>): type a request in the prompt bar and press <b>Go</b>, and the AI assistant does the work with IW's own tools in the AI panel. <b>Clips</b> is your clip library and <b>Ask</b> asks about your clips (<a href="clips.html">My clips</a>).</p>
 
-    <p>Tomography Studio in depth, one chapter per app: see the Industrial CT chapter for the edition's CT tile.</p>
-    <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/k5ooNhmKyRs" title="Tomography Studio" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h2 id="videos">Video</h2>
+    <div class="vids one">
+        <a class="yt" data-id="YfWk7ieibps" href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/YfWk7ieibps/hqdefault.jpg')"><span>Materials &amp; Stress Edition: Materials Studio, test by test</span></a>
+    </div>
 
-    <h2 id="home">4. The home</h2>
-    <p>The home has the same layout as every edition home (see <a href="editions_guide.html#Edition_Home">Edition homes</a> in the manual).
-        The prompt bar asks <i>What do you want to test?</i>: type a request and press <b>Go</b>, and the AI assistant named on the <b>AI:</b> chip does the work with IW's own tools,
-        live in the AI panel (with <b>Stop</b>, <b>Refine</b> and <b>Recent AI conversations</b>). <b>Studios | Clips | Ask</b>: <b>Studios</b> holds the tiles below,
-        <b>Clips</b> is your clip library (each clip has <b>Ask AI</b>), and <b>Ask</b> asks about the clips in plain words. <b>Tutorial</b> (top) plays the edition's video;
-        <b>Settings</b> and <b>Exit</b> are at the bottom.</p>
+    <h2 id="use">Step by step</h2>
+    <div class="steps" id="materials_steps">
+        <section class="step wide"><h3><b>1</b>Open Materials Studio</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_02_start.jpg" alt="Materials Studio Start: the 5 tests" loading="lazy">
+            <p>Press the <b>Materials Studio</b> tile. <b>Start</b> asks <i>What do you want to test?</i>: click a test, or use the tabs at the top.</p></section>
+    </div>
+    <div class="steps duo">
+        <section class="step"><h3><b>2</b>Set it up, press Measure</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_03_settings_short.jpg" alt="The side panel of photoelasticity: settings, Measure and Result" loading="lazy">
+            <p>Change the test in the side panel (load, pictures, noise...), then press <b>Measure</b>. <b>Result</b> says how close it came; green is good. <b>Load shown</b> or <b>Camera</b> moves through the pictures.</p></section>
+        <section class="step"><h3><b>3</b>Compare with the truth</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_13_hopkinson.jpg" alt="Hopkinson bar: the fast camera on the sample, stress-strain from gauges and camera against the truth, and the bar gauges" loading="lazy">
+            <p>Charts show the truth dashed and the measurement solid. Here the Hopkinson bar gives the stress-strain curve twice, from the strain gauges and from the camera.</p></section>
+    </div>
+    <div class="steps">
+        <section class="step wide"><h3><b>4</b>Your own footage</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_04_own_footage.jpg" alt="The On your own footage row of Materials Studio" loading="lazy">
+            <p><b>On your own footage</b> opens Motion Studio's <a href="motionstudio.html#apps">material applications</a> (material testing, <a href="motionstudio.html#dic">strain &amp; DIC</a>, vibration, fracture, <a href="motionstudio.html#app-drop">drop</a>, <a href="motionstudio.html#app-ballistics">ballistics</a>, <a href="motionstudio.html#app-blast">blast</a>) and Industrial CT in <a href="tomographystudio.html">Tomography Studio</a>.</p></section>
+    </div>
 
-    <table>
-        <tr><th>Tile</th><th>What it does</th><th>Guide</th></tr>
-        <tr><td><b>Materials Studio</b></td><td>Fringe projection, photoelasticity, video vibration, Hopkinson bar and board drop: simulated tests with exact truth.</td><td><a href="#Materials_Studio">Materials Studio below</a></td></tr>
-        <tr><td><b>Material Testing</b></td><td>Strain, elongation and Poisson's ratio of a tensile test, from tracked marks.</td><td><a href="motionstudio.html#apps">Motion Studio applications</a></td></tr>
-        <tr><td><b>Strain &amp; DIC</b></td><td>Full-field strain from a speckle pattern, tensile properties with uncertainty; stereo DIC.</td><td><a href="motionstudio.html#dic">Strain &amp; DIC</a></td></tr>
-        <tr><td><b>Vibration</b></td><td>Natural frequencies, damping and mode shapes from tracked points.</td><td><a href="motionstudio.html#apps">Motion Studio applications</a></td></tr>
-        <tr><td><b>Rotating Machinery</b></td><td>RPM, run-out and shaft orbit.</td><td><a href="motionstudio.html#apps">Motion Studio applications</a></td></tr>
-        <tr><td><b>Fracture &amp; Crack</b></td><td>Crack tips tracked: tip speed with uncertainty, arrest, branching, fragments.</td><td><a href="motionstudio.html#fracture">Fracture</a></td></tr>
-        <tr><td><b>Drop &amp; Impact</b></td><td>Impact speed, bounce and contact time.</td><td><a href="motionstudio.html#apps">Motion Studio applications</a></td></tr>
-        <tr><td><b>Ballistics</b></td><td>Velocity, drag and trajectory of a projectile.</td><td><a href="motionstudio.html#apps">Motion Studio applications</a></td></tr>
-        <tr><td><b>Blast</b></td><td>Shock speed, overpressure and fragments.</td><td><a href="motionstudio.html#apps">Motion Studio applications</a></td></tr>
-        <tr><td><b>Industrial CT</b></td><td>A cast part scanned by CT: hidden pores found and sized, the thinnest wall measured, the shape checked against its CAD.</td><td><a href="tomographystudio.html">Industrial CT</a></td></tr>
-        <tr><td><b>Camera Studio</b></td><td>Calibrate the cameras and check what each one covers.</td><td><a href="camerastudio.html">Camera Studio</a></td></tr>
-        <tr><td><b>INFINICAM Studio</b></td><td>Record synced INFINICAM takes straight to disk.</td><td><a href="infinicam.html">INFINICAM guide</a></td></tr>
-        <tr><td><b>Photron Camera Control</b></td><td>Record FASTCAM takes: Rec ready, trigger and memory download per camera.</td><td><a href="fastcam_guide.html">Photron Camera Control guide</a></td></tr>
-        <tr><td><b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="flowgraph.html">Workflow editor</a></td></tr>
-    </table>
+    <h2 id="Materials_Studio">The 5 tests</h2>
+    
+    <div class="cards">
+        <section class="card" id="Materials_Fringe"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_10_fringe_card.jpg" alt="Fringe projection" loading="lazy"><h3>Fringe projection</h3><p>Stripes on a part, shifted between pictures: the 3D shape, or how far it moved under load, to about 0.05 mm RMS over 100 mm.</p></section>
+        <section class="card" id="Materials_Photoelasticity"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_11_photoelastic_card.jpg" alt="Photoelasticity" loading="lazy"><h3>Photoelasticity</h3><p>A clear disk between crossed polarisers, filmed while the load ramps: the stress everywhere, and the load read back within 0.1 %.</p></section>
+        <section class="card" id="Materials_Vibration"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_12_vibration_card.jpg" alt="Video vibration" loading="lazy"><h3>Video vibration</h3><p>A tapped beam filmed with no markers: three natural frequencies within 0.1 %, their mode shapes and damping.</p></section>
+        <section class="card" id="Materials_Hopkinson"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_13_hopkinson_card.jpg" alt="Hopkinson bar" loading="lazy"><h3>Hopkinson bar</h3><p>A sample crushed between two bars in a tenth of a millisecond: stress-strain from the gauges and from the camera, within 3 % at 5 % strain.</p></section>
+        <section class="card" id="Materials_Board_Drop"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_materials_14_boarddrop_card.jpg" alt="Board drop" loading="lazy"><h3>Board drop</h3><p>A circuit board dropped onto a hard stop and filmed side-on: its bending and the strain under the chip by DIC, against the exact response.</p></section>
+    </div>
 
-    <h2 id="use">5. Step by step</h2>
-    <!-- screenshots -->
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/materials_edition_01_home.jpg" alt="The Materials home: Materials Studio, the On your own footage applications and the workflow editor." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Materials home: Materials Studio, the On your own footage applications and the workflow editor.</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/materials_edition_02_studio_start.jpg" alt="Materials Studio, Start: five simulated tests with exact truth, and the On your own footage applications." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Materials Studio, Start: five simulated tests with exact truth, and the On your own footage applications.</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/materials_edition_03_photoelasticity.jpg" alt="Photoelasticity: the polariscope fringes drawn by the engine, the fringe order measured beside the exact solution, the error map and the profile; Result reads the load back within 0.03 %." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Photoelasticity: the polariscope fringes drawn by the engine, the fringe order measured beside the exact solution, the error map and the profile; Result reads the load back within 0.03 %.</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/materials_edition_04_hopkinson_bar.jpg" alt="Hopkinson bar: the fast camera on the sample, the stress-strain curve from the gauges and from the camera against the truth (dashed), and the strain gauge signals on both bars." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Hopkinson bar: the fast camera on the sample, the stress-strain curve from the gauges and from the camera against the truth (dashed), and the strain gauge signals on both bars.</figcaption></figure>
-    <h3>Materials Studio</h3>
-    <ol>
-        <li>Press the <b>Materials Studio</b> tile (or Studios &gt; Additional studios &gt; <b>Materials Studio</b> in the editor).</li>
-        <li>The <b>Start</b> screen asks <i>What do you want to test?</i> Pick one of the five tests: <b>Fringe projection</b>, <b>Photoelasticity</b>, <b>Video vibration</b>,
-            <b>Hopkinson bar</b> or <b>Board drop test</b> (each marked <i>simulated, exact truth</i>). The tabs at the top (<b>Fringes</b>, <b>Photoelasticity</b>,
-            <b>Vibration</b>, <b>Hopkinson bar</b>, <b>Board drop</b>) switch between them.</li>
-        <li>Change the test in the side panel (for example <b>Shifts</b>, <b>Projector</b> and <b>Noise</b> for fringes, <b>Load (N)</b> and <b>Fringe value</b> for
-            photoelasticity, <b>Sample</b> and <b>Striker (m/s)</b> for the Hopkinson bar, <b>Shock (g)</b> for the board drop).</li>
-        <li>Press <b>Measure</b>. The pictures are drawn by the engine; the charts show the truth dashed and the measurement solid; <b>Result</b> says how close it came.</li>
-        <li>Scrub with the app's slider where it has one (<b>Load shown</b>, <b>Show</b> with <b>Mode 1</b> to <b>Mode 3</b> and <b>Play</b>, <b>Camera</b>).</li>
-        <li><b>Tutorial</b> in the header plays the video; <b>Home</b> goes back to the edition home.</li>
-    </ol>
-    <h3>On your own footage</h3>
-    <p>The Start screen's <b>On your own footage</b> row (and the home tiles) opens Motion Studio on an application: <b>Material testing</b>, <b>Strain &amp; DIC</b>,
-        <b>Vibration</b>, <b>Rotating Machinery</b>, <b>Fracture &amp; Crack</b>, <b>Drop &amp; Impact</b>, <b>Ballistics</b> or <b>Blast</b>; <b>Industrial CT</b> opens Tomography Studio (a studio shared with other editions) on that app only: a cast part scanned by CT, its hidden pores found and sized, the thinnest wall measured and the shape checked against its CAD.
-        In Motion Studio pick a clip, place the points, track and read the results with their uncertainty: see the <a href="motionstudio.html">Motion Studio guide</a>.
-        You can also ask on the home, for example <i>the strain field of a tensile test</i>, and the AI sets Motion Studio up for you.</p>
+    <h2 id="details">Details</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>Tile</th><th>Opens</th></tr>
+        <tr><td>Materials Studio</td><td>The five tests above (also <b>Studios &gt; Additional studios &gt; Materials Studio</b> in the editor)</td></tr>
+        <tr><td>Material Testing, Strain &amp; DIC, Vibration, Rotating Machinery, Fracture &amp; Crack, <a href="motionstudio.html#app-drop">Drop &amp; Impact</a>, <a href="motionstudio.html#app-ballistics">Ballistics</a>, <a href="motionstudio.html#app-blast">Blast</a></td><td>Motion Studio on that application, on your clips (<a href="motionstudio.html#apps">Motion Studio</a>, <a href="motionstudio.html#dic">Strain &amp; DIC</a>)</td></tr>
+        <tr><td>Industrial CT</td><td>Tomography Studio on that app only: pores found and sized, the thinnest wall (<a href="tomographystudio.html">Tomography Studio</a>)</td></tr>
+        <tr><td>Camera Studio, INFINICAM Studio, Photron Camera Control</td><td>Calibrate cameras and record takes: <a href="camerastudio.html">Camera Studio</a>, <a href="infinicam.html">INFINICAM guide</a>, <a href="fastcam_guide.html">Photron Camera Control guide</a></td></tr>
+            <tr><td>Workflow editor</td><td>This edition's nodes only (<a href="flowgraph.html">Workflow editor</a>)</td></tr>
+    </table></div>
+    <p>Every Materials Studio test is simulated with the exact truth and measured from its pictures the way the real test is, on the IW engine.</p>
 
-<h2 id="details">7. Details</h2>
-    <h3 id="Materials_Edition">Materials &amp; Stress Edition</h3>
-    <p>Licence <b>Materials, Safety &amp; Aerospace</b> (<code>-edition materials</code>, <code>INFINIWORKFLOW_MATERIALS_EDITION.bat</code>). Its home opens
-        <a href="#Materials_Studio">Materials Studio</a>, Motion Studio's material applications (material testing, strain &amp; DIC, vibration,
-        rotating machinery, fracture, drop &amp; impact, ballistics and blast; see <a href="motionstudio.html#MotionStudio">Motion Studio</a>), <b>Industrial CT</b>
-        (Tomography Studio opened on that app only, see <a href="tomographystudio.html">Industrial CT</a>), Camera Studio, INFINICAM Studio, Photron Camera Control
-        and the workflow editor with this edition's nodes. Tutorial: <a href="https://youtu.be/YfWk7ieibps" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Materials &amp; Stress Edition</a>.
-        A full licence and the 90-day trial include it.</p>
-
-    <h3 id="Materials_Studio">Materials Studio</h3>
-    <p>Studios &gt; Additional studios &gt; <b>Materials Studio</b> (the Materials &amp; Stress group), or the Materials &amp; Stress Edition home.
-        Five apps, one tab each. Every app is a simulated test with exact truth, measured from its pictures the way the real test is, by the IW
-        runtime engine; change the test in the side panel, press <b>Measure</b>, and the result shows how close it came. The pictures are drawn by
-        the engine (in IW's window and in a browser); the charts show the truth dashed and the measurement solid.</p>
-    <h4 id="Materials_Fringe">App: Fringe projection</h4>
-    <p>A projector lays stripes on a part (a dome, a dent and a raised block), shifted a little between pictures, and the camera sees them bent by
-        the part's height. The phase at each pixel (from 3 to 12 <b>Shifts</b>) gives the height; a ladder of coarser stripe sets tells which
-        stripe is which, so steps and separate areas unwrap without a path through the image. A flat reference plane is measured once and taken
-        away. <b>Measure: Deformation</b> measures the part twice, before and after a load, and shows the difference (a plate bulging 0.6 mm).
-        <b>Projector: Uncorrected</b> bends the stripes' brightness (gamma 2.2): with 3 shifts this leaves a ripple; 4 or more shifts cancel most of
-        it. Pictures: the stripes, the wrapped phase, the truth, the measurement and the error, and a profile through the dome. With the
-        defaults the height is measured to about 0.05 mm RMS over a 100 mm field.</p>
-    <h4 id="Materials_Photoelasticity">App: Photoelasticity</h4>
-    <p>A clear disk (50 mm, 6 mm thick) pressed across its diameter between crossed circular polarisers lights up in fringes where it is
-        stressed. It is filmed while the load ramps up (<b>Pictures</b>: 16 to 128 frames), and each pixel brightens and darkens once per fringe;
-        the fringe order at each pixel is fitted to its light over the ramp (load stepping), so uneven lighting does not matter. The fringe order
-        times the <b>Fringe value</b> over the thickness is the difference of the principal stresses, checked against the exact elastic solution;
-        the order at the centre gives the load back (N = 8P / (&pi; D f<sub>&sigma;</sub>)). <b>Load shown</b> scrubs the ramp. The contact
-        zones, where the fringes are too dense for the ramp, are left out. With the defaults the load is read back within 0.1 %.</p>
-    <h4 id="Materials_Vibration">App: Video vibration</h4>
-    <p>A beam clamped at one end is tapped and filmed (1000 to 5000 frames a second). Every column of the picture is followed to a hundredth of a
-        pixel against the first frame, with no markers. The spectrum of all the columns gives the natural frequencies; each column's part of a
-        peak gives the mode shape, compared with the exact cantilever modes (MAC, 1 = the same shape); the decay of each mode gives its damping.
-        <b>Show</b> plays each measured mode shape magnified. Peaks that are harmonics of a stronger one are skipped; when fewer than three modes
-        stand above the noise the app says so. With the defaults the three frequencies come out within 0.1 % and the shapes with MAC above 0.9.</p>
-    <h4 id="Materials_Hopkinson">App: Hopkinson bar</h4>
-    <p>A split Hopkinson (Kolsky) bar: a striker hits the input bar, and the stress wave squeezes a 10 x 5 mm sample (aluminium, copper or
-        steel, each with its own Johnson-Cook flow stress) against the output bar in about a tenth of a millisecond. Strain gauges on both bars
-        give the classic answer (the strain rate from the reflected wave, the stress from the transmitted wave, a 2 &micro;s moving average, and the
-        force balance of the two faces); a fast camera (100k to 500k frames a second) films the sample and the bar ends, which are tracked by their
-        own surface, so the strain comes straight from the pictures. Both stress-strain curves are compared with the true one. <b>Camera</b>
-        scrubs the video; the tracked faces are ticked at its edges. With the defaults the stress at 5 % strain comes out within 3 % from both.</p>
-    <h4 id="Materials_Board_Drop">App: Board drop</h4>
-    <p>A circuit board on four posts is dropped onto a hard stop (a half-sine shock, 1500 g for 0.5 ms by default) and filmed side-on. The
-        speckle on its edge is followed by DIC (15 x 7 pixel subsets every 2 mm, sub-pixel by Gauss-Newton), the posts' own motion is taken away,
-        and the board's first bending modes fitted between the posts give the deflection and the strain on the bottom surface under the chip,
-        against the exact response. Also: the board's first frequency from the measured ringing, and the bending along the board at the peak.
-        With the defaults the peak strain under the chip comes out within 5 % and the board frequency within 1 %.</p>
-
+    <p>Related: <a href="motionstudio.html">Motion Studio</a> &middot; <a href="tomographystudio.html">Tomography Studio</a> &middot; <a href="editions_guide.html">All editions</a> &middot; <a href="index.html">User Guide</a></p>
 </div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
 <script src="../doc_lang.js"></script>
 </body>
 </html>

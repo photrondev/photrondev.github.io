@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="9df44a3d9f18c1850ff850de51f301267b67344749f8cee47168c76c197d226a">
+    <meta name="iw-source-sections" content="(top)=24e94bc6bc,Streaming_Camera_Studio=fa5b5fcb83,start=6bacd7b954,h:1Pick a camera=b1e0e295c7,h:2Set it up=ae5187758f,h:3Record%2C then Stop=3a717c2181,h:4Play the take=bf4dee91cf,h:5Open as workflow=81b884f74d,cameras=cfe3af4024,settings=9f3467f8e7,formats=1b316da8b2,multi=6ebdfb5730,files=15440c7316,demo=1cc850ed52,trouble=268e07fe9a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ストリーミングカメラスタジオ - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; width: auto; max-width: 100%; }
+    .step picture { display: block; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .step img.strip { max-height: 160px; object-fit: contain; object-position: left center; }
+    .ids { display: none; }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1 id="Streaming_Camera_Studio"><i class="bi bi-webcam"></i> ストリーミングカメラスタジオ</h1>
+    <p class="lede">Web カメラと GenTL マシンビジョンカメラ（CoaXPress、GigE Vision、USB3 Vision）の映像をライブで確認・設定し、全フレームを 8 ビットまたは 16 ビットで撮影して、
+        テイクを再生したりワークフローで開いたりできます。無料で、カメラがなくても試せます（<a href="#demo">デモカメラ</a>）。</p>
+    <nav><a href="#start">5つの手順</a><a href="#cameras">カメラ</a><a href="#live">ライブビュー</a><a href="#setup">設定</a><a href="#record">撮影</a><a href="#takes">テイク</a>
+        <a href="#multi">複数のカメラ</a><a href="#workflow">ワークフロー</a><a href="#files">ファイル</a><a href="#trouble">トラブルシューティング</a></nav>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_01_hero.jpg" alt="ストリーミングカメラスタジオ：タイルにデモカメラのライブ映像、右側にデバイス、形式、撮影の設定" loading="eager">
+        <figcaption>デモカメラは、インストールに含まれる工場のクリップをカメラのように再生します（1280 &times; 720、30 fps）。右側にその設定が表示されます。</figcaption></figure>
+    <p class="cap">無料の <a href="camera_edition.html">Camera エディション</a>のホーム（3 番目のタイル）、フル版 IW の<b>スタジオ &gt; 追加スタジオ（カメラ）</b>、
+        または <code>app.py -streamcam</code> で開きます。<b>ホーム</b>は何も閉じずに戻り、<b>終了</b>は確認のあと IW を閉じます。</p>
+
+    <h2 id="start">5つの手順でカメラを撮影</h2>
+    <div class="steps">
+        <section class="step wide" id="pick"><h3><b>1</b>カメラを選ぶ</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_02_cameras_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_02_cameras.jpg" alt="ヘッダー：カメラの一覧、+ カメラを追加、言語、更新、ガイド、ワークフローとして開く、ホーム、終了" loading="lazy"></picture>
+            <p><b>カメラ</b>には、PC から見えるすべてのカメラが、開かずに一覧表示されます。<b>+ カメラを追加</b>で横にもう 1 台開き、<b>更新</b>で再検索します。</p></section>
+        <section class="step" id="setup"><h3><b>2</b>設定する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_03_webcam_settings.jpg" alt="Web カメラの設定：解像度、フレームレート、形式、露光、ゲイン、フォーカス、ホワイトバランス（自動あり）" loading="lazy">
+            <p>パネルには、カメラが<b>受け入れた</b>値が表示されます。受け付けられない値は最も近い値に変わり、ステータス行にそのことが表示されます（例：<i>width 322 &rarr; 320</i>）。</p></section>
+        <section class="step" id="record"><h3><b>3</b>撮影、続いて停止</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_05_takes.jpg" alt="録画と再生：記録形式は 8 ビット動画。レート、フレーム数、長さ、欠落フレーム数とボタンが付いた 2つのテイク" loading="lazy">
+            <p><b>記録形式</b>で <b>8 ビット動画</b>（MJPG .avi）または <b>16 ビット ロスレス</b>（.iwraw）を選びます。<b>撮影</b>を押し、次に<b>停止</b>を押します。各テイクにはレート、フレーム数、長さ、<b>欠落</b>フレーム数が表示されます。</p></section>
+        <section class="step wide" id="takes"><h3><b>4</b>テイクを再生</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_06_player.jpg" alt="IW のプレーヤーでテイクを再生：29.6 fps で撮影、75 フレーム中 60 フレーム目" loading="lazy">
+            <p><b>再生</b>ではすべてのフレームを順に表示します（16 ビットのテイクは画面上で 8 ビットに変換されますが、ファイルはそのままです）。<b>タイルに表示</b>で、ライブのカメラの横に並べます。</p></section>
+        <section class="step wide" id="workflow"><h3><b>5</b>ワークフローとして開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_07_workflow.jpg" alt="ワークフローエディター：画像ビューアーにつながった Webcam ノードが、デモのクリップを表示" loading="lazy" style="max-height:260px">
+            <p>開いている各カメラ（設定を含む）をビューアーにつなぎ、最近のテイクごとに Movie Reader を配置します。そこからフィルター、計測、AI、Movie Writer を追加できます。</p></section>
+    </div>
+
+    <h2 id="cameras">検出されるカメラ</h2>
+    <div class="scroll"><table class="t"><tr><th>種類</th><th>検出方法</th></tr>
+        <tr><td>Web カメラ</td><td>Windows が一覧に表示するすべてのカメラ：USB Web カメラ、内蔵カメラ、キャプチャーカード。インストールは不要です。ワークフローでは <code>cv.webcam</code> ノードです</td></tr>
+        <tr><td>GenTL カメラ</td><td>カメラまたはフレームグラバーのドライバーに含まれる GenTL プロデューサー（<code>.cti</code>）を介して検出します。探す順は <code>assets/gentl</code>、次に <code>GENICAM_GENTL64_PATH</code> です。ノード：<code>cv.gentl_camera</code></td></tr>
+        <tr><td>デモカメラ</td><td>常にあります（デバイス -1 の <code>cv.webcam</code>）</td></tr></table></div>
+    <p id="live"><b>ライブビュー</b>：カメラごとに 1つのタイルがあり、カメラ名と画面上の毎秒フレーム数が表示されます。映像は IW エンジンから直接届くため、高速なカメラでも遅れません。
+        ビューの下の行には、現在のカメラのサイズと、実際に出ているレートが表示されます。タイルをクリックするとその設定が表示されます。<kbd>Ctrl</kbd> または <kbd>Shift</kbd> + クリックで複数選択できます。</p>
+
+    <h2 id="settings">設定</h2>
+    <div class="scroll"><table class="t"><tr><th>カメラ</th><th>設定</th></tr>
+        <tr><td>Web カメラ</td><td>解像度、フレームレート、形式（NV12、YUY2、MJPG、Any）をカメラのモードから選択。露光、ゲイン、フォーカス、ホワイトバランスは、対応していればそれぞれ<b>自動</b>も選べます。
+            露光は通常、2 のべき乗分の 1 秒で指定します（-6 = 1/64 s）</td></tr>
+        <tr><td>GenTL</td><td>幅、高さ、オフセット X / Y（カメラの刻みで設定）。ピクセルフォーマット（Mono8～Mono16、パック形式の 10 / 12 ビット、Bayer、RGB）。フレームレート。露光（&micro;s）。
+            ゲイン（dB）。トリガー：フリーラン、ソフトウェア、ハードウェア。デバイスには、モデル、メーカー、シリアル、プロデューサー、実測レートが表示されます</td></tr></table></div>
+    <p class="cap">設定はカメラごとに保存され、次回も使われます。撮影中は変更できません。カメラにない設定項目には<i>このカメラは対応していません</i>と表示されます。</p>
+
+    <h2 id="formats">記録形式</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_04_record_to.jpg" alt="記録形式：16 ビット ロスレス（.iwraw）と、8 ビットと 16 ビットの説明" loading="lazy">
+            <figcaption>パネルの<i>録画と再生</i>グループにある<b>記録形式</b>。</figcaption></figure>
+        <div class="scroll"><table class="t"><tr><th>記録形式</th><th>残るもの</th></tr>
+        <tr><td>8 ビット動画 (MJPG .avi)</td><td>小さく、どのプレーヤーでも再生できます。8 ビットを超える画像は 8 ビットに変換されます</td></tr>
+        <tr><td>16 ビット ロスレス (.iwraw)</td><td>送られてきたすべての値を、非圧縮でそのまま残します。10、12、16 ビットのデータは全ビットを保持し、Bayer カメラは RAW のモザイクのまま残ります。動画にするには <b>MP4 をエクスポート</b></td></tr></table></div>
+    </div>
+    <p>各テイクには、フレームごとにカメラのフレーム番号と時刻も保存されるため、失われたフレームが数えられます。テイクごとの操作：<b>再生</b>、<b>タイルに表示</b>（再生バーで、選択中のすべてのテイクのタイルを動かします）、
+        <b>MP4 をエクスポート</b>（16 ビット）または<b>ワークフローで開く</b>、確認後の<b>消去</b>。</p>
+
+    <h2 id="multi">複数のカメラ</h2>
+    <p><b>+ カメラを追加</b>で最大 4 台を同時に開けます。Web カメラ、GenTL カメラ、デモカメラを自由に組み合わせられます。複数を選択した状態で<b>撮影</b>を押すと、すべてのカメラで撮影し、カメラごとに 1つのテイクを
+        グループとしてまとめます。撮影は順に開始され、ハードウェア同期ではありません。フレームをそろえる必要がある場合は、カメラのトリガー入力を使ってください。
+        パネルでの変更は、選択中の同じ種類のすべてのカメラに送られます。</p>
+
+    <h2 id="files">ファイル</h2>
+    <p>テイクは <code>assets/recordings/stream/&lt;take&gt;/</code> に保存されます。</p>
+    <div class="scroll"><table class="t"><tr><th>ファイル</th><th>内容</th></tr>
+        <tr><td>take.avi</td><td>8 ビットのテイク（MJPG）</td></tr>
+        <tr><td>take.iwraw</td><td>16 ビットのテイク（構造は下記）</td></tr>
+        <tr><td>take.idx</td><td>全フレームのフレーム番号と時刻（両形式）</td></tr>
+        <tr><td>take.mp4</td><td>16 ビットのテイクを MP4 にエクスポートしたもの</td></tr>
+        <tr><td>take.json</td><td>カメラ、設定、フレーム数、欠落フレーム、グループ</td></tr></table></div>
+    <details><summary>.iwraw の構造</summary>
+        <p>4096 バイトのヘッダー（<code>IWRAW1</code> と JSON の 1 行：幅、高さ、チャンネル数、ビット数、Bayer の並び、フレーム数、fps）に続いて、フレームごとに、カメラのフレーム番号（8 バイト）、
+            時刻（8 バイト）、サンプル（各 16 ビット、リトルエンディアン、カメラの値をスケーリングせずそのまま）が並びます。</p></details>
+
+    <h2 id="demo">デモカメラ</h2>
+    <p>カメラが接続されていない場合、スタジオは<b>デモカメラ</b>を開きます。インストールに含まれる短い工場のクリップを、元のレートでカメラのように再生します。
+        ライブタイル、8 ビットと 16 ビットの撮影、再生、ワークフローとして開く、のすべてが動作します。</p>
+
+    <h2 id="trouble">トラブルシューティング</h2>
+    <div class="scroll"><table class="t"><tr><th>問題</th><th>対処</th></tr>
+        <tr><td>GenTL カメラが一覧にない</td><td>カメラまたはフレームグラバーのドライバー（プロデューサーが含まれます）をインストールするか、その <code>.cti</code> を <code>assets/gentl</code> にコピーしてから<b>更新</b>を押します。先にメーカーのビューアーを閉じてください</td></tr>
+        <tr><td>Web カメラが表示されない、または黒い</td><td>そのカメラを使っているほかのプログラム（ビデオ通話など）を閉じます。<b>Windows の設定 &gt; プライバシー &gt; カメラ</b>を確認します</td></tr>
+        <tr><td>フレームの欠落（高速な GenTL）</td><td>8 ビットで撮影する、レートや領域を小さくする、またはより高速なディスクを使います</td></tr>
+        <tr><td>10 ビットや 12 ビットの画像が暗く見える</td><td>ライブビューは値をスケーリングせずに表示します。16 ビットのテイクには値がそのまま残ります</td></tr></table></div>
+    <p>関連：<a href="camera_edition.html">Camera エディション</a> &middot; <a href="fastcam_guide.html">Photron カメラコントロール（FASTCAM）</a> &middot; <a href="infinicam.html">INFINICAM Studio</a> &middot;
+        <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

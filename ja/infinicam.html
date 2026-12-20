@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="2f5656ffffda3d6f47a38a7a889d417b797a953640238bf3c862cde51bbde555">
+    <meta name="iw-source-sections" content="(top)=c7ec93bae5,INFINICAM_Studio=87220e5612,Start=ead566d885,steps=338925aeb6,h:1Connect the camera=7bb5b71ba2,h:2Let the wizard check this PC=bff8429514,h:3Frame rate and height=04821715ed,h:4Shutter=5ec93ba5ea,h:5Record=e9f2f8bcbb,h:6Play the take=c2aa9c5996,Wizard=9be26d88a4,Live=1c66ce534f,Settings=a9303f109c,Takes=9eff21b258,Multi=c9cdf819ee,Workflow=e5dbd6be26,Troubleshooting=46937dec2a,videos=82b7882a0d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFINICAM Studio - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; width: auto; max-width: 100%; }
+    .step picture { display: block; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .step img.strip { max-height: 160px; object-fit: contain; object-position: left center; }
+    .ids { display: none; }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap" id="Top">
+    <h1 id="INFINICAM_Studio"><i class="bi bi-camera-video"></i> INFINICAM Studio</h1>
+    <p class="lede">Photron INFINICAM カメラ用の無料のスタジオです。カメラを接続してライブで確認し、設定を行い、テイクを撮影・再生したうえで、そのカメラをワークフローで使えます。
+        対応機種は <b>UC1</b>（USB 3 ケーブル）と <b>GB2</b>（ネットワークケーブル、GigE）です。カメラがない場合は<b>デモカメラ</b>が表示されます。</p>
+    <nav><a href="#Start">起動</a><a href="#steps">6つの手順</a><a href="#Wizard">接続</a><a href="#Live">ライブビュー</a><a href="#Settings">設定</a>
+        <a href="#Takes">テイク</a><a href="#Multi">複数のカメラ</a><a href="#Workflow">ワークフロー</a><a href="#Troubleshooting">トラブルシューティング</a><a href="#videos">動画</a></nav>
+
+    <figure class="hero"><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_01_hero_tiles.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_01_hero.jpg" alt="INFINICAM Studio：3 台のデモカメラのライブ映像をタイルに表示し、4 枚目のタイルに撮影済みのテイク、右側に設定パネル" loading="eager"></picture>
+        <figcaption>3 台のカメラのライブ映像と、4 枚目のタイルでコマ送り再生している撮影済みのテイク。右側のパネルで、選択中のすべてのカメラを一度に設定します。</figcaption></figure>
+
+    <h2 id="Start">起動</h2>
+    <p>INFINICAM Studio にライセンスは不要です。ライセンスがない場合、IW は 90 日間フル版として動作し、その後は無料の <a href="camera_edition.html">Camera エディション</a>になります。</p>
+    <div class="scroll"><table class="t"><tr><th>起動元</th><th>方法</th></tr>
+        <tr><td>Camera エディション</td><td><b>Camera Edition</b> ショートカット（またはエディションの選択画面の Camera タイル）を開き、<b>INFINICAM Studio</b> タイルを選びます。</td></tr>
+        <tr><td>スタジオ単独</td><td>IW フォルダーの <code>INFINIWORKFLOW_INFINICAM_STUDIO.bat</code>（<code>app.py -infinicam</code>）。</td></tr>
+        <tr><td>ワークフローエディター</td><td><b>「窓」（Windows）&gt; INFINICAM Studio</b>（または「スタジオ」メニュー）。スタジオはエディターの上に開き、ワークフローは動作し続けます。</td></tr></table></div>
+    <p class="cap">Windows 専用です。Linux、Jetson、Mac では INFINICAM ノードはビルドされません。INFINICAM はモノクロカメラのため、画像はグレースケールです。</p>
+
+    <h2 id="steps">6つの手順でテイクを撮影</h2>
+    <div class="steps">
+        <section class="step" id="Connect"><h3><b>1</b>カメラを接続</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_02_wizard_pick.jpg" alt="INFINICAM を接続：お使いのカメラは UC1 と GB2 のどちらか" loading="lazy">
+            <p><b>セットアップ</b>（または<i>カメラが見つかりません</i>の帯にある<b>カメラを接続</b>）を押すと、お使いのカメラの機種を尋ね、続いて 3つのチェックを順に案内します。</p></section>
+        <section class="step"><h3><b>2</b>ウィザードでこの PC をチェック</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_03_wizard_driver.jpg" alt="UC1 のウィザード手順 1：INFINICAM SDK と USB ドライバーがインストール済みで、両方にチェック" loading="lazy">
+            <p>各手順は数秒ごとに再チェックし、準備ができた項目にチェックを付けます。足りないものはボタン 1つで直せます。<a href="#Wizard">UC1 と GB2 の手順</a></p></section>
+        <section class="step" id="Rate"><h3><b>3</b>フレームレートと高さ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_06_rate.jpg" alt="フレームレートと解像度：1000 fps、高さ 496、このレートでの上限" loading="lazy">
+            <p><b>フレームレート</b>を選び、次に<b>画像の高さ</b>のボタンを選びます。表示欄に、その設定での上限とデータレートが表示されます。</p></section>
+        <section class="step" id="Exposure"><h3><b>4</b>シャッター</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_12_exposure.jpg" alt="露出：シャッター 1/2000 s、10 m/s でのモーションブラー 5.0 mm、詳細設定の露光オン・オフ" loading="lazy">
+            <p><b>シャッター</b>を選びます。<b>モーションブラー (速度)</b> に被写体の速度を入力すると、1 回の露光中に被写体が動く距離がわかります。</p></section>
+        <section class="step wide"><h3><b>5</b>撮影</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_07_recording_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_07_recording.jpg" alt="撮影中：停止ボタンとカウンター。1,208 フレーム、1.2 秒、使用メモリ" loading="lazy"></picture>
+            <p><b>撮影</b>を押し、次に<b>停止</b>を押します。画面の表示に関係なく、カメラが取り込んだすべてのフレームが保存されます。カウンターにはフレーム数、秒数、使用メモリが表示されます。</p></section>
+        <section class="step wide"><h3><b>6</b>テイクを再生</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_09_player.jpg" alt="テイクのプレーヤー：1,000 fps で撮影し 30 fps で表示、33 倍スロー、2,584 フレーム中 122 フレーム目" loading="lazy">
+            <p><b>再生</b>はすべてのフレームを 30 fps で表示するため、1,000 fps のテイクは 33 倍のスローモーションになります。コマ送り、シーク、速度（0.25&times;～1&times;）の設定ができます。</p></section>
+    </div>
+
+    <h2 id="Wizard">接続：UC1 と GB2</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_04_wizard_plug_in.jpg" alt="UC1 の手順 2：カメラを接続。USB でカメラを検出、ドライバーが動作中、カメラの準備完了" loading="lazy">
+            <figcaption><b>UC1</b>：1. USB ドライバー（IW に同梱）をインストールします。2. USB-C ケーブルを USB 3 ポート（青色または SS 表示のものが多い）に挿します。3. <b>ライブビューを開く</b>を押します。</figcaption></figure>
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_05_wizard_network.jpg" alt="GB2 の手順 1：ネットワークポートを選択。ケーブル接続とギガビットリンクのチェック" loading="lazy">
+            <figcaption><b>GB2</b>：1. インターネット用ではない有線ポートにケーブルをつなぎ、20 秒待ちます。2. <b>すべて修正</b>で、PC のアドレス（192.168.0.1/24）、ジャンボフレーム、ファイアウォールのルールを設定します。3. <b>ライブビューを開く</b>を押します（最大 30 秒）。</figcaption></figure>
+    </div>
+    <p class="cap">ウィザードを使わない場合も、GB2 を初めて開くときにポートをチェックし、同じ設定を 1 回の Windows の確認画面で提案します。手動で設定する場合：<a href="cameras_nodes.html#NetworkCameras">ネットワーク（GbE）カメラ</a>。</p>
+    <details id="WhichCamera"><summary>最初に開くカメラ</summary>
+        <p>アドレスで指定したカメラ（<code>infinicam_studio.html?device=0</code>）、なければ最後に接続したカメラ（GB2 は IP で識別）、なければ開いているワークフローで使っているカメラ、
+            それもなければ最初に見つかったカメラです。1 台もない場合は、デモカメラと<i>カメラが見つかりません</i>の帯が表示されます。IW が INFINICAM ライブラリを読み込むのは、カメラが要求されたときだけです。</p></details>
+    <p id="Demo"><b>デモカメラ</b>：カメラの一覧に常にあります。回転するファンを描画し、シャッターに応じてぶれを付け、隅に設定値を表示します。上限は UC1 と同じです。
+        このページで説明するすべての操作を、デモカメラで試せます。</p>
+
+    <h2 id="Live">ライブビュー</h2>
+    <ul class="tight">
+        <li><b>撮影レート</b>（画像の下）はカメラのレートです。画面にはモニターのレートで最新のフレームが描画されますが、その間のフレームも取り込まれ、撮影時にはすべて記録されます。</li>
+        <li>ステータス行には、カメラが<b>受け入れた</b>値（例：<i>1000 fps、1/1000 s、1246 &times; 1008</i>）、またはカメラがある値を<b>拒否</b>して別の値を使ったことが表示されます。</li>
+        <li><b>白飛び・黒つぶれ</b>（Clipping）をオンにすると、白飛びした画素（レベル 250 以上）が赤く表示されます。露出の調整に使います。</li>
+    </ul>
+
+    <h2 id="Settings">設定</h2>
+    <p>変更はすべてカメラに送られ、カメラは受け入れた値を返します。レートや高さを変えると、カメラは約 3 秒停止します。設定はカメラごとに記憶されます。</p>
+    <div class="pair fit">
+        <figure id="Sync"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_13_sync.jpg" alt="トリガーと同期：同期入力、同期出力、遅延、パルス幅、パルスレートとタイミング図" loading="lazy">
+            <figcaption>トリガーと同期。1 フレームのタイミング図で、露光と、その遅延後に出る同期出力パルスを示します。</figcaption></figure>
+        <div class="scroll"><table class="t"><tr><th>グループ</th><th>設定項目</th></tr>
+            <tr><td>フレームレートと解像度</td><td>レート、画像の高さ（UC1 の段階は下記）、可能な場合は幅</td></tr>
+            <tr><td>露出</td><td>シャッター（1 フレームより長くはなりません）。詳細設定：露光のオン・オフ（&micro;s）</td></tr>
+            <tr id="Image"><td>画像</td><td>モノクロカメラのため、色の設定はありません</td></tr>
+            <tr><td>トリガーと同期</td><td>同期入力：内部、外部トリガー、PTP。同期出力：極性、遅延、幅、1 フレームあたり x0.5～x10</td></tr>
+            <tr><td>録画と再生</td><td>プリトリガーとポストトリガーのフレーム数（それぞれ 1～5,000、INFINICAM ムービー保存ノード用）、記録形式、テイク</td></tr>
+            <tr id="Transfer"><td>転送（GB2）</td><td>IP、MAC、データレート</td></tr>
+            <tr id="Device"><td>デバイス</td><td>モデル、シリアル、ファームウェア、温度、<b>初期設定に戻す</b></td></tr>
+            <tr id="Presets"><td>プリセット</td><td>名前を入力して<b>プリセットを保存</b>。「負荷」（Load：読み込み）で適用します。<code>infinicam_studio.json</code> に保存されます</td></tr></table></div>
+    </div>
+    <details><summary>UC1：フレームレートごとの最大の画像の高さ</summary>
+        <table class="t"><tr><th>フレームレート（以下）</th><th>最大の高さ</th></tr><tr><td>1,000 fps</td><td>1008</td></tr><tr><td>2,000 fps</td><td>496</td></tr><tr><td>5,000 fps</td><td>176</td></tr>
+            <tr><td>10,000 fps</td><td>80</td></tr><tr><td>20,000 fps</td><td>32</td></tr><tr><td>31,157 fps</td><td>16</td></tr></table>
+        <p>GB2 では、カメラ自身が上限を報告します。</p></details>
+
+    <h2 id="Takes">テイク</h2>
+    <div class="pair fit">
+        <figure id="Roll"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_08_take.jpg" alt="録画と再生：プリトリガーとポストトリガーのフレーム数、記録形式 Memory、テイクと「再生」「タイルに表示」「MP4 をエクスポート」「Export MRAW」「消去」" loading="lazy">
+            <figcaption>テイクのボタン：「再生」「タイルに表示」「MP4 をエクスポート」「Export MRAW」（MRAW をエクスポート）「消去」。</figcaption></figure>
+    <div class="scroll"><table class="t"><tr><th>記録形式</th><th>用途</th></tr>
+        <tr><td>Memory (no frame lost)<br>（メモリ、フレーム欠落なし）</td><td>既定です。RAM に保持し、停止時にディスクへ書き込みます。長さは空きメモリで決まります。メモリがいっぱいになると自動で停止します。</td></tr>
+        <tr><td>Disk (.mdat, fast SSD)<br>（ディスク、高速 SSD）</td><td>カメラの圧縮フレームを届いた順に書き込みます。長さの制限はありません。</td></tr>
+        <tr><td>Disk (MRAW, uncompressed)<br>（ディスク、非圧縮）</td><td>1 フレームあたり約 1.25 MB。非常に高速な SSD が必要です。</td></tr></table></div>
+    </div>
+    <p>停止すると、テイクにレート、フレーム数、長さ、<b>欠落</b>フレーム数（失われたフレームがなければ 0）が表示されます。<b>MP4 をエクスポート</b>は、ほかのプレーヤーで再生できる動画を作ります。
+        <b>Export MRAW</b>（MRAW をエクスポート）は、.mdat のテイクから 8 ビットの MRAW + CIHX を作ります。テイクに MP4 ができると<b>ワークフローで開く</b>が表示されます。</p>
+    <p id="Player"><b>プレーヤー</b>はテイクのファイルを直接読み込みます（MP4 は不要です）。再生 / 一時停止、コマ送り、シーク、速度の変更ができます。カメラの撮影中はテイクを再生できません。</p>
+    <details><summary>テイクの保存場所</summary>
+        <p><code>assets/recordings/infinicam/&lt;date_time_model&gt;/</code>：<code>take.mdat</code> + <code>take.cih</code>（または <code>take.mraw</code> + <code>take.cihx</code>）、
+            MP4 をエクスポートしたあとは <code>take.mp4</code>、そして <code>take.json</code>（レート、シャッター、サイズ、モデル、シリアル）。動作中のワークフローから .avi、.mp4、.mdat を保存するには、
+            <b>INFINICAM ムービー保存</b>（Infinicam Save Movie）ノードを使います。</p></details>
+
+    <h2 id="Multi">複数のカメラ</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_10_selected.jpg" alt="3 台のカメラを選択：変更はすべてのカメラに適用。値が異なる項目は混在" loading="lazy">
+            <figcaption>3 台のカメラを選択した状態。値が異なる項目は<i>混在</i>と表示され、値を選ぶとすべてのカメラに設定されます。</figcaption></figure>
+        <ul class="tight">
+            <li><b>+ カメラを追加</b>で最大 4 台のカメラを開けます。各カメラは専用のタイルに表示されます。GB2 は現在 1 台までです。</li>
+            <li id="Select">タイルをクリックすると選択されます。<kbd>Ctrl</kbd>+クリックで 1 台ずつ追加・解除し、<kbd>Shift</kbd>+クリックで範囲を選択します。最後にクリックしたカメラがパネルに表示されます。</li>
+            <li id="GroupRec"><b>撮影</b>は選択中のすべてのカメラで撮影し、カメラごとに 1つのテイクを<i>グループ</i>の下に並べます。撮影は順に開始され（ハードウェア同期ではありません）、メモリを共有します。</li>
+            <li id="TakeTiles"><b>タイルに表示</b>で、テイクをライブのカメラの横に並べます（最大 4つ）。1本の再生バーで、選択したテイクのタイルをすべてフレーム 1 からそろえて動かします。</li>
+            <li>撮影中のカメラは取り外せません。</li>
+        </ul>
+    </div>
+    <p id="ForVolumetric"><b>Volumetric Capture Studio で使う場合</b>：その Capture ステップには <b>INFINICAM Studio で記録</b>（Record in INFINICAM Studio）があります。ここで撮影してから戻り、テイクにチェックを付けて<b>新しいテイク</b>を押します。</p>
+
+    <h2 id="Workflow">ワークフローでカメラを使う</h2>
+    <figure class="mid"><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_11_workflow_m.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_11_workflow.jpg" alt="ワークフローエディター：INFINICAM ノードから画像ビューアーへの接続と、INFINICAM ムービー保存ノード" loading="lazy"></picture>
+        <figcaption><b>ワークフローとして開く</b>：現在の設定のカメラ、画像ビューアー、<b>INFINICAM ムービー保存</b>ノードを配置します。MP4 のある最近のテイクには、それぞれ Movie Reader が付きます。</figcaption></figure>
+    <p>スタジオのカメラは通常の <b>INFINICAM</b> ノードです。開いているワークフローにそのカメラのノードがあれば、スタジオはそれを使います（別のワークフローを置き換える前には確認します）。
+        ムービー保存ノードは、トリガーがかかるとプリトリガーとポストトリガーのフレームを保存します（.avi、.mp4、.mdat）。ノード、3 台構成の Trio、ネットワークの設定：<a href="cameras_nodes.html#HighSpeedCameras">INFINICAM ツール</a>。</p>
+
+    <h2 id="Troubleshooting">トラブルシューティング</h2>
+    <div class="scroll"><table class="t"><tr><th>表示</th><th>対処</th></tr>
+        <tr><td>カメラが見つかりません</td><td>カメラを接続して<b>更新</b>を押すか、<b>カメラを接続</b>でウィザードを開きます。</td></tr>
+        <tr><td>接続中... が消えない</td><td>ネットワークカメラは最大 30 秒かかります。それでも消えない場合は、UC1 を挿し直すか、GB2 のネットワークの手順を確認します。</td></tr>
+        <tr><td>カメラを開けませんでした</td><td>GB2：多くの場合ファイアウォールが原因です。<b>セットアップ &gt; GB2 &gt; すべて修正</b>。</td></tr>
+        <tr><td>カメラが拒否しました: ...</td><td>カメラは最も近い値を使いました（段階の間のレート、そのレートには高すぎる高さなど）。</td></tr>
+        <tr><td>フレームの欠落</td><td>レートか高さを下げます（データレートを確認）。GB2：ジャンボフレームを有効にしたギガビットリンクを使います。</td></tr></table></div>
+    <details><summary>その他のメッセージ</summary>
+        <table class="t"><tr><th>メッセージ</th><th>対処</th></tr>
+            <tr><td>... が応答していません。</td><td>最後に使ったカメラが見つかりません。電源とケーブルを確認し、ウィザードを使います。</td></tr>
+            <tr><td>ライブ表示を利用できません</td><td>ライブストリームは TCP ポート 8078～8087 のうち最初に空いているものを使います。それらを使っているプログラムを閉じてください。スタジオが再試行します。</td></tr>
+            <tr><td>ライブストリームに接続できません</td><td>別の PC からスタジオを開いている場合です。IW の PC で TCP 8078～8087 の受信を許可します（<a href="install.html#FirewallAccess">ファイアウォールのアクセス</a>）。</td></tr>
+            <tr><td>カメラノードがありません</td><td>エディターでワークフローが変更されました。カメラを切り替えるか、再読み込みします。</td></tr>
+            <tr><td>同時に使えるカメラは 4 台までです。</td><td>別のカメラを追加するには、カメラを 1 台取り外します（タイルの &times;）。</td></tr>
+            <tr><td>先に録画を停止してください。</td><td>停止を押し、「保存されました」と表示されるのを待ってから、カメラを取り外します。</td></tr>
+            <tr><td>Stop recording to play a take<br>（テイクを再生するには撮影を停止）</td><td>テイクは、どのカメラも撮影していないときだけ再生できます。</td></tr></table></details>
+
+    <details id="Header"><summary>ヘッダーのボタン</summary>
+        <table class="t"><tr><th>ボタン</th><th>機能</th></tr>
+            <tr><td>カメラ</td><td>見つかったカメラとデモカメラの一覧。選ぶと切り替わります。</td></tr>
+            <tr><td>+ カメラを追加</td><td>開いているカメラの横にカメラをもう 1 台追加します（最大 4 台）。</td></tr>
+            <tr><td>Camera IP + Connect by IP</td><td>入力したアドレス（出荷時は 192.168.0.10）の GB2 を、検索せずに開きます。</td></tr>
+            <tr><td>セットアップ &middot; 更新</td><td>ウィザード &middot; 再検索。</td></tr>
+            <tr><td>INFINICAM を選ぶ理由 &middot; ガイド &middot; チュートリアル</td><td>カメラでできること &middot; このページ &middot; 動画。</td></tr>
+            <tr><td>ワークフローとして開く &middot; ホーム &middot; 終了</td><td>カメラをエディターで開く &middot; 閉じずに戻る &middot; IW を閉じる（確認あり）。</td></tr></table></details>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids"><a class="yt" data-id="Fx9ofsmiVOc" href="https://youtu.be/Fx9ofsmiVOc" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Fx9ofsmiVOc/hqdefault.jpg')"><span>INFINICAM Studio のチュートリアル（スタジオのチュートリアルボタンからも再生できます）</span></a></div>
+    <p>関連：<a href="infinicam_quickstart.html#INFINICAM_Setup">INFINICAM クイックスタート</a> &middot; <a href="camera_edition.html">Camera エディション</a> &middot;
+        <a href="fastcam_guide.html">Photron カメラコントロール（FASTCAM）</a> &middot; <a href="streamcam_guide.html">ストリーミングカメラスタジオ</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

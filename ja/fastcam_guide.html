@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="93ff3f56edaf8257d4b5eee19bd03866e8da25350c4157418db5fcef546be625">
+    <meta name="iw-source-sections" content="(top)=7ccd781180,FASTCAM_Studio=6cfb102a28,start=2fb5fbae30,h:1Connect=919e2f1e22,h:2Set up=f730640a1c,h:3Rec ready%2C then Trigger=8101490363,h:4Save to IW=62a737134c,h:5Memory &amp; takes=d702ecf8f5,h:6Use the take=2f8653923f,modes=243aa4b3b0,grid=f80e787b1f,for=e9de64e75f,advanced=8e64d5bb45,files=005e6c816b,demo=38b9e75b94,videos=fa79109c1c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photron カメラコントロール - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; width: auto; max-width: 100%; }
+    .step picture { display: block; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .step img.strip { max-height: 160px; object-fit: contain; object-position: left center; }
+    .ids { display: none; }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1 id="FASTCAM_Studio"><i class="bi bi-camera-reels"></i> Photron カメラコントロール</h1>
+    <p class="lede">Photron FASTCAM ハイスピードカメラを接続、設定、撮影、ダウンロードし、撮影データをワークフローや Motion Studio で開きます。
+        ライセンスは不要です。カメラがない場合は<a href="#demo">デモカメラ</a>を使います。</p>
+    <nav><a href="#start">6つの手順</a><a href="#modes">トリガーモード</a><a href="#memory">メモリとテイク</a><a href="#grid">複数のカメラ</a>
+        <a href="#for">ほかのスタジオ用の撮影</a><a href="#advanced">詳細設定</a><a href="#files">ファイル</a><a href="#demo">デモカメラ</a><a href="#videos">動画</a></nav>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_01_hero.jpg" alt="Photron カメラコントロール：2,000 fps の FASTCAM Nova S16（デモ）、メモリ状態の撮影バー、設定パネル" loading="eager">
+        <figcaption>カメラのメモリ内の撮影データ（2,000 fps、トリガーは中心）。この PC への保存も済んでいます。各設定には、カメラが受け入れた値が緑色で表示されます。</figcaption></figure>
+    <p class="cap">無料の <a href="camera_edition.html">Camera エディション</a>のホーム（Photron カメラコントロールのタイル）から開くか、ほかのエディションではエディターの
+        <b>「窓」（Windows）</b>メニューまたは<b>スタジオ</b>メニューから開きます。<b>ホーム</b>は何も閉じずに戻り、<b>終了</b>は確認のあと IW を閉じます。</p>
+
+    <h2 id="start">6つの手順で撮影とダウンロード</h2>
+    <div class="steps">
+        <section class="step" id="connect"><h3><b>1</b>接続</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_02_connect.jpg" alt="FASTCAM を接続：「すべて検索」、IP で追加、デモカメラ、状態が Ready と Open の検出済みカメラ" loading="lazy">
+            <p><b>セットアップ &gt; すべて検索</b>で、すべてのネットワークアダプターと 192.168.0.x を探します。カメラに記載された IP を追加することもできます。カメラは一度に 1つのプログラムでしか開けないため、先に PFV4 を閉じてください。</p></section>
+        <section class="step" id="setup"><h3><b>2</b>設定</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_03_settings.jpg" alt="フレームレートと解像度、露出：各値と、カメラが受け入れた値" loading="lazy">
+            <p>レート、解像度、シャッターなどは右側のパネルにあります。緑色：カメラがその値を受け入れました。黄色：カメラが別の値を選びました（理由はステータス行に表示されます）。</p></section>
+        <section class="step wide" id="record"><h3><b>3</b>録画待機、続いてトリガー</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_04_rec_ready_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_04_rec_ready.jpg" alt="録画待機中の撮影バー：Endless、Trigger、Stop が有効。トリガー前後のタイムラインと Armed のヒント" loading="lazy"></picture>
+            <p>トリガーモードを選び、<b>録画待機</b>を押します（トリガー前のフレームを残すモードでは、さらに<b>エンドレス</b>を押します）。次に<b>トリガー</b>を押すか、カメラの TRIG 入力に信号を入れます。
+                カメラは自身のメモリに撮影し、バッジは<b>記録中</b>、次に<b>メモリ</b>に変わります。</p></section>
+        <section class="step wide"><h3><b>4</b>IWに保存</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_05_save_to_iw_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_05_save_to_iw.jpg" alt="IW に保存中：8 パーセント、121 MB/s、残り 4 秒" loading="lazy"></picture>
+            <p>撮影データはまだカメラの中にあり、この PC にはありません。<b>IWに保存</b>で全フレーム（MRAW + CIHX と MP4 プレビュー）をダウンロードします。進捗率、速度、残り時間が表示されます。</p></section>
+        <section class="step wide" id="memory"><h3><b>5</b>メモリーとテイク</h3><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_06_memory_m.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_06_memory.jpg" alt="メモリーとテイク：カメラメモリのパーティション、トリガーフレームで止めたメモリプレーヤー、ダウンロードのオプション" loading="lazy"></picture>
+            <p>ダウンロードの前にカメラのメモリを再生し（<kbd>T</kbd> でトリガーへ移動、<b>イン設定</b> / <b>アウト設定</b>で範囲を指定）、その範囲や形式だけを<b>ダウンロード</b>します。</p></section>
+        <section class="step wide"><h3><b>6</b>テイクを使う</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_07_takes_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_07_takes.jpg" alt="テイクの行：再生、ワークフローで開く、Motion Studio、フォルダー、削除" loading="lazy"></picture>
+            <p><b>再生</b>：IW のプレーヤーで再生（30 fps のスローモーション）。<b>ワークフローで開く</b>：カメラごとに Photron の動画リーダーを配置。<b>Motion Studio</b>：トリガーフレームを t0 として開く（ライセンスに含まれる場合）。</p></section>
+    </div>
+
+    <h2 id="modes">トリガーモードとヒント行</h2>
+    <div class="scroll"><table class="t"><tr><th>モード</th><th>残るフレーム</th></tr>
+        <tr><td>スタート</td><td>トリガー後のフレーム</td></tr>
+        <tr><td>エンド</td><td>トリガー前のフレーム（録画待機のあとにエンドレスを押します）</td></tr>
+        <tr><td>中心</td><td>トリガー前に半分、後に半分</td></tr>
+        <tr><td>手動</td><td>トリガー後の、設定した数のフレーム</td></tr>
+        <tr><td>ランダム系のモード</td><td>バースト</td></tr></table></div>
+    <ul class="tight">
+        <li>タイムラインの下の行に、次の操作と<b>バッファ</b>（パーティションあたりの撮影時間）が表示されます。<b>変更内容</b>（Change：変更）でレートと撮影の設定を開きます。</li>
+        <li>トリガー前に<b>停止</b>を押すと待機を解除します（何も撮影されません）。撮影後は押す必要はありません。撮影データは次の録画待機までメモリに残ります。</li>
+        <li><b>撮影後：IW にダウンロード</b>をオンにすると、撮影のたびに自動で保存します。<b>全カメラ</b>にチェックを入れると、「IWに保存」ですべてのカメラを 1つのテイクに保存します。</li>
+    </ul>
+    <details><summary>ダウンロードのオプション</summary>
+        <table class="t"><tr><th>オプション</th><th>選択肢</th></tr>
+            <tr><td>カメラ</td><td>このカメラ、または撮影したすべてのカメラ</td></tr>
+            <tr><td>範囲</td><td>すべて、イン～アウト、またはトリガー &plusmn; N フレーム。<b>間隔</b>で N フレームごと</td></tr>
+            <tr><td>形式</td><td>MRAW + CIHX（可逆、PFV4 の形式）、TIFF 連番、MP4 プレビュー。ビット深度は撮影時のまま、8 または 16</td></tr>
+            <tr><td>同時ダウンロード台数</td><td>同時にダウンロードするカメラの台数。<b>キャンセル</b>すると途中までのファイルは削除されます</td></tr></table>
+        <p>IRIG をオンにすると、各フレームの IRIG 時刻がテイクの横に保存されます（<code>CAM1_irig.csv</code>）。</p></details>
+
+    <h2 id="grid">複数のカメラ</h2>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_08_grid.jpg" alt="4 台のデモ FASTCAM のグリッド、ALL バー、同期、共通設定、録画テイク、時刻のパネル" loading="lazy">
+        <figcaption><b>グリッド</b>：見つかったすべてのカメラを並べて表示します（1 ページに 2&times;2～4&times;4）。<b>「全台」</b>（ALL）バーで、選択中のカメラをまとめて待機、トリガー、保存します。</figcaption></figure>
+    <ul class="tight">
+        <li>タイルをクリックで選択、<kbd>Ctrl</kbd>+クリックで追加、<kbd>Shift</kbd>+クリックで範囲選択します。青い枠：選択中。黄色の枠：現在のカメラ（<b>シングル</b>で開くカメラ）。</li>
+        <li><b>録画待機</b>は事前にチェックを行い、トリガーモードが異なる場合や、同期したカメラのレートが異なる場合は、該当するカメラ名を示して拒否します。待機したカメラが、そのまま撮影対象のセットになります。</li>
+        <li><b>共通設定</b>は、変更した項目だけを選択中のカメラに送ります。値が異なる項目は<i>混在</i>と表示されます。</li>
+        <li><b>同期</b>：内部、チェーン（マスター出力）、外部信号、Camera Hub / J-BOX。<b>同期を確認</b>で確認します。配線で開始する場合は、マスターだけをトリガーします。</li>
+        <li><b>録画テイク</b>：カメラの撮影データをライブ映像の横のタイルに表示します。1本の再生バーでまとめて再生します（フレーム 1 から再生し、トリガーでそろえるわけではありません）。</li>
+        <li><b>グループを保存</b>でカメラのセットを保存します。<b>時刻</b>ですべてのカメラの IRIG をオンにし、<b>状態</b>でリンクと温度を表示します。</li>
+    </ul>
+
+    <h2 id="for">ほかのスタジオ用に撮影する</h2>
+    <p>Volumetric Capture Studio の Capture ステップには <b>Photron Camera Control で記録</b>（Record in Photron Camera Control）があります。上部にその旨を示すバーが表示されます。通常どおり撮影して保存し、
+        「メモリーとテイク」のテイクで <b>Use in Volumetric Capture Studio</b>（Volumetric Capture Studio で使う）を押します。<b>Back to Volumetric Capture Studio</b>（Volumetric Capture Studio に戻る）を押すと、テイクを渡さずに戻ります。</p>
+
+    <h2 id="advanced">詳細設定</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_fastcam_09_advanced.jpg" alt="詳細設定ダイアログの Calibration タブ：黒レベルのキャリブレーション、露出のオプション。LUT、I/O、IRIG、Storage、Lens、Device、Import の各タブ" loading="lazy">
+            <figcaption><b>同期と I/O &gt; 詳細設定...</b>。<b>すべてのカメラに適用</b>にチェックを入れると、変更をグリッドのすべてのカメラに送ります。</figcaption></figure>
+        <div class="scroll"><table class="t"><tr><th>タブ</th><th>内容</th></tr>
+            <tr><td>キャリブレーション</td><td>黒レベル：レンズをふさいで「キャリブレーション」を押します（約 2 秒）。レート、シャッター、サイズを変えたらやり直します</td></tr>
+            <tr><td>LUT とカラー</td><td>表示の明るさ / コントラスト（画面のみ）、カメラの LUT、色温度</td></tr>
+            <tr><td>I/O</td><td>すべてのポートとその機能、遅延、幅、トリガーフィルター</td></tr>
+            <tr><td>IRIG と時刻</td><td>IRIG のオン / オフ、オフセット、位相ロック</td></tr>
+            <tr><td>ストレージ</td><td>FAST Drive と SD カード：保存、ダイレクト記録、フォーマット、ダウンロード</td></tr>
+            <tr><td>レンズと LED</td><td>絞りとフォーカス（EF / MFT）、LED、レーザー</td></tr>
+            <tr><td>デバイス</td><td>温度、ファン、プリセットスロット、工場出荷時の設定</td></tr>
+            <tr><td>「輸入」（インポート）</td><td>PFV4 の設定ファイル（<code>.pcsx</code>）</td></tr></table></div>
+    </div>
+
+    <h2 id="files">ファイル</h2>
+    <p>テイクは <code>assets/recordings/fastcam/&lt;take&gt;/</code> に保存されます。</p>
+    <div class="scroll"><table class="t"><tr><th>ファイル</th><th>内容</th></tr>
+        <tr><td>CAM1.mraw + CAM1.cihx</td><td>フレーム（8 / 12 / 16 ビット、PFV4 のパッキング）とそのヘッダー。PFV4、PDCLIB、IW の Photron 動画リーダーで開けます</td></tr>
+        <tr><td>CAM1_tiff/</td><td>1 フレームにつき 1つの TIFF</td></tr>
+        <tr><td>preview/CAM1.mp4</td><td>30 fps の 8 ビットプレビュー（スローモーション）</td></tr>
+        <tr><td>CAM1_irig.csv</td><td>フレーム番号と IRIG 時刻</td></tr>
+        <tr><td>take.json</td><td>カメラ、シリアル、フレーム数、レート、トリガー、パーティション、ファイル</td></tr></table></div>
+
+    <h2 id="demo">デモカメラ</h2>
+    <p><b>セットアップ &gt; デモカメラ</b>で、シミュレーションの FASTCAM を開きます。毎秒 50 回転する 4 枚羽根のファンを映します。ライブ映像は実時間で動き、撮影データは各フレームの時刻で描画されるため、
+        スローモーションで再生されます（20,000 fps では 1 回転が 400 フレーム）。すべてのトリガーモード、メモリプレーヤー、ダウンロード、テイク、グリッド、詳細設定が実機と同じように動作します。
+        複数のデモカメラを使うには、<code>IW_FASTCAM_SIM=N</code> を指定して IW を起動します。</p>
+    <div class="note" id="FASTCAM_NotVerified"><b>実機ではまだ検証していません</b>：デモカメラで構築・テストしています。ハードウェアでの確認が残っている項目：10GbE の転送速度とメモリの読み出し速度、
+        複数カメラの同期と IRIG ロック、FAST Drive と SD カード、レンズと I/O ポート、<i>他のプログラムで使用中</i>の検出。</div>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids"><a class="yt" data-id="WsWuoOd-kd4" href="https://youtu.be/WsWuoOd-kd4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/WsWuoOd-kd4/hqdefault.jpg')"><span>Photron カメラコントロールのチュートリアル</span></a></div>
+    <p>関連：<a href="camera_edition.html">Camera エディション</a> &middot; <a href="infinicam.html">INFINICAM Studio</a> &middot; <a href="streamcam_guide.html">ストリーミングカメラスタジオ</a> &middot;
+        <a href="motionstudio.html">Motion Studio</a> &middot; <a href="cameras_nodes.html#HighSpeedCameras">ハイスピードカメラのノード</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

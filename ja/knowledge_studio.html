@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="dd8e528ce90428a971f07c97c1567746ca1da76d579c0d19f2ebe68d28a2e21f">
+    <meta name="iw-source-sections" content="(top)=ba2ab05760,h:Knowledge Studio=d59e437dbc,start=af51cc5c5e,h:1Pick or create a library=4b483ed510,h:2Add sources=fd99e6cf87,h:3Ask=092ccd150f,h:4Open the citations=6ebb42a346,h:5Describe a clip=b27532f236,h:6Calibrate it=5e104fb6e3,look=3e9eebb48e,tags=5f6748fcc6,everywhere=893d4b2498,myclips=e2361779f4,h:Import a clip=16b8555507,h:Real-world size=3a18fec276,h:What IW found=031d4c9596,limits=06b3759d68,h:Speech transcription=719bd8c87a,h:Text recognition (OCR)=59e68a91c3,scripting=5d0bc1ba3b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ナレッジスタジオ - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 320px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; object-fit: contain; width: auto; max-width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .cards.shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    @media (max-width: 600px) { .cards.shots { grid-template-columns: 1fr; } }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-journal-bookmark"></i> ナレッジスタジオ</h1>
+    <p class="lede">自分のドキュメントや映像に質問し、すべての主張に出典が付いた回答を得られます。出典をクリックすると、該当するページ、セクション、動画の場面がそのまま開きます。ナレッジスタジオ（Knowledge Studio）は、IW のナレッジインデックスである Recall のウィンドウです。<b>アナリティクス &gt; ナレッジスタジオ</b>から開きます。</p>
+    <nav><a href="#start">6つの手順</a><a href="#look">AI に映像を見せる</a><a href="#tags">タグ</a><a href="#everywhere">ダッシュボード、ドキュメント、シート</a><a href="#myclips">マイクリップ</a><a href="#limits">インデックスの対象</a><a href="#scripting">スクリプト</a></nav>
+    
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_01_cited_passages.jpg" alt="ナレッジスタジオ：現場の安全手順書についての質問、番号付きの出典チップ、それに答える箇所" loading="eager">
+        <figcaption>完成形：デモライブラリ <b>site_safety_procedures</b> への質問と、番号付きの出典、それに答える箇所。クリックすると、出典がそのセクションで開きます。
+            <b>回答の作成:</b>（Answer written by）にチェックを入れると、同じ番号を出典として示す文章の回答が先頭に表示されます。</figcaption></figure>
+
+    <h2 id="start">6つの手順でドキュメントに質問</h2>
+    <div class="steps">
+        <section class="step" id="libraries"><h3><b>1</b>ライブラリを選ぶか作る</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_02_libraries.jpg" alt="デモパック iw_help、site_safety、site_safety_procedures が並ぶライブラリの列" loading="lazy">
+            <p>ライブラリは 1つのインデックスです（<code>${assets}/.recall</code> 以下の SQLite ファイル）。<b>iw_help</b>（IW 自身のマニュアル）などの <b>demo pack</b>（デモパック）のライブラリは、すぐに質問に答えられます。<b>+</b> で新しいライブラリを作ります。<b>ライブラリを削除</b>（2 回クリック）はインデックスを削除するだけで、元のファイルは削除しません。</p></section>
+        <section class="step" id="sources"><h3><b>2</b>ソースを追加する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_03_sources.jpg" alt="ソースのビュー：パスの入力欄、Files と Folder のボタン、音声、OCR、映像の設定、インデックスの進捗、ソースの表" loading="lazy">
+            <p><b>ソース</b> &gt; <b>Files...</b>（ファイル）または <b>Folder...</b>（フォルダー）を選ぶか、パスを入力して<b>追加</b>を押します。PDF、Word、HTML、テキスト、Markdown、動画、音声、静止画、CSV を、置いてある場所のまま読み込みます。インデックス作成はバックグラウンドで行われ、<b>キャンセル</b>してあとで再開できます。</p></section>
+        <section class="step" id="ask"><h3><b>3</b>質問する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_04_asking_progress.jpg" alt="質問の処理中の進捗カード：読み込み、検索、順位付け" loading="lazy">
+            <p>質問を入力して <kbd>Enter</kbd> を押します。カードに各段階と所要時間が表示され、<b>キャンセル</b>で中止できます。<b>回答の作成:</b> は、<b>AI:</b> チップに表示された AI アシスタントを使います（そのコマンドラインツールがこの PC にある必要があります）。チェックを外すと、該当箇所だけを表示します。</p></section>
+        <section class="step"><h3><b>4</b>出典を開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_07_answer_cited.jpg" alt="映像ライブラリからの文章の回答と、出典チップ、根拠になったフレーム" loading="lazy">
+            <p>文章の回答は番号付きの出典を示します。チップや箇所をクリックすると、そのページ、セクション、動画の場面で開きます。ライブラリに答えがない場合は、推測ではなく<b>このライブラリには見つかりません</b>と表示されます。最近の質問は左の列に残ります。</p></section>
+        <section class="step" id="describe"><h3><b>5</b>クリップを説明する</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_05_describe.jpg" alt="クリップの説明：フレーム、スクラバー、時刻付きのメモ欄、「クリップの内容」の入力欄" loading="lazy">
+            <p>ソースで動画の<b>説明</b>を押すと、スクラバー付きで開きます。フレーム上でボックスをドラッグし、<code>#tags</code> 付きの時刻付きメモを追加します。<b>クリップの内容</b>、<b>測定する項目</b>、<b>イベントとみなす条件</b>を入力して<b>保存</b>を押します。</p></section>
+        <section class="step"><h3><b>6</b>キャリブレーションする</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_06_calibrate.jpg" alt="キャリブレーションのタブ：床にある既知の長方形の 4 隅と、実寸のグリッド" loading="lazy">
+            <p><b>キャリブレーション</b>で、画素を mm、cm、m、インチに換算します。<b>面</b>：既知の長方形の 4 隅をクリックします（斜めから撮ったカメラにも対応）。<b>スケールバー</b>：2 点。正面から撮った場合のみ使えます。チェック点を追加して当てはめの精度を評価し、<b>キャリブレーションを保存</b>を押します。</p></section>
+    </div>
+    <p>保存したメモは動画の横の <code>clips.json</code> に書き込まれ、クリップが再インデックスされるため、質問で見つかり、ソリューションスタジオでも使われます。キャリブレーションを保存すると、
+        <i>1 px = 90.7 mm on the car park plane (RMS 36 mm)</i>（駐車場の面で 1 px = 90.7 mm、RMS 36 mm）のような行が説明に加わります。正しく計測できるのはキャリブレーションした面上の点だけで、面より上にあるものは長めに読まれます。
+        Camera Studio でキャリブレーションしたレンズを<b>レンズ</b>で選ぶと、広角レンズでも画像の端まで精度が保たれます。</p>
+
+    <h2 id="look">AI にクリップを見せる</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_08_ai_look_offer.jpg" alt="映像ライブラリで見つからず、クリップの 4 フレームを AI に見せる提案が表示されたところ" loading="lazy"><figcaption>インデックスに答えがないため、IW は AI に見せることを提案します。送られるのはこの 4 フレームだけです。</figcaption></figure>
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_09_ai_look_answer.jpg" alt="「AIが確認」と表示された AI の回答と、AI が見たフレーム" loading="lazy"><figcaption>回答には <b>AIが確認</b> と表示され、AI が見たフレームが付きます。クリックするとクリップがその場面で開きます。</figcaption></figure>
+    </div>
+    <p>映像ライブラリで、IW がインデックスした内容（物体、動き、音声）では答えられない質問（色、ラベル、人が手に持っているものなど）の場合、<b>Not found</b>（見つかりません）の表示から映像を見せることを選べます。
+        クリップを選び、<b>開始</b>と <b>～</b>（to）を動かします。最大 4 フレームが先に表示され、送られるのはそのフレームだけで、動画は送られません。これには AI のプランを使います。
+        回答は保存され、同じ質問をすると<b>保存された回答</b>として開きます。<b>もう一度質問</b>でもう一度問い合わせます。回答はクリップで確認してください。</p>
+
+    <h2 id="tags">タグ</h2>
+    <p>ソースで、各ソースのタグ欄にタグを入力して <kbd>Enter</kbd> またはカンマを押すと、それぞれがチップになり、すぐに保存されます（<code>a, b, c</code> を貼り付けると 3つになります）。
+        空の欄で <kbd>Backspace</kbd> を押すか、チップの &times; を押すと 1つ削除します。質問の画面では、質問の下のタグをクリックすると、そのタグを持つソースだけを検索します。</p>
+
+    <h2 id="everywhere">ダッシュボード、ドキュメント、シートでの回答</h2>
+    <figure class="mid"><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_01_dashboard.jpg" alt="Site Safety Recall ダッシュボード：ライブの人数カウント、カメラ、出典チップ付きの Recall の回答" loading="lazy">
+        <figcaption>デモ：<b>Safety Management &gt; Site Safety Recall Dashboard</b>。ライブの人数カウントの横に、（架空の）現場安全手順書からの出典付きの回答が並びます。</figcaption></figure>
+    <ul class="tight">
+        <li><b>ダッシュボードの Recall ブロック</b>：ライブラリと質問を指定します。出典チップ付きの回答、更新ボタン、<b>Ask a follow-up</b>（続けて質問）が表示されます。<b>個数</b>モードでは、インデックス済みの映像からカウントを求めます。</li>
+        <li><b>このダッシュボードに質問</b>：ライブの値（D1、D2... として出典表示）とライブラリを合わせて、1つの質問に答えます。</li>
+        <li><b>ドキュメント</b>：<b>Insert live block &gt; Recall の回答</b>。その出典は PDF にも印刷されます。</li>
+        <li><b>シート</b>：<code>=RECALL("library", "question")</code>。ほかの数式で使える数値が必要な場合は <code>..., "count")</code>。</li>
+    </ul>
+    <p>回答はライブラリと質問ごとにキャッシュされ、再度問い合わせるのは、ライブラリが変わったとき、更新したとき、またはブロックの間隔（既定は 10 分）が過ぎたときだけです。
+        <a href="live_boards.html#recall">シート、ダッシュボード、ドキュメント</a>を参照してください。</p>
+
+    <h2 id="myclips">マイクリップ：映像の取り込み</h2>
+    <div class="cards shots">
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_10_clip_adding.jpg" alt="IW がインデックス作成中の新しいクリップのカード。タグ欄と「AIで物体に名前を付ける」" loading="lazy"><h3>クリップを読み込む</h3><p>IW がインデックスを作成している間も、カードはすぐに表示されます。タグを追加します。<b>AIで物体に名前を付ける</b>は任意です。動画は元の場所に置いたままです。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_11_clip_size.jpg" alt="クリップとともに保存された実寸" loading="lazy"><h3>実寸</h3><p>自動測定、定規、または床上の長方形で設定すると、計測結果が mm、cm、m、インチで出るようになります。</p></div>
+        <div class="card"><img src="https://photrondev.github.io/iw_packages/assets/manual/ks2_12_what_iw_found.jpg" alt="IWが見つけたもの：カウントの推移と該当箇所" loading="lazy"><h3>IWが見つけたもの</h3><p>インデックス作成が終わると開きます。物体、カウントの推移、ジャンプできる箇所が表示されます。</p></div>
+    </div>
+    <p>エディションのホーム、Showcase のクリップページ、Motion Studio と Sim Studio のマイクリップのグリッドは、ナレッジスタジオがバックグラウンドでインデックスする 1つの映像ライブラリを共有しています
+        （ライブラリ名は <code>showcase_</code> で始まります）。<b>AIで物体に名前を付ける</b>は、検出器が知らない物体に名前を付けるために最大 4 フレームを送ります。カードでは<b>停止</b>、<b>再インデックス</b>、
+        <b>削除</b>（ファイル自体は削除しません）ができます。取り込みから質問までは<a href="clips.html">クリップのガイド</a>で説明しています。</p>
+
+    <h2 id="limits">インデックスの対象</h2>
+    <ul class="tight">
+        <li>動画（.mp4、.avi、.mov、.mkv、.webm、.m4v、Photron の .cih/.cihx/.mraw/.mdat）、音声、静止画、CSV。フレームは毎秒 2 枚サンプリングします（Photron の撮影データは最低 120 枚）。</li>
+        <li>検出結果とカウントを時刻とともに記録し、「何個」「いつ」「どのクリップ」「最も混雑した瞬間」にはそこから答えます。物体がクリップにあるとみなされるのは、サンプリングした 3 フレーム以上で検出器の確信度が 50 % 以上の場合だけです。</li>
+        <li>2 分までのクリップの動きのプロファイル、音声、5 秒ごとの区間。フレームが AI に送られるのは質問したときだけで、送る前にそのフレームを確認できます。回答は手がかりとして扱い、出典と照らし合わせて確認してください。</li>
+    </ul>
+    <div class="cards">
+        <div class="card" id="speech"><h3>音声の文字起こし</h3><p>ライブラリごとの Whisper モデル：<b>Small</b>（既定）、Medium（雑音が多い場合や英語以外。2～3 倍遅い）、Tiny、Base、Large-v3（GPU 推奨）、またはオフ。言語は自動または固定。モデルは初回使用時にダウンロードされます。<b>再文字起こし</b>で動画と音声を再処理します。</p></div>
+        <div class="card" id="ocr"><h3>文字認識（OCR）</h3><p>CPU でオフライン処理します。<b>Scanned documents and images</b>（スキャンした文書と画像、既定）はページを出典として示し（<code>scan.pdf p.3</code>）、<b>...and footage</b>（…と映像）は 10 秒ごとに 1 フレームを読み取り、時間範囲を出典として示します。各行は <code>ocr</code> テーブルの 1 行にもなります。</p></div>
+    </div>
+    <p>どちらの設定も、変更後に追加したソースに適用されます。</p>
+
+    <h2 id="scripting">スクリプトとワークフロー</h2>
+    <p>ワークフローからは <b>Recall Add</b> ノードと <b>Recall Ask</b> ノードで、スクリプトや AI エージェントからは <a href="mcp.html">MCP のページ</a>にある <code>recall_*</code> ツールで、同じライブラリを使えます。</p>
+
+    <p>関連：<a href="live_boards.html">シート、ダッシュボード、ドキュメント</a> &middot; <a href="clips.html">マイクリップ</a> &middot; <a href="showcase_edition.html">Showcase エディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// a link to a section inside a closed <details> opens it
+(function () {
+    function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+        var el = document.getElementById(id); if (!el) return;
+        var d = el.closest("details"); if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTarget); else openTarget();
+})();
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="87f27b00bac792a4582be551080a46d5d82ec1d6270c7c512d42ab8ed26f5f74">
+    <meta name="iw-source-sections" content="(top)=171ae28ab3,PlantTwin=4118a503d7,start=e607a66b13,h:1Scan=f44397fa3a,h:2Scale &amp; floor=fc9f0812f6,h:3Pose cameras=eb7a0414eb,h:4Live=e69908490e,h:5Zones &amp; rules=ee149d00a4,h:6Share=c38847b55b,h:Good results%2C quickly=2ad3942589,site=0d62913871,check=1bce5b292e,targets=288e9e4814,nodes=9b4b73b62f,proof=bea9c0da96,keys=8789735338,videos=a6268f422a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プラントツイン - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 320px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; object-fit: contain; width: auto; max-width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .cards.shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    @media (max-width: 600px) { .cards.shots { grid-template-columns: 1fr; } }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1 id="PlantTwin"><i class="bi bi-buildings"></i> プラントツイン</h1>
+    <p class="lede">建屋をメートル単位で再現するライブツインです。プラントツイン（Plant Twin）は、ガウシアンスプラットのスキャンを取り込み、巻尺で測った距離でスケールを合わせ、固定カメラをその中に配置して、床面上の人と車両をトラッキングします。すべての数値に &plusmn; が付きます。<b>スタジオ &gt; 追加スタジオ &gt; プラントツイン</b>から開きます。</p>
+    <nav><a href="#start">6つの手順</a><a href="#site">サイトファイル</a><a href="#check">自己チェック</a><a href="#targets">目標値</a><a href="#nodes">ノード</a><a href="#proof">検証済みの内容</a><a href="#keys">キー操作</a><a href="#videos">動画</a></nav>
+    
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_01_live_result.jpg" alt="プラントツインのライブ手順：合成した建屋の平面図にトラッキング中の人とロボット、4つのカメラのタイル、カウントとニアミスのイベント" loading="eager">
+        <figcaption>完成形：合成した建屋のデモをライブで動かしたところ。人とロボットはメートル単位の平面図上でトラッキングされ、それぞれに誤差円が付きます。
+            右側には 4 台のカメラと、カウント、位置の最大 &sigma;、ニアミスのイベントが表示されます。</figcaption></figure>
+    <p class="tip">まずデモで試してください。スタジオのヘッダーで<b>動画</b>を押し、<b>Synthetic hall</b>（合成した建屋）を選びます。スケール合わせ済みのスキャンと、配置済みの 4 台のカメラが開き、ライブが始まります。</p>
+
+    <h2 id="start">6つの手順でライブツインを作る</h2>
+    <div class="steps">
+        <section class="step" id="scan"><h3><b>1</b>スキャン</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_02_scan_3d.jpg" alt="合成した建屋のスキャンを 3D（オービット）で表示" loading="lazy">
+            <p><b>Scans</b>（スキャン一覧：<code>assets/splats</code> と <code>assets/plant_twin</code> のファイル）からスキャンを選びます。<b>新しいスキャン</b>でデジタルツインスタジオ（Splat Studio）を開きます。<b>3D（オービット）</b>は、ガウシアンスプラット レンダリング ノードで表示します。ドラッグで周回、ホイールでズームします。</p></section>
+        <section class="step" id="scale"><h3><b>2</b>スケールと床面</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_03_scale_tapes.jpg" alt="スケールと床面の手順：平面図に描いた 3本の巻尺と、巻尺の表" loading="lazy">
+            <p><b>巻尺</b>：実測した距離の両端をクリックし、その距離と &sigma; を mm で入力します（2本以上。3本あれば残差でチェックできます）。<b>床面を検出</b>を押し、<b>原点</b>と <b>+x 軸</b>をクリックしてから、<b>サイト座標系を当てはめる</b>を押します。</p></section>
+        <section class="step" id="pose"><h3><b>3</b>カメラの配置</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_04_pose_cameras.jpg" alt="カメラの配置の手順：カメラの画像、平面図上の位置、姿勢推定の結果" loading="lazy">
+            <p><b>カメラを追加</b>で画像付きのノードを選び、平面図上に<b>配置</b>します（取り付け位置をクリックし、向いている方向へドラッグ）。<b>点ペア</b>のクリック、または <b>Pose loop</b>（姿勢ループ）+ <b>自動</b>（レンダリングとマッチング）で姿勢を解きます。</p></section>
+        <section class="step" id="live"><h3><b>4</b>ライブ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_05_live_tracks.jpg" alt="平面図上のトラック：ID 付きの点、誤差円、速度の矢印と、カメラの視野の扇形" loading="lazy">
+            <p><b>ツイングラフを展開</b>で、カメラごとに床面投影ノードを、全体に 1つの床面トラッカーノードを追加します。再生を押すと、各トラックが 2&sigma; の円、ID、速度の矢印付きの点で表示されます。人は頭の位置（1.75 m）から、車両はボックスの下端から配置します。</p></section>
+        <section class="step" id="zones"><h3><b>5</b>ゾーンとルール</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_06_zones_rules.jpg" alt="ゾーンとルールの手順：立入禁止ゾーンとニアミスのルール" loading="lazy">
+            <p><b>ゾーンを描く</b>：角をクリックしていき、ダブルクリックまたは <kbd>Enter</kbd> で閉じます。種類（立入禁止、車両通路、滞留）、対象、ニアミスの距離を設定し、<b>ゾーンとルールを保存</b>を押します。</p></section>
+        <section class="step" id="share"><h3><b>6</b>共有</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_07_share.jpg" alt="共有の手順：ツインの概要、ライブリンク、サイトファイル" loading="lazy">
+            <p><b>ツインの概要</b>に、スケール、床面、姿勢の品質が一覧表示されます。<b>ライブリンクを作成</b>で、ネットワーク上で見られる閲覧専用のボードを作ります（3D ビューのノードが必要です）。<b>.site.json をダウンロード</b>でサイトファイルを保存します。</p></section>
+    </div>
+
+    <h2>よい結果を早く得るために</h2>
+    <ul class="tight">
+        <li>建屋を横切る長い距離を測ってください。10 m を 2 mm の精度で読めば 0.02 % ですが、1 m を 2 mm で読むと 0.2 % になり、それだけでは目標の 0.1 % に届きません。</li>
+        <li>巻尺の端をクリックする前に（ホイールで）拡大してください。測量済みの床面マークから 12 px 以内をクリックするとマークに吸着し、正確な位置になります。</li>
+        <li>天井カメラを使う場合は、スキャンの撮影時に、スマートフォンをカメラの高さに掲げて建屋をもう一度歩いてください。カメラの配置の手順では、その高さから見たスキャンと照合します。</li>
+        <li><b>オーバーレイ</b>（カメラの配置）は、解いた姿勢からレンダリングしたスキャンをライブ映像に重ねます。エッジがそろっているかどうかが、最も手早い確認方法です。</li>
+        <li>ライブの再生中はクリップがループし、Pose loop は再生を遅くしないようにオフになります。</li>
+        <li>ゾーンの内側と判定されるのは、トラックの位置と &sigma; から求めた確率が 0.6 を超えたときで、外側に戻るのは 0.1 を下回ったときです。そのため、境界線上の人の判定がちらつきません。<b>テスト点</b>で任意の地点の確率を確認できます。</li>
+        <li>PLC や SCADA に送るには、床面トラッカーの出力とゾーンの状態を <b>OPC UA サーバー</b>ノードにつなぎます。</li>
+    </ul>
+
+    <h2 id="site">サイトファイル</h2>
+    <p><code>&lt;scan&gt;.site.json</code> は <code>.ply</code> の横に置かれ、スキャンからサイトへの変換とその &sigma;、巻尺、床面、各カメラのレンズ、姿勢、6&times;6 の共分散、
+        カメラの映像ソース、ゾーン、ルールを保持します。ダッシュボード、プラントツイン、Sim Studio のすべてがこのファイルを読み込みます。頭の位置から配置するときの人の身長（<code>person_height</code>）は、ここで設定します。</p>
+
+    <h2 id="check">自己チェック</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/pt2_08_self_check.jpg" alt="ツインの自己チェック後のライブ手順のイベント" loading="lazy"><figcaption>ツインの自己チェックの結果は、ライブのイベント一覧に表示されます。</figcaption></figure>
+        <div><p><b>ツインの自己チェック</b>（ライブの手順）は、各カメラについて、新たにレンダリングとマッチングで求めた姿勢を、保存済みの姿勢と比べます。</p>
+            <table class="t"><tr><th>表示</th><th>意味</th></tr>
+            <tr><td>カメラが動きました</td><td>変化が姿勢の共分散（&chi;&sup2;、自由度 6、p = 10<sup>-4</sup>）を超え、かつ 0.1&deg; または 2 cm を超えています。</td></tr>
+            <tr><td>pose holds<br>（姿勢は維持）</td><td>有意な変化はありません。</td></tr>
+            <tr><td>no pose this frame<br>（このフレームで姿勢なし）</td><td>このフレームでは一致点が少なすぎます（照明、遮蔽）。もう一度試してください。</td></tr>
+            <tr><td>未確認</td><td>カメラは点ペアで配置されており、Pose loop がありません。カメラの配置で追加してください。</td></tr></table></div>
+    </div>
+
+    <h2 id="targets">目標値</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>結果</th><th>意味</th><th>目標</th></tr>
+        <tr><td>スキャンのスケール &plusmn; %</td><td>スキャン単位あたりのメートル数の 1&sigma;（巻尺どうしが食い違うと大きくなります）</td><td>10 m で &le; 0.1 %</td></tr>
+        <tr><td>巻尺の残差</td><td>巻尺の値から当てはめた長さを引いた値。2&sigma; 以内なら緑</td><td>-</td></tr>
+        <tr><td>床面の高さと傾き &plusmn;</td><td>床面がどれだけ正確にわかっているか</td><td>傾き &le; 0.05&deg;</td></tr>
+        <tr><td>Reproj.<br>（再投影誤差）</td><td>姿勢のインライアの再投影誤差の RMS</td><td>&le; 1.5 px</td></tr>
+        <tr><td>床面 &sigma;</td><td>15 m 先の検出の、床面位置の誤差の 1&sigma;（画素、姿勢、レンズを含む）</td><td>&le; 5 cm</td></tr>
+        <tr><td>re-pose<br>（再配置が必要）</td><td>姿勢が目標を満たしていません。保持はされますが表示で示され、黙って使われることはありません</td><td>-</td></tr>
+    </table></div>
+    <details><summary>姿勢の解き方</summary>
+        <p><b>点ペア</b>：カメラ画像の点をクリックし、次に平面図上の同じ点をクリックします（床面マーク、柱の根元、通路の角など）。床より高い点の場合は、先にその高さを入力します。
+            6 組以上あれば、<b>ペアから解く</b>で姿勢（RANSAC のあと Levenberg-Marquardt）とその共分散を求めます。赤い × は外れ値です。消しゴムでペアを消去します。
+            画像が空のときは、一度再生を押してから <b>Refresh frame</b>（フレームを更新）を使います。</p>
+        <p><b>レンダリングとマッチング</b>：スプラット姿勢ノードが推定姿勢からスキャンをレンダリングし、ライブのフレームと特徴点を照合して、レンダリングの深度から姿勢を解き、これを繰り返します。
+            <b>Pose loop</b> で選択中のカメラにこの処理を追加し、<b>自動</b>で配置した推定位置から実行します。レンズキャリブレーション付きのカメラクリップでは、画角の代わりにその K を使います。</p>
+        <p><b>ライブの数値</b>：<b>カメラ間の引き継ぎ</b>は、物体があるカメラから次のカメラへ移ったときに ID が保たれた割合です。<b>Worst position &sigma;</b>（位置の最大 &sigma;）は、現在の床面上で最も大きい 1&sigma; です。
+            人のトラックは 4 フレーム後に表示され、見失ってから 5 フレームは推定で続きます。アラートの列には、直近 5 分間のゾーンへの進入（黄色）とニアミス（赤）が表示されます。</p>
+    </details>
+
+    <h2 id="nodes">ノード</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>ノード</th><th>機能</th></tr>
+        <tr><td>ガウシアンスプラット レンダリング</td><td>周回カメラまたは配置したカメラからスキャンをレンダリングします。深度はメートル単位です</td></tr>
+        <tr><td>スプラット姿勢</td><td>レンダリングとマッチングによるライブカメラの姿勢と、その共分散、RMS、インライア、状態（ok / re-pose）</td></tr>
+        <tr><td>床面投影</td><td>画素単位の検出を、メートル単位の床面位置に変換します。それぞれに 2&times;2 の共分散が付きます</td></tr>
+        <tr><td>床面トラッカー</td><td>最大 8 台のカメラを統合してトラックにします（メートル単位のカルマンフィルター、共分散によるゲーティング、引き継ぎ）</td></tr>
+        <tr><td>OPC UA 読み取り / 購読</td><td>OPC UA サーバーのタグの値をワークフローに取り込みます</td></tr>
+    </table></div>
+
+    <h2 id="proof">検証済みの内容</h2>
+    <p>数学的な処理（スケールと床面の当てはめ、姿勢と共分散、床面 &sigma;、引き継ぎ、ゾーンの確率、自己チェックの判定）は、正解がわかっている合成シーンでテストしています。
+        実際の建屋での主要な数値（スケール 0.1 %、15 m で 5 cm、引き継ぎ 95 %）には、その建屋を測量したうえでの撮影が必要です。それまでは目標値として表示しています。</p>
+
+    <h2 id="keys">キー操作</h2>
+    <table class="t">
+        <tr><td><kbd>Esc</kbd></td><td>押すたびに、描画の取り消し、ツールの解除、スタジオを閉じる、の順に動作</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>描画中のゾーンを閉じる</td></tr>
+        <tr><td><kbd>0</kbd></td><td>平面図を全体表示</td></tr>
+        <tr><td>ホイール / ドラッグ</td><td>平面図のズーム / パン（ツールの使用中は右ドラッグでパン）</td></tr>
+    </table>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids">
+        <a class="yt" data-id="_Ni3L7tjJFE" href="https://youtu.be/_Ni3L7tjJFE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/_Ni3L7tjJFE/hqdefault.jpg')"><span>プラントツイン：最初から最後まで</span></a>
+        <a class="yt" data-id="1mpteauaJTM" href="https://youtu.be/1mpteauaJTM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/1mpteauaJTM/hqdefault.jpg')"><span>Digital Twin エディション</span></a>
+    </div>
+
+    <p>関連：<a href="../en/splatstudio.html">デジタルツインスタジオ（Splat Studio）</a> &middot; <a href="../en/digital_twin_edition.html">Digital Twin エディション</a> &middot; <a href="simstudio.html">Sim Studio</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script>
+// a link to a section inside a closed <details> opens it
+(function () {
+    function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+        var el = document.getElementById(id); if (!el) return;
+        var d = el.closest("details"); if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTarget); else openTarget();
+})();
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

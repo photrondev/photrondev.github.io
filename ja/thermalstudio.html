@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+    <meta name="iw-source-sha256" content="c681c6ea98848f4f5a125c1411067a9d2142cc26f88108eaff5bc05a65f42596">
+    <meta name="iw-source-sections" content="(top)=1a9aa2888a,ThermalStudio=bbd59c97fc,start=d819628e1d,h:1Source=15882e7093,h:2Emissivity=b4b1b37118,h:3Register IR ↔ visible=b0c804e70b,h:4Analyse=1460a84ed3,h:5Lock-in=aea79006b9,h:6Report and deploy=1a8349be62,h:What to watch for=04e9846ff5,budget=4b6d808e18,formats=b37cc87521,nodes=0025043e25,proof=5b924a79d3,keys=158c8c1dc3,videos=6d261bf484">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Studio - ユーザーガイド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 320px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; object-fit: contain; width: auto; max-width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .cards.shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    @media (max-width: 600px) { .cards.shots { grid-template-columns: 1fr; } }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+</style>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1 id="ThermalStudio"><i class="bi bi-thermometer-sun"></i> Thermal Studio</h1>
+    <p class="lede">すべての温度に、その不確かさと、不確かさを最も大きく左右している要因が示されるラジオメトリック熱画像計測です。Thermal Studio は、FLIR のラジオメトリック JPG、SEQ、CSQ ファイルを IW 独自のリーダーで読み込みます。<b>スタジオ &gt; 追加スタジオ &gt; Thermal Studio</b> から開きます。</p>
+    <nav><a href="#start">6つの手順</a><a href="#budget">&plusmn; の内訳</a><a href="#formats">ファイル形式</a><a href="#nodes">ノード</a><a href="#proof">検証</a><a href="#keys">キー操作</a><a href="#videos">動画</a></nav>
+    
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_01_regions_result.jpg" alt="Thermal Studio の分析手順：アイアンボウ表示の FLIR の街頭シーンに矩形と楕円の領域、等温線、&plusmn; 付きの領域の結果、温度の時間変化のグラフ、不確かさの内訳" loading="eager">
+        <figcaption>完成形：実際の FLIR シーケンス（ULB-VT の街頭シーン）上の 2つの領域。各領域に平均と最大の &plusmn; u、等温線の面積、ピーク値の時間変化、
+            そして大きい順に並べた不確かさの内訳が表示されます。</figcaption></figure>
+    <p class="tip">デモで試してください。スタジオのヘッダーの<b>動画</b>から、<b>Regions with uncertainty</b>、<b>Live radiometric</b>、<b>Battery runaway onset</b>、<b>Lock-in plate</b> を開けます。
+        2つの合成ファイルには「合成」と明記しています。これらは計算の正しさを示すためのもので、実際の映像ではありません。</p>
+
+    <h2 id="start">6つの手順でファイルを計測</h2>
+    <div class="steps">
+        <section class="step" id="source"><h3><b>1</b>Source（ソース）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_02_source_file.jpg" alt="ファイルのカード：形式、カメラ、フレーム数、レンジ、プランク定数、ファイルに保存されたパラメーター" loading="lazy">
+            <p>右側でラジオメトリックファイルを選ぶか、パスを入力して<b>開く</b>を押します。カードには、カメラ、フレーム数、校正済みのレンジ、プランク定数、ファイル内のパラメーターが表示されます。RAW のカウント値は 16 ビットのまま、温度は 32 ビット浮動小数点で扱います。</p></section>
+        <section class="step" id="emissivity"><h3><b>2</b>放射率</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_03_emissivity_probe.jpg" alt="値と &plusmn; 付きの対象物パラメーターと、不確かさの内訳付きでプローブした画素" loading="lazy">
+            <p>対象物の各パラメーターを &plusmn;（k = 1）とともに設定します。<b>方法</b>で放射率の &plusmn; が決まります：文献値 0.05、接触式またはテープ 0.02、反射箔（ASTM E1862）0.01。フレームをクリックすると画素をプローブし、その内訳を確認できます。</p></section>
+        <section class="step" id="register"><h3><b>3</b>Register IR &harr; visible（IR と可視画像の位置合わせ）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_04_register_overlay.jpg" alt="対になった可視画像に IR を重ね合わせたところと、シフト、回転、スケール、合成のスライダー" loading="lazy">
+            <p>可視画像（JPG 内、または横に置いた <code>&lt;file&gt;_visible/0000.jpg</code>）がある場合、IR をその上に重ねて表示します。シフト、回転、スケールで平面のホモグラフィーを設定し、<b>合成</b>で混合比を設定します。<b>Refine on edges</b>（エッジで微調整）は実験的な機能です。</p></section>
+        <section class="step" id="analyse"><h3><b>4</b>分析</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_05_analyse_regions.jpg" alt="平均と最大の &plusmn; 付きの領域一覧、差分の領域、結果のカード" loading="lazy">
+            <p>フレームの上でスポット、矩形、楕円、ライン、多角形のいずれかを選んで描きます。各領域で平均 &plusmn; u と最大 &plusmn; u が得られます。<b>Delta</b>（差分）は最後の 2つの領域の差をとります。カメラ由来の項が打ち消し合うため、はるかに高い精度が得られます。</p></section>
+        <section class="step" id="lockin"><h3><b>5</b>Lock-in（ロックイン）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_06_lockin_maps.jpg" alt="2つの内部欠陥がある合成プレートのロックイン位相マップと、ロックインの設定と結果" loading="lazy">
+            <p>周期的に加熱した部品では、フレームレートと参照周波数を設定し、<b>Compute amplitude and phase</b>（振幅と位相を計算）を押します。各画素を整数周期（2 周期以上）で当てはめ、残差から &sigma;A と &sigma;&phi; を求めます。</p></section>
+        <section class="step" id="report"><h3><b>6</b>レポートとデプロイ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_07_report.jpg" alt="「レポートを作成」、フレームのエクスポートボタン、「ワークフローに追加」" loading="lazy">
+            <p><b>レポートを作成</b>で、1 ページの HTML を <code>${assets}/thermal_reports/</code> に書き出します（証明書ではありません）。フレームは CSV、32 ビット TIFF、NPZ、HDF5 でエクスポートできます。<b>ワークフローに追加</b>で、同じ計算をライブのすべてのフレームで繰り返します。</p></section>
+    </div>
+
+    <h2>注意すべき点</h2>
+    <ul class="tight">
+        <li><b>計測結果を決めるのは放射率です。</b>支配的な項が放射率の場合は、絶対温度を信頼する前に放射率を実測してください（接触式熱電対、放射率が既知のテープや塗料）。0.5 未満では不確かさが急に大きくなり、スタジオがそのことを表示します。</li>
+        <li><b>飽和した画素</b>（RAW 値がカメラの最大値）は数を数えたうえで統計から除外されます。カメラのレンジを切り替えてください。</li>
+        <li><b>Isotherm &ge; T</b>（等温線）は、T 以上の面積を mm&sup2; で求めます（mm&sup2;/px はリグのスケールから設定）。&plusmn; は T &mp; u での面積から求めます。</li>
+        <li><b>開始点</b>（Onset）：dT/dt（Savitzky-Golay）が 3 サンプル連続でしきい値を上回った最初の時刻を、補間して &plusmn; とともに求めます。単一フレームには時系列がありません。</li>
+        <li><b>エッジによる微調整</b>は、エッジの一致度が改善した場合だけ採用され、そうでなければスタジオに <i>not kept</i>（不採用）と表示されます。エッジの一致度は真値ではないため、オーバーレイで確認してください。ホモグラフィーが成り立つのは 1つの奥行きの近くだけです。実際のリグで IR 画素 0.5 以下の精度を得るには、Camera Studio で加熱ターゲットを使ったキャリブレーションが必要です。</li>
+        <li>パレット（ironbow、rainbow、white hot、black hot、inferno、hot）とレベルは画像の見た目だけを変え、数値は変えません。</li>
+    </ul>
+
+    <h2 id="budget">&plusmn; の内訳</h2>
+    <p>合成標準不確かさ（k = 1）は GUM に従います。各入力について、放射計測モデル全体を通した感度係数にその &plusmn; を掛け、二乗和の平方根で合成します。
+        項目：放射率、反射温度、大気温度、距離、湿度、窓の透過率と温度、カメラの校正（&plusmn;2 &deg;C または読み値の &plusmn;2 % の大きいほう）、NETD、ドリフト。
+        テストのモンテカルロ検証で、&plusmn; が試行の 68～70 % で真値を含むことを確認しています。プローブには k = 1 と k = 2 の値が表示されます。</p>
+
+    <h2 id="formats">ファイル形式</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>形式</th><th>IW が読み込む内容</th></tr>
+        <tr><td>FLIR ラジオメトリック JPG</td><td>16 ビットの RAW フレーム、プランク定数（R1、B、F、O、R2）、対象物パラメーター、可視画像</td></tr>
+        <tr><td>FLIR SEQ</td><td>フレームごとに 1 組のレコード。インデックスを作ってメモリマップで読むため、長いファイルでもメモリに全体を載せません</td></tr>
+        <tr><td>FLIR CSQ</td><td>JPEG-LS のフレーム。IW 自身が複数の CPU コアでデコードします</td></tr>
+    </table></div>
+    <p>ULB-VT の街頭シーン（<code>thermal_ulbvt_test.seq</code>）は、これらがない状態でスタジオを初めて開いたときに、公開版の IW リリースから取得されます。</p>
+
+    <h2 id="nodes">ノード</h2>
+    <details><summary><b>ワークフローに追加</b>が使うノードとその他のノード</summary>
+    <div class="scroll"><table class="t">
+        <tr><th>ノード</th><th>機能</th></tr>
+        <tr><td>サーマルリーダー</td><td>JPG / SEQ / CSQ を、16 ビットの RAW、&deg;C の浮動小数点、パラメーター、可視画像、時刻に変換します。再生できます。</td></tr>
+        <tr><td>放射温度</td><td>対象物パラメーター（または放射率マップ）で RAW を &deg;C に変換し、不確かさマップ、飽和マスク、内訳を出力します</td></tr>
+        <tr><td>サーマル ROI 統計</td><td>スポット、矩形、ライン、楕円、円、多角形、差分の各領域（&plusmn; 付き）、等温線の面積、プロファイル、ヒストグラム</td></tr>
+        <tr><td>サーマルパレット</td><td>&deg;C をカラーバーと等温線付きの画像に変換します</td></tr>
+        <tr><td>サーマル NUC / スーパーフレーム</td><td>1 点または 2 点の不均一性補正、欠陥画素、シャッタードリフト。複数積分時間の合成</td></tr>
+        <tr><td>ロックイン / パルスサーモグラフィ</td><td>&sigma; 付きの振幅と位相。TSR の微分と PPT の位相</td></tr>
+        <tr><td>熱暴走開始検出</td><td>熱暴走の dT/dt &plusmn; と開始点 &plusmn; を、サンプルごとに求めます</td></tr>
+        <tr><td>IR 可視位置合わせ</td><td>ホモグラフィーで IR を可視カメラに合わせて変形し、エッジで微調整します。オーバーレイ</td></tr>
+    </table></div>
+    <p>サーマルリーダーの <code>gpu</code> 入力（既定はオフ）は、下流の GPU ノードのためにフレームを GPU 上に保持します。カメラのフレームサイズでは、サーマル系のノードは CPU のほうが高速です。</p></details>
+
+    <h2 id="proof">検証</h2>
+    <ul class="tight">
+        <li>公開されている Thermimage の値を厳密に再現しています（RAW 17994.06、23.31223 &deg;C）。T &rarr; RAW &rarr; T の往復誤差は 1 mK 未満です。</li>
+        <li>FLIR のサンプルファイル：定数と最初の温度は公開値どおりです。エンジンのリーダーと JPEG-LS デコーダーは、Python の参照実装とビット単位で一致します。</li>
+        <li>真値が厳密にわかっている合成ファイル：NUC、スーパーフレーミング、等温線の面積、1 フレーム以内の開始点、1 % 以内のロックイン振幅、1&deg; 以内の位相。</li>
+        <li>Proof Bench の<b>サーマル</b>（Thermal）エリアで、これらを再実行できます。黒体による精度確認と実際のバッテリー試験には、まだ手元にない撮影データが必要です。</li>
+    </ul>
+
+    <h2 id="keys">キー操作</h2>
+    <table class="t">
+        <tr><td><kbd>Space</kbd></td><td>再生 / 一時停止</td></tr>
+        <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>前 / 次のフレーム</td></tr>
+        <tr><td><kbd>Del</kbd></td><td>選択中の領域を削除</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>押すたびに、描画の取り消し、ツールの解除、閉じる、の順に動作</td></tr>
+    </table>
+
+    <h2 id="videos">動画</h2>
+    <div class="vids">
+        <a class="yt" data-id="ZHpMNlCxaE4" href="https://youtu.be/ZHpMNlCxaE4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ZHpMNlCxaE4/hqdefault.jpg')"><span>Thermal Studio</span></a>
+        <a class="yt" data-id="3hP1NznYqH4" href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/3hP1NznYqH4/hqdefault.jpg')"><span>Thermal Edition</span></a>
+    </div>
+
+    <p>関連：<a href="../en/thermal_edition.html">Thermal Edition</a> &middot; <a href="../en/camerastudio.html">Camera Studio</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script>
+// a link to a section inside a closed <details> opens it
+(function () {
+    function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+        var el = document.getElementById(id); if (!el) return;
+        var d = el.closest("details"); if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTarget); else openTarget();
+})();
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

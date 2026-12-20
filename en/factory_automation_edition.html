@@ -6,22 +6,97 @@
 <title>Factory Automation Edition - User Guide</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
 <style>
-    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
-    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
-    .lede { color: #8b95a5; max-width: 75ch; }
-    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
-    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
-    a { color: #93c5fd; }
-    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
-    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
-    ol li, ul li { margin: 4px 0; }
-    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
-    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
-    .vid { margin: 16px 0; } .vid p { margin: 4px 0 0; color: #8b95a5; font-size: 13px; }
-    iframe { max-width: 100%; border: 0; border-radius: 10px; }
-    kbd { background: #161c26; border: 1px solid #222a36; border-radius: 4px; padding: 0 5px; font-size: 13px; }
-  figure{margin:14px 0 22px} figure img{max-width:100%;border:1px solid #2a2f3a;border-radius:8px}
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .vids.small .yt::after { width: 40px; height: 28px; margin: -26px 0 0 -20px; background-size: 20px; border-radius: 8px; }
+    details.morevids { background: none; border: 0; padding: 0; margin: 18px 0 10px; }
+    details.morevids summary { font-size: 16px; color: var(--txt); }
+    .step.side ul.tight { font-size: 14px; color: #c9d1dc; }
+    .step.side > div { align-self: center; }
 </style>
 <script src="/iw_external.js"></script>
     <link rel="stylesheet" href="../doc_mobile.css">
@@ -29,276 +104,112 @@
 <body>
 <div class="wrap">
     <h1><i class="bi bi-gear-wide-connected"></i> Factory Automation Edition</h1>
-    <p class="lede">Check parts, measure machines and watch whole lines with cameras: ready-made line jobs, pass / fail inspection, anomalies, SPC, cycle checks, guard zones, and line jobs built by prompt.</p>
-    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#home">The home</a><a href="#assembly">Assembly lines</a><a href="#goodruns">Cycle check</a><a href="#guard">Guard zone</a><a href="#cap">Cap and pocket check</a><a href="#prompt">By prompt</a><a href="#details">Details</a></nav>
+    <p class="lede">Check parts, measure machines and watch whole lines with cameras: ready-made line jobs, pass / fail inspection, anomalies and SPC.</p>
+    <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#videos">Videos</a><a href="#use">Step by step</a><a href="#setup">Set up a job</a><a href="#prompt">By prompt</a><a href="#studios">The studios</a><a href="#details">Details</a></nav>
+    <span class="old-anchors"><a id="home"></a></span>
 
-    <h2 id="for">1. What it is for</h2>
-    <p>Factory Automation Edition is for factories: quality engineers, line and maintenance teams, and system integrators. It checks parts, measures machines
-        and watches whole lines with cameras: pass / fail per part, anomalies, SPC charts, robot and machine cycles, guard zones, caps and blister pockets.</p>
-    <p>It needs the <b>Manufacturing</b> licence (or the full INFINIWORKFLOW licence, or the 90-day trial). It was called Inspection Edition until 2026-11-18;
-        its edition id is still <code>inspection</code>.</p>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_01_home.jpg" alt="The Factory Automation home on its Assembly lines tab: eleven ready-made line jobs, each with Build it and Tutorial" loading="eager">
+        <figcaption>The Factory Automation home. <b>Assembly lines</b> holds ready-made jobs on factory line footage; <b>Studios</b> holds the inspection, measuring and simulation studios.</figcaption></figure>
 
-    <h2 id="start">2. Starting</h2>
-    <p>Open <b>InfiniWorkflow Editions</b> and click <b>Factory Automation Edition</b>. An install made for this edition also has its own desktop shortcut,
-        <b>Factory Automation Edition</b>. Or run <code>INFINIWORKFLOW_INSPECTION_EDITION.bat</code>, or <code>app.py -edition inspection</code>.
-        On the first start IW offers to <b>Install everything this edition needs</b> (Motion Studio, Sim Studio, Knowledge Studio and the line scene packages).</p>
-    <p>This edition keeps <code>-mcp</code> at startup, so an AI assistant outside IW (Claude Desktop, Claude Code) can build and test line jobs over the MCP server
-        (see <a href="#prompt">Line jobs by prompt</a>).</p>
+    <h2 id="for">What it is for</h2>
+    <p>For quality engineers, line and maintenance teams, and system integrators: pass / fail per part, anomalies, SPC charts, robot and machine cycles, guard zones, caps and blister pockets, from cameras on the line.</p>
+    <div class="facts"><div class="fact"><b>Licence</b>Manufacturing, or the full licence, or the 90-day trial</div><div class="fact"><b>Edition id</b><code>inspection</code> (it was called Inspection Edition)</div></div>
 
-    <h2 id="videos">3. Videos</h2>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/bU3yEZFp6W4" title="Factory Automation Edition" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p>The Factory Automation Edition tour.</p>
+    <h2 id="start">Starting</h2>
+    <p>Pick the <b>Factory Automation Edition</b> tile in <b>InfiniWorkflow Editions</b> (the desktop shortcut), or run <code>INFINIWORKFLOW_INSPECTION_EDITION.bat</code> in the IW folder, or <code>app.py -edition inspection</code>. It opens on the home above. An install made for this edition also has its own <b>Factory Automation Edition</b> shortcut.</p><p>The first start offers <b>Install everything this edition needs</b> (Motion Studio, Sim Studio, Knowledge Studio and the line scene packages). The home's prompt asks <i>What do you want to check on the line?</i>; the tabs are <b>Studios</b>, <b>Clips</b>, <b>Ask</b> and <b>Assembly lines</b> (<a href="editions_guide.html#Edition_Home">Edition homes</a>).</p>
+
+    <h2 id="videos">Videos</h2>
+    <div class="vids">
+        <a class="yt" data-id="bU3yEZFp6W4" href="https://youtu.be/bU3yEZFp6W4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/bU3yEZFp6W4/hqdefault.jpg')"><span>Factory Automation Edition tour</span></a>
+        <a class="yt" data-id="oR3BZoYhANw" href="https://youtu.be/oR3BZoYhANw" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/oR3BZoYhANw/hqdefault.jpg')"><span>The Assembly lines tab</span></a>
+        <a class="yt" data-id="y0pnjYwMw5Q" href="https://youtu.be/y0pnjYwMw5Q" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/y0pnjYwMw5Q/hqdefault.jpg')"><span>Motion Studio tour (the Measure tiles)</span></a>
     </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/oR3BZoYhANw" title="Assembly lines" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p>The <b>Assembly lines</b> tab: ready-made jobs on factory line footage.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/y0pnjYwMw5Q" title="Motion Studio tour" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p>Motion Studio, used by the <b>Measure</b> tiles (production line QA, robots, vibration, rotating machinery).</p>
-    </div>
-    <h3>One video per ready-made line job</h3>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/Tbx32bjK4gk" title="Jam on a belt" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Jam on a belt</b>: Caught the jam 16 s in, no false alerts.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/GQ6ne1a_BpE" title="Date code on every cup" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Date code on every cup</b>: Caught the smudged and the missing code.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/nZTU_goGwOk" title="Fill level" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Fill level</b>: Caught the two short bottles.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/8tRH3-HygmE" title="Barcode and label check" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Barcode and label check</b>: Caught the missing barcode and the crooked label.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/99MOemtp3Nc" title="Robot cycle check" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Robot cycle check</b>: Caught the skipped screw and the jam.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/rDnBFm61nu8" title="Robot cycle check: Saved runs" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Robot cycle check: Saved runs</b> (the Good runs panel).</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/R9H6Eu65hKo" title="Hot forging cycle check" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Hot forging cycle check</b>: Caught the missing billet and the stuck part.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/5ZQ2DWW8XvY" title="Blow moulder cycle check" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Blow moulder cycle check</b>: Caught the missing parison and the stuck bottle.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/evL0QDNG3K4" title="Aerosol carousel guard zone" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Aerosol carousel guard zone</b>: Caught the can that tipped out and the can hanging over the rail.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/S94KHs2bWqw" title="Capper: every cap on and straight" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Capper: every cap on and straight</b>: Caught the bottle with no cap and the cocked cap.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/-flaB_UDx7Y" title="Lip gloss dial: anomaly check" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Lip gloss dial: anomaly check</b>: Caught the tube left without its cap and the overfilled tube with gloss smeared down it.</p>
-    </div>
-    <div class="vid">
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/J2cFnJLvNXU" title="Blister line at 1000 fps: every pocket filled" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p><b>Blister line at 1000 fps: every pocket filled</b>: Caught the empty pocket (its tablet bounced out) and the broken tablet.</p>
+    <details class="morevids" id="jobvids" open><summary>One video per ready-made job (12)</summary>
+    <div class="vids small">
+        <a class="yt" data-id="Tbx32bjK4gk" href="https://youtu.be/Tbx32bjK4gk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Tbx32bjK4gk/hqdefault.jpg')"><span>Jam on a belt</span></a>
+        <a class="yt" data-id="GQ6ne1a_BpE" href="https://youtu.be/GQ6ne1a_BpE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/GQ6ne1a_BpE/hqdefault.jpg')"><span>Date code on every cup</span></a>
+        <a class="yt" data-id="nZTU_goGwOk" href="https://youtu.be/nZTU_goGwOk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/nZTU_goGwOk/hqdefault.jpg')"><span>Fill level</span></a>
+        <a class="yt" data-id="8tRH3-HygmE" href="https://youtu.be/8tRH3-HygmE" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/8tRH3-HygmE/hqdefault.jpg')"><span>Barcode and label</span></a>
+        <a class="yt" data-id="99MOemtp3Nc" href="https://youtu.be/99MOemtp3Nc" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/99MOemtp3Nc/hqdefault.jpg')"><span>Robot cycle check</span></a>
+        <a class="yt" data-id="rDnBFm61nu8" href="https://youtu.be/rDnBFm61nu8" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/rDnBFm61nu8/hqdefault.jpg')"><span>Robot cycle: saved runs</span></a>
+        <a class="yt" data-id="R9H6Eu65hKo" href="https://youtu.be/R9H6Eu65hKo" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/R9H6Eu65hKo/hqdefault.jpg')"><span>Hot forging cycle check</span></a>
+        <a class="yt" data-id="5ZQ2DWW8XvY" href="https://youtu.be/5ZQ2DWW8XvY" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/5ZQ2DWW8XvY/hqdefault.jpg')"><span>Blow moulder cycle check</span></a>
+        <a class="yt" data-id="evL0QDNG3K4" href="https://youtu.be/evL0QDNG3K4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/evL0QDNG3K4/hqdefault.jpg')"><span>Aerosol guard zone</span></a>
+        <a class="yt" data-id="S94KHs2bWqw" href="https://youtu.be/S94KHs2bWqw" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/S94KHs2bWqw/hqdefault.jpg')"><span>Capper: every cap</span></a>
+        <a class="yt" data-id="-flaB_UDx7Y" href="https://youtu.be/-flaB_UDx7Y" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/-flaB_UDx7Y/hqdefault.jpg')"><span>Lip gloss anomaly check</span></a>
+        <a class="yt" data-id="J2cFnJLvNXU" href="https://youtu.be/J2cFnJLvNXU" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/J2cFnJLvNXU/hqdefault.jpg')"><span>Blister line at 1000 fps</span></a>
+    </div></details>
+
+    <h2 id="use">Step by step</h2>
+    <div class="steps">
+        <section class="step wide side" id="assembly"><h3 id="Assembly_Lines"><b>1</b>Pick a ready-made job</h3><img class="narrow" src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_02_assembly_lines.jpg" alt="Assembly lines tiles: each job with what it asks, what it caught, Build it and Tutorial" loading="lazy">
+            <div><p>Open the <b>Assembly lines</b> tab. Each tile is one job on factory line footage, with:</p>
+            <ul class="tight"><li>what it asks, in plain words</li><li>what it caught on its footage</li><li><b>Build it</b>: builds the job</li><li><b>Tutorial</b>: its video</li><li><b>Saved runs</b>: the good runs of a cycle check</li></ul>
+            <p><b>Grid</b> / <b>List</b> switches the view.</p></div></section>
+        <section class="step"><h3><b>2</b>Build it: its live dashboard</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_03_fill_level_dashboard.jpg" alt="Fill level dashboard: fill now, under-filled count, the line camera with the fill box and the fill level over time" loading="lazy">
+            <p><b>Build it</b> downloads the footage the first time, adds the clip to Clips and builds the workflow and its live dashboard. A job built before opens again.</p></section>
+        <section class="step"><h3><b>3</b>Inspect a part</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_04_inspection_measure.jpg" alt="Inspection Studio: a metal nut located, its hole and tips gauged with their uncertainty, judged PASS" loading="lazy">
+            <p><a href="inspectionstudio.html">Inspection Studio</a>: a recipe per part that locates, gauges and judges pass / fail on every frame, with the audit trail.</p></section>
+        <section class="step"><h3><b>4</b>Learn what good looks like</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_06_anomaly.jpg" alt="Anomaly Studio Source step: good images, optional known defects, test clip, vary and train" loading="lazy">
+            <p><a href="anomalystudio.html">Anomaly Studio</a> trains on good parts only, then flags anything that looks different. Samples are built in.</p></section>
+        <section class="step"><h3><b>5</b>Chart the results</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_05_spc.jpg" alt="SPC and Quality Studio Data step: features from inspection, reference data and a live feed, ready to chart" loading="lazy">
+            <p><a href="spcstudio.html">SPC &amp; Quality Studio</a> turns every result into control charts and capability, to catch a drift before it makes scrap.</p></section>
     </div>
 
-    <h2 id="home">4. The home</h2>
-    <p>The prompt bar asks <i>What do you want to check on the line?</i> (for example <i>scratches on the metal surface, a robot's cycle time, or a conveyor's missed parts</i>).
-        Your request goes to the AI assistant, which opens Motion Studio and works through IW's own tools. Under the prompt are the tabs <b>Studios</b>,
-        <b>Clips</b>, <b>Ask</b> and <b>Assembly lines</b>. The <b>Studios</b> tab shows its tiles in five sections:</p>
-    <table>
-        <tr><th>Section</th><th>Tile</th><th>What it does</th><th>Guide</th></tr>
-        <tr><td>Inspect</td><td><b>Inspection Studio</b></td><td>A recipe per part: measure, gauge and pass / fail every frame, with the audit trail.</td><td><a href="inspectionstudio.html">Inspection Studio (manual)</a></td></tr>
-        <tr><td>Inspect</td><td><b>Anomaly Studio</b></td><td>Train on good parts only, then find anything that looks different.</td><td><a href="anomalystudio.html">Anomaly Studio (manual)</a></td></tr>
-        <tr><td>Inspect</td><td><b>SPC & Quality Studio</b></td><td>Control charts and capability from the inspection results: catch a drifting process before it makes scrap.</td><td><a href="spcstudio.html">SPC &amp; Quality Studio (manual)</a></td></tr>
-        <tr><td>Inspect</td><td><b>Thermal Studio</b></td><td>Radiometric infrared files: hot spots on motors, bearings and electrics, with an uncertainty on every number.</td><td><a href="thermalstudio.html">Thermal Studio guide</a></td></tr>
-        <tr><td>Inspect</td><td><b>Road and crack inspection</b></td><td>Cracks found by AI and measured in 3D on a multi-camera take, or crack tips tracked.</td><td><a href="motionstudio.html#multicam-road">Motion Studio: road cracks</a></td></tr>
-        <tr><td>Measure</td><td><b>Production line QA</b></td><td>Count, gap and reject checks on parts moving down the line.</td><td><a href="motionstudio.html#apps">Motion Studio: the applications</a></td></tr>
-        <tr><td>Measure</td><td><b>Robots and mechanisms</b></td><td>Cycle time, path, overshoot and settling of a robot or mechanism.</td><td><a href="motionstudio.html#apps">Motion Studio: the applications</a></td></tr>
-        <tr><td>Measure</td><td><b>Welding</b></td><td>Melt pool, spatter and arc from high-speed footage of a weld.</td><td><a href="motionstudio.html#apps">Motion Studio: the applications</a></td></tr>
-        <tr><td>Measure</td><td><b>Vibration</b></td><td>Vibration of machines and structures measured from video, no sensors.</td><td><a href="motionstudio.html#apps">Motion Studio: the applications</a></td></tr>
-        <tr><td>Measure</td><td><b>Rotating machinery</b></td><td>Speed, run-out and blade or belt motion of rotating parts.</td><td><a href="motionstudio.html#apps">Motion Studio: the applications</a></td></tr>
-        <tr><td>Simulate</td><td><b>Robot cell simulation</b></td><td>Sim Studio's robot cell: validate the cell and its cameras before it is built, with the truth known.</td><td><a href="simstudio.html">Sim Studio (manual)</a></td></tr>
-        <tr><td>Simulate</td><td><b>Conveyor inspection simulation</b></td><td>Sim Studio's conveyor: vision inspection at line speed, filmed by simulated cameras.</td><td><a href="simstudio.html">Sim Studio (manual)</a></td></tr>
-        <tr><td>Cameras</td><td><b>Camera Studio</b></td><td>Calibrate the cameras and check what each one covers.</td><td><a href="camerastudio.html">Camera Studio (manual)</a></td></tr>
-        <tr><td>Cameras</td><td><b>INFINICAM Studio</b></td><td>Record synced INFINICAM takes straight to disk.</td><td><a href="infinicam.html">INFINICAM guide</a></td></tr>
-        <tr><td>Cameras</td><td><b>Photron Camera Control</b></td><td>Record FASTCAM takes: Rec ready, trigger and memory download per camera.</td><td><a href="fastcam_guide.html">Photron Camera Control guide</a></td></tr>
-        <tr><td>Tools</td><td><b>Knowledge Studio</b></td><td>Ask your documents, footage and tables; every answer shows its sources.</td><td><a href="knowledge_studio.html">Knowledge Studio guide</a></td></tr>
-        <tr><td>Tools</td><td><b>Test a model</b></td><td>Run a trained model on video and see the results.</td><td><a href="editions_guide.html#Edition_Home">Edition homes (manual)</a></td></tr>
-        <tr><td>Tools</td><td><b>Workflow editor</b></td><td>Build and run workflows with this edition's nodes.</td><td><a href="parameter_editor.html#Editor">Workflow editor (manual)</a></td></tr>
-    </table>
-    <p>The Motion Studio tiles open Motion Studio on that application; this edition has the factory applications only (production line QA, robots,
-        welding, vibration, rotating machinery, fracture and custom). Sim Studio has the factory templates only: camera coverage, robot cell, AGV near-miss,
-        conveyor inspection, lighting / strobe and laser weld.</p>
+    <h2 id="setup">Set up a job</h2>
+    <div class="facts">
+        <div class="fact" id="goodruns"><b>Cycle check</b>Robot, hot forging, blow moulder: on the dashboard's <b>Good runs</b> panel press <b>Record good run</b> for at least three good cycles, then <b>Stop</b>. <b>Select area</b> or <b>Auto</b> sets where the machine works.</div>
+        <div class="fact" id="guard"><b>Guard zone</b>Aerosol carousel: <b>Draw area</b> where things may move (or <b>Auto</b>), <b>Apply</b>, <b>Save area</b>. Anything that appears outside it and stays is an alarm.</div>
+        <div class="fact" id="cap"><b>Cap and pocket checks</b>The capper judges every bottle once (cap on, missing, tilted, high); the blister line checks every pocket (empty, broken, wrong colour). Nothing to set up.</div>
+    </div>
+    <p>Every check has <b>Sensitivity</b>: <b>More sensitive</b>, <b>Standard</b> or <b>Fewer alerts</b>.</p>
 
-    <h2 id="use">5. Step by step</h2>
-    <!-- screenshots -->
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_01_home.jpg" alt="The Factory Automation home: studios to inspect, measure and simulate the line, the camera studios and tools, plus the Assembly lines tab." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">The Factory Automation home: studios to inspect, measure and simulate the line, the camera studios and tools, plus the Assembly lines tab.</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_02_assembly_lines.jpg" alt="Assembly lines: ready-made jobs on factory line footage, each with what it asks, what it caught, Build it and its Tutorial." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Assembly lines: ready-made jobs on factory line footage, each with what it asks, what it caught, Build it and its Tutorial.</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_03_fill_level_dashboard.jpg" alt="Fill level built from its recipe: the live dashboard with fill now, under- and over-filled counts, the line camera with the fill box, the fill level over time and the underfill events on the left." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Fill level built from its recipe: the live dashboard with fill now, under- and over-filled counts, the line camera with the fill box, the fill level over time and the underfill events on the left.</figcaption></figure>
-<figure><img src="https://photrondev.github.io/iw_packages/assets/manual/factory_automation_edition_04_inspection_measure.jpg" alt="Inspection Studio from the Inspect row: a metal nut located, its hole and tips gauged with their uncertainty and the AI anomaly score, judged PASS against the recipe's spec." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Inspection Studio from the Inspect row: a metal nut located, its hole and tips gauged with their uncertainty and the AI anomaly score, judged PASS against the recipe's spec.</figcaption></figure>
-    <h3 id="assembly">Run a ready-made line job (Assembly lines)</h3>
-    <ol>
-        <li>Open the <b>Assembly lines</b> tab. Each tile is one job on factory line footage: its picture, what it caught and a <b>Tutorial</b> button.</li>
-        <li>Click a tile (<b>Download the footage and build it</b> the first time). The tile shows <i>Downloading the footage...</i>, then <i>Building...</i>.
-            The clip joins <b>Clips</b>.</li>
-        <li>The job's workflow is built from its recipe and its live dashboard opens. A job built before opens again instead of building twice.</li>
-    </ol>
-    <table>
-        <tr><th>Job</th><th>What it asks</th><th>What it caught on its footage</th></tr>
-        <tr><td><b>Jam on a belt</b></td><td><i>Tell me when the belt jams</i></td><td>Caught the jam 16 s in, no false alerts</td></tr>
-        <tr><td><b>Date code on every cup</b></td><td><i>Check the date code on every cup</i></td><td>Caught the smudged and the missing code</td></tr>
-        <tr><td><b>Fill level</b></td><td><i>Catch bottles that are not filled enough</i></td><td>Caught the two short bottles</td></tr>
-        <tr><td><b>Barcode and label check</b></td><td><i>Make sure every box has its barcode</i></td><td>Caught the missing barcode and the crooked label</td></tr>
-        <tr><td><b>Robot cycle check</b></td><td><i>Check every robot cycle</i></td><td>Caught the skipped screw and the jam</td></tr>
-        <tr><td><b>Hot forging cycle check</b></td><td><i>Check every cycle of the forging press</i></td><td>Caught the missing billet and the stuck part</td></tr>
-        <tr><td><b>Blow moulder cycle check</b></td><td><i>Check every cycle of the blow moulding machine</i></td><td>Caught the missing parison and the stuck bottle</td></tr>
-        <tr><td><b>Aerosol carousel guard zone</b></td><td><i>Tell me if a can falls off the carousel</i></td><td>Caught the can that tipped out and the can hanging over the rail</td></tr>
-        <tr><td><b>Capper: every cap on and straight</b></td><td><i>Check every bottle has its cap</i></td><td>Caught the bottle with no cap and the cocked cap</td></tr>
-        <tr><td><b>Lip gloss dial: anomaly check</b></td><td><i>Check every lip gloss tube on the dial</i></td><td>Caught the tube left without its cap and the overfilled tube with gloss smeared down it</td></tr>
-        <tr><td><b>Blister line at 1000 fps: every pocket filled</b></td><td><i>Check every blister pocket has a tablet</i></td><td>Caught the empty pocket (its tablet bounced out) and the broken tablet</td></tr>
-    </table>
+    <h2 id="prompt">Line jobs by prompt</h2>
+    <p>This edition starts with the MCP server on, so an AI assistant (Claude Desktop, Claude Code) can do the same by prompt: add your clip, pick and build the job, set it up, test it against marked faults and send its alerts to the line as CSV, Modbus, OPC UA, MQTT or serial. It can also render a training clip of your own line and train its model. See <a href="mcp.html#line-jobs">Line jobs</a> and <a href="mcp.html#line-scenes">Line scenes</a>.</p>
 
-    <h3 id="goodruns">Teach a cycle check (robot, hot forging, blow moulder)</h3>
-    <ol>
-        <li>On the cycle check dashboard, find the <b>Good runs</b> panel.</li>
-        <li>While the machine runs well, press <b>Record good run</b>. Record at least three good cycles, then press <b>Stop</b>. Give the run a name and a comment.</li>
-        <li>The run is used at once (marked <b>in use</b>). <b>Use</b> switches to another saved run; <b>Edit details</b> and <b>Delete</b> change the list.</li>
-        <li><b>Select area</b>: drag a box where the machine works and press <b>Apply</b> (then record a new good run), or press <b>Auto</b> to let the check find it.</li>
-        <li><b>Sensitivity</b>: <b>More sensitive</b>, <b>Standard</b> or <b>Fewer alerts</b>. <b>Pause</b> / <b>Resume</b> stop and restart the check.</li>
-    </ol>
+    <h2 id="studios">The studios</h2>
+    <figure><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_1col.jpg"><source media="(max-width: 900px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row_2col.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_inspection_03_inspect_row.jpg" alt="The Inspect row of the Studios tab: Inspection Studio, Anomaly Studio, SPC and Quality Studio, Thermal Studio, Road and crack inspection" loading="lazy"></picture><figcaption>The <b>Studios</b> tab, Inspect row. Below it are the Measure, Simulate, Cameras and Tools rows.</figcaption></figure>
 
-    <h3 id="guard">Set a guard zone (aerosol carousel)</h3>
-    <p>The <b>Guard Zone</b> node watches a fixed camera on a machine: things may move only inside the allowed area; anything that appears outside it and stays
-        (a part fallen off, a can tipped over the rail, a hand) is an alarm, outlined in red. Nothing to train.</p>
-    <ol>
-        <li>On the dashboard's <b>Guard area</b> panel press <b>Draw area</b> and click the corners of the area where things may move (or drag a box);
-            <b>Close shape</b>, <b>Undo</b> and <b>Clear</b> help, <b>Apply</b> uses it. Or press <b>Auto</b>: the area is found where the machine moves.</li>
-        <li>Press <b>Save area</b> to keep it with a name and comment. Saved areas have <b>Use this area</b>, <b>Edit details</b> and <b>Delete</b>.</li>
-        <li><b>Sensitivity</b>: <b>More sensitive</b>, <b>Standard</b> or <b>Fewer alerts</b>.</li>
-    </ol>
 
-    <h3 id="cap">Cap check and pocket check</h3>
-    <ul>
-        <li><b>Capper: every cap on and straight</b>: a U-Net trained on the line marks every bottle and cap; each bottle is judged once in the outfeed zone:
-            cap on and straight, no cap, cap tilted or cap sitting high. Each bad bottle is an alert with its clip.</li>
-        <li><b>Blister line at 1000 fps</b>: the <b>Pocket Check</b> node checks every pocket once as it crosses the check band: a tablet in it, whole, of the
-            right colour. Verdicts: ok, empty, broken or wrong colour. The lanes and the usual tablet are learned from the first good parts.</li>
-        <li><b>Lip gloss dial</b>: an anomaly model trained on good tubes flags anything different (a tube without its cap, an overfilled tube).</li>
-    </ul>
+    <h2 id="details">Details</h2>
 
-    <h3 id="prompt">Line jobs by prompt (MCP)</h3>
-    <p>An AI assistant connected to IW's MCP server does the same by prompt with the <code>line_*</code> tools: it adds your clip, picks the job that fits your
-        sentence, builds it, sets it up (good runs, guard area), tests it against a file of marked faults (caught, missed, false alarms) and sends its alerts to
-        the line as CSV, Modbus, OPC UA, MQTT or serial. When no ready-made job fits, it writes your own recipe and checks. When you have no footage of your faults,
-        it can render a training clip of your own line from a photo or movie of it, and train the line's own model. See
-        <a href="mcp.html#line-jobs">Line jobs</a> and <a href="mcp.html#line-scenes">Line scenes</a> on the MCP page.</p>
+    <div class="scroll"><table class="t">
+        <tr><th>Row</th><th>Tiles</th></tr>
+        <tr><td>Inspect</td><td><a href="inspectionstudio.html">Inspection Studio</a>, <a href="anomalystudio.html">Anomaly Studio</a>, <a href="spcstudio.html">SPC &amp; Quality Studio</a>, <a href="thermalstudio.html">Thermal Studio</a>, Road and crack inspection (<a href="motionstudio.html#multicam-road">Motion Studio</a>)</td></tr>
+        <tr><td>Measure</td><td>Motion Studio's factory applications: production line QA, robots and mechanisms, vibration, rotating machinery and the others (<a href="motionstudio.html#apps">Motion Studio</a>)</td></tr>
+        <tr><td>Simulate</td><td>Sim Studio's robot cell and conveyor inspection; this edition has only the factory templates (<a href="simstudio.html">Sim Studio</a>)</td></tr>
+        <tr><td>Cameras</td><td><a href="camerastudio.html">Camera Studio</a>, <a href="infinicam.html">INFINICAM Studio</a>, <a href="fastcam_guide.html">Photron Camera Control</a></td></tr>
+        <tr><td>Tools</td><td><a href="knowledge_studio.html">Knowledge Studio</a>, Test a model (the models Anomaly Studio trained), the <a href="flowgraph.html">workflow editor</a> with this edition's nodes</td></tr>
+    </table></div>
+    <details id="CycleCheckTrainings"><summary>Cycle check: good runs, area and sensitivity</summary>
+        <p>Each saved run is a row in <b>Good runs</b>, newest first, with a picture of the good cycle, its date, cycle length and comment; the one in use is marked <i>in use</i>. <b>Use</b> switches to another run (with its own area and sensitivity), <b>Edit details</b> renames it, <b>Delete</b> asks first. A new area does not fit the old runs, so record a new good run for it. One fault gives one bad cycle; a jam longer than a cycle counts once per cycle. Runs are kept in <code>${assets}/.live/trainings/&lt;workflow&gt;/&lt;node&gt;</code>.</p></details>
+    <details id="LineJobsMcp"><summary>Line jobs and line scenes over MCP</summary>
+        <p>The <code>line_*</code> tools add a clip, pick and build a job, set it up, test it against marked faults (caught, missed, false alarms, latency) and add outputs. <code>line_scene_*</code> renders a looping training clip of the customer's machine with planted faults, from a template or from scratch, and <code>line_model_train</code> trains its U-Net. What they write goes to <code>${assets}/line_jobs/user</code>. Every tool is on the <a href="mcp.html#line-jobs">MCP page</a>.</p></details>
+    <details id="RecipeStart"><summary>Start a job (full INFINIWORKFLOW)</summary>
+        <p>In the full editor, <b>Analytics &gt; Start a job</b>: type what you want in your own words (<i>tell me when the belt jams</i>), click the job that fits, answer its few questions, optionally <b>Use my video...</b>, then <b>Build and run</b>: the workflow, dashboard, sheet and report in about two seconds.</p></details>
 
-    <h3 id="studios">The studios</h3>
-    <p>Part inspection is in <a href="inspectionstudio.html">Inspection Studio</a> (gauges, codes, decide, deploy to OPC UA), surface defects in
-        <a href="anomalystudio.html">Anomaly Studio</a>, charts in <a href="spcstudio.html">SPC &amp; Quality Studio</a>, infrared in the
-        <a href="thermalstudio.html">Thermal Studio guide</a>, machine motion in the <a href="motionstudio.html">Motion Studio guide</a>.</p>
 
-<h2 id="details">7. Details</h2>
-    <h3>The Factory Automation row of the editions table</h3>
-    <p>Inspection Studio (a recipe per part, pass / fail every frame, audit trail), Anomaly Studio (train on good parts only), SPC &amp; Quality Studio (control charts, capability), Thermal Studio (radiometric infrared), Motion Studio's factory apps (production line QA, robots, welding, vibration, rotating machinery, road / crack inspection), Sim Studio's factory templates (robot cell, conveyor inspection, AGV near-miss, camera coverage, lighting, laser weld), Assembly lines (ready-made jobs on factory line footage), Knowledge Studio, Camera Studio, INFINICAM Studio, Photron Camera Control, <b>Test a model</b> (the models Anomaly Studio trained) and the workflow editor with this edition's nodes.</p>
 
-    <h3 id="Assembly_Lines">The Assembly lines tab</h3>
-    <ul>
-        <li><b>Assembly lines</b> tab (Factory Automation Edition): the Showcase's ready-made jobs that run on factory line footage (blister line
-            at 1000 fps: every pocket filled, lip gloss dial anomaly check, capper: every cap on and straight, aerosol carousel guard zone,
-            hot forging, blow moulder and robot cycle checks, jam on a belt, date code on every cup, fill level, barcode and label check). Each tile shows what the job caught and links its
-            <b>Tutorial</b> video (and any further videos). A click downloads the footage the first time (progress on the tile), adds the clip to <b>Clips</b>
-            and builds the job from its recipe: the workflow and its live dashboard, which opens at once. The solution is also listed in the Showcase.
-            A job appears here once <code>app/showcase/job_examples.json</code> lists the edition in its <code>editions</code> and the job has its tutorial video. An AI assistant connected to the
-            <a href="mcp.html#mcp">MCP server</a> can do the same by prompt with the <code>line_*</code> tools, test a job against marked faults and send its alerts to a PLC.</li>
-    </ul>
-
-    <h3 id="CycleCheckTrainings">Cycle check: good runs, area and sensitivity</h3>
-    <p>
-        <b>Cycle check: good runs, area and sensitivity:</b> the <b>Good runs</b> panel on the cycle check dashboard keeps what the check has learned.
-        Press <b>Record good run</b> while the machine runs well: the button turns red and shows <b>Stop</b> with the seconds recorded. Record at least three
-        good cycles, then press <b>Stop</b>. You can start at any moment of the cycle, and a short stutter in the video while recording is filled in
-        (it does not restart the recording). The run is learned and saved as a training, named with the date and time; you can give it a name and a comment
-        straight away. If the recording was too short or had no steady rhythm, the panel says so and nothing is saved.
-        Each saved run is one row in the list, newest first, with a small picture of the good cycle (its line and the band it may move in), its date, cycle
-        length, about how many cycles were recorded and its comment. The run the check uses now is marked <b>in use</b>. Click a row to see all its details:
-        line, camera, seconds and cycles recorded, sensitivity, area and the full comment. <b>Use</b> switches the check to that run (with its own area and
-        sensitivity) and checking starts at once. <b>Edit details</b> changes the name and comment. <b>Delete</b> asks first; deleting the run in use makes the check
-        learn again from the running machine.
-        <b>Select area</b> opens the camera picture large with the current box: drag a new box where the machine works and press <b>Apply</b>. A new area does
-        not fit the old runs, so the check learns again; record a new good run for it.
-        <b>Auto</b> lets the check find the area itself (probes <code>auto</code>): during the learning time it looks for the part of the picture that
-        repeats with the cycle, places the box there and learns from the same frames; the panel shows the box marked <i>found automatically</i>. A job started on your
-        own clip without a box uses <code>auto</code>; a good run recorded while the area is still being found finds it from the recording and keeps it.
-        <b>Sensitivity</b> sets how different a cycle may be before it is bad: lower is more sensitive, higher gives fewer alerts. Drag the slider or pick
-        <b>More sensitive</b>, <b>Standard</b> or <b>Fewer alerts</b>; it applies at once and is saved with each new run.
-        One fault gives one bad cycle, even when it falls across the point where the check starts a cycle (a fault seen only at the very end of a cycle
-        is counted with the next one); a fault longer than a cycle (a jam over two cycles) counts once per cycle.
-        Runs are kept in <code>${assets}/.live/trainings/&lt;workflow&gt;/&lt;node&gt;</code>.
-    </p>
-
-    <h3 id="LineJobsMcp">Line jobs and line scenes over MCP</h3>
-    <ul>
-        <li><b>Line jobs</b> (<code>line_*</code>, Factory Automation Edition): a line clip in (<code>line_clip_add</code>), a ready-made job picked and
-            built on it (<code>line_job_recipes</code>, <code>line_job_build</code>), set up (<code>line_good_runs</code>, <code>line_guard_area</code>),
-            tested against marked faults (<code>line_job_evaluate</code>: caught, missed, false alarms, latency; one alert matches one fault, by its kind
-            when the check knows it) and its alerts sent to the line as CSV,
-            Modbus, OPC UA, MQTT or serial (<code>line_job_add_output</code>, <code>line_job_outputs</code>). The customer's own jobs too: a recipe
-            from a template (<code>line_recipe_template</code>, <code>line_recipe_save</code>), a per-frame Python check as a node
-            (<code>line_check_create</code>, <code>line_check_test</code>) and its tile (<code>line_tile_add</code>). What these tools write (the job's
-            workflow, preview pictures) goes to the user's folder <code>${assets}/line_jobs/user</code>, not IW's <code>demos</code>. The Factory Automation
-            Edition keeps <code>-mcp</code> at startup (other editions drop it). See <a href="mcp.html#line-jobs">Line jobs</a> on the MCP page.</li>
-        <li><b>Line scenes</b> (<code>line_scene_*</code>, Factory Automation Edition): a photoreal, seamlessly looping training clip of the customer's
-            machine from a template (star-wheel capper, rotary dial filler, aerosol can carousel, forging press / blow moulder, a blister line filmed at 1000 fps) with faults planted at chosen cycles, class masks per frame and the truth
-            (<code>line_scene_templates</code>, <code>line_scene_plan</code>, <code>line_scene_stills</code> for the user's OK, <code>line_scene_render</code>,
-            <code>line_scene_status</code>, <code>line_scene_cancel</code>), then a U-Net / anomaly training set (<code>line_scene_dataset</code>). The plan
-            and the stills tell the render time for draft and full before anything long starts (the stills time it on this PC); the status gives
-            the ETA from the start. The render can start from the customer's own photo or movie of the line: ingested into Knowledge Studio
-            (<code>recall_add_sources</code>) and read back with <code>line_scene_reference</code> (pictures, objects found, cap colour and container shape
-            measured, the cycle) for the template's params, passed as <code>ref_clip</code>; the stills then put it beside the healthy still
-            (<code>reference_vs_still.jpg</code>). <code>line_job_evaluate</code> saves each alert's evidence clip (video before and after the alert,
-            the job's clip length centred as the live job saves it, or <code>clip_pre_s</code> / <code>clip_post_s</code>); a recipe sets it with
-            <code>app.alarm_events(..., pre_s=3, post_s=3)</code>. With no model for the line, the assistant trains one on the render (<code>line_model_train</code>: AI Studio's
-            U-Net training in the background, time told up front, progress and ETA with <code>line_model_status</code>, the frames with a planted
-            fault held out and scored as IoU per class; the ONNX goes to <code>${assets}/line_jobs/user/models</code> for a job's <code>model</code> slot)
-            and scores any U-Net, a shipped one too, on the line (<code>line_model_test</code>). A per-frame check of its own can read the U-Net's class
-            mask (wired in the recipe; <code>line_check_test</code> with <code>inputs_from</code>), for a fault no shipped node judges, e.g. a cap of the
-            wrong colour (the capper template plants one: <code>wrong_colour</code>).
-            A customer's own machine is built <b>from scratch</b>, not from a template: the assistant writes the line as a scene spec
-            (<code>line_scene_kit</code>: the product from shapes such as lathe profiles, the transport path and its index motion, the stations
-            and their tools' motion, static and moving machine parts, the camera matched to the reference, colours, the reference's clean plate
-            as backdrop, and the faults as effects on parts), <code>line_scene_create</code> checks it, renders a small still + mask beside the
-            reference and scores the likeness (layout, structure, colour, foreground, product size and place, motion direction / speed / cycle,
-            how many products are in view, where they go, and contact: what they stand on takes their shadows, so nothing floats;
-            with a pass bar and hints; each try's side-by-side kept; the path can go round a star wheel, with <code>transport.spacing</code> per segment for a queue of touching bottles at the infeed), and <code>line_scene_plan(template=&lt;the scene&gt;)</code> then plans,
-            renders and makes datasets as for a template. Its job is composed the same way: <code>line_recipe_template("blank")</code> (a generic
-            skeleton) with the nodes from <code>line_job_nodes</code> and the user's own checks.
-            See <a href="mcp.html#line-scenes">Line scenes</a> on the MCP page.</li>
-    </ul>
-
-    <h3 id="RecipeStart">Start a job (full INFINIWORKFLOW)</h3>
-    <p>
-        <b>Start a job (Analytics &gt; Start a job):</b> the quickest way to a working app. Type what you want IW to do in your own words
-        ("tell me when the belt jams", "read the serial number on the label"): the ready-made job that fits best is outlined first; click it (or press Enter).
-        The job opens with a frame of its sample video on the left and its few questions on the right; tuning settings (frames per second, wait between
-        messages, how close a reading must match) are folded under <b>More options</b>. <b>Use my video…</b> opens your own clip in place (from Assets,
-        Downloads or Documents). A job that reads text asks you to <b>draw a box</b> on the frame: drag it tight around the one line of text to read; without a
-        box every word in view is read. A live camera address is optional at first: leave it empty and the job runs on the video, so you can see it work before
-        you connect the camera. <b>Build and run</b> builds the app (workflow, dashboard, sheet and report) in a new workflow, in about two seconds, and opens
-        its dashboard playing; a wrong answer is shown at its question instead. Building replaces the workflow that is open now, so save it first if it has changes.
-        Jobs today: <b>Jam on a belt</b> (optical flow on the GPU: the item and belt speeds, an event with a clip when items stand still while the belt runs) and
-        <b>Read it</b> (labels, signs, nameplates, printed codes: the reading, how sure it is, and with a pattern such as <code>EXP ##/##</code> an event for every
-        reading that does not match; letters in capitals by default). Every job's settings, defaults and checks are listed in <code>docs/smb_recipes.md</code>.
-    </p>
-
+    <p>Related: <a href="showcase_edition.html">Showcase Edition</a> &middot; <a href="motionstudio.html">Motion Studio</a> &middot; <a href="mcp.html#mcp">MCP</a> &middot; <a href="editions_guide.html">All editions</a> &middot; <a href="index.html">User Guide</a></p>
 </div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script>
+// phone: the 12 job videos start folded; a link to a folded section opens it
+if (window.matchMedia("(max-width: 600px)").matches) document.getElementById("jobvids").removeAttribute("open");
+function openHash() { var e = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e && e.tagName === "DETAILS") { e.open = true; e.scrollIntoView(); } }
+window.addEventListener("hashchange", openHash); openHash();
+</script>
 <script src="../doc_lang.js"></script>
 </body>
 </html>
