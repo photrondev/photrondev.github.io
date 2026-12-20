@@ -104,3 +104,19 @@ ul.gesture-grid.gesture-grid-dense { grid-template-columns: repeat(auto-fill, mi
     ul.gesture-grid.gesture-grid-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     ul.gesture-grid.gesture-grid-dense { grid-template-columns: 1fr !important; }
 }
+
+/* Tablets and small laptops: images never wider than the page, a 16 px margin each side of the text */
+body > :not(nav) img { max-width: 100%; height: auto; }
+@media (min-width: 768px) and (max-width: 1040px) {
+    body > :not(nav):not(script):not(style):not(.param-desc-modal-overlay):not(.modal) { max-width: calc(100% - 32px); }
+}
+/* Menu bar on laptops: a narrower search box so the EN | Japanese switch stays on the same row */
+@media (min-width: 768px) and (max-width: 1500px) { #node-doc-nav-search.node-doc-search { width: 150px; } }
+/* Node reference rows: long identifiers (cv.some_node_name) wrap inside their column */
+.node-doc-row > span { min-width: 0; overflow-wrap: anywhere; }
+/* Parameter Editor table on tablets: smaller control pictures so the last column keeps a readable width (Japanese) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .ctl-table .ctl-img img { max-width: 190px; }
+    .ctl-table td:last-child { min-width: 9em; }
+    html:lang(ja) .ctl-table td:last-child { min-width: 12em; }
+}
