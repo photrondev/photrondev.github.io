@@ -1,394 +1,237 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <!-- Copyright (c) 2026 Photron USA Inc. - All rights reserved. -->
-    <!-- INFINICAM Guide: INFINICAM Studio (infinicam_studio.html) - connect, live view, settings, takes, workflows, troubleshooting. Same look as manual.html (manual.css). -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>INFINICAM Guide</title>
-
-    <link rel="stylesheet" href="/bootstrap/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <!-- Main Style Sheet for Webpage -->
-    <link rel="stylesheet" href="../manual.css">
-
-    <style>
-        body { padding-top: 70px; }
-        html { scroll-padding-top: 80px; }
-        h1, h2, h3 { font-family: 'Orbitron', -apple-system, "Segoe UI", sans-serif; font-weight: 700; letter-spacing: 0.02em; }
-        .ig-page { max-width: 980px; margin: 0 auto; padding: 0 16px 60px; }
-        /* the top bar: the guide's sections, scrolls sideways on a phone */
-        .ig-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: #111; border-bottom: 1px solid #333;
-            display: flex; align-items: center; gap: 4px; padding: 0 12px; height: 54px; overflow-x: auto; white-space: nowrap; }
-        .ig-nav a { color: #a3c9e6; padding: 8px 10px; border-radius: 6px; font-size: 0.9em; }
-        .ig-nav a:hover, .ig-nav a:focus { color: white; background: rgba(70, 130, 180, 0.25); text-decoration: none; }
-        .ig-nav .ig-brand { color: white; font-family: 'Orbitron', sans-serif; font-weight: 700; margin-right: 6px; }
-        a { color: #5dade2; }
-        body code { background: rgba(70, 130, 180, 0.15); color: #d6e6f5; padding: 1px 6px; border-radius: 4px;
-            border: 1px solid rgba(70, 130, 180, 0.35); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
-        .ig-lead { font-size: 1.1em; color: rgb(220, 220, 220); }
-        .ig-note { border-left: 4px solid steelblue; background: rgba(70, 130, 180, 0.1); padding: 10px 14px; margin: 16px 0; border-radius: 0 6px 6px 0; }
-        .ig-table { overflow-x: auto; }
-        .ig-table table { table-layout: auto; border-collapse: collapse; width: 100%; }
-        .ig-table th, .ig-table td { border: none; border-bottom: 1px solid rgba(127, 127, 127, 0.3); padding: 9px 12px; text-align: left; vertical-align: top; font-size: 0.9em; }
-        .ig-table th { background: rgba(127, 127, 127, 0.35); }
-        li { margin-bottom: 6px; line-height: 1.55; }
-        kbd { background: #222; color: #ddd; border: 1px solid #444; }
-        @media (max-width: 600px) {
-            h1 { font-size: 1.6em; margin-bottom: 30px; }
-            h2 { font-size: 1.25em; letter-spacing: 1px; }
-            h3 { font-size: 1.05em; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFINICAM Studio - User Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; width: auto; max-width: 100%; }
+    .step picture { display: block; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .step img.strip { max-height: 160px; object-fit: contain; object-position: left center; }
+    .ids { display: none; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-
 <body>
-    <nav class="ig-nav" aria-label="INFINICAM Guide">
-        <span class="ig-brand"><i class="bi bi-camera-reels"></i> INFINICAM Guide</span>
-        <a href="#Start">Start</a>
-        <a href="#Connect">Connect</a>
-        <a href="#Live">Live view</a>
-        <a href="#Settings">Settings</a>
-        <a href="#Takes">Record</a>
-        <a href="#Multi">Several cameras</a>
-        <a href="#Workflow">Workflows</a>
-        <a href="#Troubleshooting">Troubleshooting</a>
-        <a href="index.html" target="_blank" rel="noopener"><i class="bi bi-book"></i> Manual</a>
-    </nav>
-    <span class="old-anchors"><a id="INFINICAM_Studio"></a></span>
+<div class="wrap" id="Top">
+    <h1 id="INFINICAM_Studio"><i class="bi bi-camera-video"></i> INFINICAM Studio</h1>
+    <p class="lede">The free studio for Photron INFINICAM cameras: connect the camera, see it live, set it up, record takes and play them back,
+        then use the camera in a workflow. For the <b>UC1</b> (USB 3 cable) and the <b>GB2</b> (network cable, GigE). No camera? The studio shows the <b>Demo camera</b>.</p>
+    <nav><a href="#Start">Open it</a><a href="#steps">6 steps</a><a href="#Wizard">Connect</a><a href="#Live">Live view</a><a href="#Settings">Settings</a>
+        <a href="#Takes">Takes</a><a href="#Multi">Several cameras</a><a href="#Workflow">Workflows</a><a href="#Troubleshooting">Troubleshooting</a><a href="#videos">Video</a></nav>
 
+    <figure class="hero"><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_01_hero_tiles.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_01_hero.jpg" alt="INFINICAM Studio: three demo cameras live in tiles, a recorded take in the fourth tile, the settings panel on the right" loading="eager"></picture>
+        <figcaption>Three cameras live and a recorded take in the fourth tile, played back frame by frame. The panel on the right sets every selected camera at once.</figcaption></figure>
 
-<div class="ig-page">
+    <h2 id="Start">Open it</h2>
+    <p>INFINICAM Studio needs no licence. Without one, IW is the full version for 90 days, then the free <a href="camera_edition.html">Camera Edition</a>.</p>
+    <div class="scroll"><table class="t"><tr><th>From</th><th>How</th></tr>
+        <tr><td>Camera Edition</td><td>The <b>Camera Edition</b> shortcut (or the Camera tile in the Editions picker), then the <b>INFINICAM Studio</b> tile.</td></tr>
+        <tr><td>The studio alone</td><td><code>INFINIWORKFLOW_INFINICAM_STUDIO.bat</code> in the IW folder (<code>app.py -infinicam</code>).</td></tr>
+        <tr><td>The workflow editor</td><td><b>Windows &gt; INFINICAM Studio</b> (or the Studios menu): the studio opens over the editor, the workflow keeps running.</td></tr></table></div>
+    <p class="cap">Windows only: on Linux, Jetson and Mac the INFINICAM nodes are not built. INFINICAM is a mono camera, so pictures are grayscale.</p>
 
-    <h1 id="Top">INFINICAM Guide</h1>
+    <h2 id="steps">Record a take in 6 steps</h2>
+    <div class="steps">
+        <section class="step" id="Connect"><h3><b>1</b>Connect the camera</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_02_wizard_pick.jpg" alt="Connect your INFINICAM: which camera do you have, UC1 or GB2" loading="lazy">
+            <p><b>Setup</b> (or <b>Connect a camera</b> on the <i>No camera found</i> strip) asks which camera you have, then walks you through three checks.</p></section>
+        <section class="step"><h3><b>2</b>Let the wizard check this PC</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_03_wizard_driver.jpg" alt="Wizard step 1 for the UC1: INFINICAM SDK and USB driver installed, both ticked" loading="lazy">
+            <p>Each step re-checks every few seconds and ticks what is ready; one button fixes what is missing. <a href="#Wizard">UC1 and GB2 steps</a></p></section>
+        <section class="step" id="Rate"><h3><b>3</b>Frame rate and height</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_06_rate.jpg" alt="Frame rate and resolution: 1000 fps, height 496, the limits at this rate" loading="lazy">
+            <p>Pick the <b>Frame rate</b>, then an <b>Image height</b> button. The read-outs show the limits and the data rate at that setting.</p></section>
+        <section class="step" id="Exposure"><h3><b>4</b>Shutter</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_12_exposure.jpg" alt="Exposure: shutter 1/2000 s, motion blur 5.0 mm at 10 m/s, advanced expose on and off" loading="lazy">
+            <p>Pick the <b>Shutter</b>. Type the subject's speed in <b>Motion blur at</b> to see how far it moves during one exposure.</p></section>
+        <section class="step wide"><h3><b>5</b>Record</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_07_recording_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_07_recording.jpg" alt="Recording: the Stop button and the counter, 1,208 frames, 1.2 s, memory used" loading="lazy"></picture>
+            <p>Press <b>Record</b>, then <b>Stop</b>. Every frame the camera captures is saved, whatever the screen shows; the counter shows frames, seconds and memory used.</p></section>
+        <section class="step wide"><h3><b>6</b>Play the take</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_09_player.jpg" alt="The take player: recorded at 1,000 fps shown at 30 fps, 33 times slower, frame 122 of 2,584" loading="lazy">
+            <p><b>Play</b> shows every frame at 30 fps, so a 1,000 fps take is 33&times; slow motion. Step, seek and set the speed (0.25&times;-1&times;).</p></section>
+    </div>
 
-    <p class="ig-lead"><b>INFINICAM Studio</b> is the free studio for Photron INFINICAM high-speed cameras: find the camera, see it live, set it up,
-        record takes and play them back, then take the camera into a workflow. Two cameras are supported:</p>
-    <ul>
-        <li><b>INFINICAM UC1</b>: connects with a USB 3 cable.</li>
-        <li><b>INFINICAM GB2</b>: connects with a network cable (Gigabit Ethernet, GigE).</li>
-    </ul>
-    <p>INFINICAM cameras work on Windows only for now: on Linux x64, Jetson and Mac the INFINICAM nodes are not built (the camera library
-        there is too old), so the studio has no real camera there.</p>
-    <p>INFINICAM is a mono camera: the images are grayscale. When no camera is connected, the studio shows the <b>Demo camera</b> (simulated),
-        so everything in this guide can be tried without hardware.</p>
-    <p>Tutorial video: <a href="https://youtu.be/YVizuHdw3C0" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> INFINICAM tutorial</a>
-        (the same video opens from the studio's <b>Tutorial</b> button).</p>
+    <h2 id="Wizard">Connect: UC1 and GB2</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_04_wizard_plug_in.jpg" alt="UC1 step 2: plug in the camera; camera seen on USB, driver working, camera ready" loading="lazy">
+            <figcaption><b>UC1</b>: 1. install the USB driver (bundled with IW). 2. Plug the USB-C cable into a USB 3 port (often blue, or marked SS). 3. <b>Open live view</b>.</figcaption></figure>
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_05_wizard_network.jpg" alt="GB2 step 1: pick the network port; cable connected and gigabit link checks" loading="lazy">
+            <figcaption><b>GB2</b>: 1. cable to a wired port that is not your internet port; wait 20 s. 2. <b>Fix all</b> sets the PC address (192.168.0.1/24), jumbo frames and a firewall rule. 3. <b>Open live view</b> (up to 30 s).</figcaption></figure>
+    </div>
+    <p class="cap">Without the wizard, the first open of a GB2 checks the port and offers the same settings in one Windows prompt. By hand: <a href="cameras_nodes.html#NetworkCameras">Network (GbE) Cameras</a>.</p>
+    <details id="WhichCamera"><summary>Which camera opens first</summary>
+        <p>The camera named in the address (<code>infinicam_studio.html?device=0</code>), else the last camera that connected (a GB2 by its IP), else one used in the open
+            workflow, else the first found. With none, the Demo camera and a <i>No camera found</i> strip. IW loads the INFINICAM library only when a camera is asked for.</p></details>
+    <p id="Demo"><b>Demo camera</b>: always in the Cameras list. It draws a spinning fan, blurred by your shutter, with the settings in the corner, and follows the UC1's limits.
+        Everything on this page works with it.</p>
 
-    <!-- ───────────────────────────────────────────── -->
-    <h2 id="Start">Opening INFINICAM Studio</h2>
-
-    <p>INFINICAM Studio needs no licence. Without a licence, INFINIWORKFLOW is the full version for 90 days from the first start on the PC
-        (a free trial); after that it runs as the free <a href="camera_edition.html"><b>Camera Edition</b></a>, with no time limit.
-        The Camera Edition's home has an INFINICAM Studio tile (and Photron Camera Control for FASTCAM cameras, and the workflow editor).</p>
-    <ul>
-        <li><b>Option A - Camera Edition:</b> start INFINIWORKFLOW without a licence after the trial, with the <b>Camera Edition</b> desktop / Start menu shortcut (it runs <b>INFINIWORKFLOW_CAMERA_EDITION.bat</b>),
-            or pick the <b>Camera</b> tile in the <b>INFINIWORKFLOW_EDITIONS.bat</b> picker (the <b>InfiniWorkflow Editions</b> shortcut), then the <b>INFINICAM Studio</b> tile.
-            The edition also has the workflow editor with every node (no AI, Performance, Studios or Analytics menus).</li>
-        <li><b>Option B - the studio alone:</b> <b>INFINIWORKFLOW_INFINICAM_STUDIO.bat</b> in the IW folder (<code>app.py -infinicam</code>) opens
-            the studio directly, in whatever edition your licence gives.</li>
-        <li><b>Option C - from the workflow editor:</b> the <i class="bi bi-camera-reels"></i> <b>INFINICAM Studio</b> button in the Windows menu
-            (and in the Studios menu, where the edition has it) opens the studio as a layer over the editor; the workflow keeps running behind it.</li>
-    </ul>
-
-    <h3 id="Header">The studio header</h3>
-    <div class="ig-table"><table>
-        <tr><th>Control</th><th>What it does</th></tr>
-        <tr><td><b>Cameras</b></td><td>The cameras found, plus <b>Demo camera (simulated)</b>. Pick another camera to switch. With several cameras open,
-            picking an open one makes it the current camera; picking another one puts it in place of the current camera.</td></tr>
-        <tr><td><b>+ Add camera</b></td><td>Opens one more camera beside the ones already open, up to 4 (<a href="#Multi">below</a>).</td></tr>
-        <tr><td><b>Camera IP</b> + <i class="bi bi-ethernet"></i> <b>Connect by IP</b></td><td>Opens a GB2 at the typed address (192.168.0.10 out of the box) without searching the network; the address is remembered.</td></tr>
-        <tr><td><b>Language</b></td><td>The studio's language (the same languages as the rest of IW).</td></tr>
-        <tr><td><i class="bi bi-magic"></i> <b>Setup</b></td><td>Opens the setup wizard (<a href="#Wizard">below</a>).</td></tr>
-        <tr><td><i class="bi bi-arrow-clockwise"></i> <b>Refresh</b></td><td>Searches for cameras again (plug in a camera, then Refresh).</td></tr>
-        <tr><td><i class="bi bi-lightning-charge"></i> <b>Why INFINICAM</b></td><td>A page on what the camera does.</td></tr>
-        <tr><td><i class="bi bi-question-circle"></i> <b>INFINICAM guide</b></td><td>This page.</td></tr>
-        <tr><td><i class="bi bi-youtube"></i> <b>Tutorial</b></td><td>The YouTube tutorial (shown when one is set).</td></tr>
-        <tr><td><b>Open as workflow</b></td><td>Opens the camera in the workflow editor (<a href="#Workflow">below</a>).</td></tr>
-        <tr><td><i class="bi bi-house"></i> <b>Home</b></td><td>Back to the workflow editor (or the edition's home) without closing anything.</td></tr>
-        <tr><td><i class="bi bi-power"></i> <b>Exit</b></td><td>Closes INFINIWORKFLOW, after a confirm.</td></tr>
-    </table></div>
-
-    <p class="ig-note">IW starts the INFINICAM camera library and looks for INFINICAMs only when a camera is asked for: opening INFINICAM Studio,
-        the Photron tab of the node catalog, a workflow or node with an INFINICAM, or <b>Refresh</b>. Until then the editor's INFINICAM node lists
-        no camera; IW without an INFINICAM starts and exits without the library.</p>
-
-    <h3 id="WhichCamera">Which camera opens</h3>
-    <p>The studio opens, in this order: the camera named in the address (<code>infinicam_studio.html?device=0</code>), else the last camera that
-        connected (a GB2 is matched by its IP address), else a camera already used in the open workflow, else the first camera found.
-        When none is found, it shows the Demo camera with a <i>No camera found</i> strip; <b>Connect a camera</b> there opens the setup
-        wizard, which says the camera <i>is not answering</i> if one connected before.</p>
-
-    <!-- ───────────────────────────────────────────── -->
-    <h2 id="Connect">Connecting a camera</h2>
-
-    <h3 id="Wizard">The setup wizard</h3>
-    <p>The wizard opens from <b>Setup</b>, or from <b>Connect a camera</b> on the <i>No camera found</i> strip, at any time
-        (it no longer opens by itself; <code>infinicam_studio.html?wizard=1</code> still opens it on start). It asks <b>Which camera do you have?</b> - <b>INFINICAM UC1</b> (USB 3 cable) or
-        <b>INFINICAM GB2</b> (network cable) - then walks through three steps. Each step checks this PC live every few seconds and ticks what is
-        ready; <b>Next</b> appears when the step is done. What is missing is fixed with one button, and Windows asks once for permission.
-        Close (X) leaves the wizard at any step. The live picture pauses while the wizard is open.</p>
-
-    <h4>INFINICAM UC1 (USB)</h4>
-    <ol>
-        <li><b>Install the USB driver.</b> The UC1 needs Photron's USB driver once per PC. Checks: <i>INFINICAM SDK</i> (the camera library in
-            <b>external/bin</b>) and <i>USB driver installed</i>. <b>Install the driver</b> installs the driver bundled with IW, or, if it is
-            missing, downloads it from Photron's UC1 SDK first.</li>
-        <li><b>Plug in the camera.</b> Use the USB-C cable that came with the camera, in a USB 3 port on the PC (often blue, or marked SS), and wait
-            a few seconds. Checks: <i>Camera seen on USB</i>, <i>Driver working</i>, <i>Camera ready</i>.</li>
-        <li><b>Camera found.</b> <b>Open live view</b> opens it. If it is not found, unplug the cable and plug it in again.</li>
-    </ol>
-
-    <h4>INFINICAM GB2 (GigE)</h4>
-    <ol>
-        <li><b>Connect the network cable.</b> Connect the camera straight to a wired network port on this PC, power it on and wait 20 seconds.
-            Pick the <b>Network port</b>; checks: <i>Cable connected</i> and <i>Gigabit link</i>. Do not use the port that carries your internet
-            connection (it is marked <i>internet</i>): use a separate port. A PC with no wired port needs a USB 3 or PCIe Gigabit adapter.</li>
-        <li><b>Network settings.</b> The camera talks to the PC on its own small network. Checks:
-            <ul>
-                <li><i>PC address in the camera's network</i>: a fixed address in the camera's subnet. A GB2 is <b>192.168.0.10</b> out of the box,
-                    so the PC gets <b>192.168.0.1/24</b>.</li>
-                <li><i>Jumbo frames 9014</i> on that port (skipped when the adapter does not support them).</li>
-                <li><i>Firewall lets the camera in</i>: a Windows firewall rule <b>INFINICAM GbE-2</b> that allows the camera's image data (UDP)
-                    from its subnet.</li>
-            </ul>
-            <b>Fix all</b> sets the address, jumbo frames and the firewall rule in one go (one Windows prompt). <i>Cancelled: nothing was changed</i>
-            means the prompt was declined.</li>
-        <li><b>Camera found.</b> <b>Open live view</b> opens it. A network camera can take up to 30 seconds to answer.</li>
-    </ol>
-    <p><b>Without the wizard</b>: the first time a GB2 is opened in the studio, IW checks this PC's network port. If the address, jumbo frames
-        or firewall rule is missing, a <b>Setting up your INFINICAM GB2</b> dialog lists what it will set (<i>Set the PC's address</i>,
-        <i>Turn on jumbo frames</i>, <i>Allow the camera through the firewall</i>, <i>Find the camera</i>) and does it after one Windows
-        prompt (<i>Windows is asking for permission: click Yes.</i>). <b>Try again</b> repeats it after a declined prompt. The port with
-        the internet connection is never changed; with no other wired port the wizard opens instead.</p>
-    <p>The same network settings, done by hand, are in the manual: <a href="cameras_nodes.html#NetworkCameras" target="_blank" rel="noopener">Network (GbE) Cameras</a>.</p>
-
-    <h3 id="Demo">The Demo camera</h3>
-    <p>The Demo camera is always in the <b>Cameras</b> list. It draws a spinning four-blade fan, blurred by the shutter you set, with the current
-        settings written in the corner (<i>DEMO CAMERA</i>), and follows the UC1's frame rate and resolution limits. Settings, recording, takes
-        and <b>Open as workflow</b> all work with it.</p>
-
-    <!-- ───────────────────────────────────────────── -->
     <h2 id="Live">The live view</h2>
-
-    <p>The picture comes straight from the IW runtime engine's live stream (no polling). The camera captures every frame at its own rate;
-        the screen shows the newest frame at the monitor's refresh rate, so frames between two refreshes are skipped for display only - they
-        are still captured, processed and recorded.</p>
-    <ul>
-        <li><b>Capture rate</b> (under the picture): the camera's frame rate, not the display rate.</li>
-        <li><b>Status line</b> (beside <i>Live</i>): the model and serial number and what the camera accepted, e.g.
-            <i>Camera accepted: 1000 fps, 1/1000 s, 1246 × 1008</i>, or <i>Camera refused</i> with the value it used instead.</li>
-        <li><b>Screen / shown</b> (support: add <code>?fps=1</code> to the address): <i>Screen 240 Hz, shown 238 fps</i> - the monitor's refresh rate and how many camera frames are drawn per second (the camera still captures every frame).</li>
-        <li><b>Clipping</b>: paints the blown-out pixels (level 250 and above) red over the picture, to set the exposure (only while ticked).</li>
-        <li><b>Cameras</b>: switching shows <i>Connecting...</i> and clears the picture, so no frame of the previous camera stays up.
-            With two or more cameras open, each camera has a tile of its own (<a href="#Multi">several cameras</a>).</li>
+    <ul class="tight">
+        <li><b>Capture rate</b> (under the picture) is the camera's rate. The screen draws the newest frame at the monitor's rate; the frames in between are still captured and recorded.</li>
+        <li>The status line says what the camera <b>accepted</b> (for example <i>1000 fps, 1/1000 s, 1246 &times; 1008</i>) or that it <b>refused</b> a value and used another.</li>
+        <li><b>Clipping</b> paints blown-out pixels (level 250 and up) red, to set the exposure.</li>
     </ul>
 
-    <!-- ───────────────────────────────────────────── -->
-    <h2 id="Settings">Camera settings</h2>
+    <h2 id="Settings">Settings</h2>
+    <p>Every change goes to the camera, which reports back what it accepted. A rate or height change pauses the camera about 3 s. Settings are remembered per camera.</p>
+    <div class="pair fit">
+        <figure id="Sync"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_13_sync.jpg" alt="Trigger and sync: sync in, sync out, delay, pulse width, pulse rate and the timing drawing" loading="lazy">
+            <figcaption>Trigger &amp; sync, with a drawing of one frame: the exposure, then the sync-out pulse after its delay.</figcaption></figure>
+        <div class="scroll"><table class="t"><tr><th>Group</th><th>Sets</th></tr>
+            <tr><td>Frame rate &amp; resolution</td><td>Rate, image height (UC1 steps below), width where allowed</td></tr>
+            <tr><td>Exposure</td><td>Shutter (never longer than a frame); advanced: expose on / off in &micro;s</td></tr>
+            <tr id="Image"><td>Image</td><td>Mono camera: no colour controls</td></tr>
+            <tr><td>Trigger &amp; sync</td><td>Sync in: internal, external trigger or PTP. Sync out: polarity, delay, width, x0.5-x10 per frame</td></tr>
+            <tr><td>Record and play back</td><td>Pre- and post-trigger frames (1-5,000 each, for the Save Movie node), Record to, the takes</td></tr>
+            <tr id="Transfer"><td>Transfer (GB2)</td><td>IP, MAC, data rate</td></tr>
+            <tr id="Device"><td>Device</td><td>Model, serial, firmware, temperature; <b>Reset to defaults</b></td></tr>
+            <tr id="Presets"><td>Presets</td><td>Name + <b>Save preset</b>; Load applies it. Kept in <code>infinicam_studio.json</code></td></tr></table></div>
+    </div>
+    <details><summary>UC1: highest image height per frame rate</summary>
+        <table class="t"><tr><th>Up to</th><th>Max height</th></tr><tr><td>1,000 fps</td><td>1008</td></tr><tr><td>2,000 fps</td><td>496</td></tr><tr><td>5,000 fps</td><td>176</td></tr>
+            <tr><td>10,000 fps</td><td>80</td></tr><tr><td>20,000 fps</td><td>32</td></tr><tr><td>31,157 fps</td><td>16</td></tr></table>
+        <p>A GB2 reports its own limits.</p></details>
 
-    <p>The panel beside the picture sets the camera. Every change goes to the camera, which then reports back what it accepted and its limits;
-        the panel and status line show those values. A frame rate or resolution change pauses the camera for about 3 seconds while it
-        reconfigures (<i>applying...</i>). The settings are remembered for each camera and come back the next time it opens.</p>
+    <h2 id="Takes">Takes</h2>
+    <div class="pair fit">
+        <figure id="Roll"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_08_take.jpg" alt="Record and play back: pre- and post-trigger frames, Record to Memory, a take with Play, Show in a tile, Export MP4, Export MRAW, Delete" loading="lazy">
+            <figcaption>A take's buttons: Play, Show in a tile, Export MP4, Export MRAW, Delete.</figcaption></figure>
+    <div class="scroll"><table class="t"><tr><th>Record to</th><th>Use</th></tr>
+        <tr><td>Memory (no frame lost)</td><td>The default. Held in RAM, written to disk at Stop; length limited by free memory. Stops by itself when memory is full.</td></tr>
+        <tr><td>Disk (.mdat, fast SSD)</td><td>The camera's compressed frames as they arrive; no length limit.</td></tr>
+        <tr><td>Disk (MRAW, uncompressed)</td><td>About 1.25 MB per frame; needs a very fast SSD.</td></tr></table></div>
+    </div>
+    <p>After Stop the take lists its rate, frames, length and <b>dropped</b> frames (0 when none were lost). <b>Export MP4</b> makes a movie for other players;
+        <b>Export MRAW</b> makes 8-bit MRAW + CIHX from a .mdat take. <b>Open in a workflow</b> appears once the take has an MP4.</p>
+    <p id="Player"><b>The player</b> reads the take's own files (no MP4 needed): play / pause, step, seek, speed. A take does not play while a camera records.</p>
+    <details><summary>Where takes are saved</summary>
+        <p><code>assets/recordings/infinicam/&lt;date_time_model&gt;/</code>: <code>take.mdat</code> + <code>take.cih</code> (or <code>take.mraw</code> + <code>take.cihx</code>),
+            <code>take.mp4</code> after Export MP4, and <code>take.json</code> (rate, shutter, size, model, serial). To save .avi, .mp4 or .mdat from a running workflow, use the
+            <b>Infinicam Save Movie</b> node.</p></details>
 
-    <h3 id="Rate">Frame rate &amp; resolution</h3>
-    <ul>
-        <li><b>Frame rate</b>: the camera's frame rate steps. Changing it moves the shutter with it and, on a UC1, lowers the image height to fit.</li>
-        <li><b>Image height</b>: in the camera's steps of lines; on a UC1 the buttons give the heights of its table below.</li>
-        <li><b>Width</b>: editable only where the camera allows it; otherwise shown.</li>
-        <li>Read-outs: <b>Max shutter</b>, <b>Max height at this frame rate</b>, <b>Max frame rate at this resolution</b> and <b>Data rate</b> (MB/s).</li>
-    </ul>
-    <div class="ig-table"><table>
-        <tr><th>UC1 frame rate up to</th><th>Max image height</th></tr>
-        <tr><td>1,000 fps</td><td>1008</td></tr>
-        <tr><td>2,000 fps</td><td>496</td></tr>
-        <tr><td>5,000 fps</td><td>176</td></tr>
-        <tr><td>10,000 fps</td><td>80</td></tr>
-        <tr><td>20,000 fps</td><td>32</td></tr>
-        <tr><td>31,157 fps</td><td>16</td></tr>
-    </table></div>
-    <p>A GB2 reports its own limits, which the panel shows.</p>
+    <h2 id="Multi">Several cameras</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_10_selected.jpg" alt="3 cameras selected: a change applies to all of them; mixed values" loading="lazy">
+            <figcaption>Three cameras selected: values that differ show <i>mixed</i>; choosing one sets them all.</figcaption></figure>
+        <ul class="tight">
+            <li><b>+ Add camera</b> opens up to 4 cameras, each in its own tile. Only one GB2 for now.</li>
+            <li id="Select">Click a tile to select it; <kbd>Ctrl</kbd>-click adds or removes one; <kbd>Shift</kbd>-click selects a range. The last one clicked is shown in the panel.</li>
+            <li id="GroupRec"><b>Record</b> records every selected camera: one take each, listed under <i>Group</i>. They start one after another (not hardware-synced) and share memory.</li>
+            <li id="TakeTiles"><b>Show in a tile</b> puts a take beside the live cameras (up to 4). One play bar moves the selected take tiles together, all from frame 1.</li>
+            <li>A camera cannot be removed while it records.</li>
+        </ul>
+    </div>
+    <p id="ForVolumetric"><b>For Volumetric Capture Studio</b>: its Capture step has <b>Record in INFINICAM Studio</b>. Record here, go back, tick the takes and press <b>New take</b>.</p>
 
-    <h3 id="Exposure">Exposure</h3>
-    <ul>
-        <li><b>Shutter</b>: 1/<i>n</i> s (with the time in µs); never longer than one frame.</li>
-        <li><b>Motion blur at</b>: type the speed of the subject in m/s to see how far it moves (mm) during one exposure.</li>
-        <li><b>Advanced exposure</b>: <b>Expose on</b> and <b>Expose off</b> in µs, down to the camera's minimum.</li>
-    </ul>
+    <h2 id="Workflow">Use the camera in a workflow</h2>
+    <figure class="mid"><picture><source media="(max-width: 600px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_11_workflow_m.jpg"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_infinicam_11_workflow.jpg" alt="The workflow editor: INFINICAM node to an image viewer, and an Infinicam Save Movie node" loading="lazy"></picture>
+        <figcaption><b>Open as workflow</b>: the camera with its current settings, an image viewer and an <b>Infinicam Save Movie</b> node; recent takes with an MP4 get a Movie Reader each.</figcaption></figure>
+    <p>The studio's camera is an ordinary <b>INFINICAM</b> node: if the open workflow has one for the camera, the studio uses it (and asks before replacing another workflow).
+        Save Movie keeps the pre + post-trigger frames when its trigger fires (.avi, .mp4 or .mdat). Nodes, the 3-camera Trio and network setup: <a href="cameras_nodes.html#HighSpeedCameras">INFINICAM Tools</a>.</p>
 
-    <h3 id="Image">Image</h3>
-    <p>INFINICAM is mono: the group says <i>Mono camera: no colour controls</i>.</p>
-
-    <h3 id="Sync">Trigger &amp; sync</h3>
-    <ul>
-        <li><b>Sync in</b>: <b>Internal (free run)</b>, <b>External trigger</b> or <b>External (PTP)</b>. With an external source, <b>Signal</b>
-            (Positive / Negative) and <b>Sync status</b> (synced, no signal or over sync, with the measured frequency in Hz).</li>
-        <li><b>Sync out</b>: the output signal (Positive / Negative), <b>Delay</b> and <b>Pulse width</b> in µs (steps of 0.1 µs) and
-            <b>Pulse rate</b> (x0.5, x1, x2, x4 or x10 per frame).</li>
-        <li>A timing drawing shows one frame period: the exposure, then the sync-out pulse after its delay.</li>
-    </ul>
-
-    <h3 id="Roll">Record and play back</h3>
-    <ul>
-        <li><b>Pre-trigger</b> and <b>Post-trigger</b>: 1 to 5,000 frames each, with their length in seconds. These are the frames the
-            <b>Infinicam Save Movie</b> node keeps from before and after its trigger (<a href="#Workflow">workflows</a>).</li>
-        <li><b>Frame size</b>: one frame in KB, and the pre + post-trigger memory in MB.</li>
-        <li><b>Record to</b>: Memory, Disk (.mdat) or Disk (MRAW) (<a href="#Takes">below</a>).</li>
-        <li>The list of takes (<a href="#Takes">below</a>).</li>
-    </ul>
-
-    <h3 id="Transfer">Transfer (GB2)</h3>
-    <p>For a network camera: interface (GigE), <b>IP address</b>, <b>MAC</b> and the <b>Data rate</b> in MB/s and Gbit/s.</p>
-
-    <h3 id="Device">Device</h3>
-    <p><b>Model</b>, <b>Serial</b>, <b>Interface</b> (USB 3, GigE or simulated), <b>Colour</b> (Mono), <b>Firmware</b> and the camera's
-        <b>Temperature</b> in °C. <b>Reset to defaults</b> goes back to 1,000 fps, 1/1000 s, height 1008, internal sync and the default sync-out pulse.</p>
-
-    <h3 id="Presets">Presets</h3>
-    <p>Type a name and <b>Save preset</b> to keep the current frame rate, shutter, size, sync and pre/post-trigger settings. <b>Load</b> applies a
-        preset to the open camera; <i class="bi bi-trash"></i> deletes it. Presets (and each camera's remembered settings) are kept in
-        <b>infinicam_studio.json</b> in the IW folder.</p>
-
-    <!-- ───────────────────────────────────────────── -->
-    <h2 id="Takes">Recording takes and playback</h2>
-
-    <ol>
-        <li>Pick where the take goes in <b>Record to</b> (in <b>Record and play back</b>):
-            <ul>
-                <li><b>Memory (no frame lost)</b>: held in RAM, written to disk at Stop. The length is limited by free memory. This is the default every time the studio opens.</li>
-                <li><b>Disk (.mdat, fast SSD)</b>: the camera's compressed frames written as they arrive. Needs a fast SSD; no length limit.</li>
-                <li><b>Disk (MRAW, uncompressed)</b>: written as uncompressed MRAW while recording. Needs a very fast SSD and a lot of free space (about 1.25 MB per frame).</li>
-            </ul></li>
-        <li>Press <i class="bi bi-record-circle"></i> <b>Record</b> under the picture. Every frame the camera captures is saved, whatever the
-            screen shows; the counter shows the frames and seconds so far (and, for Memory, the memory used). When the memory is full, the take
-            stops by itself and is saved.</li>
-        <li>Press <b>Stop</b>. The take appears in <b>Record and play back</b> with its frame rate, frames, length, the number of
-            <b>dropped</b> frames (<i>0 dropped</i> when none were lost) and its file kind (MDAT or MRAW). A Memory take shows <i>Saving to disk</i>
-            with a percentage, beside the Record button too; <b>Record</b> waits until it is saved.</li>
-        <li>When it is ready, the take's buttons are:
-            <ul>
-                <li><i class="bi bi-play-fill"></i> <b>Play</b>: the take player (<a href="#Player">below</a>).</li>
-                <li><i class="bi bi-window-plus"></i> <b>Show in a tile</b>: the take in a tile of its own beside the live cameras (<a href="#TakeTiles">below</a>).</li>
-                <li><i class="bi bi-film"></i> <b>Export MP4</b> and <i class="bi bi-file-earmark-binary"></i> <b>Export MRAW</b>: make an MP4 (for other players)
-                    or an uncompressed 8-bit MRAW + CIHX from a .mdat take, in the background, with a percentage.</li>
-                <li><i class="bi bi-diagram-3"></i> <b>Open in a workflow</b>: shown once the take has an MP4 (<a href="#Workflow">workflows</a>).</li>
-                <li><i class="bi bi-trash"></i> <b>Delete</b>: asks <i>Delete this take?</i> with its size; <b>Keep it</b> (or Esc) keeps it.</li>
-            </ul></li>
-    </ol>
-
-    <h3 id="Player">The take player</h3>
-    <p>IW plays the take from its own files (.mdat or .mraw), decoded by the IW runtime engine, so no MP4 is needed. It shows every captured
-        frame at 30 fps, so it is slow motion (a 1,000 fps take plays about 33× slower; the player says how much). The player has play / pause,
-        previous and next frame, a seek bar, speed 0.25×, 0.5× or 1×, and the frame number. Click outside it or <i class="bi bi-x-lg"></i> to close.
-        An older take that has only an MP4 plays in the same player. A take does not play while a camera records (<i>Stop recording to play a take.</i>).</p>
-
-    <p><b>Where takes are saved</b>: in the assets folder, <b>recordings/infinicam/&lt;date_time_model&gt;/</b> - the camera's recording
-        (<b>take.mdat</b> with its <b>take.cih</b> header, or <b>take.mraw</b> + <b>take.cihx</b>), <b>take.mp4</b> after Export MP4, and
-        <b>take.json</b> with the frame rate, shutter, size, model and serial number. To save in other formats or codecs (.avi, .mp4 or .mdat)
-        from a running workflow, use the <b>Infinicam Save Movie</b> node.</p>
-
-    <!-- ───────────────────────────────────────────── -->
-    <h2 id="Multi">Several cameras at once</h2>
-
-    <p>INFINICAM Studio opens up to 4 cameras together. Open the first camera, then pick another one in <b>+ Add camera</b> in the header.
-        With two or more cameras, each camera has a tile of its own with its name, the frames per second it shows and
-        <i class="bi bi-x-lg"></i> (<b>Remove camera</b>). The tiles show every camera's full width; with three or four cameras each tile draws fewer
-        frames per second, but every camera still captures every frame. <b>Clipping</b> is for the single live view only.</p>
-    <ul>
-        <li><b>+ Add camera</b> is not available when 4 cameras are open (<i>Up to 4 cameras at once.</i>), or when the studio uses the camera node of
-            the editor's own workflow. A second GB2 (GigE) is not supported yet.</li>
-        <li>A camera cannot be removed while it records (<i>Stop recording first.</i>). With one camera left, the studio goes back to the single live view.</li>
-    </ul>
-
-    <h3 id="Select">Selecting cameras</h3>
-    <ul>
-        <li>A newly added camera selects every open camera, so settings and Record reach all of them.</li>
-        <li>Click a tile to select only that camera. <kbd>Ctrl</kbd>-click (<kbd>Cmd</kbd> on a Mac) adds a tile to the selection or takes it out;
-            <kbd>Shift</kbd>-click selects every tile from the last one clicked. One camera always stays selected.</li>
-        <li>The camera clicked last is the current one: the settings panel shows its values. With several cameras selected, the panel says
-            <i>N cameras selected: a change applies to all of them</i>. A setting that differs between them shows <b>mixed</b> (choosing a value sets
-            them all), and a control a selected camera does not have is grayed out (<i>Not on every selected camera</i>).</li>
-    </ul>
-
-    <h3 id="GroupRec">Recording several cameras</h3>
-    <p><b>Record</b> with several cameras selected records each of them: one take per camera, listed together under <b>Group</b> &lt;date time&gt;
-        with the number of cameras and <i>not synchronized</i>. The cameras are started one after another, not by a hardware sync. A group always
-        records to memory, and the memory is shared between the cameras. The counter shows each camera's frames. The group's
-        <i class="bi bi-trash"></i> deletes all its takes after one confirm.</p>
-
-    <h3 id="TakeTiles">Takes in tiles</h3>
-    <p><i class="bi bi-window-plus"></i> <b>Show in a tile</b> on a take puts it in a tile beside the live cameras (up to 4 take tiles; a take is shown
-        once). Take tiles are selected like camera tiles. A play bar under the tiles (first frame, previous, play / pause, next, seek, speed and
-        <i>Frame n / N</i>) moves every selected take tile together, at 30 frames a second. The takes start at the same frame; they are not aligned
-        by time or trigger, and a shorter take holds its last frame. Playback pauses while a camera records. <i class="bi bi-x-lg"></i> closes a take tile.</p>
-
-    <h3 id="ForVolumetric">Recording for Volumetric Capture Studio</h3>
-    <p>In Volumetric Capture Studio's Capture step, <b>Record in INFINICAM Studio</b> opens this studio in a new tab. Record there (one camera or a
-        group), then go back to the Capture step, tick the takes (a group's box ticks all its takes) and press <b>New take</b>.</p>
-
-    <!-- ───────────────────────────────────────────── -->
-    <h2 id="Workflow">Using the camera in a workflow</h2>
-
-    <p>The studio's camera is an ordinary <b>INFINICAM</b> node (Photron category: <i>Live images from an INFINICAM camera: UC1 (USB) or GB2
-        (GigE)</i>). The studio uses the node of the open workflow when it has one for that camera, so its settings change that workflow's node;
-        otherwise it opens a small workflow of its own (camera &rarr; Image Viewer). If the editor has another workflow open, the studio asks first:
-        <i>Opening the camera replaces the open workflow. Continue?</i></p>
-    <ul>
-        <li><b>Open as workflow</b> opens the workflow editor with the camera (its current settings) &rarr; an Image
-            Viewer, an <b>Infinicam Save Movie</b> node for the same camera and, for up to four of the newest ready takes that have an MP4,
-            a Movie Reader &rarr; Image Viewer each. Add processing nodes there.</li>
-        <li><b>Open in a workflow</b> on a take opens a Movie Reader on that take's MP4 &rarr; an Image Viewer (press <b>Export MP4</b> first).</li>
-        <li>In the editor, the INFINICAM node's settings are the ones the studio sets (frame rate, shutter and height, exposure, sync,
-            pre/post-trigger frames), plus GPU decode for CUDA nodes downstream.</li>
-        <li><b>Infinicam Save Movie</b> saves the pre-trigger + post-trigger frames when its trigger fires, as .avi, .mp4 or .mdat (compressed),
-            or saves continuously up to a file size. <b>Infinicam Movie Reader</b> reads .mdat files.</li>
-    </ul>
-    <p>The nodes, saving, the 3-camera <b>Infinicam Trio</b> and network cameras are described in the manual:
-        <a href="cameras_nodes.html#HighSpeedCameras" target="_blank" rel="noopener">INFINICAM Tools</a>.</p>
-
-    <!-- ───────────────────────────────────────────── -->
     <h2 id="Troubleshooting">Troubleshooting</h2>
+    <div class="scroll"><table class="t"><tr><th>You see</th><th>Do this</th></tr>
+        <tr><td>No camera found</td><td>Connect it and press <b>Refresh</b>, or <b>Connect a camera</b> for the wizard.</td></tr>
+        <tr><td>Connecting... stays up</td><td>A network camera takes up to 30 s. Then replug the UC1, or check the GB2 network step.</td></tr>
+        <tr><td>Could not open the camera</td><td>GB2: usually the firewall. <b>Setup &gt; GB2 &gt; Fix all</b>.</td></tr>
+        <tr><td>Camera refused: ...</td><td>The camera used its nearest value (a rate between steps, a height too tall for the rate).</td></tr>
+        <tr><td>Dropped frames</td><td>Lower the rate or height (watch Data rate); GB2: Gigabit link with jumbo frames.</td></tr></table></div>
+    <details><summary>More messages</summary>
+        <table class="t"><tr><th>Message</th><th>Do this</th></tr>
+            <tr><td>... is not answering</td><td>The last camera is not found: check power and cable, then the wizard.</td></tr>
+            <tr><td>Live view unavailable</td><td>The live stream uses the first free TCP port of 8078-8087. Close what uses them; the studio retries.</td></tr>
+            <tr><td>Cannot reach the live stream</td><td>Studio opened from another PC: allow inbound TCP 8078-8087 on the IW PC (<a href="install.html#FirewallAccess">Firewall Access</a>).</td></tr>
+            <tr><td>The camera node is gone</td><td>The workflow changed in the editor; switch cameras or reload.</td></tr>
+            <tr><td>Up to 4 cameras at once</td><td>Remove a camera (&times; on its tile) to add another.</td></tr>
+            <tr><td>Stop recording first</td><td>Press Stop, wait for Saved, then remove the camera.</td></tr>
+            <tr><td>Stop recording to play a take</td><td>Takes play only while no camera records.</td></tr></table></details>
 
-    <div class="ig-table"><table>
-        <tr><th>You see</th><th>What to do</th></tr>
-        <tr><td><b>No camera found</b> - Showing the demo camera.</td>
-            <td>Connect the camera and press <b>Refresh</b>, or <b>Connect a camera</b> for the setup wizard, which checks the driver, cable and network.</td></tr>
-        <tr><td><b>... is not answering.</b></td>
-            <td>The camera that connected last time is not found: check its power and cable, then follow the wizard.</td></tr>
-        <tr><td><b>Connecting...</b> stays up</td>
-            <td>The camera is starting. A network camera can take up to 30 seconds. If it stays, unplug and replug the camera (UC1) or check the
-                network step of the wizard (GB2), then <b>Refresh</b>.</td></tr>
-        <tr><td><b>Could not open the camera</b></td>
-            <td>The camera is found but does not open. For a GB2 this is usually the firewall: run <b>Setup</b> &gt; GB2 &gt; <b>Fix all</b>.</td></tr>
-        <tr><td><b>Camera refused</b>: ...</td>
-            <td>The camera used a different value (e.g. a frame rate between its steps, or a height above its limit at that frame rate). The status
-                line shows the value it used.</td></tr>
-        <tr><td><b>Live view unavailable</b>: the engine stream did not start (TCP ports 8078-8087 blocked or in use).</td>
-            <td>The live stream uses the first free TCP port of 8078-8087. Close the program using them; the studio retries by itself.</td></tr>
-        <tr><td><b>Cannot reach the live stream</b>: check that TCP ports 8078-8087 are open in the firewall.</td>
-            <td>Usually the studio is opened from another PC: allow inbound TCP 8078-8087 on the PC running IW (in addition to IW's own port).
-                The studio reconnects by itself.</td></tr>
-        <tr><td><b>The camera node is gone</b> (workflow changed)</td>
-            <td>The workflow was changed in the editor. The studio opens the camera's node again; switch cameras or reload the page if it does not.</td></tr>
-        <tr><td><b>Up to 4 cameras at once.</b> / <b>A second GigE camera is not supported yet.</b></td>
-            <td><b>+ Add camera</b> opens at most 4 cameras, and only one GB2. Remove a camera (<i class="bi bi-x-lg"></i> on its tile) to add another.</td></tr>
-        <tr><td><b>Stop recording first.</b></td>
-            <td>A camera that records (or whose take is still being saved) cannot be removed. Press <b>Stop</b>, wait for <i>Saved</i>, then remove it.</td></tr>
-        <tr><td><b>That take is already in a tile, or there are 4 take tiles.</b></td>
-            <td>Close a take tile (<i class="bi bi-x-lg"></i>) before showing another take.</td></tr>
-        <tr><td><b>Stop recording to play a take.</b> / <b>Playback is paused while a camera records.</b></td>
-            <td>Takes are read from disk only while no camera records. Press <b>Stop</b>: take tiles go on by themselves; in the take player press play again.</td></tr>
-        <tr><td>Dropped frames in a take</td>
-            <td>Lower the frame rate or image height (the <b>Data rate</b> read-out), and for a GB2 make sure the link is Gigabit with jumbo frames
-                (wizard, network step).</td></tr>
-    </table></div>
-    <p>More: the manual's <a href="infinicam_quickstart.html#INFINICAM_Setup" target="_blank" rel="noopener">INFINICAM Quick Start Guide</a> and
-        <a href="install.html#FirewallAccess" target="_blank" rel="noopener">Firewall Access</a>.</p>
+    <details id="Header"><summary>The header buttons</summary>
+        <table class="t"><tr><th>Button</th><th>Does</th></tr>
+            <tr><td>Cameras</td><td>Cameras found plus the Demo camera; pick one to switch.</td></tr>
+            <tr><td>+ Add camera</td><td>One more camera beside the open ones (up to 4).</td></tr>
+            <tr><td>Camera IP + Connect by IP</td><td>Open a GB2 at a typed address (192.168.0.10 out of the box) without a search.</td></tr>
+            <tr><td>Setup &middot; Refresh</td><td>The wizard &middot; search again.</td></tr>
+            <tr><td>Why INFINICAM &middot; guide &middot; Tutorial</td><td>What the camera does &middot; this page &middot; the video.</td></tr>
+            <tr><td>Open as workflow &middot; Home &middot; Exit</td><td>The camera in the editor &middot; back without closing &middot; close IW (asks first).</td></tr></table></details>
 
+    <h2 id="videos">Video</h2>
+    <div class="vids"><a class="yt" data-id="Fx9ofsmiVOc" href="https://youtu.be/Fx9ofsmiVOc" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Fx9ofsmiVOc/hqdefault.jpg')"><span>INFINICAM Studio tutorial (also from the studio's Tutorial button)</span></a></div>
+    <p>Related: <a href="infinicam_quickstart.html#INFINICAM_Setup">INFINICAM Quick Start</a> &middot; <a href="camera_edition.html">Camera Edition</a> &middot;
+        <a href="fastcam_guide.html">Photron Camera Control (FASTCAM)</a> &middot; <a href="streamcam_guide.html">Streaming Camera Studio</a> &middot; <a href="index.html">User Guide</a></p>
 </div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
 <script src="../doc_lang.js"></script>
 </body>
 </html>

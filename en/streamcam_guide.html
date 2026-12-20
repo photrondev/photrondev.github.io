@@ -1,130 +1,177 @@
 <!doctype html>
-<!-- Copyright (c) 2026 Photron USA Inc. - All rights reserved. -->
-<!-- Streaming Camera Studio guide: webcams and GenTL cameras, live, set up, record 8 / 16-bit, play back, open in IW. Linked from streamcam_studio.html. -->
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Streaming Camera Studio guide</title>
-    <link rel="stylesheet" href="/bootstrap/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="/iw-tokens.css">
-    <script src="/iw_theme.js"></script>
-    <style>
-        body { margin: 0; background: var(--iw-bg); color: var(--iw-ink); font: 15px/1.55 var(--iw-f-ui); }
-        main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
-        h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 32px 0 8px; border-bottom: 1px solid var(--iw-line-2); padding-bottom: 4px; }
-        h3 { font-size: 15.5px; margin: 18px 0 4px; }
-        p, li { color: var(--iw-ink-2); } b, strong { color: var(--iw-ink); }
-        code { font-family: var(--iw-f-num); font-size: 13.5px; background: var(--iw-sunken); padding: 1px 5px; }
-        table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--iw-line); vertical-align: top; }
-        th { color: var(--iw-ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-        nav a { color: var(--iw-accent); margin-right: 12px; } a { color: var(--iw-accent); }
-        .note { border-left: 3px solid var(--iw-accent); padding: 6px 12px; background: var(--iw-panel); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming Camera Studio - User Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; width: auto; max-width: 100%; }
+    .step picture { display: block; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .step img.strip { max-height: 160px; object-fit: contain; object-position: left center; }
+    .ids { display: none; }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
 <body>
-<main>
-    <h1>Streaming Camera Studio</h1>
-    <p>See webcams and GenTL machine-vision cameras (CoaXPress, GigE Vision, USB3 Vision) live, set them up, and record every frame they send in 8 or 16 bits,
-        then play the takes back or open them in a workflow. No camera? The studio starts on the <a href="#demo">Demo camera</a>.</p>
-    <p class="note">The Streaming Camera Studio needs no licence. It is the third tile on the free <a href="camera_edition.html"><b>Camera Edition</b></a>'s home
-        (after Photron Camera Control and INFINICAM Studio), it is in full INFINIWORKFLOW's <b>Studios &gt; Additional studios</b> (Cameras), and
-        <code>app.py -streamcam</code> opens it directly. The header's <b>Open as workflow</b> opens the cameras in the editor, <b>Home</b> goes back without closing anything,
-        <b>EN | 日本語</b> switches the language and <b>Exit</b> closes INFINIWORKFLOW after a confirm.</p>
-    <nav><a href="#cameras">Cameras</a><a href="#live">Live view</a><a href="#setup">Set up</a><a href="#record">Record</a><a href="#takes">Takes</a><a href="#multi">Several cameras</a><a href="#workflow">Workflow</a><a href="#files">Files</a><a href="#demo">Demo camera</a><a href="#trouble">Troubleshooting</a></nav>
-    <span class="old-anchors"><a id="Streaming_Camera_Studio"></a></span>
+<div class="wrap">
+    <h1 id="Streaming_Camera_Studio"><i class="bi bi-webcam"></i> Streaming Camera Studio</h1>
+    <p class="lede">See webcams and GenTL machine-vision cameras (CoaXPress, GigE Vision, USB3 Vision) live, set them up and record every frame in 8 or 16 bits,
+        then play the takes back or open them in a workflow. Free; no camera needed to try it (the <a href="#demo">Demo camera</a>).</p>
+    <nav><a href="#start">5 steps</a><a href="#cameras">Cameras</a><a href="#live">Live view</a><a href="#setup">Set up</a><a href="#record">Record</a><a href="#takes">Takes</a>
+        <a href="#multi">Several cameras</a><a href="#workflow">Workflow</a><a href="#files">Files</a><a href="#trouble">Troubleshooting</a></nav>
 
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_01_hero.jpg" alt="Streaming Camera Studio: the Demo camera live in a tile, device, format and record settings on the right" loading="eager">
+        <figcaption>The Demo camera plays a factory clip from the install as if it were a camera: 1280 &times; 720 at 30 fps, with its settings on the right.</figcaption></figure>
+    <p class="cap">Open it from the free <a href="camera_edition.html">Camera Edition</a>'s home (the third tile), from <b>Studios &gt; Additional studios (Cameras)</b> in full IW,
+        or with <code>app.py -streamcam</code>. <b>Home</b> goes back without closing anything; <b>Exit</b> closes IW after a confirm.</p>
 
-    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_01_cameras.jpg" alt="Three cameras at once: the Demo camera, a GenTL camera and a webcam, each in its own live tile, with the selected camera's settings and the takes on the right." loading="lazy" style="max-width:100%"><figcaption style="color:#8b95a5;font-size:13px">Three cameras at once: the Demo camera, a GenTL camera and a webcam, each in its own live tile, with the selected camera's settings and the takes on the right.</figcaption></figure>
+    <h2 id="start">Record a camera in 5 steps</h2>
+    <div class="steps">
+        <section class="step wide" id="pick"><h3><b>1</b>Pick a camera</h3><picture><source media="(max-width: 800px)" srcset="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_02_cameras_m.jpg"><img class="strip" src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_02_cameras.jpg" alt="The header: Cameras list, + Add camera, language, Refresh, guide, Open as workflow, Home, Exit" loading="lazy"></picture>
+            <p><b>Cameras</b> lists every camera the PC can see, without opening them. <b>+ Add camera</b> opens another beside it; <b>Refresh</b> searches again.</p></section>
+        <section class="step" id="setup"><h3><b>2</b>Set it up</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_03_webcam_settings.jpg" alt="A webcam's settings: resolution, frame rate, format, exposure, gain, focus and white balance with Auto" loading="lazy">
+            <p>The panel shows what the camera <b>accepted</b>: a value it cannot take moves to the nearest one, and the status line says so (e.g. <i>width 322 &rarr; 320</i>).</p></section>
+        <section class="step" id="record"><h3><b>3</b>Record, then Stop</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_05_takes.jpg" alt="Record and play back: Record to 8-bit movie, two takes listed with rate, frames, length, dropped frames and their buttons" loading="lazy">
+            <p>Pick <b>Record to</b>: <b>8-bit movie</b> (MJPG .avi) or <b>16-bit lossless</b> (.iwraw). Press <b>Record</b>, then <b>Stop</b>; each take lists its rate, frames, length and <b>dropped</b> frames.</p></section>
+        <section class="step wide" id="takes"><h3><b>4</b>Play the take</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_06_player.jpg" alt="IW's player on a take: recorded at 29.6 fps, frame 60 of 75" loading="lazy">
+            <p><b>Play</b> steps through every frame (a 16-bit take is scaled to 8 bits on screen; the file is unchanged). <b>Show in a tile</b> puts it beside the live cameras.</p></section>
+        <section class="step wide" id="workflow"><h3><b>5</b>Open as workflow</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_07_workflow.jpg" alt="The workflow editor: a Webcam node wired to an image viewer showing the demo clip" loading="lazy" style="max-height:260px">
+            <p>Each open camera (with its settings) wired to a viewer, plus a Movie Reader per recent take. Add filters, measurements, AI or a Movie Writer from there.</p></section>
+    </div>
 
-    <h2 id="cameras">1. Cameras</h2>
-    <p>The <b>Cameras</b> list holds every camera the PC can see, without opening any of them:</p>
-    <table><tr><th>Kind</th><th>How it is found</th></tr>
-        <tr><td>Webcam</td><td>Every camera Windows lists (USB webcams, built-in cameras, capture cards). Nothing to install.</td></tr>
-        <tr><td>GenTL camera</td><td>Through the GenTL producer (<code>.cti</code>) that comes with the camera's or the frame grabber's driver. The studio looks in
-            <code>assets/gentl</code>, then in <code>GENICAM_GENTL64_PATH</code>, which the vendors' installers set.</td></tr>
-        <tr><td>Demo camera</td><td>Always there: a clip from the install that plays as if it were a camera.</td></tr>
-    </table>
-    <p>Pick a camera to open it. <b>Refresh</b> searches again (a camera plugged in after the studio opened) and reopens the cameras. A webcam is a normal
-        <code>cv.webcam</code> node and a GenTL camera a <code>cv.gentl_camera</code> node; when the open workflow already has the camera, the studio uses that node.</p>
+    <h2 id="cameras">Cameras it finds</h2>
+    <div class="scroll"><table class="t"><tr><th>Kind</th><th>How it is found</th></tr>
+        <tr><td>Webcam</td><td>Every camera Windows lists: USB webcams, built-in cameras, capture cards. Nothing to install. In a workflow: a <code>cv.webcam</code> node</td></tr>
+        <tr><td>GenTL camera</td><td>Through the GenTL producer (<code>.cti</code>) from the camera's or frame grabber's driver: <code>assets/gentl</code>, then <code>GENICAM_GENTL64_PATH</code>. Node: <code>cv.gentl_camera</code></td></tr>
+        <tr><td>Demo camera</td><td>Always there (<code>cv.webcam</code> with device -1)</td></tr></table></div>
+    <p id="live"><b>Live view</b>: one tile per camera with its name and the frames per second on screen. The picture comes straight from the IW engine, so fast cameras keep up.
+        The line under the view shows the current camera's size and the rate it really delivers. Click a tile to show its settings; <kbd>Ctrl</kbd> or <kbd>Shift</kbd> + click selects several.</p>
 
-    <h2 id="live">2. Live view</h2>
-    <p>Each camera has a tile with its name and the frames per second on the screen. The picture comes straight from the IW engine (in IW's own window without
-        any copy through the page), so the studio keeps up with fast cameras. The line under the view shows the current camera's size and the rate it really delivers.
-        Click a tile to show that camera's settings; Ctrl or Shift + click selects several.</p>
+    <h2 id="settings">Settings</h2>
+    <div class="scroll"><table class="t"><tr><th>Camera</th><th>Settings</th></tr>
+        <tr><td>Webcam</td><td>Resolution, frame rate and format (NV12, YUY2, MJPG, Any) from the camera's modes; exposure, gain, focus, white balance, each with <b>Auto</b> where offered.
+            Exposure is usually in powers of two of a second (-6 = 1/64 s)</td></tr>
+        <tr><td>GenTL</td><td>Width, height, offset X / Y on the camera's steps; pixel format (Mono8-Mono16, packed 10 / 12-bit, Bayer, RGB); frame rate; exposure (&micro;s);
+            gain (dB); trigger: free run, software or hardware. Device shows model, vendor, serial, producer and measured rate</td></tr></table></div>
+    <p class="cap">Settings are kept per camera and come back next time. They cannot change while the camera records. A control the camera lacks says <i>Not supported by this camera</i>.</p>
 
-    <h2 id="setup">3. Set up</h2>
-    <p>The panel on the right holds the selected camera's settings. Every change is checked against what the camera itself reports, and the panel then shows
-        what the camera <b>accepted</b>: a value it cannot take is moved to the nearest one it can, and the status line says so (for example <i>width 322 → 320</i>).</p>
-    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_02_webcam_settings.jpg" alt="A webcam's settings: resolution, frame rate and video format from the list the camera offers, and exposure, gain, focus and white balance, each with Auto where the camera has it." loading="lazy" style="max-width:100%"><figcaption style="color:#8b95a5;font-size:13px">A webcam's settings: resolution, frame rate and video format from the list the camera offers, and exposure, gain, focus and white balance, each with Auto where the camera has it.</figcaption></figure>
-    <h3>Webcam</h3>
-    <ul>
-        <li><b>Resolution</b>, <b>Frame rate</b> and <b>Format</b> (NV12, YUY2, MJPG or Any) come from the list of modes the camera offers.</li>
-        <li><b>Exposure</b>, <b>Gain</b>, <b>Focus</b> and <b>White balance</b>: a slider in the camera's own range and an <b>Auto</b> box when the camera has an automatic mode.
-            Most webcams count exposure in powers of two of a second (-6 = 1/64 s). A control the camera does not have says <i>Not supported by this camera</i>.</li>
-    </ul>
-    <h3>GenTL camera</h3>
-    <ul>
-        <li><b>Width</b>, <b>Height</b>, <b>Offset X / Y</b> (a region of the sensor, on the camera's increments), <b>Pixel format</b> (Mono8 to Mono16, packed
-            10 / 12-bit, Bayer, RGB: the list the camera offers) and <b>Frame rate</b>.</li>
-        <li><b>Exposure</b> in microseconds, <b>Gain</b> in dB, and <b>Trigger</b>: Free run, Software trigger or Hardware trigger (the camera's trigger input).</li>
-        <li>The <b>Device</b> group shows the model, vendor, serial, the GenTL producer and the measured frame rate.</li>
-    </ul>
-    <p>Settings are kept per camera and come back the next time it opens. While a camera records its settings cannot change.</p>
+    <h2 id="formats">Record formats</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/cam2_streamcam_04_record_to.jpg" alt="Record to: 16-bit lossless (.iwraw), with the 8-bit and 16-bit explanation" loading="lazy">
+            <figcaption><b>Record to</b>, in the panel's <i>Record and play back</i> group.</figcaption></figure>
+        <div class="scroll"><table class="t"><tr><th>Record to</th><th>Keeps</th></tr>
+        <tr><td>8-bit movie (MJPG .avi)</td><td>Compact, plays in any player. Deeper images are scaled to 8 bits</td></tr>
+        <tr><td>16-bit lossless (.iwraw)</td><td>Every value exactly as sent, uncompressed: 10, 12 and 16-bit data keep all bits; a Bayer camera keeps its raw mosaic. <b>Export MP4</b> for a movie</td></tr></table></div>
+    </div>
+    <p>Each take also stores every frame's camera frame number and time, so a lost frame is counted. Per take: <b>Play</b>, <b>Show in a tile</b> (the play bar drives all
+        selected take tiles), <b>Export MP4</b> (16-bit) or <b>Open in a workflow</b>, and <b>Delete</b> after a confirm.</p>
 
-    <h2 id="record">4. Record</h2>
-    <p><b>Record</b> saves every frame the camera delivers, whatever the screen shows; <b>Stop</b> ends the take. Choose the format under <b>Record to</b>:</p>
-    <table><tr><th>Record to</th><th>What is kept</th></tr>
-        <tr><td>8-bit movie (MJPG .avi)</td><td>Compact, plays in any player. Images deeper than 8 bits are scaled to 8 bits.</td></tr>
-        <tr><td>16-bit lossless (.iwraw)</td><td>Every value exactly as the camera sent it, no compression: 10, 12 and 16-bit data keep all their bits, a Bayer camera keeps
-            its raw mosaic. Needs a fast SSD at high rates; export an MP4 when you need a movie.</td></tr>
-    </table>
-    <p>Each take also records every frame's camera frame number and time, so a lost frame is counted: the take list shows <b>0 dropped</b>, or how many frames are missing.</p>
+    <h2 id="multi">Several cameras</h2>
+    <p><b>+ Add camera</b> opens up to 4 at once, any mix of webcams, GenTL cameras and the Demo camera. With several selected, <b>Record</b> records them all: one take each,
+        tied together as a group. They start one after the other, not hardware-synced; use the cameras' trigger inputs when frames must line up.
+        A panel change goes to every selected camera of the same kind.</p>
 
-    <h2 id="takes">5. Takes</h2>
-    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/streamcam_03_player.jpg" alt="A take in IW's player: frame by frame, with the speed and the frame number." loading="lazy" style="max-width:100%"><figcaption style="color:#8b95a5;font-size:13px">A take in IW's player: frame by frame, with the speed and the frame number.</figcaption></figure>
-    <p>The takes are listed newest first with their rate, frames, length, dropped frames and format. Per take:</p>
-    <ul>
-        <li><i class="bi bi-play-fill"></i> <b>Play</b>: IW's player, frame by frame (a 16-bit take is shown scaled to 8 bits on the screen; the file is unchanged).</li>
-        <li><i class="bi bi-window-plus"></i> <b>Show in a tile</b>: the take beside the live cameras; the play bar under the view drives every selected take tile together.</li>
-        <li><i class="bi bi-film"></i> <b>Export MP4</b> (16-bit takes) and <i class="bi bi-diagram-3"></i> <b>Open in a workflow</b>: a Movie Reader on the take wired to a viewer.</li>
-        <li><i class="bi bi-trash"></i> <b>Delete</b>, after a confirm.</li>
-    </ul>
+    <h2 id="files">Files</h2>
+    <p>Takes are in <code>assets/recordings/stream/&lt;take&gt;/</code>.</p>
+    <div class="scroll"><table class="t"><tr><th>File</th><th>Holds</th></tr>
+        <tr><td>take.avi</td><td>The 8-bit take (MJPG)</td></tr>
+        <tr><td>take.iwraw</td><td>The 16-bit take (layout below)</td></tr>
+        <tr><td>take.idx</td><td>Frame number and time of every frame (both formats)</td></tr>
+        <tr><td>take.mp4</td><td>MP4 export of a 16-bit take</td></tr>
+        <tr><td>take.json</td><td>Camera, settings, frames, dropped frames, group</td></tr></table></div>
+    <details><summary>The .iwraw layout</summary>
+        <p>A 4096-byte header (<code>IWRAW1</code> and a JSON line: width, height, channels, bits, Bayer order, frames, fps), then per frame: the camera frame number (8 bytes),
+            the time (8 bytes) and the samples (16 bits each, little endian, the camera's values unscaled).</p></details>
 
-    <h2 id="multi">6. Several cameras</h2>
-    <p><b>+ Add camera</b> opens another camera beside the others, up to 4 at once, any mix of webcams, GenTL cameras and the demo camera. With several cameras
-        selected, <b>Record</b> records them all: one take each, tied together as a group. They start one after the other and are <b>not</b> hardware synchronised;
-        use the cameras' trigger inputs when the frames must line up. A change in the panel goes to every selected camera of the same kind.</p>
+    <h2 id="demo">Demo camera</h2>
+    <p>With no camera attached the studio opens the <b>Demo camera</b>: a short factory clip from the install, played at its own rate as if it were a camera.
+        The live tile, 8 and 16-bit recording, playback and Open as workflow all work on it.</p>
 
-    <h2 id="workflow">7. Use the cameras in a workflow</h2>
-    <p><b>Open as workflow</b> writes a workflow with each open camera (with its current settings) wired to a viewer, and a Movie Reader and viewer per recent take,
-        and opens it in the editor. From there add any node: filters, measurements, AI (in editions that have it), recording with the Movie Writer.</p>
-
-    <h2 id="files">8. Files</h2>
-    <p>Takes are in <code>assets/recordings/stream/&lt;take&gt;/</code>:</p>
-    <table><tr><th>File</th><th>What it holds</th></tr>
-        <tr><td><code>take.avi</code></td><td>the 8-bit take (MJPG)</td></tr>
-        <tr><td><code>take.iwraw</code></td><td>the 16-bit take: a 4096-byte header (<code>IWRAW1</code> and a JSON line: width, height, channels, bits, Bayer order, frames, fps),
-            then per frame the camera frame number (8 bytes), the time (8 bytes) and the samples (16 bits each, little endian, the camera's values unscaled)</td></tr>
-        <tr><td><code>take.idx</code></td><td>frame number and time of every frame (both formats)</td></tr>
-        <tr><td><code>take.mp4</code></td><td>the MP4 export of a 16-bit take</td></tr>
-        <tr><td><code>take.json</code></td><td>camera, settings, frames, dropped frames, group</td></tr>
-    </table>
-
-    <h2 id="demo">9. Demo camera</h2>
-    <p>With no camera attached the studio opens the <b>Demo camera</b>: a short factory clip from the install played at its own rate as if it were a camera.
-        Everything works on it: the live tile, recording in 8 and 16 bits, playback, Open as workflow. In a workflow it is a <code>cv.webcam</code> node with device <code>-1</code>.</p>
-
-    <h2 id="trouble">10. Troubleshooting</h2>
-    <ul>
-        <li><b>A GenTL camera is not listed:</b> install the camera's or the frame grabber's driver (it brings the GenTL producer), or copy its <code>.cti</code> into
-            <code>assets/gentl</code>, then <b>Refresh</b>. Close the vendor's viewer first: a camera opens in one program at a time.</li>
-        <li><b>A webcam is not listed or stays black:</b> close other programs using it (video calls), and check Windows Settings &gt; Privacy &gt; Camera.</li>
-        <li><b>Frames dropped</b> on a fast GenTL camera: record 8-bit, lower the rate or the region, or record to a faster disk.</li>
-        <li><b>A 10 or 12-bit live picture looks dark:</b> the live view shows the camera's values unscaled; the 16-bit take keeps them exactly.</li>
-    </ul>
-</main>
+    <h2 id="trouble">Troubleshooting</h2>
+    <div class="scroll"><table class="t"><tr><th>Problem</th><th>Do this</th></tr>
+        <tr><td>A GenTL camera is not listed</td><td>Install the camera's or frame grabber's driver (it brings the producer), or copy its <code>.cti</code> into <code>assets/gentl</code>, then <b>Refresh</b>. Close the vendor's viewer first</td></tr>
+        <tr><td>A webcam is missing or black</td><td>Close other programs using it (video calls); check <b>Windows Settings &gt; Privacy &gt; Camera</b></td></tr>
+        <tr><td>Dropped frames (fast GenTL)</td><td>Record 8-bit, lower the rate or the region, or use a faster disk</td></tr>
+        <tr><td>A 10 or 12-bit picture looks dark</td><td>The live view shows the values unscaled; the 16-bit take keeps them exactly</td></tr></table></div>
+    <p>Related: <a href="camera_edition.html">Camera Edition</a> &middot; <a href="fastcam_guide.html">Photron Camera Control (FASTCAM)</a> &middot; <a href="infinicam.html">INFINICAM Studio</a> &middot;
+        <a href="index.html">User Guide</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
 <script src="../doc_lang.js"></script>
 </body>
 </html>
