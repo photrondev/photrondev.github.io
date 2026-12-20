@@ -1,438 +1,241 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Sheets, Dashboards &amp; Documents: User Guide</title>
-    <style>
-        :root { --bg: #0e1116; --card: #161a20; --text: #e6e9ec; --muted: #98a3ad; --line: #2a2f37; --accent: #4fa3e3;
-            --accent2: rgba(79,163,227,0.14); --good: #3ecf8e; --warn: #e0a53e; --shadow: 0 2px 14px rgba(0,0,0,.4) }
-        * { box-sizing: border-box }
-        html { scroll-behavior: smooth; scroll-padding-top: 180px }
-        body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif }
-        a { color: var(--accent) }
-        header { background: #17212b; color: #fff; padding: 52px max(24px,calc((100% - 1200px)/2)) }
-        header h1 { font-size: 38px; margin: 0 0 8px }
-        header p { max-width: 900px; color: #d4dde5; margin: 6px 0 }
-        .wrap { max-width: 1200px; margin: auto; padding: 30px 24px 80px }
-        nav { position: sticky; top: 12px; z-index: 10; background: rgba(22,26,32,.95); border: 1px solid var(--line); border-radius: 12px;
-            padding: 18px 22px; margin-bottom: 30px; box-shadow: var(--shadow) }
-        nav strong { display: block; margin-bottom: 10px }
-        nav a { color: var(--accent); text-decoration: none; margin-right: 18px; display: inline-block }
-        section { scroll-margin-top: 180px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 30px; margin: 0 0 28px }
-        h2 { font-size: 28px; margin: 0 0 14px }
-        h3 { font-size: 21px; margin-top: 28px; color: #c9d3db }
-        h4 { font-size: 18px; margin-bottom: 6px }
-        .callout { padding: 16px 18px; border-radius: 8px; background: var(--accent2); border-left: 4px solid var(--accent); margin: 18px 0 }
-        .tip { background: rgba(62,207,142,0.12); border-left-color: var(--good) }
-        .warning { background: rgba(224,165,62,0.12); border-left-color: var(--warn) }
-        table { border-collapse: collapse; width: 100%; margin: 15px 0 }
-        th, td { border: 1px solid var(--line); padding: 11px; vertical-align: top; text-align: left }
-        th { background: rgba(255,255,255,0.06) }
-        ol, ul { padding-left: 25px }
-        .steps li { margin: 10px 0 }
-        .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 18px 0 24px }
-        .shots figure { margin: 0 }
-        code { background: #0f1318; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: .9em }
-        pre { background: #0f1318; border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 14px; line-height: 1.5 }
-        pre code { border: 0; padding: 0; background: none }
-        figure { margin: 18px 0 24px }
-        figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; box-shadow: var(--shadow) }
-        figcaption { font-size: 14px; color: var(--muted); margin-top: 8px }
-        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 15px }
-        .feature { border: 1px solid var(--line); border-radius: 9px; padding: 17px }
-        .feature h4 { margin-top: 0 }
-        .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 }
-        .chain span { background: #0f1318; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font-weight: 600 }
-        .chain i { color: var(--muted); font-style: normal }
-        .fn { columns: 4 170px; font-family: Consolas, monospace; font-size: 14px }
-        .small { font-size: 14px; color: var(--muted) }
-        @media(max-width:700px) { header h1 { font-size: 30px } section { padding: 20px } .wrap { padding: 20px 12px } nav { position: static } }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheets, Dashboards &amp; Documents - User Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 320px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; object-fit: contain; width: auto; max-width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .cards.shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    @media (max-width: 600px) { .cards.shots { grid-template-columns: 1fr; } }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
 <body>
-    <header>
-        <h1>Sheets, Dashboards &amp; Documents</h1>
-        <p>Turn what your workflow measures into a spreadsheet you can shape, a live dashboard you can put on a wall, and a report you can sign and send, all without leaving InfiniWorkflow.</p>
-    </header>
-    <div class="wrap">
-        <nav>
-            <strong>Contents</strong>
-            <a href="#overview">Overview</a>
-            <a href="#opening">Opening</a>
-            <a href="#saving">Saving</a>
-            <a href="#sheets">Sheets</a>
-            <a href="#formulas">Formulas</a>
-            <a href="#binding">Live cells</a>
-            <a href="#sheet-tools">Sheet tools</a>
-            <a href="#dashboards">Dashboards</a>
-            <a href="#dash-interact">Interaction</a>
-            <a href="#dash-alerts">Alerts &amp; reports</a>
-            <a href="#documents">Documents</a>
-            <a href="#recall">Recall answers</a>
-            <a href="#data">Data &amp; history</a>
-            <a href="#refresh">Live or Connected</a>
-            <a href="#scripting">Scripting</a>
-            <a href="#limits">Limits &amp; notes</a>
-        </nav>
-    <span class="old-anchors"><a id="LiveBoards"></a><a id="DashboardStories"></a><a id="DashboardRecorder"></a><a id="DigitalTwinTiles"></a><a id="LiveOrConnected"></a><a id="MetricsLogger"></a><a id="ObjectTrackerCounts"></a><a id="AlertStudio"></a><a id="RecipeStart"></a><a id="CycleCheckTrainings"></a><a id="OpenAnalytics"></a><a id="AppSpecPanel"></a><a id="ExportPDF"></a></span>
+<div class="wrap">
+    <h1 id="LiveBoards"><i class="bi bi-speedometer2"></i> Sheets, Dashboards &amp; Documents</h1>
+    <p class="lede">Turn what your workflow measures into a live dashboard for the wall, a spreadsheet you can shape, and a report you can sign and send. All three are in the <b>Analytics</b> menu and are saved inside the workflow.</p>
+    <nav><a href="#dashboards">Dashboards</a><a href="#sheets">Sheets</a><a href="#history-wizard">History</a><a href="#documents">Documents</a><a href="#recall">Recall answers</a><a href="#refresh">Live or Connected</a><a href="#recorders">Data &amp; recorders</a><a href="#saving">Saving</a><a href="#scripting">Scripting</a><a href="#limits">Limits</a></nav>
 
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_01_dashboard.jpg" alt="The Site Safety Recall dashboard: people in view now, a cited answer from the site safety procedure, the live entry camera, a count over time against the limit and a written answer" loading="eager">
+        <figcaption>What you get: <b>Safety Management &gt; Site Safety Recall Dashboard</b>. A live YOLOv8 people count, the entry camera, a chart against the limit
+            and cited answers from a (fictional) site safety procedure, all updating while the workflow runs.</figcaption></figure>
 
-        <section id="overview">
-            <h2>1. What they are and how they fit</h2>
-            <p>Your workflow produces numbers and pictures from footage: counts, measurements, pass / fail, annotated frames. These three tools let anyone use them the way they already use office software:</p>
-            <div class="chain"><span>Workflow</span><i>→</i><span>Sheet (shape the data)</span><i>→</i><span>Dashboard (show it live)</span><i>→</i><span>Document / PDF (report and sign)</span></div>
-            <div class="feature-grid">
-                <div class="feature"><h4>Sheets</h4><p>An Excel-like workbook with tabs and formulas, where a cell can show a live value or a live picture from any node, and keep its history.</p></div>
-                <div class="feature"><h4>Dashboards</h4><p>A live grid of KPI tiles, charts, gauges, heat maps and camera views. Click a chart to filter everything or to jump to that moment in the video.</p></div>
-                <div class="feature"><h4>Documents</h4><p>A report page with live blocks inside the text. Signing it freezes every value and picture so an approved report never changes.</p></div>
-            </div>
-            <p>A sheet is usually the <b>data layer</b> and a dashboard the <b>display layer</b>: dashboard tiles can show sheet cells and ranges (formulas, history), so you can always open the sheet to see where a number comes from.</p>
-        </section>
-
-        <section id="opening">
-            <h2>2. Opening them</h2>
-            <ol class="steps">
-                <li>Open a workflow.</li>
-                <li>In the top toolbox open the <b>Analytics</b> menu (the chart icon next to Windows). It holds <b>Sheets</b>, <b>Dashboards</b>, <b>Documents</b> and <b>Knowledge Studio</b>.</li>
-                <li>Each opens a full-screen panel: on the left the list of this workflow's sheets (or dashboards / documents) with <b>New</b> and an import button; on the right the open one. The top toolbox hides while the panel is open and comes back when you close it (the X, or Esc).</li>
-            </ol>
-            <div class="callout tip">Dashboards also have <b>Suggest</b> in the list: IW proposes a dashboard from this workflow's outputs (see <a href="#dash-build">Building a dashboard</a>).</div>
-        </section>
-
-        <section id="saving">
-            <h2>3. Saving, export and import</h2>
-            <ul>
-                <li><b>Stored in the workflow.</b> Sheets, dashboards and documents are saved inside the workflow file, because their live cells point at that workflow's nodes. Use <b>Save Workflow</b> to keep them; <b>Save As</b> copies them with it. When a board is saved but the workflow isn't, a <b>Save workflow now</b> button appears.</li>
-                <li><b>Big data stays out of the workflow file:</b> captured frames are files under <code>${assets}/.live/stills/</code> and logged results are in a small database per workflow under <code>${assets}/.live/results/</code>.</li>
-                <li><b>Export / Import:</b> any board can be exported as a <code>.iwboard.json</code> file and imported into another workflow. Sheets also export a tab as CSV, and everything prints to PDF.</li>
-                <li><b>Excel workbooks (.xlsx):</b> <b>Import</b> an .xlsx file to open it as a new sheet, one tab per worksheet. Values come through, along with number formats (number, percent, currency, date, time, duration; other codes are kept for export), bold / italic / underline, text and fill colours, borders, alignment, wrap, column widths, merged cells and frozen panes. Formulas IW can calculate stay live. A formula that uses a function IW doesn't have is kept as text with a note naming the function, and export writes it back to Excel unchanged. <b>Export &rarr; XLSX</b> writes every tab with the same formatting. Live <code>=IW()</code> cells are written as their current values.</li>
-            </ul>
-        </section>
-
-        <section id="sheets">
-            <h2>4. Sheets</h2>
-            <figure><img src="/images/live_boards/sheet_training.jpg" alt="Sheet with formulas, conditional formatting, sparklines and a chart">
-                <figcaption>The demo workbook's Training tab: the real weld-model training results, a gap column with conditional colours, a Summary that finds the best epoch with <code>=INDEX(A2:A21, MATCH(MIN(C2:C21), C2:C21, 0))</code>, sparklines, and a floating chart marking the best epoch.</figcaption></figure>
-            <h3>Workbook and tabs</h3>
-            <ul>
-                <li>A sheet is a workbook: tabs along the bottom (<b>+</b> to add; rename, reorder and delete them). Formulas can read other tabs, e.g. <code>='Training'!B5</code> or <code>=SUM('Clips'!C2:C9)</code>.</li>
-                <li>Type in a cell, or in the formula bar above the grid. Values starting with <code>=</code> are formulas.</li>
-                <li>Undo / redo, copy and paste to and from Excel or Google Sheets (tab-separated), insert and delete rows and columns, resize and hide columns.</li>
-                <li>The status bar shows how many live values the sheet uses.</li>
-            </ul>
-            <h3>Formatting</h3>
-            <ul>
-                <li>Bold, italic, underline, text and fill colour, alignment, borders, wrap.</li>
-                <li>Number formats: number with decimals, percent, currency, date, time, date time, and <b>duration mm:ss</b>.</li>
-                <li><b>Conditional formatting:</b> greater than, less than, between, equal to, colour scales, data bars and arrows.</li>
-            </ul>
-        </section>
-
-        <section id="formulas">
-            <h2>5. Formulas</h2>
-            <p>References (<code>A1</code>, <code>$A$1</code>, <code>B2:B9</code>, other tabs, named ranges), arithmetic <code>+ - * / ^ %</code>, text joining <code>&amp;</code>, comparisons <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code>, and these functions:</p>
-            <div class="fn">
-                SUM<br>AVERAGE (AVG)<br>MIN<br>MAX<br>MEDIAN<br>STDEV<br>COUNT<br>COUNTA<br>ROUND<br>ROUNDUP<br>ROUNDDOWN<br>ABS<br>SQRT<br>PERCENTILE<br>RANK<br>
-                IF<br>IFERROR<br>AND<br>OR<br>NOT<br>SUMIF<br>SUMIFS<br>COUNTIF<br>COUNTIFS<br>AVERAGEIF<br>AVERAGEIFS<br>VLOOKUP<br>XLOOKUP<br>INDEX<br>MATCH<br>
-                CONCAT<br>TEXT<br>LEFT<br>RIGHT<br>MID<br>LEN<br>UPPER<br>LOWER<br>TRIM<br>TODAY<br>NOW<br>SPARKLINE<br>IW<br>IW.HISTORY<br>RECALL<br>
-                FILTER<br>SORT<br>SORTBY<br>UNIQUE<br>SEQUENCE<br>TAKE<br>DROP
-            </div>
-            <p>Errors look like Excel's: <code>#REF!</code> (a deleted cell), <code>#DIV/0!</code>, <code>#NAME?</code> (unknown function), <code>#VALUE!</code>, <code>#N/A</code>, and <code>#CYCLE!</code> for a circular reference. <code>=SPARKLINE(range)</code> draws a small trend inside the cell. <code>=RECALL("library", "question")</code> puts a <a href="#recall">Recall answer</a> in the cell (<code>#N/A</code> until it arrives).</p>
-            <h3>Dynamic arrays (spill)</h3>
-            <p>As in Excel 365, a formula that gives more than one value fills the cells below and to the right of it. <code>=SORT(B2:B20, 1, -1)</code>, <code>=FILTER(A2:C20, C2:C20&gt;5)</code>, <code>=UNIQUE(B2:B20)</code>, <code>=SEQUENCE(10)</code>, <code>=TAKE(range, 3)</code> / <code>=DROP(range, 1)</code> and <code>=SORTBY(A2:A20, B2:B20, -1)</code> all spill; so does plain maths over ranges, e.g. <code>=B2:B9*2</code>. Conditions work element by element: <code>=FILTER(A2:A20, (B2:B20="L3")*(C2:C20&gt;3))</code> keeps rows where both hold, and <code>=SUM(C2:C9*(B2:B9="L3"))</code> adds only line 3.</p>
-            <ul>
-                <li><b>A2#</b> means "everything A2 spilled", so <code>=SUM(A2#)</code> or <code>=TAKE(A2#, 3)</code> follow the array as it grows or shrinks. It also works on an <code>=IW.HISTORY</code> column.</li>
-                <li>Spilled cells are read-only. If a cell in the way already holds something, the formula shows <code>#SPILL!</code> until you clear it.</li>
-                <li>An empty result is <code>#CALC!</code>; <code>FILTER</code> takes a third argument to show instead, e.g. <code>=FILTER(A2:A20, C2:C20&gt;100, "none")</code>.</li>
-            </ul>
-            <div class="callout">The same formula engine runs on the server, so a dashboard tile that shows a sheet cell shows exactly the value the sheet shows.</div>
-        </section>
-
-        <section id="binding">
-            <h2>6. Live cells: values, pictures and history</h2>
-            <h3>Bind a cell to a workflow output</h3>
-            <ol class="steps">
-                <li>Select a cell and click <b>Workflow &gt; Live value</b> on the toolbar (or right-click and choose <b>Bind to workflow output…</b>, or type <code>=IW(</code>).</li>
-                <li>The workflow's schematic opens, like picking a live view. Output ports are coloured by type; the ones that fit a cell are highlighted. Hover a port to see its current value or picture, then click it.</li>
-                <li>The cell now shows the value live and flashes briefly when it changes. It reads as a formula you can see and use, e.g. <code>=IW("Spatter", 1)</code>, so <code>=IW("Spatter", 1)*60</code> works too.</li>
-            </ol>
-            <figure><img src="/images/live_boards/sheet_bind_schematic.jpg" alt="Output picker on the workflow schematic">
-                <figcaption>Live value: the workflow's schematic with clickable output ports, coloured by type. A <b>List</b> tab offers the same choice from the keyboard.</figcaption></figure>
-            <div class="callout tip"><b>Numbers from C++ nodes</b> can't be read directly. When you pick one, IW records it for you with a <b>hidden</b> Metrics Logger (one per source node, reused) and binds the cell to it. You never see or wire it, and it is removed when no sheet, dashboard or document uses it any more.</div>
-            <h3>Picture cells</h3>
-            <p>Bind a cell to an image output and it shows a <b>thumbnail</b> refreshed every couple of seconds. Click it to see it larger.</p>
-            <figure><img src="/images/live_boards/sheet_clips.jpg" alt="Clips tab with thumbnails, data bars and a filter">
-                <figcaption>The Clips tab: one row per real clip with a thumbnail, duration, resolution and fps read from the file, sorted by duration, filtered, with data bars.</figcaption></figure>
-            <h3>Live tables (matrix and DataFrame outputs)</h3>
-            <p>Select a cell and click <b>Workflow &gt; Live table</b>, then pick a matrix2D or DataFrame output (for example a detector's <i>detections</i>). The selected cell becomes the <b>top-left</b> of the table: a header row, then one row per entry, filling right and down and updating live. A blue border marks the range; up to 50 rows &times; 20 columns are shown, with a "+N more rows" note below. If a cell in the way already holds something, the anchor shows <code>#SPILL!</code> and nothing is overwritten. Formulas can use plain ranges over the table (e.g. <code>=COUNT(B7:B56)</code>). C++ matrix outputs are read through a hidden helper node that IW adds and removes for you.</p>
-            <h3 id="history-wizard">History wizard</h3>
-            <p>Select a cell and click <b>Workflow &gt; History</b> (or right-click <b>Record history…</b>). You don't need to know the formula; the wizard asks, step by step, with a live preview on the right:</p>
-            <ol class="steps">
-                <li><b>What</b>: pick an output on the schematic (a number; C++ outputs are recorded automatically).</li>
-                <li><b>How many</b>: 10, 30, 100, 1000, a custom count, or a time window such as <i>last 5 minutes</i> (turned into a count from the rate).</li>
-                <li><b>How often</b>: on change, every frame (counts are per frame), every 1 s, 5 s or minute. Each choice says what it does.</li>
-                <li><b>Layout</b>: the start cell, newest on top or at the bottom, a time column, a frame column (click a frame to jump the playback there) and a header row.</li>
-                <li><b>Extras</b>: a live chart of the column, summary cells (latest, average, min, max as ordinary formulas) and an alert when the latest value goes above a limit.</li>
-                <li><b>Preview</b> lists what will be written, then <b>Finish</b> writes the usual <code>=IW.HISTORY(...)</code> plus the extras.</li>
-            </ol>
-            <p>Recording starts as soon as the cell is written, before the sheet is saved. Open the wizard again on a history cell to change it; what it wrote before is replaced, never duplicated. Typing <code>=IW.HISTORY(</code> shows a hint that opens the wizard.</p>
-            <div class="shots">
-                <figure><img src="/images/live_boards/sheet_history_wizard_1.jpg" alt="Wizard step 1"><figcaption>1. What</figcaption></figure>
-                <figure><img src="/images/live_boards/sheet_history_wizard_2.jpg" alt="Wizard step 2"><figcaption>2. How many</figcaption></figure>
-                <figure><img src="/images/live_boards/sheet_history_wizard_3.jpg" alt="Wizard step 3"><figcaption>3. How often</figcaption></figure>
-                <figure><img src="/images/live_boards/sheet_history_wizard_4.jpg" alt="Wizard step 4"><figcaption>4. Layout</figcaption></figure>
-                <figure><img src="/images/live_boards/sheet_history_wizard_5.jpg" alt="Wizard step 5"><figcaption>5. Extras</figcaption></figure>
-                <figure><img src="/images/live_boards/sheet_history_wizard_6.jpg" alt="Wizard step 6"><figcaption>6. Preview and Finish</figcaption></figure>
-            </div>
-            <figure><img src="/images/live_boards/sheet_history_chart.jpg" alt="History column with summary cells and a live chart">
-                <figcaption>The result on People &gt; count: the history column with times, summary cells and a live chart that scrolls as values arrive.</figcaption></figure>
-            <h3>History</h3>
-            <p>A live value can keep its last N values: choose the size (default 30) and how often to sample (on every change, every frame, or every 1 s / 5 s / 1 min). The cell spills into a range, newest at the top, with an optional time column. The formula form is <code>=IW.HISTORY("Spatter", 1, 30)</code> or with a rate <code>=IW.HISTORY("Spatter", 1, 30, "5s")</code>.</p>
-            <ul>
-                <li>History is recorded by IW itself, so it keeps filling while the sheet is closed and survives a reload.</li>
-                <li>Formulas and charts over the range update live, so a chart over the last 30 values scrolls as new ones arrive.</li>
-                <li>Pause / resume, clear, change size or rate, or <b>Copy history to a new tab</b> to freeze it.</li>
-            </ul>
-            <figure><img src="/images/live_boards/sheet_history.jpg" alt="History spill range with a live chart">
-                <figcaption>The "Last 30 s" tab: a history range with times, max / average formulas over it, a sparkline and a live chart.</figcaption></figure>
-        </section>
-
-        <section id="sheet-tools">
-            <h2>7. Sheet tools</h2>
-            <h3 id="sheet-toolbar">Toolbar: Workflow and Analyse</h3>
-            <p>Two groups of buttons act on the selected cell, so you never have to remember a formula. Hover a button for what it does; labels show when the window is wide enough. The button matching what the cell already holds is lit, and clicking it edits that.</p>
-            <figure><img src="/images/live_boards/sheet_toolbar.jpg" alt="Workflow and Analyse toolbar groups"><figcaption>Workflow: Live value, Live picture, Live table, History, Parameter, From results, Suggest. Analyse: Chart, Pivot, Table calculation, Alert.</figcaption></figure>
-            <ul>
-                <li><b>From results</b>: a value from the results store (a table and column the workflow recorded) as the latest, sum, average, min, max or count, optionally since the last minute / hour / day. It refreshes live.</li>
-                <li><b>fx</b> next to the formula bar is <b>Insert function</b>: a searchable list of every function, grouped (Maths, Statistics, Logic, Lookup, Text, Date, Workflow) with a description and an example. Fill in the arguments (type a range, or click the grid button and select cells on the sheet) and see the result before you insert it. It includes <code>IW</code>, <code>IW.HISTORY</code> and <code>SPARKLINE</code>. Opened on a formula cell it starts from that function.</li>
-            </ul>
-            <figure><img src="/images/live_boards/sheet_fx.jpg" alt="Insert function dialog"><figcaption>Insert function: SUMIF with a range picked on the sheet and the result previewed.</figcaption></figure>
-            <h3>Sort, filter, freeze, fill</h3>
-            <ul>
-                <li>Column menu: <b>Sort A to Z</b>, <b>Sort Z to A</b>, <b>Filter…</b>, hide column. A filter never hides a totals row.</li>
-                <li>Freeze rows and columns, merge cells.</li>
-                <li><b>Drag to fill</b>: continue a series, or copy a formula with its references shifted.</li>
-                <li><b>Find and replace</b>, <b>Named ranges</b>, <b>Dropdown list</b> validation, and cell <b>notes</b>.</li>
-            </ul>
-            <h3>Charts</h3>
-            <p>Select a range and choose <b>Chart</b>. Pick line, area, bar, stacked bar, donut, gauge, heat map, scatter, combo, histogram, box plot or waterfall; set the title and axis labels. The chart floats over the grid (drag and resize) and updates as the cells change. If the chart's data has a <b>Frame</b> column, hovering a point shows that video frame and clicking jumps the viewer to it.</p>
-            <ul>
-                <li><b>Combo</b>: every series but the last as bars, the last as a line. When the two scales differ a lot (4x or more) the line gets its own axis on the right, labelled with its name; set <b>Secondary axis</b> to On or Off to choose.</li>
-                <li><b>Histogram</b>: the first column's values in automatic bins (Freedman-Diaconis widths on round edges); set <b>Bins</b> for an exact count.</li>
-                <li><b>Box plot</b>: one box per column: quartiles, median, whiskers at 1.5 x the box height, and outliers as rings. Hover for min, Q1, median, mean, Q3 and max.</li>
-                <li><b>Waterfall</b>: the first column as changes, green up and red down, each starting where the last one ended. Rows labelled <i>Total</i> or <i>Subtotal</i> show the running total, and a Total bar is added at the end.</li>
-                <li><b>Trend line</b> (line, area, scatter): linear, moving average (set the periods) or exponential, with <b>Show R&sup2;</b> for the fit. Exponential R&sup2; is measured on the log of the values, as in Excel.</li>
-                <li><b>Forecast</b> (line, area): continues the first series for a number of <b>steps ahead</b> with a 95% range. <i>Exponential smoothing (Holt-Winters)</i> follows trend and repeating patterns (the season length is detected, or set it; 0 turns it off); <i>Linear regression</i> extends a straight line. The forecast is dashed, sits in a shaded band and is labelled "forecast" after a divider at the last real value.</li>
-            </ul>
-            <p>These chart types and options copy to dashboards with the chart (<b>Copy to dashboard / document</b>).</p>
-            <h3>Pivot tables</h3>
-            <p><b>Pivot</b> summarises a range, a history range or a table of logged results: rows, columns, values with sum / count / avg / min / max, and dates grouped by minute, hour, day or shift (A 06–14, B 14–22, C 22–06). The result goes to a new tab or a cell and refreshes live.</p>
-            <figure><img src="/images/live_boards/sheet_pivot.jpg" alt="Pivot table output"><figcaption>A pivot table built from logged detections.</figcaption></figure>
-            <h3>Parameter cells (what-if)</h3>
-            <p><b>Workflow &gt; Parameter</b> (or <b>Bind to workflow parameter…</b>) ties a cell to a node <i>input</i>, such as a confidence threshold, to <b>set</b> it. The schematic opens; click a node and a side panel lists its inputs, including ones that are not shown as ports, each with its type, range or allowed values and its current value in an editable field. <b>Bind</b> links the cell (and sets an edited value); <b>Set once</b> just writes the value now. Inputs fed by a wire are greyed out ("set by …"). Editing a bound cell sets the input and the workflow re-runs; the value is checked against the type and range, and undo puts the old value back. Inputs are set, not recorded over time. Dashboard parameter blocks use the same picker.</p>
-            <figure><img src="/images/live_boards/sheet_param_picker.jpg" alt="Parameter picker side panel"><figcaption>The parameter picker: People's inputs, including the hidden <i>confidence</i>, with Bind and Set once.</figcaption></figure>
-            <figure><img src="/images/live_boards/sheet_whatif.jpg" alt="Parameter cell driving a live count"><figcaption>A confidence threshold cell (with the <i>param</i> badge) driving a live detection count.</figcaption></figure>
-            <h3>Table calculations</h3>
-            <p><b>Table calculation</b> on a column writes ordinary formulas for: running total, % of total, moving average, rank, difference and % change from the previous row.</p>
-            <h3>Alerts</h3>
-            <p><b>Alert when this cell…</b> notifies you (email or Slack, through a Send Email / Send Slack Message node in the workflow) when the cell passes a limit. See <a href="#dash-alerts">Alerts &amp; reports</a>.</p>
-            <h3>Suggest from this workflow</h3>
-            <p>On an empty sheet, <b>Suggest from this workflow</b> looks at the workflow's outputs and proposes a sheet: a Live tab with the useful values and the key picture, a Summary tab with totals, rates and min / max, and a chart. Each proposal has a checkbox and a reason. C++ numbers are recorded automatically for the rows you keep. Nothing is added until you accept.</p>
-            <figure><img src="/images/live_boards/sheet_suggest.jpg" alt="Suggest a sheet preview"><figcaption>Suggest from this workflow, run on the weld demo workflow.</figcaption></figure>
-            <h3 id="sheet-describe">Describe it</h3>
-            <p><b>Describe it</b> (in the Sheets list, and on an empty sheet) builds a sheet from one sentence, e.g. <i>people count per minute with average and peak and a chart</i>. A few examples made from your workflow's outputs are offered to click. IW's agent builds a <b>draft</b> with the same sheet tools a script would use; every step is listed as it happens, then you see a preview of each tab and <b>Accept</b> or <b>Discard</b> it. Numbers that need recording are recorded automatically when you accept. Without the Claude CLI, IW builds the sheet by rules instead, keeping the outputs whose names match words in your sentence.</p>
-            <figure><img src="/images/live_boards/sheet_describe.jpg" alt="Describe it for sheets: steps and preview"><figcaption>Describe it: the steps the agent took, its plan, and a preview of the draft sheet.</figcaption></figure>
-            <h3>Send to dashboard</h3>
-            <p><b>Send to dashboard…</b> on a cell or range creates a dashboard block bound to it; the right chart type is picked automatically.</p>
-        </section>
-
-        <section id="dashboards">
-            <h2>8. Dashboards</h2>
-            <figure><img src="/images/live_boards/dash_weld_line_3_1080p.jpg" alt="Weld line dashboard">
-                <figcaption>Weld line 3: a pass-rate hero figure taken from the backing sheet, spatter with a sparkline, a rolling "last 30 s" chart against the limit, the live seam camera, the worst and largest-pore frames picked automatically, and the run's events.</figcaption></figure>
-            <h3>Blocks</h3>
-            <table>
-                <tr><th>Block</th><th>Shows</th></tr>
-                <tr><td>KPI / hero</td><td>A number with unit, trend sparkline (when it has history) and warning colours.</td></tr>
-                <tr><td>Chart</td><td>Line, area, bar or stacked bar over time or categories, with a limit line.</td></tr>
-                <tr><td>Donut, gauge, bullet</td><td>Shares of a total; one value against a range; a value against a target.</td></tr>
-                <tr><td>Heat map</td><td>A grid such as camera × time.</td></tr>
-                <tr><td>Table, timeline</td><td>Latest rows or events.</td></tr>
-                <tr><td>Video / image / still</td><td>A live camera, a refreshed thumbnail, or a frame you pinned.</td></tr>
-                <tr><td>Text</td><td>Notes and headings.</td></tr>
-                <tr><td>Parameter</td><td>A slider, number or dropdown that sets a node input.</td></tr>
-                <tr><td>Recall answer</td><td>A question to a Recall library, answered with citation chips; or a number for "how many" questions. See <a href="#recall">Recall answers</a>.</td></tr>
-                <tr><td>Clip analysis</td><td>The result of a high-speed clip analysis node (motion, strain, crack or blast): one full-width block with a button per view, a time slider over every frame, readouts, graphs, 3D, <b>Save video</b> and <b>Report</b>. See <a href="clip_analysis.html#block">High-speed clip analysis</a>.</td></tr>
-            </table>
-            <h3 id="dash-build">Building a dashboard</h3>
-            <ul>
-                <li><b>New</b> starts empty or from a template (Operations, Quality, Safety). <b>Edit</b> lets you add blocks, drag them on a 12-column grid and resize them.</li>
-                <li>A block's data comes from a <b>node output</b> (picked on the schematic), the <b>results store</b> (logged values, with sum / avg / max… per minute / hour / day), or a <b>sheet cell or range</b>. The dashboard then shows "Data: sheet &lt;name&gt;".</li>
-                <li><b>Charts are chosen automatically</b> from the data's shape: a number becomes a KPI (a gauge if it has a limit), a history a line or area chart, categories a donut or bar, a grid a heat map, events a table. You can change any of them.</li>
-                <li><b>Suggest</b> offers three ways to start: <b>From this workflow</b> (IW proposes blocks with reasons), <b>From a sheet</b>, and <b>Describe it</b> (you write a sentence; the AI agent builds a draft dashboard with the same tools a script would use, lists the steps it took, and shows a preview to <b>Accept</b> or <b>Discard</b>).</li>
-                <li>By default the blocks bind <b>straight to the workflow</b>: node outputs, pictures, and recorded values. C++ numbers are recorded automatically. Tick <b>Also build a data sheet I can edit</b> to put the numbers in a sheet first and bind the dashboard to it.</li>
-            </ul>
-            <figure><img src="/images/live_boards/dash_suggest.jpg" alt="Suggest a dashboard"><figcaption>Suggest a dashboard: proposals with reasons, the layout preview, and the data sheet option.</figcaption></figure>
-            <figure><img src="/images/live_boards/dash_describe.jpg" alt="Describe it for dashboards"><figcaption>Describe it: the agent's steps, then a preview of the draft dashboard.</figcaption></figure>
-            <div class="callout warning"><b>Describe it</b> uses the AI assistant chosen in <b>Settings &gt; AI assistant</b> (Claude, ChatGPT, Copilot or Gemini), through its own command-line tool on this PC. Without it, IW builds the draft by rules, steered by the words in your sentence.</div>
-            <h3>Live video, thumbnails and stills</h3>
-            <p>A picture block can be <b>live video</b> (best for one hero camera) or a <b>thumbnail</b> refreshed every few seconds (lighter; the default). The <b>camera button</b> on a live video pins the current frame as a still that keeps its time; blocks like "worst frame" pick their frame from the logged results automatically.</p>
-            <h3>Wall screen, share and PDF</h3>
-            <ul>
-                <li><b>Wall screen</b> shows the dashboard full screen for a TV or control room.</li>
-                <li><b>Share</b> copies a read-only link; <b>PDF</b> prints it as on screen; <b>Export</b> saves the <code>.iwboard.json</code>.</li>
-                <li><b>Sign &amp; freeze</b> saves a signed snapshot whose values and pictures never change.</li>
-            </ul>
-            <h3 id="dash-story">Stories</h3>
-            <ul>
-                <li><b>More &gt; Edit story</b> builds a slide-style narrative from the dashboard: each slide shows up to 4 of its blocks, with a title and a caption. Reorder slides with the arrows.</li>
-                <li>A slide is <b>Live</b> (keeps updating) or <b>Frozen</b> (the snowflake button copies its blocks with their values now; pictures become stills, like a signed snapshot).</li>
-                <li><b>More &gt; Present story</b> shows it full screen: arrow keys, Page Up / Down or the side buttons move between slides, Esc closes. On a phone the blocks stack.</li>
-                <li><b>PDF</b> in the story editor prints one slide per landscape page. The story is saved with the dashboard, so in the workflow.</li>
-            </ul>
-        </section>
-
-        <section id="dash-interact">
-            <h2>9. Interacting with a dashboard</h2>
-            <figure><img src="/images/live_boards/dash_safety_crossfilter.jpg" alt="Cross-filter"><figcaption>Cross-filtering: clicking one camera in the donut filters every block to that camera; the filter chip at the top clears it.</figcaption></figure>
-            <ul>
-                <li><b>Cross-filter:</b> click a bar, slice or legend item and every block showing the same data filters to it. Filters appear as chips at the top with <b>Clear all</b>.</li>
-                <li><b>Drill down</b> through time (day → hour → minute) and through any grouping columns your logged data has.</li>
-                <li><b>Frame tooltips:</b> hover a chart point or table row that has a frame and see that frame; <b>click</b> it and the IW viewer jumps to that moment.</li>
-                <li><b>Parameters:</b> move a slider bound to a node input (for example a detection threshold); the workflow re-runs and the blocks update.</li>
-                <li><b>Table calculations</b> on chart and table blocks: running total, % of total, moving average, rank, change from previous.</li>
-            </ul>
-            <figure><img src="/images/live_boards/dash_weld_frame_tooltip.jpg" alt="Frame tooltip"><figcaption>Hovering a bar shows the real frame behind it; clicking jumps the viewer there.</figcaption></figure>
-        </section>
-
-        <section id="dash-alerts">
-            <h2>10. Alerts and scheduled reports</h2>
-            <ul>
-                <li><b>Alerts:</b> "notify when this block's value is above / below X for N seconds". The block pulses and the event is listed under <b>Alerts</b>. To send a message, pick a <b>Send Email</b> or <b>Send Slack Message</b> node in the workflow: IW sets its message and triggers it. Without one, the event is logged as not sent.</li>
-                <li><b>Scheduled reports:</b> export the dashboard as PDF every N hours or daily at a set time and send it through the same kind of node. <b>Send now</b> runs one immediately.</li>
-            </ul>
-            <figure><img src="/images/live_boards/dash_safety_alerts.jpg" alt="Alerts"><figcaption>Alerts on the site safety dashboard.</figcaption></figure>
-            <div class="callout warning">Alerts, scheduled reports and history recording run on IW's server <b>while IW is running with the workflow open</b>, whether or not any window shows the dashboard. A daily report whose time passed while IW was closed is sent when IW starts again. Reports print on their own background worker, so a slow PDF never delays alerts or history. Nothing runs while IW itself is not running.</div>
-        </section>
-
-        <section id="documents">
-            <h2>11. Documents</h2>
-            <figure><img src="/images/live_boards/doc_1_editor.jpg" alt="Document editor"><figcaption>A shift report being written: text with live KPI, chart and picture blocks.</figcaption></figure>
-            <ul>
-                <li><b>Editor:</b> a paper-style page with headings, lists, tables and images.</li>
-                <li><b>Insert live block:</b> a number, chart, table, live picture or still, from a node output (picked on the schematic) or from logged results. Blocks are tagged LIVE, FIXED or STILL.</li>
-                <li><b>Comments</b> on a paragraph.</li>
-                <li><b>Sign-off:</b> add reviewers; each signs in turn. The final sign-off <b>freezes</b> the document: every live value becomes fixed, pictures become stored stills, and a read-only signed version is saved with who signed and when. The live draft stays editable for the next report.</li>
-                <li><b>Versions</b> lists the live draft and every signed version.</li>
-                <li><b>Share</b> and <b>PDF</b> (A4, without the editing controls).</li>
-                <li><b>Word (.docx):</b> the Documents menu exports the report as a Word file (headings, lists, tables, pictures; live blocks with the values on screen, charts as pictures, numbered <i>Figure</i> / <i>Table</i> captions) and imports a Word file as a new draft (headings, lists, bold / italic / underline / strike, tables and pictures; comments and tracked changes are dropped).</li>
-            </ul>
-            <figure><img src="/images/live_boards/doc_3_signed.jpg" alt="Signed and frozen document"><figcaption>A signed, frozen version: the values are those at sign-off, and the Versions tab lists every signed copy.</figcaption></figure>
-        </section>
-
-        <section id="recall">
-            <h2>12. Recall answers in dashboards, documents and sheets</h2>
-            <p>Recall is IW's knowledge index (Analytics &gt; <a href="knowledge_studio.html">Knowledge Studio</a>). Its libraries can answer questions next to your live data, with a citation for every claim.</p>
-            <figure><img src="/images/live_boards/recall_dashboard.jpg" alt="Recall blocks next to the live people count">
-                <figcaption>The Site Safety Recall demo: the live people count and entry camera next to Recall blocks answering from the site safety procedure, and a count from the indexed CCTV footage.</figcaption></figure>
-            <h3>Recall block (dashboards)</h3>
-            <ul>
-                <li>In <b>Edit &gt; Add block</b>, choose the <b>Recall</b> data source (or the <b>Recall answer</b> type), then a library, a question and what to show: <b>Answer</b> (written by your AI assistant, with citations), <b>Sources</b> (the best passages, no LLM) or <b>Number</b> (for "how many" questions answered from footage rows).</li>
-                <li>The block shows the answer with numbered <b>citation chips</b>, <b>Updated</b> time, a <b>refresh</b> button and an <b>Ask a follow-up</b> box. Clicking a chip opens the cited section, PDF page or movie moment in a side panel; <b>Open in Knowledge Studio</b> opens it there.</li>
-                <li>Answers are <b>cached</b> per library and question: polling every second never re-runs the model. An answer is asked again when the library changes, when you press refresh, or after the block's interval (10 minutes by default). Meanwhile the block keeps its last answer and shows a small <b>updating...</b> note.</li>
-            </ul>
-            <figure><img src="/images/live_boards/recall_block_editor.jpg" alt="Recall block editor"><figcaption>The block editor with the Recall source: library, question, what to show and the refresh interval, with a live preview.</figcaption></figure>
-            <h3 id="ask-dashboard">Ask this dashboard</h3>
-            <p><b>Ask this dashboard</b> in the toolbar answers one question from the dashboard's <b>current values</b> and a <b>Recall library</b> together, for example "Why did the people count spike, and what does the site safety procedure say to do?". The live values are summarised as data facts (latest, peak and when, per block) and cited as <b>D1</b>, <b>D2</b>...; the library's passages are cited as 1, 2... Clicking a data chip flashes its block; clicking a document chip opens the source.</p>
-            <figure><img src="/images/live_boards/recall_ask_dashboard.jpg" alt="Ask this dashboard"><figcaption>Ask this dashboard: an answer citing the live data (green chips) and the procedure (blue chips).</figcaption></figure>
-            <h3>Documents</h3>
-            <p><b>Insert live block &gt; Recall answer</b> embeds a cited answer in a report. The answer and its numbered sources are printed into the PDF; sign-off freezes them like any other live block.</p>
-            <figure><img src="/images/live_boards/recall_document.jpg" alt="Recall answers in a document"><figcaption>A shift report with the live count and two Recall answers with their sources.</figcaption></figure>
-            <h3>Sheets: =RECALL</h3>
-            <p><code>=RECALL("library", "question"[, "answer" | "sources" | "count"])</code> returns the answer text, or a number in <code>"count"</code> mode, so it can feed other formulas, e.g. <code>=RECALL("site_safety", "How many people were in the entry area at the busiest moment?", "count")/8</code>. It is in the <b>fx</b> picker under <b>Recall</b>. The cell shows <code>#N/A</code> until the first answer arrives (wrap it in <code>IFERROR</code> to show something else).</p>
-            <figure><img src="/images/live_boards/recall_sheet.jpg" alt="=RECALL in a sheet"><figcaption>=RECALL cells next to a live value: the procedure's limit, the busiest moment in the footage, and checks computed from them.</figcaption></figure>
-            <div class="callout warning">Written answers and Ask this dashboard use the AI assistant chosen in <b>Settings &gt; AI assistant</b> (Claude, ChatGPT, Copilot or Gemini), through its own command-line tool. Without it, blocks show the best matching passage (flagged as such) and Ask this dashboard lists the matching data and passages. Frames are never sent to the model.</div>
-        </section>
-
-        <section id="data">
-            <h2>13. Data: Metrics Logger, results store and history</h2>
-            <ul>
-                <li><b>Metrics Logger</b> (<code>py.metrics_logger</code>) is a node that takes any output wired into it (numbers, text, true/false, tables, even from C++ nodes) and writes rows with time and frame into a table in the workflow's <b>results store</b>. Charts over time, "worst frame" blocks, pivots and alerts all read from it. Normally IW adds and hides it for you; add one by hand only for custom logging. On the canvas it is drawn as a database cylinder showing its wired inputs plus one free one.</li>
-                <li><b>Per-frame counts vs unique counts.</b> A detector's count is "objects in view in this frame": the same person is counted again every frame, so logging it gives occupancy, not visitors. For <b>unique visitors</b>, <b>dwell</b> and <b>line crossings</b>, put an <b>Object Tracker</b> (<code>cv.object_tracker</code>) after the detector: it gives each object a persistent ID and outputs active count, unique count, crossed in / out and zone occupancy with average dwell. Suggest offers its unique count as the headline number.</li>
-                <li><b>Export PDF</b> (<code>py.export_pdf</code>) prints a dashboard, sheet or document to PDF when triggered, so a workflow can produce its own report.</li>
-                <li><b>History</b> of live values is sampled by IW in the background (see <a href="#binding">Live cells</a>) and kept in the same store, trimmed to the size you chose.</li>
-            </ul>
-            <h3 id="recorders">Hidden recorders</h3>
-            <ul>
-                <li>The loggers and table helpers IW adds for you are <b>plumbing</b>: they are not drawn on the canvas, not saved in the workflow file and not exported by code generation. What they record stays in the results store.</li>
-                <li>When you close Sheets, Dashboards or Documents and such recorders exist, IW asks <b>Keep recording in the background?</b> Choose <b>Keep recording</b> (for example when a wall screen shows a dashboard) or <b>Stop and remove</b>. Tick <i>Don't ask again for this workflow</i> to make the choice stick.</li>
-                <li>The workflow remembers how to rebuild them. Loading a workflow never adds them; opening a sheet, dashboard or document that needs them rebuilds them silently, and values flow again.</li>
-            </ul>
-        </section>
-
-        <section id="refresh">
-            <h2>14. Live or Connected</h2>
-            <p>Every sheet and dashboard has a <b>data refresh</b> setting in its toolbar. It decides when the numbers on screen change, not what is recorded.</p>
-            <table>
-                <tr><th>Mode</th><th>What you see</th><th>Use it for</th></tr>
-                <tr><td><b>Live</b> (default)</td><td>Values update continuously. Bound cells have a green edge.</td><td>Watching a running workflow; wall screens.</td></tr>
-                <tr><td><b>Connected (manual)</b></td><td>Cells and blocks stay bound but hold their values until you click <b>Refresh</b> (or press <b>Ctrl+Alt+F5</b>, as in Excel). A stamp shows <i>Refreshed hh:mm:ss</i>. Bound cells show a dotted link marker; dashboard blocks show a <i>connected</i> chip with the refresh time on hover.</td><td>Analysis on a fixed moment (formulas, pivots and charts don't shift underneath you), reports and screenshots that match, heavy sheets, reviewing a paused or finished run.</td></tr>
-                <tr><td><b>Every N minutes</b> (1, 5, 15, 60)</td><td>A calm automatic refresh, with the same stamp.</td><td>Slow numbers such as shift totals.</td></tr>
-            </table>
-            <figure><img src="/images/live_boards/refresh_connected.jpg" alt="A Connected sheet with the Refresh button and stamp"><figcaption>A Connected sheet: the People count holds its value while the movie plays; Refresh pulls the latest.</figcaption></figure>
-            <ul>
-                <li><b>Refresh this cell / Refresh this block:</b> right-click a bound cell (or a dashboard block) to pull just that one value. It works in every mode.</li>
-                <li><b>Recording never stops.</b> History (<code>=IW.HISTORY</code>), hidden recorders and the results store keep filling in every mode; Refresh only pulls what has been recorded into view.</li>
-                <li><b>Saved with the workflow:</b> the mode, the last refresh time and the last pulled values. A reopened Connected sheet shows the same numbers until you refresh it. Pictures are pulled again when it opens.</li>
-                <li>A dashboard bound to a Connected sheet shows the sheet's saved values.</li>
-                <li><b>Share links and wall screens stay Live.</b> A PDF of a Connected dashboard prints its saved values.</li>
-                <li>New bindings get their first value at once; after that they wait for Refresh.</li>
-                <li>Scripts: <code>sheet_create(..., refresh="manual")</code>, <code>dashboard_create(..., refresh={"every_min": 15})</code>, <code>board_set_refresh</code> and <code>board_refresh(kind, name)</code>. <b>Describe it</b> picks the mode from the request, for example "a daily summary sheet, refreshed on demand".</li>
-            </ul>
-            <div class="callout"><b>Documents</b> already work this way: their live blocks freeze when the document is signed off.</div>
-        </section>
-
-        <section id="scripting">
-            <h2>15. Scripting</h2>
-            <p>Everything here can be scripted by the IW agent or by an integrator through the MCP server. The full list with arguments is on the <a href="mcp.html#live-boards">MCP page</a>.</p>
-            <table>
-                <tr><th>Area</th><th>Tools</th></tr>
-                <tr><td>Sheets</td><td><code>sheet_create</code>, <code>sheet_set_cell</code>, <code>sheet_set_range</code>, <code>sheet_get</code>, <code>sheet_import_csv</code>, <code>sheet_list</code>, <code>sheet_delete</code></td></tr>
-                <tr><td>Dashboards</td><td><code>dashboard_create</code>, <code>dashboard_add_block</code>, <code>dashboard_update_block</code>, <code>dashboard_remove_block</code>, <code>dashboard_set_layout</code>, <code>dashboard_set_data_sheet</code>, <code>dashboard_add_parameter</code>, <code>dashboard_publish</code></td></tr>
-                <tr><td>Documents</td><td><code>document_create</code>, <code>document_append_text</code>, <code>document_add_block</code>, <code>document_signoff</code>, <code>document_list</code>, <code>document_get</code></td></tr>
-                <tr><td>Boards and data</td><td><code>board_list</code>, <code>board_snapshot</code>, <code>board_refresh</code>, <code>board_set_refresh</code>, <code>export_pdf</code>, <code>store_tables</code>, <code>store_query</code>, <code>store_append</code>, <code>history_get / pause / resume / clear</code></td></tr>
-                <tr><td>Recall</td><td><code>dashboard_add_recall_block</code>, <code>document_add_recall_block</code>, <code>recall_binding_value</code>, <code>dashboard_ask</code>; or <code>dashboard_add_block</code> with type <code>recall</code> and binding <code>{"recall": {"library", "question", "mode"}}</code></td></tr>
-                <tr><td>Alerts and reports</td><td><code>alert_create</code>, <code>alert_list</code>, <code>alert_delete</code>, <code>report_schedule</code>, <code>report_list</code>, <code>report_delete</code></td></tr>
-            </table>
-            <pre><code>sheet_create("weld_shift", "Weld shift", ["Live"])
-sheet_set_cell("weld_shift", "Live", "B2", binding={"node": "Spatter", "port": 1,
-               "history": {"size": 30, "sample": "1s"}})          # =IW.HISTORY(...) spills B2:B31
-sheet_set_cell("weld_shift", "Live", "D2", "=AVERAGE(B2:B31)")
-dashboard_create("weld_wall", "Weld line 3")
-dashboard_set_data_sheet("weld_wall", "weld_shift")</code></pre>
-        </section>
-
-        <section id="limits">
-            <h2>16. Limits and notes</h2>
-            <ul>
-                <li><b>No fixed limit</b> on live cells or blocks. With very many (hundreds), IW slows the refresh automatically and says so. More than four live-video blocks on one dashboard shows a hint to use thumbnails for the extras.</li>
-                <li>Alerts, scheduled reports and history recording only run while IW is running.</li>
-                <li>Sheet boards, dashboards and documents are part of the workflow: save the workflow to keep changes.</li>
-            </ul>
-            <div class="callout warning"><b>Not available yet:</b>
-                <ul>
-                    <li>picking a sheet cell or range directly in the dashboard's source picker (type it in the block's Sheet source for now);</li>
-                    <li>Suggest in LLM mode for sheets (the rule-based Suggest works);</li>
-                    <li>"workflow per row" in sheets (run a workflow for every movie in a folder and fill a row each);</li>
-                    <li>cells merged across several rows draw at a fixed height;</li>
-                    <li>replies to document comments.</li>
-                </ul>
-            </div>
-            <div class="callout"><b>Counts are per frame:</b> a detector's count logged by the Metrics Logger is the number of objects visible in that frame. The same person is counted in every frame, so it measures occupancy ("people in view now"), not unique visitors or how long each person stayed. For unique counts, add a tracker upstream (Spatial Object Tracker today); a full multi-object tracker is planned.</div>
-        </section>
+    <section id="overview">
+    <div class="cards">
+        <div class="card"><h3><i class="bi bi-speedometer2"></i> Dashboards</h3><p>A live grid of KPI tiles, charts, gauges, heat maps, camera views and cited answers. Click a chart to filter everything or jump to that video frame.</p></div>
+        <div class="card"><h3><i class="bi bi-table"></i> Sheets</h3><p>An Excel-like workbook where a cell can show a live value, picture or table from any node and keep its history.</p></div>
+        <div class="card"><h3><i class="bi bi-file-earmark-richtext"></i> Documents</h3><p>A report page with live blocks in the text. Signing it freezes every value and picture.</p></div>
     </div>
+    <p>A sheet is usually the data layer and a dashboard the display: dashboard blocks can show sheet cells and ranges, so you can always open the sheet to see where a number comes from.</p>
+    <div class="scroll"><table class="t" id="menu">
+        <tr><th colspan="2">Also in the Analytics menu</th></tr>
+        <tr id="RecipeStart"><td>Start a job</td><td>Say what you want, pick a ready-made job, answer two or three questions on your own video and press <b>Build</b> (<a href="factory_automation_edition.html#RecipeStart">more</a>)</td></tr>
+        <tr id="OpenAnalytics"><td>Analytics Studio</td><td>Every saved workflow that has dashboards, sheets, documents or an app, in one list: pick one and it opens straight into it</td></tr>
+        <tr id="AppSpecPanel"><td>Solution Studio</td><td>The whole app (cameras, detectors, events, dashboards) as one spec stored with the workflow; <b>Write with AI</b> builds it from a description (<a href="app_sdk.html#how-it-fits">more</a>)</td></tr>
+        <tr><td>Alert Studio</td><td>Every alert and scheduled report of this workflow in one place (<a href="#AlertStudio">step 5</a>)</td></tr>
+    </table></div>
+    </section>
+
+    <h2 id="dashboards">Build a dashboard in 6 steps</h2>
+    <div class="steps">
+        <section class="step" id="opening"><h3><b>1</b>Open Analytics</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_00_analytics_menu.jpg" style="max-height:300px" alt="The Analytics menu open from the top toolbar: Start a job, Analytics Studio, Dashboards, Sheets, Documents" loading="lazy">
+            <p>Open a workflow, then the <b>Analytics</b> menu (the chart icon). <b>Dashboards</b>, <b>Sheets</b> and <b>Documents</b> each open a full-screen panel: this workflow's boards on the left, the open one on the right. <kbd>Esc</kbd> or &times; closes it.</p></section>
+        <section class="step" id="dash-build"><h3><b>2</b>Suggest a start</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_03_suggest.jpg" alt="Suggest a dashboard: From this workflow, From a sheet, Describe it, and the proposed blocks with their reasons" loading="lazy">
+            <p><b>Suggest</b> proposes blocks from this workflow's outputs, each with a reason; or start <b>From a sheet</b>, or <b>Describe it</b> in a sentence. Tick <b>Also build a data sheet I can edit</b> to put the numbers in a sheet first.</p></section>
+        <section class="step"><h3><b>3</b>Arrange the blocks</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_02_edit_mode.jpg" alt="Edit mode: Edit and Add block in the toolbar, blocks with refresh, edit and remove buttons and resize handles" loading="lazy">
+            <p><b>Edit</b> shows each block's refresh, edit and remove buttons. Drag blocks on the 12-column grid and pull the corner to resize. <b>Add block</b> adds one; <b>New</b> starts empty or from a template.</p></section>
+        <section class="step"><h3><b>4</b>Choose each block's data</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_04_block_editor.jpg" alt="Edit block: block types on the left, data sources, a Recall library and question, and a live preview" loading="lazy">
+            <p>Pick the block type, then its data: a workflow output (picked on the schematic), the results store, a sheet cell or range, a node input or a Recall question. The preview updates live; <b>Auto</b> picks the chart from the data's shape.</p></section>
+        <section class="step" id="dash-alerts"><h3 id="AlertStudio"><b>5</b>Alerts and reports</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_05_alerts.jpg" alt="Alerts and scheduled reports: an alert row with block, condition, value and duration, Add alert and Add report" loading="lazy">
+            <p><b>Alerts</b>: notify when a block is above or below a value for N seconds, through a Send Email, Slack or Discord node in the workflow. <b>Add report</b> exports the dashboard as PDF every N hours or daily. <b>Alert Studio</b> lists them all.</p></section>
+        <section class="step" id="dash-interact"><h3><b>6</b>Use it</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_10_crossfilter.jpg" alt="A site safety dashboard filtered to one camera, with the filter chip at the top" loading="lazy">
+            <p>Click a bar, slice or legend item to filter every block; chips at the top clear it. Hover a chart point to see its frame, click to jump the viewer there. <b>Wall screen</b>, <b>Share</b> (read-only link), <b>PDF</b> and <b>Sign &amp; freeze</b> are in the toolbar.</p></section>
+    </div>
+
+    <details id="dash-story"><summary>Block types, stories and live video</summary>
+    <div class="scroll"><table class="t">
+        <tr><th>Block</th><th>Shows</th></tr>
+        <tr><td>Hero number / KPI</td><td>A number with unit, sparkline and warning colours</td></tr>
+        <tr><td>Chart</td><td>Line, area, bar or stacked bar over time or categories, with a limit line</td></tr>
+        <tr><td>Gauge, donut, bullet</td><td>One value against a range, shares of a total, a value against a target</td></tr>
+        <tr><td>Heat map, matrix, table, timeline</td><td>A grid such as camera &times; time; latest rows or events</td></tr>
+        <tr><td>Picture, still frame</td><td>A live camera, a refreshed thumbnail (lighter, the default) or a pinned frame</td></tr>
+        <tr><td>Parameter control</td><td>A slider, number or dropdown that sets a node input; the workflow re-runs</td></tr>
+        <tr><td>Recall answer</td><td>A cited answer, the best passages, or a number from indexed footage</td></tr>
+        <tr id="DigitalTwinTiles"><td>3D view, site map</td><td>Digital twin tiles for a Gaussian Splat Render node: the live 3D view (drag orbits) and a top-down map with camera pins; on a Plant Twin scan the map also shows zones, tracks and events</td></tr>
+        <tr id="CycleCheckTrainings"><td>Good runs, guard areas</td><td>Record good runs or draw guard areas on the picture, with sensitivity, for a cycle check or guard zone node (<a href="factory_automation_edition.html#CycleCheckTrainings">more</a>)</td></tr>
+        <tr><td>Clip analysis</td><td>A high-speed clip analysis result with views, time slider, graphs and report (<a href="clip_analysis.html#block">more</a>)</td></tr>
+    </table></div>
+    <p id="DashboardStories"><b>Stories</b>: <b>More &gt; Edit story</b> makes slides of up to 4 blocks each with a title and caption; a slide is Live or Frozen (snowflake). <b>More &gt; Present story</b> shows it full screen;
+        <b>PDF</b> prints one slide per page. More than four live-video blocks on one dashboard shows a hint to use thumbnails.</p></details>
+
+    <h2 id="sheets">Sheets</h2>
+    <figure class="mid"><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_06_sheet_recall.jpg" alt="A sheet with a cited answer cell, a Recall count, a live people count and checks computed from them" loading="lazy">
+        <figcaption>The demo's <b>Entry area safety checks</b> sheet: a Recall answer, a count from indexed footage, the live people count and formulas over them.</figcaption></figure>
+    <div class="steps">
+        <section class="step" id="binding"><h3><b>1</b>Bind a cell to the workflow</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_07_pick_live_value.jpg" alt="Pick a live value: the workflow schematic with output ports coloured by type" loading="lazy">
+            <p>Select a cell, then <b>Workflow &gt; Live value</b> (or right-click <b>Bind to workflow output</b>). Click a port on the schematic: the cell shows it live as a formula, e.g. <code>=IW("People", 2)</code>. Pictures and tables work the same way.</p></section>
+        <section class="step" id="history-wizard"><h3><b>2</b>Record its history</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_08_history_wizard.jpg" alt="Record history wizard: What, How many, How often, Layout, Extras, Preview, with the formula preview" loading="lazy">
+            <p><b>Workflow &gt; History</b> asks what, how many, how often, the layout and extras (chart, summary cells, alert), then writes <code>=IW.HISTORY(...)</code>. Recording continues while the sheet is closed.</p></section>
+        <section class="step" id="sheet-toolbar"><h3 id="sheet-tools"><b>3</b>Use formulas and tools</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_14_insert_function.jpg" alt="Insert function: a searchable function list with arguments and a previewed result" loading="lazy">
+            <p><b>fx</b> lists every function with an example; pick ranges on the sheet and see the result before inserting. The toolbar adds charts, pivots, table calculations, alerts and <b>From results</b> values.</p></section>
+        <section class="step" id="sheet-describe"><h3><b>4</b>Or describe it</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_12_history_chart.jpg" alt="A sheet with a history column, summary cells and a live chart" loading="lazy">
+            <p><b>Describe it</b> builds a sheet from one sentence ("people count per minute with average and peak and a chart") and shows a preview to <b>Accept</b> or <b>Discard</b>. <b>Suggest from this workflow</b> works by rules.</p></section>
+    </div>
+    <details id="formulas"><summary>Formulas, charts and Excel files</summary>
+        <p><b>Functions</b>: SUM, AVERAGE, MIN, MAX, MEDIAN, STDEV, COUNT(A), ROUND(UP/DOWN), ABS, SQRT, PERCENTILE, RANK, IF, IFERROR, AND, OR, NOT, SUMIF(S), COUNTIF(S), AVERAGEIF(S),
+            VLOOKUP, XLOOKUP, INDEX, MATCH, CONCAT, TEXT, LEFT, RIGHT, MID, LEN, UPPER, LOWER, TRIM, TODAY, NOW, SPARKLINE, IW, IW.HISTORY, RECALL, and the spilling FILTER, SORT, SORTBY,
+            UNIQUE, SEQUENCE, TAKE, DROP. <code>A2#</code> means everything A2 spilled. Errors look like Excel's, plus <code>#CYCLE!</code>, <code>#SPILL!</code> and <code>#CALC!</code>.</p>
+        <p><b>Charts</b>: line, area, bar, stacked bar, donut, gauge, heat map, scatter, combo, histogram, box plot and waterfall, with trend lines (R&sup2;) and forecasts (Holt-Winters or linear, 95 % band).
+            A chart with a Frame column shows the frame on hover. <b>Pivot</b> groups by minute, hour, day or shift. <b>Parameter</b> cells set node inputs for what-if.</p>
+        <p><b>Excel</b>: import an .xlsx as a new sheet (formats, styles, merged cells, frozen panes; formulas IW can calculate stay live, others are kept as text and written back unchanged).
+            <b>Export &rarr; XLSX</b> writes every tab; live cells are written as their current values. Tabs also export as CSV.</p>
+    </details>
+
+    <h2 id="documents">Documents</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_09_document.jpg" alt="The Entry area shift report: a live count block and Recall answer blocks with their sources, and the Sign-off panel" loading="lazy"><figcaption>The demo's shift report: a live count and cited Recall answers.</figcaption></figure>
+        <div><ul class="tight">
+            <li><b>Insert live block</b>: a number, chart, table, live picture, still or Recall answer. Blocks are tagged LIVE, FIXED or STILL.</li>
+            <li><b>Sign-off</b>: add reviewers; each signs in turn. The last signature freezes the document: values become fixed, pictures become stored stills, and a signed version is saved. The live draft stays editable.</li>
+            <li><b>Versions</b> lists the draft and every signed copy. <b>Comments</b> on paragraphs.</li>
+            <li><b>Share</b>, <b>PDF</b> (A4) and <b>Word (.docx)</b> export and import.</li>
+        </ul></div>
+    </div>
+
+    <h2 id="recall">Recall answers next to live data</h2>
+    <div class="pair fit">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_11_ask_dashboard.jpg" alt="Ask this dashboard: an answer citing live data (D1, D2) and the procedure" loading="lazy"><figcaption><b>Ask this dashboard</b> cites live values (D1, D2) and the library (1, 2).</figcaption></figure>
+        <div><p id="ask-dashboard">A library from <a href="knowledge_studio.html">Knowledge Studio</a> can answer questions beside your numbers:</p>
+            <ul class="tight">
+            <li><b>Recall block</b>: <b>Answer</b> (written by your AI assistant, cited), <b>Sources</b> (best passages) or <b>Number</b> ("how many" from footage).</li>
+            <li><b>Ask this dashboard</b>: one question over the live values and a library.</li>
+            <li><b>Documents</b>: <b>Insert live block &gt; Recall answer</b>.</li>
+            <li><b>Sheets</b>: <code>=RECALL("library", "question"[, "count"])</code>; <code>#N/A</code> until the answer arrives.</li>
+            </ul>
+            <p>Answers are cached per library and question, and asked again when the library changes, on refresh, or after the interval (10 min). Without an AI assistant, blocks show the best passage. Frames are never sent.</p></div>
+    </div>
+
+    <h2 id="refresh">Live or Connected</h2>
+    <div class="pair fit" id="LiveOrConnected">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/lb2_13_connected.jpg" alt="A sheet in Connected (manual) mode with Refresh and the Refreshed time" loading="lazy"><figcaption>Connected: values hold until <b>Refresh</b>.</figcaption></figure>
+        <table class="t"><tr><th>Mode</th><th>Use it for</th></tr>
+            <tr><td>Live (default)</td><td>Watching a running workflow; wall screens</td></tr>
+            <tr><td>Connected (manual)</td><td>Analysis on a fixed moment: values hold until <b>Refresh</b> or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd></td></tr>
+            <tr><td>Every N minutes</td><td>Slow numbers such as shift totals</td></tr></table>
+    </div>
+    <p>Recording never stops in any mode; Refresh only pulls what was recorded into view. Right-click a cell or block for <b>Refresh this cell / block</b>. Share links and wall screens stay Live.</p>
+
+    <h2 id="recorders">Data and hidden recorders</h2>
+    <ul class="tight" id="data">
+        <li id="MetricsLogger"><b>Metrics Logger</b> writes any wired output (numbers, text, tables, even from C++ nodes) as rows with time and frame into the workflow's results store. Charts over time, worst-frame blocks, pivots and alerts read from it.</li>
+        <li id="DashboardRecorder">IW adds hidden loggers for you when you bind a C++ number: they are not drawn, saved or exported, and are rebuilt when a board needs them. On close, IW may ask <b>Keep recording in the background?</b></li>
+        <li id="ObjectTrackerCounts">A detector's count is per frame (occupancy, not visitors). For unique counts, dwell and line crossings add an <b>Object Tracker</b>.</li>
+        <li id="ExportPDF">The <b>Export PDF</b> node prints a board when triggered.</li>
+    </ul>
+
+    <h2 id="saving">Saving, export and import</h2>
+    <p>Boards are saved inside the workflow file, so use <b>Save Workflow</b> (a <b>Save workflow now</b> button appears when needed). Captured frames go to <code>${assets}/.live/stills/</code>
+        and logged results to <code>${assets}/.live/results/</code>. Any board exports as <code>.iwboard.json</code> and imports into another workflow.</p>
+
+    <h2 id="scripting">Scripting</h2>
+    <details><summary>MCP tools for boards (full list on the <a href="mcp.html#live-boards">MCP page</a>)</summary>
+    <div class="scroll"><table class="t">
+        <tr><th>Area</th><th>Tools</th></tr>
+        <tr><td>Sheets</td><td><code>sheet_create</code>, <code>sheet_set_cell</code>, <code>sheet_set_range</code>, <code>sheet_get</code>, <code>sheet_import_csv</code>, <code>sheet_list</code>, <code>sheet_delete</code></td></tr>
+        <tr><td>Dashboards</td><td><code>dashboard_create</code>, <code>dashboard_add_block</code>, <code>dashboard_update_block</code>, <code>dashboard_remove_block</code>, <code>dashboard_set_layout</code>, <code>dashboard_set_data_sheet</code>, <code>dashboard_add_parameter</code>, <code>dashboard_publish</code></td></tr>
+        <tr><td>Documents</td><td><code>document_create</code>, <code>document_append_text</code>, <code>document_add_block</code>, <code>document_signoff</code>, <code>document_list</code>, <code>document_get</code></td></tr>
+        <tr><td>Boards, data</td><td><code>board_list</code>, <code>board_snapshot</code>, <code>board_refresh</code>, <code>board_set_refresh</code>, <code>export_pdf</code>, <code>store_tables</code>, <code>store_query</code>, <code>store_append</code>, <code>history_get</code></td></tr>
+        <tr><td>Recall</td><td><code>dashboard_add_recall_block</code>, <code>document_add_recall_block</code>, <code>recall_binding_value</code>, <code>dashboard_ask</code></td></tr>
+        <tr><td>Alerts, reports</td><td><code>alert_create</code>, <code>alert_list</code>, <code>alert_delete</code>, <code>report_schedule</code>, <code>report_list</code>, <code>report_delete</code></td></tr>
+    </table></div></details>
+
+    <h2 id="limits">Limits</h2>
+    <ul class="tight">
+        <li>Alerts, scheduled reports and history recording run only while IW is running with the workflow open (a missed daily report is sent at the next start).</li>
+        <li>With hundreds of live cells or blocks IW slows the refresh and says so.</li>
+        <li>Not yet: picking a sheet range in the dashboard source picker (type it), LLM Suggest for sheets, a workflow per row, replies to document comments.</li>
+    </ul>
+
+    <p>Related: <a href="knowledge_studio.html">Knowledge Studio</a> &middot; <a href="clip_analysis.html">Clip analysis</a> &middot; <a href="mcp.html">MCP</a> &middot; <a href="index.html">User Guide</a></p>
+</div>
+<script>
+// a link to a section inside a closed <details> opens it
+(function () {
+    function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+        var el = document.getElementById(id); if (!el) return;
+        var d = el.closest("details"); if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTarget); else openTarget();
+})();
+</script>
 <script src="../doc_lang.js"></script>
 </body>
 </html>

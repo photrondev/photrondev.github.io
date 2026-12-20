@@ -4,104 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thermal Studio - User Guide</title>
-<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 <style>
-    :root { --bg: #0b0d11; --panel: #111722; --line: #1f2a3a; --txt: #e6e9ef; --muted: #8b95a5; --acc: #fb923c; }
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
-    a { color: #fdba74; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 60px; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
     h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
-    h2 { font-size: 20px; margin: 36px 0 8px; color: #fdba74; } h3 { font-size: 16px; margin: 20px 0 6px; }
-    .lede { color: var(--muted); max-width: 78ch; }
-    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
-    nav a { color: #fdba74; text-decoration: none; border: 1px solid #9a4d16; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
-    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
     kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
-    li { margin: 4px 0; }
     .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
-    .tip { background: #1b130c; border: 1px solid #9a4d16; border-radius: 10px; padding: 10px 14px; color: #fed7aa; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 320px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; object-fit: contain; width: auto; max-width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
     table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
-    table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
     table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
     .scroll { overflow-x: auto; }
-    .rail { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
-    .rail span { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #2a3342; border-radius: 8px; padding: 2px 10px; font-size: 13px; color: #cbd5e1; }
-    .rail b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--acc); color: #2a1305; font-size: 11px; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .cards.shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    @media (max-width: 600px) { .cards.shots { grid-template-columns: 1fr; } }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
 </style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
-<body><div class="wrap">
-<h1><i class="bi bi-thermometer-sun"></i> Thermal Studio</h1>
-<p class="lede">Radiometric thermal imaging where every temperature comes with its uncertainty. Thermal Studio reads FLIR radiometric files
-with IW's own readers, applies the object parameters (emissivity, reflected temperature, atmosphere, window), and measures regions with a
-&plusmn; on every number and the term that dominates it. Frames, region numbers and the frames-per-second chip come from the IW runtime engine;
-<b>Deploy</b> puts the same graph into the workflow so the numbers repeat on every live frame.</p>
-<p>Video: the studio's <strong>Video</strong> button plays its tutorial and opens its demos. A demo reopens the studio on its file and regions; a live demo plays the graph in the viewer instead, and opening the studio afterwards picks up the same file and regions.</p>
-<p>Open it from <b>Studios &gt; Additional studios &gt; Thermal Studio</b>. The studio pauses playback, hides the toolbox and closes the editor; closing it restores them.</p>
-<div class="rail"><span><b>1</b>Source</span><span><b>2</b>Emissivity</span><span><b>3</b>Register IR&harr;visible</span><span><b>4</b>Analyse</span><span><b>5</b>Lock-in</span><span><b>6</b>Report</span></div>
-<nav><a href="#source">Source</a><a href="#emissivity">Emissivity</a><a href="#register">Register</a><a href="#analyse">Analyse</a><a href="#lockin">Lock-in</a><a href="#report">Report &amp; deploy</a><a href="#budget">The &plusmn; budget</a><a href="#nodes">Nodes</a><a href="#proof">Proof</a><a href="#keys">Keys</a></nav>
-    <span class="old-anchors"><a id="ThermalStudio"></a></span>
+<body>
+<div class="wrap">
+    <h1 id="ThermalStudio"><i class="bi bi-thermometer-sun"></i> Thermal Studio</h1>
+    <p class="lede">Radiometric thermal imaging where every temperature has its uncertainty and the term that dominates it. Thermal Studio reads FLIR radiometric JPG, SEQ and CSQ files with IW's own readers. Open it from <b>Studios &gt; Additional studios &gt; Thermal Studio</b>.</p>
+    <nav><a href="#start">6 steps</a><a href="#budget">The &plusmn; budget</a><a href="#formats">File formats</a><a href="#nodes">Nodes</a><a href="#proof">Proof</a><a href="#keys">Keys</a><a href="#videos">Videos</a></nav>
+    
 
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_01_regions_result.jpg" alt="Thermal Studio Analyse step: a FLIR street scene in ironbow with a box and an ellipse region, an isotherm, region results with plus-minus, a temperature-time chart and the uncertainty budget" loading="eager">
+        <figcaption>What you get: two regions on a real FLIR sequence (ULB-VT street scene). Each region has its mean and max &plusmn; u, the isotherm area, the peak over time
+            and the uncertainty budget, largest term first.</figcaption></figure>
+    <p class="tip">Try it on the demos: <b>Video</b> in the studio header opens <b>Regions with uncertainty</b>, <b>Live radiometric</b>, <b>Battery runaway onset</b> and <b>Lock-in plate</b>.
+        The two synthetic files are labelled synthetic: they prove the maths, they are not real footage.</p>
 
-<h2 id="source">1 &middot; Source</h2>
-<p>Pick a file from the list (radiometric files found in the assets folder) or type its path and press <b>Open</b>. The real ULB-VT street scenes (<code>thermal_ulbvt_test.seq</code>) are fetched from the public IW release the first time the studio opens without them.</p>
-<table class="t"><tr><th>Format</th><th>What IW reads</th></tr>
-<tr><td>FLIR radiometric JPG</td><td>The APP1 &ldquo;FLIR&rdquo; segments: the raw 16-bit frame (raw or PNG-packed), the camera's Planck constants (R1, B, F, O, R2), the object parameters stored in the file, and the visible picture.</td></tr>
-<tr><td>FLIR SEQ</td><td>One FFF record set per frame, indexed on open and memory-mapped, so a long file never sits in memory.</td></tr>
-<tr><td>FLIR CSQ</td><td>FFF frames whose raw data is JPEG-LS (ITU-T T.87). IW decodes JPEG-LS itself, several frames at once on the CPU cores.</td></tr></table>
-<p>The file card shows the camera, lens, frame count, calibrated range, the Planck constants and the object parameters in the file. The raw counts stay 16-bit and the temperature is 32-bit float &mdash; never an 8-bit picture.</p>
-<p><b>Synthetic checks</b> make two labelled synthetic files with exact truth: a <i>runaway</i> (dT/dt ramps from 0 at 60 ms to 2 &deg;C/ms at 70 ms, so 1 &deg;C/ms is crossed at 65 ms) and a <i>lock-in plate</i> with two buried defects. They prove the maths; they are never presented as real footage.</p>
-<p>The transport plays the file (<kbd>Space</kbd>) and steps it (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>). The palette (ironbow, rainbow, white hot, black hot, inferno, hot) and the level (&deg;C, empty = automatic) change only the picture.</p>
+    <h2 id="start">Measure a file in 6 steps</h2>
+    <div class="steps">
+        <section class="step" id="source"><h3><b>1</b>Source</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_02_source_file.jpg" alt="The file card: format, camera, frames, range, Planck constants and the parameters stored in the file" loading="lazy">
+            <p>Pick a radiometric file on the right or type its path and press <b>Open</b>. The card shows the camera, frames, calibrated range, Planck constants and the parameters in the file. Raw counts stay 16-bit; temperatures are 32-bit float.</p></section>
+        <section class="step" id="emissivity"><h3><b>2</b>Emissivity</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_03_emissivity_probe.jpg" alt="Object parameters with values and plus-minus, and a probed pixel with its uncertainty budget" loading="lazy">
+            <p>Set each object parameter with its &plusmn; (k = 1). <b>Method</b> sets the emissivity &plusmn;: table value 0.05, contact or tape 0.02, reflector foil (ASTM E1862) 0.01. Click the frame to probe a pixel and see its budget.</p></section>
+        <section class="step" id="register"><h3><b>3</b>Register IR &harr; visible</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_04_register_overlay.jpg" alt="The IR blended over the paired visible picture with shift, rotation, scale and blend sliders" loading="lazy">
+            <p>With a visible picture (in the JPG, or <code>&lt;file&gt;_visible/0000.jpg</code> beside it) the IR is blended over it. Shift, rotation and scale set a plane homography; <b>Blend</b> sets the mix. <b>Refine on edges</b> is experimental.</p></section>
+        <section class="step" id="analyse"><h3><b>4</b>Analyse</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_05_analyse_regions.jpg" alt="Region list with mean and max plus-minus, a delta region and the result cards" loading="lazy">
+            <p>Pick spot, box, ellipse, line or polygon above the frame and draw. Each region gives mean &plusmn; u and max &plusmn; u. <b>Delta</b> subtracts the last two regions: the camera term cancels, so it is far more precise.</p></section>
+        <section class="step" id="lockin"><h3><b>5</b>Lock-in</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_06_lockin_maps.jpg" alt="Lock-in phase map of the synthetic plate with two buried defects, next to the lock-in settings and results" loading="lazy">
+            <p>For a periodically heated part, set the frame rate and reference frequency and press <b>Compute amplitude and phase</b>. Every pixel is fitted over whole cycles (two or more), with &sigma;A and &sigma;&phi; from the residual.</p></section>
+        <section class="step" id="report"><h3><b>6</b>Report and deploy</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/th2_07_report.jpg" alt="Make the report, the frame export buttons and Add to the workflow" loading="lazy">
+            <p><b>Make the report</b> writes one HTML page to <code>${assets}/thermal_reports/</code> (not a certificate). Export the frame as CSV, TIFF 32-bit, NPZ or HDF5. <b>Add to the workflow</b> repeats the same numbers on every live frame.</p></section>
+    </div>
 
-<h2 id="emissivity">2 &middot; Emissivity and the object parameters</h2>
-<p>Each parameter has a value and a &plusmn; (standard uncertainty, k = 1): emissivity, reflected temperature, air temperature, distance, humidity, window transmission and window temperature, plus the camera calibration (&plusmn;2 &deg;C or &plusmn;2 % of the reading, the larger &mdash; the usual camera specification) and the NETD.</p>
-<ul><li><b>Method</b> sets the emissivity's &plusmn;: a table value (&plusmn;0.05), measured with a contact thermocouple or reference tape (&plusmn;0.02), or the reflector-foil method of ASTM E1862 (&plusmn;0.01).</li>
-<li><b>Click the frame</b> to probe a pixel: its temperature &plusmn; u (k = 1 and k = 2), the dominant term and the full budget table with each term's share of the variance.</li></ul>
-<div class="tip">The emissivity is the measurement. When the budget's dominant term is emissivity, measure it (contact thermocouple, tape or paint of known emissivity) before trusting the absolute temperature. Below 0.5 the uncertainty grows fast and the studio says so.</div>
+    <h2>What to watch for</h2>
+    <ul class="tight">
+        <li><b>The emissivity is the measurement.</b> When the dominant term is emissivity, measure it (contact thermocouple, tape or paint of known emissivity) before trusting absolute temperatures. Below 0.5 the uncertainty grows fast and the studio says so.</li>
+        <li><b>Saturated pixels</b> (raw at the camera maximum) are counted and left out of the statistics: switch the camera range.</li>
+        <li><b>Isotherm &ge; T</b> gives the area at or above T in mm&sup2; (set mm&sup2;/px from the rig scale), with a &plusmn; from the area at T &mp; u.</li>
+        <li><b>Onset</b>: the first time dT/dt (Savitzky-Golay) stays above the threshold for three samples, interpolated, with its &plusmn;. A single frame has no time series.</li>
+        <li><b>Edge refinement</b> is kept only when edge agreement improves, otherwise the studio says <i>not kept</i>. Edge agreement is not ground truth: check the overlay. A homography holds near one depth; &le; 0.5 IR pixel on a real rig needs a heated-target calibration in Camera Studio.</li>
+        <li>The palette (ironbow, rainbow, white hot, black hot, inferno, hot) and the level change only the picture, never the numbers.</li>
+    </ul>
 
-<h2 id="register">3 &middot; Register IR &harr; visible</h2>
-<p>For a radiometric JPG with its own picture, or a file with paired visible stills next to it (<code>&lt;file&gt;_visible/0000.jpg</code>, &hellip;), the IR is blended over the visible picture. Shift, rotation and scale set a plane homography; <b>Blend</b> sets the mix.</p>
-<p><b>Refine on edges (experimental)</b> aligns the IR and visible edge images. IR and visible edges differ in places (paint, glass, shadows), so a refinement is <b>kept only when the edge agreement improves</b>; otherwise your alignment stays and the studio says &ldquo;not kept&rdquo;. Edge agreement is not ground truth: on the real ULB-VT pairs it can move away from the dataset's own registration, so check the overlay.</p>
-<div class="note">A homography is valid near one depth. On a real IR + visible rig, &le; 0.5 IR pixel needs a heated-target (emissivity-contrast) checkerboard calibration in Camera Studio. Without a visible picture the step says so and offers the ULB-VT IR + visible pairs.</div>
+    <h2 id="budget">The &plusmn; budget</h2>
+    <p>The combined standard uncertainty (k = 1) follows the GUM: each input's sensitivity through the full radiometric model times its &plusmn;, added in quadrature.
+        Terms: emissivity, reflected temperature, air temperature, distance, humidity, window transmission and temperature, camera calibration (&plusmn;2 &deg;C or &plusmn;2 % of the reading, the larger), NETD and drift.
+        A Monte Carlo check in the tests confirms the &plusmn; covers the truth in 68-70 % of draws. The probe gives k = 1 and k = 2.</p>
 
-<h2 id="analyse">4 &middot; Analyse</h2>
-<p>Pick a tool above the frame and draw: <b>spot</b> (click: 3&times;3 pixels), <b>box</b>, <b>ellipse</b>, <b>line</b> (its profile) and <b>polygon</b> (click the corners, double-click to close). <b>Delta</b> adds the difference of the last two regions; the camera calibration term is shared by both and cancels, so a delta is far more precise than either region. <kbd>Del</kbd> removes the selected region.</p>
-<ul><li>Every region lists <b>mean &plusmn; u</b> and <b>max &plusmn; u</b> (&deg;C, k = 1), its pixel count and its dominant term. The mean's NETD term is averaged over the region's pixels; the max is one pixel.</li>
-<li><b>Saturated pixels</b> (raw at the camera's maximum) are counted and left out of the statistics: switch the camera range.</li>
-<li><b>Isotherm &ge; T</b> gives the area at or above T in mm&sup2; (set mm&sup2;/px from the rig scale) with a &plusmn; from the spread of the area at T &mp; u.</li>
-<li><b>Temperature vs time</b> plots the selected region's maximum over the file (time from the frame headers). The <b>onset</b> is the first time dT/dt (Savitzky&ndash;Golay derivative) stays above the threshold for three samples, interpolated, with its &plusmn;; <b>max dT/dt</b> comes with its &plusmn; from the residual noise. A single frame has no time series.</li>
-<li>The budget table shows the selected region's peak terms, largest first.</li></ul>
+    <h2 id="formats">File formats</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>Format</th><th>What IW reads</th></tr>
+        <tr><td>FLIR radiometric JPG</td><td>The raw 16-bit frame, the Planck constants (R1, B, F, O, R2), the object parameters and the visible picture</td></tr>
+        <tr><td>FLIR SEQ</td><td>One record set per frame, indexed and memory-mapped, so a long file never sits in memory</td></tr>
+        <tr><td>FLIR CSQ</td><td>Frames in JPEG-LS, decoded by IW itself on several CPU cores</td></tr>
+    </table></div>
+    <p>The ULB-VT street scenes (<code>thermal_ulbvt_test.seq</code>) are fetched from the public IW release the first time the studio opens without them.</p>
 
-<h2 id="lockin">5 &middot; Lock-in</h2>
-<p>For a periodically heated part: set the frame rate and the reference frequency and press <b>Compute amplitude and phase</b>. Every pixel is fitted with an offset plus sine and cosine at the reference frequency over whole cycles, at full resolution, giving the amplitude and phase maps and their &sigma;<sub>A</sub> and &sigma;<sub>&phi;</sub> from the fit residual. At least two whole cycles are needed; otherwise the step says how many frames it needs. <b>Make the synthetic lock-in sequence</b> writes the labelled lock-in plate (two buried defects, exact amplitude and phase) to try it on. Deployed, the IW runtime engine node <b>Lock-in Thermography</b> does the same frame by frame; <b>Pulse Thermography</b> gives TSR and PPT maps.</p>
+    <h2 id="nodes">Nodes</h2>
+    <details><summary>The nodes <b>Add to the workflow</b> uses, and the others</summary>
+    <div class="scroll"><table class="t">
+        <tr><th>Node</th><th>Does</th></tr>
+        <tr><td>Thermal Reader</td><td>JPG / SEQ / CSQ to raw 16-bit, &deg;C float, parameters, visible picture and time. Playable.</td></tr>
+        <tr><td>Radiometric Temperature</td><td>Raw to &deg;C with the object parameters (or an emissivity map), an uncertainty map, saturation mask, budget</td></tr>
+        <tr><td>Thermal ROI Stats</td><td>Spot, box, line, ellipse, circle, polygon and delta regions with &plusmn;; isotherm area; profile; histogram</td></tr>
+        <tr><td>Thermal Palette</td><td>&deg;C to a picture with a colour bar and an isotherm</td></tr>
+        <tr><td>Thermal NUC / Superframe</td><td>1- or 2-point non-uniformity correction, bad pixels, shutter drift; multi-integration merge</td></tr>
+        <tr><td>Lock-in / Pulse Thermography</td><td>Amplitude and phase with &sigma;; TSR derivatives and PPT phase</td></tr>
+        <tr><td>Thermal Onset</td><td>dT/dt &plusmn; and the onset &plusmn; of a runaway, sample by sample</td></tr>
+        <tr><td>IR Visible Registration</td><td>IR warped onto the visible camera by a homography, refined on edges; overlay</td></tr>
+    </table></div>
+    <p>Thermal Reader's <code>gpu</code> input (off by default) keeps frames on the GPU for GPU nodes downstream; at camera frame sizes the CPU path is faster for the thermal nodes.</p></details>
 
-<h2 id="report">6 &middot; Report and deploy</h2>
-<ul><li><b>Make the report</b> writes one HTML page into <code>${assets}/thermal_reports/</code>: the file, the object parameters, every region with &plusmn; and its dominant term, the onset, the isotherm and the budget. It supports a cell abuse test write-up (UL 9540A / UN 38.3 style); it is not a certificate.</li>
-<li><b>Export this frame</b>: CSV (&deg;C), TIFF 32-bit float, NPZ (raw 16-bit + &deg;C + parameters), HDF5 (needs the <code>h5py</code> module). <b>ROI series</b> writes the selected region's series with dT/dt.</li>
-<li><b>Add to the workflow</b> adds Thermal Reader &rarr; Thermal ROI Stats &rarr; Thermal Onset and Thermal Palette with the studio's parameters and regions.</li></ul>
+    <h2 id="proof">Proof</h2>
+    <ul class="tight">
+        <li>Published Thermimage values reproduced exactly (raw 17994.06, 23.31223 &deg;C); T &rarr; raw &rarr; T below 1 mK.</li>
+        <li>FLIR sample files: constants and first temperatures as published; the engine's readers and JPEG-LS decoder match the Python reference bit for bit.</li>
+        <li>Synthetic files with exact truth: NUC, superframing, isotherm area, onset within one frame, lock-in amplitude within 1 % and phase within 1&deg;.</li>
+        <li>The Proof Bench <b>Thermal</b> area re-runs these. Blackbody accuracy and a real battery test need captures that are not on disk yet.</li>
+    </ul>
 
-<h2 id="budget">The &plusmn; budget</h2>
-<p>The combined standard uncertainty (k = 1) follows the GUM: each input's sensitivity by central difference through the full radiometric model, times its &plusmn;, added in quadrature. The terms are emissivity, reflected temperature, air temperature, distance, humidity, window transmission and temperature, camera calibration, NETD and drift. A Monte Carlo check (tests only) confirms the linearisation: the &plusmn; covers the truth in 68&ndash;70 % of draws.</p>
+    <h2 id="keys">Keys</h2>
+    <table class="t">
+        <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+        <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Previous / next frame</td></tr>
+        <tr><td><kbd>Del</kbd></td><td>Remove the selected region</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Cancel the drawing, drop the tool, then close</td></tr>
+    </table>
 
-<h2 id="nodes">Nodes</h2>
-<div class="scroll"><table class="t"><tr><th>Node</th><th>Does</th></tr>
-<tr><td>Thermal Reader</td><td>Radiometric JPG / SEQ / CSQ &rarr; raw 16-bit, &deg;C 32-bit float, the parameter row, the visible picture, time. Playable. <i>gpu</i> (off by default) keeps the frames on the GPU for GPU nodes downstream; for the thermal nodes the CPU path is faster at camera frame sizes.</td></tr>
-<tr><td>Radiometric Temperature</td><td>Raw &rarr; &deg;C with the object parameters (or a per-pixel emissivity map) and a per-pixel uncertainty map; saturated mask; budget.</td></tr>
-<tr><td>Thermal ROI Stats</td><td>Spot, box, line, ellipse, circle, polygon and delta regions with &plusmn;; isotherm area; profile; histogram.</td></tr>
-<tr><td>Thermal Palette</td><td>&deg;C &rarr; picture with a &deg;C colour bar and an isotherm.</td></tr>
-<tr><td>Thermal NUC / Thermal Superframe</td><td>1-point / 2-point non-uniformity correction, bad pixels and shutter drift; multi-integration-time merge.</td></tr>
-<tr><td>Lock-in / Pulse Thermography</td><td>Amplitude and phase with &sigma;; TSR derivatives and PPT phase.</td></tr>
-<tr><td>Thermal Onset</td><td>dT/dt &plusmn; and the onset &plusmn; of a runaway, sample by sample.</td></tr>
-<tr><td>IR Visible Registration</td><td>IR warped onto the visible camera by a homography, refined on edge images; overlay.</td></tr></table></div>
+    <h2 id="videos">Videos</h2>
+    <div class="vids">
+        <a class="yt" data-id="ZHpMNlCxaE4" href="https://youtu.be/ZHpMNlCxaE4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ZHpMNlCxaE4/hqdefault.jpg')"><span>Thermal Studio</span></a>
+        <a class="yt" data-id="3hP1NznYqH4" href="https://youtu.be/3hP1NznYqH4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/3hP1NznYqH4/hqdefault.jpg')"><span>Thermal Edition</span></a>
+    </div>
 
-<h2 id="proof">Proof</h2>
-<ul><li>Published Thermimage values reproduced exactly (raw 17994.06, 23.31223 &deg;C); T &rarr; raw &rarr; T below 1 mK.</li>
-<li>FLIR sample files: constants and first temperatures as published; the IW runtime engine's readers and JPEG-LS decoder equal the Python twin bit for bit on every frame.</li>
-<li>Synthetic files with exact truth: NUC (fixed pattern 2.15 &rarr; 0.05 &deg;C), superframing, isotherm area, onset within one frame, lock-in amplitude within 1 % and phase within 1&deg;, TSR/PPT defect maps.</li>
-<li>The Proof Bench &ldquo;Thermal&rdquo; area re-runs these tests. Blackbody accuracy, thermocouple coverage on a real battery test and a real IR + visible rig need captures (not on disk yet).</li></ul>
-
-<h2 id="keys">Keys</h2>
-<p><kbd>Space</kbd> play / pause &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> previous / next frame &middot; <kbd>Del</kbd> remove the selected region &middot; <kbd>Esc</kbd> cancel the drawing, drop the tool, then close.</p>
-</div><script src="../doc_lang.js"></script>
-</body></html>
+    <p>Related: <a href="thermal_edition.html">Thermal Edition</a> &middot; <a href="camerastudio.html">Camera Studio</a> &middot; <a href="index.html">User Guide</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script>
+// a link to a section inside a closed <details> opens it
+(function () {
+    function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+        var el = document.getElementById(id); if (!el) return;
+        var d = el.closest("details"); if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTarget); else openTarget();
+})();
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

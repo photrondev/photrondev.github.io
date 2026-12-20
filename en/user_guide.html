@@ -1,474 +1,187 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>User Guide</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <style>
-        :root {
-            --brand: #4f7cff;
-            --brand-dark: #2f4fb0;
-        }
-        body {
-            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: #f4f6fb;
-        }
-        .hero {
-            background: linear-gradient(135deg, var(--brand-dark), var(--brand) 60%, #7aa5ff);
-            color: #fff;
-            padding: 5rem 1rem 6rem;
-        }
-        .hero .badge {
-            font-size: 0.85rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            background: rgba(255,255,255,0.18);
-            border: 1px solid rgba(255,255,255,0.35);
-        }
-        .hero-icon {
-            font-size: 3.25rem;
-            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
-        }
-        .hero h1 {
-            font-weight: 700;
-        }
-        .content-wrap {
-            margin-top: -3.5rem;
-        }
-        .toc-card {
-            position: sticky;
-            top: 1.5rem;
-        }
-        .toc-card a {
-            text-decoration: none;
-            color: #495057;
-            display: block;
-            padding: 0.35rem 0;
-        }
-        .toc-card a:hover {
-            color: var(--brand-dark);
-        }
-        .feature-card {
-            border: none;
-            border-radius: 14px;
-            box-shadow: 0 4px 18px rgba(20, 30, 60, 0.06);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            height: 100%;
-        }
-        .feature-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 26px rgba(20, 30, 60, 0.10);
-        }
-        .feature-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: rgba(79, 124, 255, 0.12);
-            color: var(--brand-dark);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-        }
-        .section-title {
-            font-weight: 700;
-            border-left: 5px solid var(--brand);
-            padding-left: 0.75rem;
-        }
-        kbd {
-            background: #212529;
-        }
-        footer {
-            color: #8a93a3;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Guide</title>
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 320px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px auto 6px; max-height: 480px; object-fit: contain; width: auto; max-width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .cards.shots { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    @media (max-width: 600px) { .cards.shots { grid-template-columns: 1fr; } }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+
+    .keys td:first-child { white-space: nowrap; }
+    footer { color: var(--muted); font-size: 13px; border-top: 1px solid #1f2a3a; margin-top: 30px; padding-top: 12px; }</style>
     <link rel="stylesheet" href="../doc_mobile.css">
 </head>
 <body>
+<div class="wrap">
+    <h1>User Guide</h1>
+    <p class="lede">What each built-in feature of this application does and how to use it. The application was made with InfiniWorkflow; its author may replace this page with a full manual.</p>
+    <nav><a href="#zoom">Zoom</a><a href="#adjustments">Adjustments</a><a href="#measurement">Measurement</a><a href="#stabilization">Stabilization</a><a href="#keystone">Keystone</a><a href="#views">Views &amp; export</a><a href="#telemetry">Telemetry</a><a href="#playback">Playback</a><a href="#multiview">Multi-View</a><a href="#preferences">Preferences</a><a href="#logging">Logging</a></nav>
+    
 
-    <header class="hero text-center">
-        <div class="hero-icon mb-3"><i class="bi bi-book-half"></i></div>
-        <h1 class="display-5">Full User Guide</h1>
-        <p class="lead col-lg-8 mx-auto opacity-75">
-            A complete, step-by-step manual for this application is being written. In the meantime, everything
-            below covers what each built-in feature does and how to use it &mdash; enough to get productive today.
-        </p>
-    </header>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/ug2_01_app_window.jpg" alt="An example app made with InfiniWorkflow: menus, the parameter sidebar, the playback bar and the viewer" loading="lazy" onerror="var f=this.closest('[data-img]')||this.closest('figure');if(f)f.remove();else this.remove()">
+        <figcaption>An example app: the menus at the top, the settings sidebar on the left, the playback bar and the viewer. Your app has the same parts with its own settings.</figcaption></figure>
 
-    <div class="container content-wrap pb-5" style="max-width: 900px;">
-
-        <div class="card feature-card p-3 mb-4">
-            <p class="mb-0"><i class="bi bi-info-circle text-primary me-2"></i>To be completed by App author...</p>
-        </div>
-
-        <nav class="d-flex flex-wrap gap-2 mb-4">
-            <a href="#zoom" class="btn btn-sm btn-outline-primary"><i class="bi bi-zoom-in me-1"></i>Zoom</a>
-            <a href="#adjustments" class="btn btn-sm btn-outline-primary"><i class="bi bi-sliders me-1"></i>Adjustments</a>
-            <a href="#measurement" class="btn btn-sm btn-outline-primary"><i class="bi bi-rulers me-1"></i>Measurement</a>
-            <a href="#stabilization" class="btn btn-sm btn-outline-primary"><i class="bi bi-camera-reels me-1"></i>Stabilization</a>
-            <a href="#keystone" class="btn btn-sm btn-outline-primary"><i class="bi bi-aspect-ratio me-1"></i>Keystone</a>
-            <a href="#views" class="btn btn-sm btn-outline-primary"><i class="bi bi-grid-1x2 me-1"></i>Views</a>
-            <a href="#telemetry" class="btn btn-sm btn-outline-primary"><i class="bi bi-graph-up me-1"></i>Telemetry</a>
-            <a href="#playback" class="btn btn-sm btn-outline-primary"><i class="bi bi-play-circle me-1"></i>Playback</a>
-            <a href="#multiview" class="btn btn-sm btn-outline-primary"><i class="bi bi-window-split me-1"></i>Multi-View</a>
-            <a href="#preferences" class="btn btn-sm btn-outline-primary"><i class="bi bi-gear me-1"></i>Preferences</a>
-            <a href="#logging" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-text me-1"></i>Logging</a>
-        </nav>
-
-                <section id="zoom" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-zoom-in me-2"></i>Zoom Controls</h3>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-mouse2"></i></div>
-                                <h6>Buttons</h6>
-                                <p class="small text-muted mb-0">Explicit "Zoom In", "Zoom Out", "Zoom Fit" and "Fullscreen" buttons in the Viewer menu and sidebar.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-arrows-move"></i></div>
-                                <h6>Mouse</h6>
-                                <p class="small text-muted mb-0">Scroll to zoom toward the cursor; drag with the middle mouse button to pan.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-keyboard"></i></div>
-                                <h6>Hotkeys</h6>
-                                <p class="small text-muted mb-0">
-                                    <kbd>=</kbd> / <kbd>I</kbd> zoom in &middot; <kbd>-</kbd> / <kbd>O</kbd> zoom out &middot; <kbd>F</kbd> resets to fit.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="adjustments" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-sliders me-2"></i>Image Adjustments &amp; Comparison</h3>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-brightness-high"></i></div>
-                                <h6>Adjustments</h6>
-                                <p class="small text-muted mb-0">Gamma, Brightness and Contrast sliders in the Adjustments window.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-palette"></i></div>
-                                <h6>Channels</h6>
-                                <p class="small text-muted mb-0">
-                                    Isolate a channel from Viewer &gt; Channels, or with the
-                                    <kbd>R</kbd> <kbd>G</kbd> <kbd>B</kbd> <kbd>A</kbd> hotkeys. Pressing the active
-                                    channel's key again returns to "RGBA".
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-layers-half"></i></div>
-                                <h6>Wipe &amp; Capture</h6>
-                                <p class="small text-muted mb-0">Capture a reference frame, then drag the Wipe divider to compare it against the live feed.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="measurement" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-rulers me-2"></i>Measurement &amp; Calibration</h3>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-vector-pen"></i></div>
-                                <h6>Tools</h6>
-                                <p class="small text-muted mb-0">Ruler, Angle, Angle2, Multi (polyline), Radius and Diameter overlays drawn directly on the video.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-bounding-box"></i></div>
-                                <h6>Calibration plane</h6>
-                                <p class="small text-muted mb-0">A 4-point quad converts pixel measurements into real-world units via perspective homography.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-x-octagon"></i></div>
-                                <h6>Closing the dialog</h6>
-                                <p class="small text-muted mb-0">Closing Measurement also hides every drawn shape from the viewer. It's mutually exclusive with Stabilization &mdash; opening one closes the other.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="stabilization" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-camera-reels me-2"></i>Stabilization</h3>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-crosshair"></i></div>
-                                <h6>Tracking modes</h6>
-                                <p class="small text-muted mb-0">Choose "One Point" or "Two Point" tracking, with adjustable ROI and Template sizes.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-skip-backward"></i></div>
-                                <h6>Track Backward / Forward</h6>
-                                <p class="small text-muted mb-0">Trace the motion path across the timeline to build the stabilization transform.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-x-octagon"></i></div>
-                                <h6>Exclusive with Measurement</h6>
-                                <p class="small text-muted mb-0">Only one of Measurement / Stabilization can be open at a time.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="keystone" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-aspect-ratio me-2"></i>Keystone Correction</h3>
-                    <div class="card feature-card p-3 d-inline-block">
-                        <p class="small text-muted mb-0">
-                            <i class="bi bi-check2-circle text-primary me-1"></i>Drag the four handles ("K0"&ndash;"K3") to warp perspective, and use
-                            "Reset Keystone" to restore a flat image.
-                        </p>
-                    </div>
-                </section>
-
-                <section id="views" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-grid-1x2 me-2"></i>View Selector &amp; Exporting</h3>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-collection-play"></i></div>
-                                <h6>Stream selection</h6>
-                                <p class="small text-muted mb-0">Switch the active viewport feed between the available output streams via the Output menu.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-download"></i></div>
-                                <h6>Output &gt; Export&hellip;</h6>
-                                <p class="small text-muted mb-0">Tick the outputs to export (one row per node output, with its file name and codec), set the Start and End Frame, then pick a folder: images are saved as video (<code>.mp4</code>/<code>.avi</code>), matrix data as <code>.csv</code>. Files that already exist are listed before they are overwritten.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="telemetry" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-graph-up me-2"></i>Telemetry &amp; Data Inspection</h3>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-activity"></i></div>
-                                <h6>Live graphs</h6>
-                                <p class="small text-muted mb-0">Numerical output streams plot on a live line graph with tooltips and Min/Max tracking.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-eyedropper"></i></div>
-                                <h6>Pixel probe</h6>
-                                <p class="small text-muted mb-0">Hover the viewer for real-time coordinates, real-world position and color values.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-table"></i></div>
-                                <h6>Matrix tables</h6>
-                                <p class="small text-muted mb-0">A matrix-type view renders as an interactive, sortable data table instead of an image.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="playback" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-play-circle me-2"></i>Playback &amp; Timeline</h3>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-keyboard"></i></div>
-                                <h6>Controls</h6>
-                                <p class="small text-muted mb-0">Play/Pause buttons sit at the top, bottom, or as an overlay inside the viewer, with a scrubbable timeline slider. Press <kbd>Space</kbd> anywhere in the window to toggle Play/Pause.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-dial"></i></div>
-                                <h6>Set Frame Number (if enabled)</h6>
-                                <p class="small text-muted mb-0">A crosshair-style button next to the timeline opens a small calculator-style keypad for typing an exact frame number to jump straight to it.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="multiview" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-window-split me-2"></i>Multi-View (Spawn)</h3>
-                    <p class="text-muted">Launch and tile extra copies of this application ("followers", up to three) alongside the original ("master") from the Multi-View menu: "Start...", the "2x1 Layout..."/"2x2 Layout..." quick layouts, "Settings" (which settings panel the windows show: None, Both, Telemetry or Controls), "Refresh" to re-tile, and "Terminate..." to close them all.</p>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-link-45deg"></i></div>
-                                <h6>Always synced</h6>
-                                <p class="small text-muted mb-0">Window tiling, the focus-highlight border style, the active Theme, and the UI Language always follow the master.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-toggles"></i></div>
-                                <h6>Configurable sync</h6>
-                                <p class="small text-muted mb-0">Preferences &gt; Multi-View &gt; Sync (master only) toggles <strong>Frame</strong>, <strong>Pan/Zoom</strong> and <strong>Channels</strong> independently &mdash; all on by default.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-arrow-left-right"></i></div>
-                                <h6>Timeline switches to Embedded</h6>
-                                <p class="small text-muted mb-0">The master's Timeline Position is forced to "Embedded" the moment the group tiles, and restored automatically once every follower is closed.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-collection-play"></i></div>
-                                <h6>Bidirectional Timeline (optional)</h6>
-                                <p class="small text-muted mb-0">Off by default (Preferences &gt; Multi-View &gt; Sync). When on, every spawned window gets its own playback bar, and pressing Play/Pause or scrubbing on any one of them - master or follower - takes over and drives the whole group.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="preferences" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-gear me-2"></i>Preferences</h3>
-                    <p class="text-muted">Two collapsible groups, both open by default.</p>
-                    <h6 class="text-uppercase text-muted small">Customization <span class="text-lowercase">(always shown)</span></h6>
-                    <div class="row g-3 mb-3">
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-paint-bucket"></i></div>
-                                <h6>Theme</h6>
-                                <p class="small text-muted mb-0">Pick a built-in color preset, or "Designer Default" to restore the theme this application shipped with.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-translate"></i></div>
-                                <h6>Language</h6>
-                                <p class="small text-muted mb-0">Switch the UI text between English and any bundled language (German, Spanish, French, Japanese, Chinese). Saved automatically and remembered on the next launch.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <h6 class="text-uppercase text-muted small">Multi-View <span class="text-lowercase">(master only)</span></h6>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-window-stack"></i></div>
-                                <h6>Border</h6>
-                                <p class="small text-muted mb-0">The focus-highlight border color and thickness.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-app-indicator"></i></div>
-                                <h6>Apps</h6>
-                                <p class="small text-muted mb-0">Which executable, if not this one, launches in each of the three spawn slots.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-toggles"></i></div>
-                                <h6>Sync</h6>
-                                <p class="small text-muted mb-0">Frame, Pan/Zoom and Channels sync toggles for followers - all on by default - plus a Bidirectional Timeline toggle (off by default).</p>
-                            </div>
-                        </div>
-                    </div>
-                    <h6 class="text-uppercase text-muted small mt-3">Logging <span class="text-lowercase">(always shown)</span></h6>
-                    <div class="row g-3">
-                        <div class="col-md-12">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-file-earmark-text"></i></div>
-                                <h6>Advanced Logging</h6>
-                                <p class="small text-muted mb-0">Off by default. See the Logging section below for what it does and when to turn it on.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <h6 class="text-uppercase text-muted small mt-3">Playback Controls <span class="text-lowercase">(always shown)</span></h6>
-                    <div class="row g-3">
-                        <div class="col-md-12">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-toggles"></i></div>
-                                <h6>Seek First / Prior / Next / Last / Set Frame Number</h6>
-                                <p class="small text-muted mb-0">Show or hide each of these timeline buttons independently, at any time - no rebuild needed. The starting state comes from how this app was built, but you can change it here and it's remembered on the next launch.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <h6 class="text-uppercase text-muted small mt-3">Settings files <span class="text-lowercase">(file and edit menus, if enabled)</span></h6>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-save"></i></div>
-                                <h6>Load / Save Settings&hellip;</h6>
-                                <p class="small text-muted mb-0">File &gt; Save Settings&hellip; writes every parameter to a file; Load Settings&hellip; brings it back. The last used settings open again on the next launch.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-arrow-counterclockwise"></i></div>
-                                <h6>Reset</h6>
-                                <p class="small text-muted mb-0">File &gt; Reset to Factory&hellip; returns to the settings this application shipped with; Edit &gt; Reset All Settings&hellip; resets every parameter. Both ask first. Edit &gt; Undo / Redo (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>) step through parameter changes.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-list-ul"></i></div>
-                                <h6>Key / value lists</h6>
-                                <p class="small text-muted mb-0">A parameter holding key / value pairs has an icon button that opens a small editor: each pair with a delete button, and Key / Value fields with Add for a new one.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="logging" class="mb-5">
-                    <h3 class="section-title mb-3"><i class="bi bi-file-earmark-text me-2"></i>Logging</h3>
-                    <p class="text-muted">If you run into a problem with this application, enabling Advanced Logging and sending in the log file is the fastest way to help diagnose it.</p>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-1-circle"></i></div>
-                                <h6>1. Turn it on</h6>
-                                <p class="small text-muted mb-0">Open Preferences &gt; Logging and check <strong>Advanced Logging</strong>. The dialog also shows you the exact log file path.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-2-circle"></i></div>
-                                <h6>2. Restart the app</h6>
-                                <p class="small text-muted mb-0">Close and relaunch so the more detailed startup logging is active, then reproduce whatever issue you ran into.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card feature-card p-3">
-                                <div class="feature-icon mb-2"><i class="bi bi-3-circle"></i></div>
-                                <h6>3. Send the log file</h6>
-                                <p class="small text-muted mb-0">A single file is written fresh on every run - just attach that one file when you report the issue.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="small text-muted mt-3 mb-0">A basic log is always written, even with Advanced Logging off. The file lives at <code>%LOCALAPPDATA%\&lt;AppName&gt;\logs\&lt;AppName&gt;.log</code> on Windows (macOS/Linux use the equivalent per-user logs folder), and is shown in full in Preferences &gt; Logging.</p>
-                </section>
-
-        <footer class="text-center small pt-4 mt-4 border-top">
-            <i class="bi bi-file-earmark-text me-1"></i>Generated with Infini-Workflow &middot; replace this file at
-            <code>codegen_installer/&lt;app_name&gt;/user_guide.html</code> or <code>codegen_installer/user_guide.html</code>
-            to fully customize this manual for your application.
-        </footer>
+    <div data-img>
+    <h2>The screen</h2>
+    <div class="pair">
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ug2_02_menu_bar.jpg" alt="The menu bar: File, Edit, Viewer, Windows, Multi-View" loading="lazy" onerror="var f=this.closest('[data-img]')||this.closest('figure');if(f)f.remove();else this.remove()"><figcaption>Menus: File, Edit, Viewer, Windows and Multi-View (some apps hide some of them).</figcaption></figure>
+        <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/ug2_03_playback_bar.jpg" alt="The playback bar: play or pause and the timeline slider with the frame number" loading="lazy" onerror="var f=this.closest('[data-img]')||this.closest('figure');if(f)f.remove();else this.remove()"><figcaption>Playback: play / pause and the timeline. <kbd>Space</kbd> toggles play anywhere.</figcaption></figure>
+    </div>
     </div>
 
+    <h2 id="zoom">Zoom</h2>
+    <table class="t keys">
+        <tr><td>Buttons</td><td><b>Zoom In</b>, <b>Zoom Out</b>, <b>Zoom Fit</b> and <b>Fullscreen</b> in the Viewer menu and the sidebar</td></tr>
+        <tr><td>Mouse</td><td>Scroll to zoom toward the cursor; drag with the middle button to pan</td></tr>
+        <tr><td>Keys</td><td><kbd>=</kbd> or <kbd>I</kbd> zoom in &middot; <kbd>-</kbd> or <kbd>O</kbd> zoom out &middot; <kbd>F</kbd> fit</td></tr>
+    </table>
+
+    <h2 id="adjustments">Image adjustments and comparison</h2>
+    <div class="cards">
+        <div class="card"><h3>Adjustments</h3><p>Gamma, Brightness and Contrast sliders in the Adjustments window.</p></div>
+        <div class="card"><h3>Channels</h3><p><b>Viewer &gt; Channels</b>, or <kbd>R</kbd> <kbd>G</kbd> <kbd>B</kbd> <kbd>A</kbd>. Press the active channel again to return to RGBA.</p></div>
+        <div class="card"><h3>Wipe and Capture</h3><p>Capture a reference frame, then drag the Wipe divider to compare it with the live picture.</p></div>
+    </div>
+
+    <h2 id="measurement">Measurement and calibration</h2>
+    <div class="cards">
+        <div class="card"><h3>Tools</h3><p>Ruler, Angle, Angle2, Multi (polyline), Radius and Diameter, drawn on the video.</p></div>
+        <div class="card"><h3>Calibration plane</h3><p>A 4-point quad turns pixel measurements into real units through a perspective homography.</p></div>
+        <div class="card"><h3>Closing</h3><p>Closing Measurement hides every drawn shape. Measurement and Stabilization are never open together.</p></div>
+    </div>
+
+    <h2 id="stabilization">Stabilization</h2>
+    <p>Choose <b>One Point</b> or <b>Two Point</b> tracking and set the ROI and Template sizes. <b>Track Backward</b> / <b>Track Forward</b> follow the motion along the timeline to build the stabilizing transform.
+        Opening Stabilization closes Measurement.</p>
+
+    <h2 id="keystone">Keystone correction</h2>
+    <p>Drag the four handles (<b>K0</b>-<b>K3</b>) to correct the perspective; <b>Reset Keystone</b> restores a flat picture.</p>
+
+    <h2 id="views">Views and export</h2>
+    <p>The <b>Output</b> menu switches the viewer between the app's output streams. <b>Output &gt; Export...</b>: tick the outputs (one row per output with file name and codec), set the Start and End Frame
+        and pick a folder. Pictures are saved as video (.mp4 / .avi), matrix data as .csv; files that already exist are listed before they are overwritten.</p>
+
+    <h2 id="telemetry">Telemetry and data</h2>
+    <div class="cards">
+        <div class="card"><h3>Live graphs</h3><p>Number outputs plot on a live line graph with tooltips and Min / Max.</p></div>
+        <div class="card"><h3>Pixel probe</h3><p>Hover the viewer for coordinates, real-world position and colour values.</p></div>
+        <div class="card"><h3>Matrix tables</h3><p>A matrix output shows as a sortable table instead of a picture.</p></div>
+    </div>
+
+    <h2 id="playback">Playback and timeline</h2>
+    <p>Play / Pause sits at the top, the bottom or over the viewer, with a timeline slider; <kbd>Space</kbd> toggles play. If enabled, a crosshair button next to the timeline opens a keypad
+        to type a frame number and jump to it.</p>
+
+    <h2 id="multiview">Multi-View</h2>
+    <p>Run up to three more copies of the app ("followers") tiled beside the original ("master") from the <b>Multi-View</b> menu: <b>Start...</b>, <b>2x1 Layout...</b>, <b>2x2 Layout...</b>,
+        <b>Settings</b> (which panel the windows show: None, Both, Telemetry or Controls), <b>Refresh</b> to re-tile and <b>Terminate...</b> to close them all.</p>
+    <ul class="tight">
+        <li>Tiling, the focus border, the theme and the UI language always follow the master.</li>
+        <li><b>Preferences &gt; Multi-View &gt; Sync</b> (master only) sets Frame, Pan/Zoom and Channels sync; all on by default.</li>
+        <li>While tiled, the master's timeline switches to <b>Embedded</b>; it is restored when every follower is closed.</li>
+        <li><b>Bidirectional Timeline</b> (off by default): every window gets its own playback bar, and any of them drives the group.</li>
+    </ul>
+
+    <h2 id="preferences">Preferences</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>Group</th><th>Settings</th></tr>
+        <tr><td>Customization</td><td><b>Theme</b> (a preset, or <b>Designer Default</b> for the app's own theme) and <b>Language</b> (English, German, Spanish, French, Japanese, Chinese), remembered on the next launch</td></tr>
+        <tr><td>Multi-View (master only)</td><td><b>Border</b> colour and thickness; <b>Apps</b> to start in each of the three slots; <b>Sync</b> toggles and Bidirectional Timeline</td></tr>
+        <tr><td>Logging</td><td><b>Advanced Logging</b>, off by default (see below)</td></tr>
+        <tr><td>Playback Controls</td><td>Show or hide Seek First / Prior / Next / Last and Set Frame Number, any time</td></tr>
+    </table></div>
+    <p>If the app has File and Edit menus: <b>File &gt; Save Settings...</b> and <b>Load Settings...</b> (the last settings open again next time), <b>File &gt; Reset to Factory...</b>,
+        <b>Edit &gt; Reset All Settings...</b> (both ask first) and <b>Edit &gt; Undo / Redo</b> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>).
+        A key / value parameter has a button that opens a small editor to add and delete pairs.</p>
+
+    <h2 id="logging">Logging</h2>
+    <div class="cards">
+        <div class="card"><h3>1. Turn it on</h3><p>Open <b>Preferences &gt; Logging</b> and tick <b>Advanced Logging</b>. The dialog shows the log file path.</p></div>
+        <div class="card"><h3>2. Restart the app</h3><p>Close and start it again, then reproduce the problem.</p></div>
+        <div class="card"><h3>3. Send the log file</h3><p>One file is written fresh on every run: attach it when you report the issue.</p></div>
+    </div>
+    <p>A basic log is always written, at <code>%LOCALAPPDATA%\&lt;AppName&gt;\logs\&lt;AppName&gt;.log</code> on Windows (the per-user logs folder on macOS and Linux), and shown in full in Preferences &gt; Logging.</p>
+
+    <footer>Generated with InfiniWorkflow. Replace this file at <code>codegen_installer/&lt;app_name&gt;/user_guide.html</code> or <code>codegen_installer/user_guide.html</code> to write your own manual.</footer>
+
+</div>
+<script>
+// a link to a section inside a closed <details> opens it
+(function () {
+    function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+        var el = document.getElementById(id); if (!el) return;
+        var d = el.closest("details"); if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTarget); else openTarget();
+})();
+</script>
 <script src="../doc_lang.js"></script>
 </body>
 </html>
