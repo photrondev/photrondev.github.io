@@ -57,7 +57,7 @@
         if (document.querySelector(".navbar") || document.getElementById("iw-doc-top") || page === "index.html") return;
         var bar = document.createElement("div");
         bar.id = "iw-doc-top";
-        var home = isJaDoc ? String.fromCharCode(0x30de, 0x30cb, 0x30e5, 0x30a2, 0x30eb, 0x306e, 0x30c8, 0x30c3, 0x30d7) : "Manual home";   // ja: manual top
+        var home = isJaDoc ? String.fromCharCode(0x30db, 0x30fc, 0x30e0) : "Home";   // one word, never two lines (ja: ホーム)
         bar.innerHTML = '<a class="iw-doc-home" href="index.html"><span aria-hidden="true">&larr;</span> ' + home + '</a><span id="iw-doc-lang"></span>';
         document.body.insertBefore(bar, document.body.firstChild);
         var st = document.createElement("style");
