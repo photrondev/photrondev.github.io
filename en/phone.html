@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask IW: the phone app - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+    figure { margin: 14px 0 22px; } figure img { max-width: 100%; border: 1px solid #2a2f3a; border-radius: 8px; }
+    figcaption { color: #8b95a5; font-size: 13px; line-height: 1.45; }
+    .hero img { width: 100%; display: block; }
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .vids iframe { width: 100%; aspect-ratio: 16/9; height: auto; border: 0; border-radius: 8px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; align-items: start; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; display: block; margin: 0 0 6px; }
+    .wide img { width: 100%; display: block; }
+    .cols { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 260px); gap: 20px; align-items: start; }
+    .cols figure { margin: 0; }
+    .cols img { width: 100%; display: block; margin: 0 0 6px; }
+    @media (max-width: 767px) {
+        .shots { grid-template-columns: minmax(0, 300px); justify-content: center; }
+        .cols { grid-template-columns: 1fr; }
+        .cols > figure:last-child { max-width: 300px; margin: 0 auto !important; }
+    }
+    @media (min-width: 768px) and (max-width: 960px) {
+        .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-phone"></i> Ask IW: the phone app</h1>
+    <p class="lede">Ask IW from your phone: type or say what you want, attach a clip from the phone, and see the result, the alerts and the live view. IW does the work on the PC.</p>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_01_hero.jpg" alt="IW on the PC shows the solution Tell me when the belt jams; the phone shows IW's reply" loading="eager"><figcaption>The phone asked <i>Tell me when the belt jams</i> with a clip it sent. IW built the solution in Showcase on the PC (left) and answered on the phone (right).</figcaption></figure>
+    <nav><a href="#videos">Videos</a><a href="#pair">Pairing</a><a href="#ask">Asking</a><a href="#alerts">Alerts</a><a href="#camera">Camera</a><a href="#watch">Watch and Guide</a><a href="#edition">Edition and settings</a><a href="#phoneapp">Phone App on the PC</a><a href="#limits">Good to know</a><a href="#test">For testers</a></nav>
+
+    <h2 id="videos">Videos</h2>
+    <div class="vids">
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/qI_PsBfWz0U" title="Ask IW: a factory line from the phone (Showcase)" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Ask IW: a factory line from the phone (Showcase)</figcaption></figure>
+    <figure style="margin:0"><iframe width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/6Jx_d-Zn-4M" title="Ask IW: high-speed clip analysis from the phone" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Ask IW: high-speed clip analysis from the phone</figcaption></figure>
+    </div>
+
+    <h2 id="pair">1. Pair the phone</h2>
+    <div class="cols">
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_02_pc_pairing.jpg" alt="Settings, Ask IW on the PC: QR code, pairing code and addresses (blurred here)" loading="lazy"><figcaption>On the PC: <b>Settings &gt; Ask IW</b>. Scan the QR code with the phone, or open the address shown there: <code>https://&lt;PC address&gt;:5443/phone/</code>.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_04_pair.jpg" alt="Pair this phone: the pairing code and the phone name" loading="lazy"><figcaption>On the phone: type the 6-digit <b>Pairing code</b>, then <b>Pair</b>.</figcaption></figure>
+    </div>
+    <ul>
+        <li>The first visit shows a certificate warning (IW makes its own certificate): choose <b>Advanced</b>, then <b>Continue</b> / <b>Visit this website</b>.</li>
+        <li>One phone at a time: pairing another phone, or the Phone App, removes the old one. Its conversations are kept.</li>
+        <li>Several IWs on the network? The phone lists them (<b>Choose an IW</b>); <b>Not in the list? Add by address</b> for an IW on another network or a VPN. Switch later with <i class="bi bi-arrow-left-right"></i>.</li>
+    </ul>
+
+    <h2 id="ask">2. Ask</h2>
+    <p>Type in <b>Ask IW...</b> or tap the microphone, attach a clip with <i class="bi bi-paperclip"></i>, and send. IW runs the prompt in the edition's home on the PC, exactly like its own prompt box.</p>
+    <div class="shots">
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_05_working.jpg" alt="A prompt running: Working with a clock" loading="lazy"><figcaption>The prompt and its clip. <b>Working...</b> shows what IW is doing; the red button stops it.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_06_reply.jpg" alt="The reply with a picture and Open live" loading="lazy"><figcaption>The reply: what IW built, a picture, and <b>Open live</b> for the dashboard.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_07_result.jpg" alt="IW on the PC panel under the reply" loading="lazy"><figcaption><b>IW on the PC</b>: a live picture of IW&#39;s window, so you see what changed (a dashboard: <b>Open live</b>).</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_08_open_live.jpg" alt="The live dashboard on the phone" loading="lazy"><figcaption><b>Open live</b>: the solution&#39;s dashboard, live on the phone.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_11_history.jpg" alt="History: Open, Re-run, Delete" loading="lazy"><figcaption><i class="bi bi-clock"></i> <b>History</b>: every conversation, kept in IW per phone. Open, Re-run, Delete.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_11b_library.jpg" alt="Library: saved solutions and workflows" loading="lazy"><figcaption><i class="bi bi-folder"></i> <b>Library</b>: saved solutions (Open live, Full report) and saved workflows (open on the PC).</figcaption></figure>
+    </div>
+    <table>
+        <tr><th>Attach</th><th>What it does</th></tr>
+        <tr><td><b>Choose a video or photo</b></td><td>From the phone's gallery or camera. It goes to <b>My clips</b> in IW in pieces (a dropped connection resumes), then IW indexes it.</td></tr>
+        <tr><td><b>My clips</b></td><td>A clip IW already has, with no upload.</td></tr>
+        <tr><td>Frame rate</td><td>A slow-motion or high-speed clip: pick the real capture rate (e.g. 240 fps) so speeds come out right.</td></tr>
+    </table>
+    <p class="note">When the PC has unsaved changes, IW asks there first: <b>Save and allow</b>, <b>Allow</b> or <b>Decline</b>. The phone shows <i>Waiting for the PC to accept...</i>.</p>
+
+    <h2 id="alerts">3. Alerts</h2>
+    <div class="shots">
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_09_alerts.jpg" alt="Alerts tab with pictures" loading="lazy"><figcaption>The <b>Alerts</b> tab: each alert of your solutions with its picture; the badge counts new ones.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_10_alert_video.jpg" alt="The recorded video of an alert" loading="lazy"><figcaption>Tap an alert: its <b>Recorded video</b> plays on the phone.</figcaption></figure>
+    </div>
+
+    <h2 id="camera">4. Camera</h2>
+    <div class="shots">
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_13_camera.jpg" alt="Camera tab, Stream mode, with frame counters" loading="lazy"><figcaption><b>Stream</b>: the phone camera into IW (the <b>Phone Camera</b> node), with sent, fps, in IW and lost.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_14_scan.jpg" alt="Camera tab, Scan mode" loading="lazy"><figcaption><b>Scan</b>: IW reads a QR code or barcode and fills it in.</figcaption></figure>
+    </div>
+    <table>
+        <tr><th>Mode</th><th>Use</th></tr>
+        <tr><td><b>Stream</b></td><td>A live camera for a workflow: 480p, 720p or 1080p, front or back (<b>Flip</b>).</td></tr>
+        <tr><td><b>Clip</b></td><td>Record a clip on the phone and send it to <b>My clips</b>.</td></tr>
+        <tr><td><b>Scan</b></td><td>QR codes and barcodes, read by IW.</td></tr>
+    </table>
+    <p>IW's own cameras: with a FASTCAM, INFINICAM or GenTL camera open in IW, the Camera tab also shows <b>Arm</b>, <b>Trigger</b> and <b>Record</b>. See <a href="streamcam_guide.html">Streaming Camera Studio</a> and <a href="camera_edition.html">Camera Edition</a>.</p>
+
+    <h2 id="watch">5. Watch and Guide</h2>
+    <div class="shots">
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_15_watch.jpg" alt="Watch: one live tile" loading="lazy"><figcaption><b>Watch</b>: one live picture of IW (a viewer or a camera), with its numbers.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_16_guide.jpg" alt="Guide: this manual on the phone" loading="lazy"><figcaption><b>Guide</b>: this manual, in the phone&#39;s language (needs the internet).</figcaption></figure>
+    </div>
+
+    <h2 id="edition">6. Edition and settings</h2>
+    <div class="shots">
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_12_editions.jpg" alt="Edition picker" loading="lazy"><figcaption>Ask IW starts in <b>Showcase</b>. Tap <b>Edition</b> to ask another edition; IW&#39;s window switches to it.</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/phone_17_more.jpg" alt="More: language, speech, IW" loading="lazy"><figcaption><i class="bi bi-three-dots"></i>: <b>EN | 日本語</b>, speech on the <b>Phone</b> or on <b>IW</b> (Whisper, knows IW&#39;s words), <b>Switch IW</b>, <b>Forget this IW</b>.</figcaption></figure>
+    </div>
+
+    <h2 id="phoneapp">7. Phone App on the PC</h2>
+    <p><b>Windows &gt; Phone App</b> (or <b>Phone App</b> in Settings &gt; Ask IW) opens the same page on the PC in a phone frame, for demos and screen sharing. It counts as the paired phone.</p>
+
+    <h2 id="limits">8. Good to know</h2>
+    <table>
+        <tr><th>Topic</th><th>What to expect</th></tr>
+        <tr><td>Certificate</td><td>IW signs its own certificate: a warning on the first visit, and the phone cannot install the page as an app or show notifications. Alerts still show in the Alerts tab.</td></tr>
+        <tr><td>Network</td><td>The phone and the PC on the same network (office Wi-Fi), or a VPN. Turn it off with <b>Visible on the network</b> in Settings &gt; Ask IW.</td></tr>
+        <tr><td>Locked phone</td><td>A locked phone pauses the page; it reconnects when you open it again. IW keeps working.</td></tr>
+        <tr><td>One phone</td><td>One paired phone at a time; each phone's conversations stay in IW.</td></tr>
+    </table>
+
+    <h2 id="test">9. For testers</h2>
+    <p>A test IW with Ask IW on (its own window, test ports, the fake AI for speed):</p>
+    <p><code>python test_suite/browser/phone_test_iw.py --port 5045 --fake-ai</code></p>
+    <p>It prints the phone address and the pairing code. Code: <code>app/phone/</code> (server) and <code>app/static/phone/</code> (page). Tests: <code>test_suite/browser/test_phone*.py</code>.</p>
+
+</div>
+<script src="../doc_lang.js"></script>
+</body>
+</html>
