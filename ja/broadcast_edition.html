@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="df4d3ef21c0948561338e5bf4c3260901469f3ab930b23e162a2a2049c43e0a3">
-<meta name="iw-source-sections" content="(top)=11388de588,h:Broadcast Edition=e3fe09cbbc,for=d86063f0aa,start=318fb39eff,videos=57f4b34bba,use=d54fcb1edd,h:1Watch one stream (Broadcast Anomaly)=5ec8e19196,h:2Open a bad frame=6db2b69d6b,h:3Cut a program (Live Director)=aca33043e3,Broadcast_Studio=a3b3d6763f,details=541586eec3">
+<meta name="iw-source-sha256" content="569780c7717fca59ad555642eb9b781d02305233f1d91b3877eec7c5c86fcd94">
+<meta name="iw-source-sections" content="(top)=11388de588,h:Broadcast Edition=e3fe09cbbc,for=33feaec41e,start=318fb39eff,claude=176c2251b9,videos=57f4b34bba,use=d54fcb1edd,h:1Watch one stream (Broadcast Anomaly)=9cb0be9801,h:2Open a bad frame=6db2b69d6b,h:3Cut a program (Live Director)=aca33043e3,Broadcast_Studio=a3b3d6763f,jetson=9055cddccb,details=bcac89aaba">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broadcast エディション - ユーザーガイド</title>
@@ -108,11 +108,15 @@
         <figcaption>Broadcast エディションのホーム：<b>ライブディレクター</b>（複数カメラから 1つの番組）、<b>放送異常監視</b>（1 本のストリームをフレーム単位で監視）、ワークフローエディター。</figcaption></figure>
 
     <h2 id="for">用途</h2>
-    <p>ライブ制作向けです：マスターコントロール、中継、配信のチーム。SRT / RTP / UDP のライブストリームをフレーム単位でチェックし、ブロックノイズ、フリーズ、黒画面、信号断を検出します。それらのストリームから手動または Gemma AI ディレクターで番組をスイッチングし、送出して記録します。</p>
-    <div class="facts"><div class="fact"><b>ライセンス</b>INFINIWORKFLOW のフルライセンスまたは 90 日間の試用版。IW の機能はすべて表示されます</div><div class="fact"><b>必要なもの</b>CUDA GPU（NVDEC / NVENC）</div><div class="fact"><b>エディション ID</b><code>broadcast</code></div></div>
+    <p>ライブ制作向けです：マスターコントロール、中継、配信のチーム。SRT / RTP / UDP のライブストリームをフレーム単位でチェックし、ブロックノイズ、フリーズ、黒画面、信号断、音声の途絶や無音を検出します。それらのストリームから手動または Gemma AI ディレクターで番組をスイッチングし、送出して記録します。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>INFINIWORKFLOW のフルライセンスまたは 90 日間の試用版。IW の機能はすべて表示されます</div><div class="fact"><b>必要なもの</b>NVIDIA GPU（Windows / Linux PC）、または JetPack 6.1 以降の NVIDIA Jetson（<a href="#jetson">Jetson</a>）</div><div class="fact"><b>エディション ID</b><code>broadcast</code></div></div>
 
     <h2 id="start">起動</h2>
     <p><b>InfiniWorkflow Editions</b>（デスクトップのショートカット）で <b>Broadcast エディション</b>のタイルを選ぶか、IW フォルダーの <code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code>、または <code>app.py -edition broadcast</code> を実行します。上のホームが開きます。<b>Broadcast Edition</b> という専用のデスクトップショートカットはありません。</p><p>Broadcast Studio は <code>app.py -broadcast</code> や、フル版エディターの<b>スタジオ &gt; Broadcast Studio</b> からも開けます。ホームのプロンプトには <i>What do you want to watch for?</i>（何を監視しますか?）と表示されます。たとえば <i>カメラ 2 が 2 秒以上黒画面になったら知らせて</i> と入力すると、AI アシスタントがスタジオのワークフローを変更します（<a href="editions_guide.html#Edition_Home">エディションのホーム</a>）。</p>
+
+    <h2 id="claude">Claude に設定を任せる</h2>
+    <p>AI アシスタントを使うと、ノードを自分でつなぐ代わりに、監視したい内容を文章で伝えられます。ホームのプロンプトに入力して <b>Go</b> を押します。たとえば <i>映像が 2 秒以上黒画面になったら知らせて</i> と入力すると、アシスタントがノードを追加して接続し、該当するチェックと保持時間をオンにし、アラート付きのダッシュボードも作れます。各ステップは AI アシスタントパネルに順に表示され、できなかったことはそのまま伝えます。そのあと <b>入力</b> で自分のストリームを設定します。</p>
+    <p>最初に一度だけ設定します：Claude Code（<code>claude</code> コマンド）をインストールし、ターミナルで一度サインインします。<b>AI: Claude</b> のマークが緑になります。IW 側には <b>MCP / Claude chatbox</b> パッケージが必要で、<b>Install everything this edition needs</b> で追加されます。API キーは不要です。詳細は <a href="genai.html#Prerequisites">生成 AI</a> を参照してください。チェック機能はアシスタントなしでも、すべて手動で使えます。</p>
 
     <h2 id="videos">動画</h2>
     <div class="vids one">
@@ -123,7 +127,7 @@
     <p id="try"><b>カメラがない場合：</b>タイルの下の<b>デモ</b>、またはスタジオのヘッダーの<b>デモ</b>をクリックすると、サンプルのストリームがループ再生されます（インストール直後は、先に FFmpeg とデモクリップがダウンロードされます）。</p>
     <div class="steps">
         <section class="step wide" id="watch"><h3><b>1</b>1 本のストリームを監視する（放送異常監視）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_02_anomaly_demo.jpg" alt="放送異常監視のデモ：レイテンシのオーバーレイ付きのライブチャンネル、4つのメーター、Bad frames のタイムライン、アラート、不良フレームのギャラリー" loading="lazy">
-            <p><b>入力</b>にストリームを入力して<b>適用</b>を押します。例：<code>srt://:9001?mode=listener&amp;latency=80</code>。オーバーレイにレイテンシが、4つのメーターに輝度、動き、ブロック感、回線の状態が表示されます。チェックごとに<b>感度</b>を設定します。</p></section>
+            <p><b>入力</b>にストリームを入力して<b>適用</b>を押します。例：<code>srt://:9001?mode=listener&amp;latency=80</code>。オーバーレイにレイテンシが、5つのメーターに輝度、動き、ブロック感、回線の状態、音声レベルが表示されます。チェックごとに<b>感度</b>を設定します。</p></section>
         <section class="step wide" id="Broadcast_Alerts"><h3><b>2</b>不良フレームを開く</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_broadcast_03_bad_frame.jpg" alt="CH1 の Block noise イベント：種類、重大度、開始、フレーム、継続時間、前後の不良フレーム、Acknowledge が表示された不良フレーム" loading="lazy">
             <p>アラート、または<b>不良フレーム</b>のタイムライン上の印をクリックすると、不良フレームが種類、重大度、継続時間とともに表示されます。前後のフレームを確認してから<b>確認</b>を押します。アラートになったものだけでなく、すべてのフレームの判定がログに記録されます。</p></section>
         <section class="step wide" id="direct"><h3><b>3</b>番組をスイッチングする（ライブディレクター）</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_04_live_director.jpg" alt="ライブディレクターのデモ：メーター付きの 4つの入力、赤いタリーの付いた番組、AI のルールを設定した Director パネル" loading="lazy">
@@ -138,6 +142,9 @@
         <div class="fact"><b>ディレクター（Gemma）</b><b>手動</b>は提案だけを行います。<b>ディレクター</b>は、入力がアラーム状態か、ショットが短すぎる場合を除いてカットします。<b>ディレクター + 保護</b>は、アラーム状態になった入力から別の入力に切り替えることもします。<b>プロンプト</b>には組み込みのプロンプトが 6つあります。</div>
     </div>
 
+    <h2 id="jetson">NVIDIA Jetson の場合</h2>
+    <p>JetPack 6.1 以降（6.2 推奨）に、コマンド 1 つのインストーラーで入れます（<a href="install.html#UnixInstall">インストール</a>）。H.264 / HEVC の SRT / UDP / RTP ライブ入力は Jetson のハードウェアデコーダーでデコードされ、チェック、アラート、不良フレームの記録と静止画、Live Director、音声チェックは Windows と同じように動作します。デモ用ストリームに使う FFmpeg はインストーラーに含まれています。Jetson ではまだ使えないもの：<b>番組出力</b>（番組をストリームとして送信）。Orin Nano にはハードウェアエンコーダーがないため、デモの送信側は CPU でエンコードします（実際のストリームはエンコード済みで届きます）。Orin Nano Super（JetPack 6.2.1）での実測：720p 1 本で受信から表示まで約 20〜45 ms、Live Director の 720p カメラ 4 台で番組の表示まで約 130〜200 ms。</p>
+
     <h2 id="details">詳細</h2>
     <div class="scroll" id="Broadcast_Checks"><table class="t">
         <tr><th>バッジ</th><th>チェック内容</th><th>既定値</th></tr>
@@ -146,9 +153,11 @@
         <tr><td>BLACK / FLAT</td><td>黒フレーム、単色の画面</td><td>0.5 秒 / 1 秒</td></tr>
         <tr><td>NO SIGNAL</td><td>500 ms 間、新しいフレームがない</td><td>即時</td></tr>
         <tr><td>LOSS / FPS / BITRATE</td><td>パケットロス、フレームレートやビットレートの低下</td><td>ロス 0.5 % 超</td></tr>
+        <tr><td>NO AUDIO（音声なし）</td><td>映像は続いているのに音声が届かなくなった。<b>音声必須</b>にチェックを入れると、最初から音声がないストリームも対象</td><td>2 秒</td></tr>
+        <tr><td>SILENT（無音）</td><td>音声は届くが、すべてのチャンネルがレベルを下回ったまま</td><td>-60 dB 未満が 10 秒</td></tr>
         <tr><td>UNUSUAL</td><td>任意の AI チェック：このフィードらしくない映像</td><td>「標準」でスコア 1.00</td></tr>
     </table></div>
-    <p>チェックごとの<b>感度</b>（「下限」/「標準」/「上限」、つまり低・標準・高）でこれらの値が変わります（ブロックノイズは下限で 1.6、上限で 1.2）。設定はワークフローと一緒に保存されます。</p>
+    <p>チェックごとの<b>感度</b>（「下限」/「標準」/「上限」、つまり低・標準・高）でこれらの値が変わります（ブロックノイズは下限で 1.6、上限で 1.2。無音は下限で -70 dB・20 秒、上限で -50 dB・5 秒）。設定はワークフローと一緒に保存されます。</p>
     <details id="Broadcast_AI"><summary>AI チェック</summary>
         <p>シングルチャンネルのみで、既定ではオフです。映像が正常なうちに<b>このフィードを学習</b>を押し（約 200 フレーム、<a href="anomalystudio.html">Anomaly Studio</a> と同じ方式で学習）、<b>AI チェック</b>にチェックを入れます。約 1 秒間フィードらしくないフレームが続くと、ヒートマップ付きで<b>いつもと違う映像</b>が出ます。<b>学習済みモデル</b>にすべてのモデルが保存されます。デモストリームには専用のモデルがあります。</p></details>
     <details id="Broadcast_Recording"><summary>記録</summary>
@@ -156,7 +165,7 @@
     <details id="Broadcast_Latency"><summary>レイテンシ</summary>
         <p>オーバーレイには、受信から画面表示までの実測値が表示されます。RTX 3080 Ti Laptop GPU、720p60 の SRT 入力で、スイッチャーと番組出力による増加は約 4 ms です。1080p30 の入力 8 本をチェック付きで処理すると、CPU 約 4 %、GPU 約 28 %、NVDEC 約 60 % を使います。送信側の推奨：B フレームなし、短い GOP。SRT のレイテンシは LAN で 80 ms、WAN で 250 ms 以上（<a href="install.html#EnvVars">IW_POLL_MODE</a>）。</p></details>
     <details id="Broadcast_Limits"><summary>制限事項</summary>
-        <p>SRT 入力は暗号化なしのみ対応です（パスフレーズ付きのストリームは検出して報告しますが、デコードしません）。番組の音声は短いフェードでカットに追従します。Gemma が使えるカメラは最大 6 台で、応答に約 1 秒かかるため、カットは数秒ごとになり、フレーム単位の精度はありません。感度と AI チェックはシングルチャンネルのみです。</p></details>
+        <p>SRT 入力は暗号化なしのみ対応です（パスフレーズ付きのストリームは検出して報告しますが、デコードしません）。番組の音声は短いフェードでカットに追従します。Gemma が使えるカメラは最大 6 台で、応答に約 1 秒かかるため、カットは数秒ごとになり、フレーム単位の精度はありません。感度、音声チェック、AI チェックはシングルチャンネルのみです。音声チェックの対象は MPEG-TS ストリーム（SRT、UDP、RTP）の AAC 音声です。SILENT と音声レベルの表示は Windows、Linux、Jetson で動作します。</p></details>
 
     <p>関連：<a href="anomalystudio.html">Anomaly Studio</a> · <a href="editions_guide.html">すべてのエディション</a> · <a href="index.html">ユーザーガイド</a></p>
 </div>

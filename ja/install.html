@@ -90,7 +90,7 @@
     <div class="cards sys">
         <section class="card"><h3><i class="bi bi-windows"></i>Windows 10 / 11</h3><p>64 ビット、Intel または AMD。<b>InfiniWorkflow_Setup.exe</b>。CUDA ビルドには NVIDIA ドライバー 576.88 以降が必要です。</p></section>
         <section class="card"><h3><i class="bi bi-ubuntu"></i>Linux PC</h3><p>x86_64、Ubuntu または Debian、Python 3.10 以降。ターミナルでコマンドを 1つ実行するだけです。</p></section>
-        <section class="card"><h3><i class="bi bi-nvidia"></i>NVIDIA Jetson</h3><p>JetPack 6（L4T R36）以降と、その CUDA。コマンド 1つで入ります。</p></section>
+        <section class="card"><h3><i class="bi bi-nvidia"></i>NVIDIA Jetson</h3><p>JetPack 6.1 以降（6.2 推奨）と、その CUDA 12.6。コマンド 1つで入ります。JetPack 6.0 ではインストーラーが止まり、先にアップグレードするよう案内します。</p></section>
         <section class="card"><h3><i class="bi bi-apple"></i>Mac（Apple シリコン）</h3><p>M1 以降、python.org の Python 3。コマンド 1つで入ります。Intel Mac には対応していません。INFINICAM は使えません。</p></section>
     </div>
     <p>ディスクの空きが <b>12 GB</b> 以上必要です。Windows と Linux では NVIDIA GPU を強くおすすめします。GPU がない場合は<b>標準ビルド</b>を使います（小さく、GPU 高速化はありません。学習と AI 推論はかなり遅くなります）。IW は専用のウィンドウで開くため、ブラウザーは不要です。macOS ではポート 5200 を使います（5000 は AirPlay が使用）。</p>
@@ -125,7 +125,7 @@ curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer
 curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer-jetson/install_iw.sh | bash
 # macOS (Apple silicon)
 curl -fsSL https://github.com/photrondev/iw_packages/releases/download/installer-osx/install_iw.sh | bash</pre>
-    <p>スクリプトはコンピューターの種類を調べ、それに合うパッケージを検証付きの分割ファイルで <code>~/infiniworkflow</code> にダウンロードし、IW 専用の Python 環境を作り、PyTorch とパッケージをインストールし、ランチャー（デスクトップとアプリメニュー、macOS は <code>~/Applications</code>）を追加して、IW を一度起動します。所要時間は約 30 分で、システムライブラリーのインストールのためにパスワードを求められます。次回からはアイコンか <code>~/infiniworkflow/INFINIWORKFLOW.sh</code>（macOS は <code>INFINIWORKFLOW.command</code>）で起動します。ディスプレイがない場合（ssh）は、<a href="#RemoteBrowser">別のマシンのブラウザー</a>を使います。</p>
+    <p>スクリプトはコンピューターの種類を調べ、それに合うパッケージを検証付きの分割ファイルで <code>~/infiniworkflow</code> にダウンロードし、IW 専用の Python 環境を作り、PyTorch とパッケージをインストールし、ランチャー（デスクトップとアプリメニュー、macOS は <code>~/Applications</code>）を追加して、IW を一度起動します。所要時間は約 30 分で、システムライブラリーのインストールのために、パスワードを一度だけ求められます。その後の更新や、IW があとからダウンロードするパッケージではパスワードは不要です。次回からはアイコンか <code>~/infiniworkflow/INFINIWORKFLOW.sh</code>（macOS は <code>INFINIWORKFLOW.command</code>）で起動します。ディスプレイがない場合（ssh）は、<a href="#RemoteBrowser">別のマシンのブラウザー</a>を使います。</p>
     <details><summary>オプション（<code>curl ... | bash -s -- OPTIONS</code>）</summary><div class="scroll"><table class="t">
         <tr><td><code>--dir DIR</code></td><td>別の場所にインストール</td></tr><tr><td><code>--offline FOLDER</code></td><td>USB メモリ上の分割ファイルからインストール</td></tr>
         <tr><td><code>--platform linux_noncuda</code></td><td>Linux PC に標準ビルドをインストール</td></tr><tr><td><code>--dry-run</code></td><td>すべての手順を表示するだけで、何も変更しない</td></tr>

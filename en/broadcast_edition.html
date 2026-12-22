@@ -106,11 +106,15 @@
         <figcaption>The Broadcast home: <b>Live Director</b> (many cameras, one program), <b>Broadcast Anomaly</b> (one stream watched frame by frame) and the workflow editor.</figcaption></figure>
 
     <h2 id="for">What it is for</h2>
-    <p>For live production: master control, outside broadcast and streaming teams. Live SRT / RTP / UDP streams are checked frame by frame for block noise, freeze, black and signal loss; a program is cut from them by hand or by the Gemma AI director, sent out and recorded.</p>
-    <div class="facts"><div class="fact"><b>Licence</b>The full INFINIWORKFLOW licence or the 90-day trial; nothing in IW is hidden</div><div class="fact"><b>Needs</b>A CUDA GPU (NVDEC / NVENC)</div><div class="fact"><b>Edition id</b><code>broadcast</code></div></div>
+    <p>For live production: master control, outside broadcast and streaming teams. Live SRT / RTP / UDP streams are checked frame by frame for block noise, freeze, black, signal loss and lost or silent audio; a program is cut from them by hand or by the Gemma AI director, sent out and recorded.</p>
+    <div class="facts"><div class="fact"><b>Licence</b>The full INFINIWORKFLOW licence or the 90-day trial; nothing in IW is hidden</div><div class="fact"><b>Needs</b>An NVIDIA GPU (Windows / Linux PC), or an NVIDIA Jetson with JetPack 6.1 or newer (<a href="#jetson">Jetson</a>)</div><div class="fact"><b>Edition id</b><code>broadcast</code></div></div>
 
     <h2 id="start">Starting</h2>
     <p>Pick the <b>Broadcast Edition</b> tile in <b>InfiniWorkflow Editions</b> (the desktop shortcut), or run <code>INFINIWORKFLOW_BROADCAST_EDITION.bat</code> in the IW folder, or <code>app.py -edition broadcast</code>. It opens on the home above. There is no separate <b>Broadcast Edition</b> desktop shortcut.</p><p>Broadcast Studio also opens with <code>app.py -broadcast</code> and from <b>Studios &gt; Broadcast Studio</b> in the full editor. The home's prompt asks <i>What do you want to watch for?</i>, for example <i>alert me if camera 2 goes black for more than 2 seconds</i>; the AI assistant changes the studio's workflow for you (<a href="editions_guide.html#Edition_Home">Edition homes</a>).</p>
+
+    <h2 id="claude">Let Claude set it up</h2>
+    <p>With an AI assistant you describe what to watch for instead of wiring it yourself. Type the request in the home's prompt and press <b>Go</b>, for example <i>alert me if the picture goes black for more than 2 seconds</i>: the assistant adds and connects the nodes, turns on the right check with its hold time, and can make a dashboard with an alert. Each step shows in the AI assistant panel as it happens, and it says plainly what it could not do. Then set your stream under <b>Input</b>.</p>
+    <p>Setup, once: install Claude Code (the <code>claude</code> command) and sign in once in a terminal; the <b>AI: Claude</b> chip turns green. IW also needs the <b>MCP / Claude chatbox</b> package, which <b>Install everything this edition needs</b> adds. No API key. Details: <a href="genai.html#Prerequisites">Generative AI</a>. The checks do not need the assistant: everything also works by hand.</p>
 
     <h2 id="videos">Video</h2>
     <div class="vids one">
@@ -121,7 +125,7 @@
     <p id="try"><b>No camera?</b> Click <b>Demo</b> under a tile, or <b>Demos</b> in the studio's header: sample streams play in a loop (on a fresh install, FFmpeg and the demo clips download first).</p>
     <div class="steps">
         <section class="step wide" id="watch"><h3><b>1</b>Watch one stream (Broadcast Anomaly)</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_02_anomaly_demo.jpg" alt="Broadcast Anomaly demo: the live channel with its latency overlay, four meters, the Bad frames timeline, alerts and the bad-frame gallery" loading="lazy">
-            <p>Enter the stream under <b>Input</b> and press <b>Apply</b>, e.g. <code>srt://:9001?mode=listener&amp;latency=80</code>. The overlay shows the latency; four meters show luma, motion, blockiness and the link. Set <b>Sensitivity</b> per check.</p></section>
+            <p>Enter the stream under <b>Input</b> and press <b>Apply</b>, e.g. <code>srt://:9001?mode=listener&amp;latency=80</code>. The overlay shows the latency; five meters show luma, motion, blockiness, the link and the audio level. Set <b>Sensitivity</b> per check.</p></section>
         <section class="step wide" id="Broadcast_Alerts"><h3><b>2</b>Open a bad frame</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/ed2_broadcast_03_bad_frame.jpg" alt="A Block noise event on CH1: the bad frame with its kind, severity, start, frame and duration, previous and next bad frame, Acknowledge" loading="lazy">
             <p>Click an alert, or a mark on the <b>Bad frames</b> timeline: the bad frame with its kind, severity and duration. Step through the frames around it, then <b>Acknowledge</b>. Every frame is flagged in a log, not only those that became alerts.</p></section>
         <section class="step wide" id="direct"><h3><b>3</b>Cut a program (Live Director)</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/broadcast_edition_04_live_director.jpg" alt="Live Director demo: four inputs with meters, the program with its red tally, and the Director panel with the AI rule" loading="lazy">
@@ -136,6 +140,9 @@
         <div class="fact"><b>The director (Gemma)</b><b>Manual</b> only advises; <b>Director</b> cuts unless the input is in alarm or the shot is too short; <b>Director + protect</b> also cuts away from an input that goes into alarm. Six built-in prompts under <b>Prompts</b>.</div>
     </div>
 
+    <h2 id="jetson">On NVIDIA Jetson</h2>
+    <p>JetPack 6.1 or newer (6.2 recommended), installed with the one-command installer (<a href="install.html#UnixInstall">Installation</a>). Live SRT / UDP / RTP input with H.264 or HEVC decodes on the Jetson hardware decoder; the checks, alerts, the bad-frame log and stills, Live Director and the audio checks work as on Windows. FFmpeg for the demo streams comes with the installer. Not on Jetson yet: <b>Program out</b> (sending the program as a stream). The Orin Nano has no hardware encoder, so the demo senders encode on the CPU; your own streams arrive already encoded. Measured on an Orin Nano Super (JetPack 6.2.1): one 720p stream about 20-45 ms receive to screen; four 720p cameras in Live Director about 130-200 ms on the program.</p>
+
     <h2 id="details">Details</h2>
     <div class="scroll" id="Broadcast_Checks"><table class="t">
         <tr><th>Badge</th><th>Check</th><th>Default</th></tr>
@@ -144,9 +151,11 @@
         <tr><td>BLACK / FLAT</td><td>Black frames, flat colour fields</td><td>0.5 s / 1 s</td></tr>
         <tr><td>NO SIGNAL</td><td>No new frame for 500 ms</td><td>at once</td></tr>
         <tr><td>LOSS / FPS / BITRATE</td><td>Packets lost, frame rate or bitrate dropping</td><td>loss above 0.5 %</td></tr>
+        <tr><td>NO AUDIO</td><td>The audio stops arriving while the picture runs on; with <b>Audio required</b>, also a stream that never had audio</td><td>2 s</td></tr>
+        <tr><td>SILENT</td><td>Audio arrives, but every channel stays below the level</td><td>-60 dB for 10 s</td></tr>
         <tr><td>UNUSUAL</td><td>Optional AI check: unlike this feed</td><td>score 1.00 at Normal</td></tr>
     </table></div>
-    <p><b>Sensitivity</b> Low / Normal / High per check changes these (block noise 1.6 on Low, 1.2 on High) and is saved with the workflow.</p>
+    <p><b>Sensitivity</b> Low / Normal / High per check changes these (block noise 1.6 on Low, 1.2 on High; silence -70 dB for 20 s on Low, -50 dB for 5 s on High) and is saved with the workflow.</p>
     <details id="Broadcast_AI"><summary>AI check</summary>
         <p>Single channel only, off by default. While the picture is clean press <b>Learn this feed</b> (about 200 frames, trained like <a href="anomalystudio.html">Anomaly Studio</a>), then tick <b>AI check</b>: frames unlike the feed for about a second raise <b>Looks unusual</b> with a heat map. <b>Trained models</b> keeps every model; the demo stream has its own.</p></details>
     <details id="Broadcast_Recording"><summary>Recording</summary>
@@ -154,7 +163,7 @@
     <details id="Broadcast_Latency"><summary>Latency</summary>
         <p>The overlay shows receive to screen, measured. On an RTX 3080 Ti Laptop GPU, 720p60 SRT inputs: switcher and program out add about 4 ms; 8 x 1080p30 inputs with their checks use about 4 % CPU, 28 % GPU and 60 % NVDEC. Senders: no B-frames, short GOP; SRT latency 80 ms on a LAN, 250 ms or more on a WAN (<a href="install.html#EnvVars">IW_POLL_MODE</a>).</p></details>
     <details id="Broadcast_Limits"><summary>Limits</summary>
-        <p>SRT input without encryption (a passphrase stream is reported, not decoded). Program audio follows the cut with a short fade. Gemma uses at most 6 cameras and answers in about a second, so it cuts every few seconds, not frame-accurately. Sensitivity and the AI check are single channel only.</p></details>
+        <p>SRT input without encryption (a passphrase stream is reported, not decoded). Program audio follows the cut with a short fade. Gemma uses at most 6 cameras and answers in about a second, so it cuts every few seconds, not frame-accurately. Sensitivity, the audio checks and the AI check are single channel only. The audio checks need AAC audio in an MPEG-TS stream (SRT, UDP or RTP); SILENT and the audio level work on Windows, Linux and Jetson.</p></details>
 
     <p>Related: <a href="anomalystudio.html">Anomaly Studio</a> &middot; <a href="editions_guide.html">All editions</a> &middot; <a href="index.html">User Guide</a></p>
 </div>
