@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="46cc0c3f68d6f47f8e8193ab0f26b16c49d899cf0383ec0b7909bf33d18220c8">
-    <meta name="iw-source-sections" content="(top)=4a7edd3b00,h:Clips=db1bac1292,flow=772f5e788b,steps=fa6875b26e,where=500a01508c,import=9752f1abe4,size=ef95aa3675,index=be0536ef03,found=9d40fe029d,tags=457db398de,ask=84ca4f16ee,askai=e8f68f8de4,use=afa243bfd3,private=5800cef747,videos=90161dbeaf">
+    <meta name="iw-source-sha256" content="edddfb50ea7e18b4185b57e59617430a4af4f98a221a935bf1ba314e56a810e7">
+    <meta name="iw-source-sections" content="(top)=4a7edd3b00,h:Clips=db1bac1292,flow=772f5e788b,steps=fa6875b26e,where=2e42734895,import=01e0dbbc67,size=ef95aa3675,index=be0536ef03,found=9d40fe029d,tags=457db398de,ask=84ca4f16ee,askai=e8f68f8de4,use=2b21a02ced,private=5800cef747,videos=90161dbeaf">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>クリップ - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
@@ -77,6 +77,11 @@
         <li>クリップに映っているものに AI で名前を付けたい場合は、同じウィンドウで <b>AI で物体に名前を付ける</b>にチェックを入れます（既定ではオフ。<a href="#tags">タグと名前</a>を参照）。この処理は実寸のステップのあとで実行されます。</li>
         <li>次に実寸のステップが開きます（<a href="#size">下記</a>）。</li>
     </ol>
+    <p><b>複数のクリップをまとめて取り込む。</b><b>複数を読み込む</b>をクリックします。取り込むクリップにチェックを入れるか（Shift キーを押しながらクリックすると範囲で選択）、<b>このフォルダーをすべて選択</b>をクリックするか、フォルダーにチェックを入れてその直下のクリップをまとめて選びます。フォルダーを移動しても選択は残ります。すでにライブラリにあるクリップには<i>マイクリップにあります</i>と表示されます。<b>選択したクリップを読み込む</b>をクリックすると、IW が 1つずつ追加し、最後に新しいクリップ全部に付けるタグを一度だけ尋ねます。まとめて取り込んだクリップに専用のタグを付けておくと、<b>質問</b>でそのクリップだけを対象に答えを得られます。実寸は各クリップのカードから設定します。</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_08_import_several.jpg" alt="「複数を読み込む」：フォルダー内の必要なクリップにチェックを入れ、「選択したクリップを読み込む」をクリックします。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">「複数を読み込む」：フォルダー内の必要なクリップにチェックを入れ、「選択したクリップを読み込む」をクリックします。</figcaption></figure>
+    <p id="use-imported"><b>そのままプロンプトへ。</b>取り込みが終わると、カードの上のバーに、追加したばかりのクリップを使うボタンが表示されます。Showcase では、<b>これら 3 件のクリップをソリューションに使う</b>をクリックすると、すべてのクリップがプロンプトに入った状態でソリューションが開くので、やりたいことを入力するだけです。ほかのほとんどのエディションのホームでは、<b>これら 3 件のクリップについて AI に質問</b>をクリックすると、クリップがプロンプトバーに入ります。Showcase のプロンプトからクリップを外すには、クリップ名の x をクリックします。バーは次に取り込むまで残り、x で閉じられます。（シミュレーションエディションは一度に 1つのクリップを扱い、スポーツエディションは入力した言葉から競技を選ぶため、どちらも複数のクリップではこのボタンを表示しません。）</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_09_use_imported.jpg" alt="取り込みのあと、ボタン 1つで新しいクリップをすべてプロンプトに入れられます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">取り込みのあと、ボタン 1つで新しいクリップをすべてプロンプトに入れられます。</figcaption></figure>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/clips_10_prompt_all.jpg" alt="プロンプトに 3つのクリップがすべて入っています。名前の x でそのクリップを外せます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">プロンプトに 3つのクリップがすべて入っています。名前の x でそのクリップを外せます。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_01_clips_tab.jpg" alt="Showcase のクリップタブはクリップライブラリです。「クリップを読み込む」でクリップを追加します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Showcase のクリップタブはクリップライブラリです。「クリップを読み込む」でクリップを追加します。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_02_import_pick.jpg" alt="ファイルブラウザーでクリップ traffic.mp4 を選び、「インポート」をクリックしているところ。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ファイルブラウザーでクリップ traffic.mp4 を選び、「インポート」をクリックしているところ。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_01_03_card_adding.jpg" alt="IW がクリップを追加してインデックスを作成している間、すぐにクリップのカードが表示されます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">IW がクリップを追加してインデックスを作成している間、すぐにクリップのカードが表示されます。</figcaption></figure>
@@ -170,7 +175,7 @@
         <li><b>ソリューションを作成</b>（Showcase）：プロンプトバーでクリップを選び、何を監視するかを入力すると、IW がそのクリップに対してダッシュボード、シート、ドキュメント、アラートを作成します。<a href="showcase_edition.html#build">詳しく</a></li>
         <li><b>Motion Studio で測定</b>：「ソリューションを作成」の隣のメニュー（Showcase）、Motion エディションのホームの<b>このクリップを使う</b>、または Motion Studio のマイクリップの<b>開く</b>から始めます。<a href="motionstudio.html">詳しく</a></li>
         <li><b>クリップ解析</b>：ハイスピードのクリップをフレームごとに解析し（動き、ひずみ、き裂、爆発）、ビュー、3D、動画の保存、詳細なレポートを提供します。<a href="clip_analysis.html">詳しく</a></li>
-        <li><b>ソリューションに使う</b>（Showcase のカード）：次のソリューションに使うクリップとして選び、ソリューションに移動します。</li>
+        <li><b>ソリューションに使う</b>（Showcase のカード）：次のソリューションに使うクリップとして選び、ソリューションに移動します。取り込んだばかりの複数のクリップには、カードの上のボタンを使います（<a href="#use-imported">そのままプロンプトへ</a>）。</li>
         <li><b>Knowledge Studio</b>：クリップの内容を瞬間ごとに説明し、メモやキャリブレーションを追加して、クリップ、ドキュメント、表をまとめて対象に質問できます。<a href="knowledge_studio.html#describe">詳しく</a></li>
     </ul>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_03_01_prompt_clip_chip.jpg" alt="ソリューションで、何を監視するかを入力しているところ。クリップのチップに、ソリューションが使うクリップが表示されています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">ソリューションで、何を監視するかを入力しているところ。クリップのチップに、ソリューションが使うクリップが表示されています。</figcaption></figure>

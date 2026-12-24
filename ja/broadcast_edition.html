@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="iw-source-sha256" content="569780c7717fca59ad555642eb9b781d02305233f1d91b3877eec7c5c86fcd94">
-<meta name="iw-source-sections" content="(top)=11388de588,h:Broadcast Edition=e3fe09cbbc,for=33feaec41e,start=318fb39eff,claude=176c2251b9,videos=57f4b34bba,use=d54fcb1edd,h:1Watch one stream (Broadcast Anomaly)=9cb0be9801,h:2Open a bad frame=6db2b69d6b,h:3Cut a program (Live Director)=aca33043e3,Broadcast_Studio=a3b3d6763f,jetson=9055cddccb,details=bcac89aaba">
+<meta name="iw-source-sha256" content="6136718ba8554d4839c9ca444bf92fcaa13fac50c6dafe481d1a9396c0bfbcd1">
+<meta name="iw-source-sections" content="(top)=11388de588,h:Broadcast Edition=e3fe09cbbc,for=33feaec41e,start=318fb39eff,claude=96d28e7811,videos=57f4b34bba,use=d54fcb1edd,h:1Watch one stream (Broadcast Anomaly)=9cb0be9801,h:2Open a bad frame=6db2b69d6b,h:3Cut a program (Live Director)=aca33043e3,Broadcast_Studio=a3b3d6763f,jetson=b4b00838a1,details=bcac89aaba">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broadcast エディション - ユーザーガイド</title>
@@ -116,7 +116,7 @@
 
     <h2 id="claude">Claude に設定を任せる</h2>
     <p>AI アシスタントを使うと、ノードを自分でつなぐ代わりに、監視したい内容を文章で伝えられます。ホームのプロンプトに入力して <b>Go</b> を押します。たとえば <i>映像が 2 秒以上黒画面になったら知らせて</i> と入力すると、アシスタントがノードを追加して接続し、該当するチェックと保持時間をオンにし、アラート付きのダッシュボードも作れます。各ステップは AI アシスタントパネルに順に表示され、できなかったことはそのまま伝えます。そのあと <b>入力</b> で自分のストリームを設定します。</p>
-    <p>最初に一度だけ設定します：Claude Code（<code>claude</code> コマンド）をインストールし、ターミナルで一度サインインします。<b>AI: Claude</b> のマークが緑になります。IW 側には <b>MCP / Claude chatbox</b> パッケージが必要で、<b>Install everything this edition needs</b> で追加されます。API キーは不要です。詳細は <a href="genai.html#Prerequisites">生成 AI</a> を参照してください。チェック機能はアシスタントなしでも、すべて手動で使えます。</p>
+    <p>最初に一度だけ設定します：Claude Code（<code>claude</code> コマンド）をインストールし、ターミナルで一度サインインします。<b>AI: Claude</b> のマークが緑になります。IW 側には <b>MCP / Claude chatbox</b> パッケージが必要で、最初のリクエストで自動的にインストールされ、IW が一度再起動します。API キーは不要です。詳細は <a href="genai.html#Prerequisites">生成 AI</a> を参照してください。チェック機能はアシスタントなしでも、すべて手動で使えます。</p>
 
     <h2 id="videos">動画</h2>
     <div class="vids one">
@@ -143,7 +143,7 @@
     </div>
 
     <h2 id="jetson">NVIDIA Jetson の場合</h2>
-    <p>JetPack 6.1 以降（6.2 推奨）に、コマンド 1 つのインストーラーで入れます（<a href="install.html#UnixInstall">インストール</a>）。H.264 / HEVC の SRT / UDP / RTP ライブ入力は Jetson のハードウェアデコーダーでデコードされ、チェック、アラート、不良フレームの記録と静止画、Live Director、音声チェックは Windows と同じように動作します。デモ用ストリームに使う FFmpeg はインストーラーに含まれています。Jetson ではまだ使えないもの：<b>番組出力</b>（番組をストリームとして送信）。Orin Nano にはハードウェアエンコーダーがないため、デモの送信側は CPU でエンコードします（実際のストリームはエンコード済みで届きます）。Orin Nano Super（JetPack 6.2.1）での実測：720p 1 本で受信から表示まで約 20〜45 ms、Live Director の 720p カメラ 4 台で番組の表示まで約 130〜200 ms。</p>
+    <p>JetPack 6.1 以降（6.2 推奨）に、コマンド 1 つのインストーラーで入れます（<a href="install.html#UnixInstall">インストール</a>）。H.264 / HEVC の SRT / UDP / RTP ライブ入力は Jetson のハードウェアデコーダーでデコードされ、チェック、アラート、不良フレームの記録と静止画、Live Director、音声チェックは Windows と同じように動作します。デモ用ストリームに使う FFmpeg はインストーラーに含まれています。Jetson ではまだ使えないもの：<b>番組出力</b>（番組をストリームとして送信）。デモのクリップはそのまま送信されます（Orin Nano にはハードウェアエンコーダーがありません）。実際のストリームはエンコード済みで届きます。Gemma の AI ディレクター（初回のみ 8.6 GB のモデルをダウンロード、事前に確認あり）は Jetson ではまだ未検証で、8 GB のボードではメモリが足りません。手動の切り替えはどの環境でも使えます。Orin Nano Super（JetPack 6.2.1）での実測：720p 1 本で受信から表示まで約 20〜45 ms、Live Director の 720p カメラ 4 台で番組の表示まで約 80〜100 ms。</p>
 
     <h2 id="details">詳細</h2>
     <div class="scroll" id="Broadcast_Checks"><table class="t">

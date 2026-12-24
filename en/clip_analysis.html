@@ -26,11 +26,12 @@
 <body>
 <div class="wrap">
     <h1><i class="bi bi-film"></i> High-speed clip analysis</h1>
-    <p class="lede">Analyse a whole high-speed clip once: an object's motion and deformation, strain in a tensile test, cracks in breaking glass, or a blast. The result scrubs frame by frame on a dashboard and ends in a finished report.</p>
-    <nav><a href="#nodes">The nodes</a><a href="#run">Running an analysis</a><a href="#block">The dashboard block</a><a href="#report">The report</a></nav>
+    <p class="lede">Analyse a whole high-speed clip once: an object's motion and deformation, strain in a tensile test, cracks in breaking glass, a blast, or a spray. The result scrubs frame by frame on a dashboard and ends in a finished report.</p>
+    <p class="note"><b>Analysis dashboard or Live dashboard?</b> A dashboard built on a clip analysis is an <b>Analysis dashboard</b>: the clip has been analysed already, each view is saved as a video, and you move through it with the time slider. A <a href="live_boards.html"><b>Live dashboard</b></a> follows a running workflow, such as a camera on a line, and updates as things happen.</p>
+    <nav><a href="#nodes">The nodes</a><a href="#run">Running an analysis</a><a href="#block">The dashboard block</a><a href="#takes">Several takes</a><a href="#compare">Compare experiments</a><a href="#recorded">Recording information</a><a href="#report">The report</a></nav>
 
     <h2 id="nodes">1. The nodes</h2>
-    <p>Five C++ nodes (<b>Tracking</b> in the toolbox) analyse a whole high-speed clip once, on the GPU (a CPU version runs without CUDA), and keep the result:
+    <p>Six C++ nodes (<b>Tracking</b> in the toolbox) analyse a whole high-speed clip once, on the GPU (a CPU version runs without CUDA), and keep the result:
         opening it again, or changing only how it is shown, is instant. Each needs a licence (they are not among the free nodes).</p>
     <table>
         <tr><th>Node</th><th>For</th><th>What it gives</th></tr>
@@ -47,6 +48,11 @@
         <tr><td><b>Blast Analysis</b><br><code>cv.blast_analysis</code></td><td>an explosive test: blast, fireball</td>
             <td>The shock wave's radius and speed over time and by direction, the fireball and cloud outline sorted by brightness (flame, smoke), growth arrows,
             movement inside the cloud, flying specks and camera shake. A <b>leave out box</b> keeps a test stand out of the cloud.</td></tr>
+        <tr><td><b>Plume Analysis</b><br><code>cv.plume_analysis</code></td><td>a spray, jet or plume leaving a nozzle, injector or vent, filmed against an even background</td>
+            <td>The <b>opening (cone) angle</b>, measured only on the plume's edges close to the source (by default 3 to 15 mm past its first face, because further out the particles spread and the edge is ambiguous), on every frame with the widest so far;
+            the <b>particle size</b> distribution on a few sampled frames; and the <b>particle speed by distance</b> from the source, from clear, isolated particles only. Works for dark particles on a bright background and for bright on dark
+            (<b>polarity</b>, found from the background when left on auto) and for any spray direction. Give the recording rate in <b>frames per second</b> and the scale as <b>mm per pixel</b> or as a known length (<b>reference mm</b>, for example a nozzle's neck height) with how many pixels it is
+            (<b>reference px</b>). An optional <b>box</b> limits where the plume is looked for. The per-pixel work runs on the GPU where there is one (<code>results</code> says which steps did), the rest on the CPU.</td></tr>
         <tr><td><b>RAFT Optical Flow</b><br><code>cv.raft_optical_flow</code></td><td>any video, frame by frame</td>
             <td>The movement of every pixel from the previous frame, by the RAFT neural network on the GPU, shown as a colour wheel or arrows.</td></tr>
     </table>
@@ -59,7 +65,7 @@
             analyse, for example <i>analyse how the ball deforms when it hits</i>. The AI adds the node, sets it up and puts the result on a dashboard.
             When you name what to follow (<i>the boot, not the ball</i>), the AI looks at the clip's frames, draws the object box round it on a frame where it is whole,
             and names it; the dashboard says what is followed.</li>
-        <li><b>By hand</b>: add the node in the workflow editor, pick the clip (the file browser offers <code>.cihx .cih .mp4 .avi .mov</code> for motion and strain, <code>.mp4 .avi .mov</code> for crack and blast), and put its <code>results</code> output on a dashboard (one full-width block).</li>
+        <li><b>By hand</b>: add the node in the workflow editor, pick the clip (the file browser offers <code>.cihx .cih .mp4 .avi .mov</code> for motion and strain, <code>.mp4 .avi .mov</code> for crack and blast), and put its <code>results</code> output on a dashboard (one full-width block). For a spray, say its direction, whether the droplets are dark or bright, the frame rate and the size of something in the picture in the prompt.</li>
     </ul>
     <p><b>frames per second</b> must be the camera's <i>recording</i> rate (0 reads it from the file; an mp4 usually holds only its playback rate). Without <b>mm per pixel</b>
         (or a reference length, or the clip's saved <a href="clips.html#size">real-world size</a>, which <b>mm per pixel</b> = 0 reads) the scale is assumed and every number says so.
@@ -76,11 +82,11 @@
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_08_3d_view.jpg" alt="3D view: the measured movement shown on a solid that turns and moves as the frames play." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">3D view: the measured movement shown on a solid that turns and moves as the frames play.</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_09_save_video_menu.jpg" alt="Save video: picture only, or with the numbers and graphs, at the speed you choose; Save writes a video file." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Save video: picture only, or with the numbers and graphs, at the speed you choose; Save writes a video file.</figcaption></figure>
 
-    <p>The result is one block (<code>clip_analysis</code>, <code>clip_strain</code>, <code>clip_crack</code> or <code>clip_blast</code>):</p>
+    <p>The result is one block (<code>clip_analysis</code>, <code>clip_strain</code>, <code>clip_crack</code>, <code>clip_blast</code> or <code>clip_plume</code>):</p>
     <ul>
         <li>a button per <b>view</b> (for motion: the deformation heat map, motion history, direction arrows and the picture), and a <b>time slider</b> that scrubs every frame
             of the rendered movies;</li>
-        <li>the <b>readouts</b> at that frame and the <b>graphs</b> over the clip, and for strain, cracks and blasts their maps;</li>
+        <li>the <b>readouts</b> at that frame and the <b>graphs</b> over the clip, and for strain, cracks and blasts their maps; for a plume the opening angle of this frame against the widest so far, the particle size histogram and the speed by distance;</li>
         <li><b>Choose object</b> (motion): draw the box round another object; the line above says what is followed (<i>the biggest moving object</i>, <i>the box you drew</i>,
             or the name found from your request);</li>
         <li><b>3D</b> (motion): the measured movement on a solid you turn with the mouse and zoom with the wheel, shaped <b>Rounded</b>, <b>Shoe</b> or <b>Box</b>
@@ -89,7 +95,39 @@
             (a map is saved as a still; the 3D view is drawn live and cannot be saved).</li>
     </ul>
 
-    <h2 id="report">4. The report</h2>
+    <h3 id="takes">Several takes of one experiment (plume)</h3>
+    <p>When a request gives several clips that are takes of the same experiment, IW makes one Plume Analysis node per clip, all with the same settings, and one
+        <code>clip_plume</code> block for all of them:</p>
+    <ul>
+        <li>a <b>pill</b> for each take, and <b>Overall</b>: a row per take with its opening angle, widest angle, median particle size and speed, and a total row that pools them
+            (the opening angle is the mean of the takes, the widest is the largest, the sizes and speeds are all the particles together). A <b>tick</b> on each row leaves a take out of the total;</li>
+        <li><b>Report</b> on a multi-take block opens one report: the overall page first, then each take's report. It warns when the takes differ in scale, frame rate or polarity.</li>
+    </ul>
+
+    <h3 id="compare">Compare experiments</h3>
+    <p>With two or more takes the block always has a <b>Compare experiments</b> button, to the right of the pills. Nothing in the request is needed for it. It opens a page of its own, because several movies do not fit in a tile
+        (<b>Esc</b> or &times; closes it; Space plays; the arrow keys step one frame):</p>
+    <ul>
+        <li><b>Side by side</b>: every take on one page, on <b>one timeline</b>. One slider and one Play move all of them together, and each take shows its opening angle at that moment.
+            Choose what every take shows: <b>Original</b> (the camera footage), <b>Opening angle</b> or <b>Particles and speeds</b> (the analysis movies). Takes of different lengths stop on their last frame.</li>
+        <li><b>A/B overlay</b>: pick <b>Experiment A</b> and <b>Experiment B</b> and they are stacked on one picture in two colours: <b>red</b> is only in A, <b>green</b> is only in B,
+            and where they coincide it is dark (yellow on a dark background). It opens on the two takes whose opening angles differ most; &#8646; swaps them.
+            <b>Align experiments</b> (on by default) moves B onto A by the part that stands still, such as the nozzle, because takes are rarely framed exactly alike; where B had to move out of the picture it is grey.
+            <b>Shift experiment B (frames)</b> lines the takes up in time when one starts later. Alignment looks for a dark, still silhouette on a light background and does nothing otherwise; it corrects a shift, not a zoom or a turn.</li>
+    </ul>
+    <p>The request can name what to compare (for example which two takes, or side by side or stacked); if it does not, the best default above is used.</p>
+
+    <h3 id="recorded">Recording information</h3>
+    <p>When a clip has a camera header (Photron <code>.cih</code> / <code>.cihx</code>, or an INFINICAM take), IW reads it when the clip is imported: the camera, the true <b>recording rate</b>, the shutter, the picture size, the bit depth, the date and the comment.
+        A converted MP4 only knows its playback rate, so this is the rate to trust; the AI is told it and uses it as the frame rate.</p>
+    <ul>
+        <li>On a dashboard built on a clip analysis (a rendered playback of a recording) the toolbar has a <b>Metadata</b> button (with a camera icon; its panel is titled Recording information). It lists the camera, recording rate, shutter, picture size, bit depth, frames, date, comment and header file; for several takes, one column per take, or one column when they are all the same.</li>
+        <li>The <b>Plume Analysis</b> block also shows a <b>Recorded with</b> line under its title.</li>
+        <li>The analysis report, and so the document and the PDF of such a dashboard, begin with a <b>Recording information</b> section. Nothing is written by the AI: it is read from the header.</li>
+        <li>A clip with no header (a plain MP4) shows nothing: no button and no section. A dashboard on live footage, such as a camera on a factory floor, has no recording to describe and never shows the button.</li>
+    </ul>
+
+<h2 id="report">4. The report</h2>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_10_report_top.jpg" alt="Report: the clip motion report opens in IW, with what was found, the key figures and graphs over time; Save as PDF keeps a copy." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Report: the clip motion report opens in IW, with what was found, the key figures and graphs over time; Save as PDF keeps a copy.</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_11_report_frames.jpg" alt="Further down the report: the reference frame in every view (Picture, Deformation, Motion history, Direction) and on the 3D solid." loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">Further down the report: the reference frame in every view (Picture, Deformation, Motion history, Direction) and on the 3D solid.</figcaption></figure>
 

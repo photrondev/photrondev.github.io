@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-    <meta name="iw-source-sha256" content="e76767029eb7e43aabbdeae6fbb335f0a5552c10abde281e440a05d80c3e0796">
-    <meta name="iw-source-sections" content="(top)=fbcf592be8,h:High-speed clip analysis=ad1cb6917f,nodes=4caf26848e,run=77edd43dc0,block=2fe50ea8db,report=170144781c">
+    <meta name="iw-source-sha256" content="68e1d2263c5f5e10332f73afa5d905bbbe43cafea17659b8775f015486bc6b4b">
+    <meta name="iw-source-sections" content="(top)=fbcf592be8,h:High-speed clip analysis=de43ff2d55,nodes=e52085aecd,run=92f9fadbc3,block=7220fd1422,takes=33d52043b9,compare=ebd0a01b18,recorded=282a3a0fb9,report=170144781c">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ハイスピードのクリップ解析 - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
@@ -28,11 +28,12 @@
 <body>
 <div class="wrap">
     <h1><i class="bi bi-film"></i> ハイスピードのクリップ解析</h1>
-    <p class="lede">ハイスピードのクリップ全体を一度に解析します。物体の動きと変形、引張試験のひずみ、ガラス破壊のき裂、爆発などを解析できます。結果はダッシュボード上でフレームごとにたどることができ、最後に完成したレポートにまとめられます。</p>
-    <nav><a href="#nodes">ノード</a><a href="#run">解析の実行</a><a href="#block">ダッシュボードのブロック</a><a href="#report">レポート</a></nav>
+    <p class="lede">ハイスピードのクリップ全体を一度に解析します。物体の動きと変形、引張試験のひずみ、ガラス破壊のき裂、爆発、スプレーなどを解析できます。結果はダッシュボード上でフレームごとにたどることができ、最後に完成したレポートにまとめられます。</p>
+    <p class="note"><b>解析ダッシュボードとライブダッシュボードの違い。</b>クリップ解析から作ったダッシュボードが<b>解析ダッシュボード</b>です。クリップはすでに解析済みで、各ビューは動画として保存され、時間スライダーでたどります。<a href="live_boards.html"><b>ライブダッシュボード</b></a>は、ラインのカメラなど実行中のワークフローに追従し、その場で更新されます。</p>
+    <nav><a href="#nodes">ノード</a><a href="#run">解析の実行</a><a href="#block">ダッシュボードのブロック</a><a href="#takes">複数のテイク</a><a href="#compare">実験を比較</a><a href="#recorded">記録情報</a><a href="#report">レポート</a></nav>
 
     <h2 id="nodes">1. ノード</h2>
-    <p>5つの C++ ノード（ツールボックスの<b>トラッキング</b>）が、ハイスピードのクリップ全体を GPU で一度だけ解析し（CUDA がなくても CPU 版が動作します）、結果を保持します。結果を開き直したり、表示方法だけを変えたりする場合は、解析し直さずにすぐ表示されます。どのノードもライセンスが必要です（無料のノードには含まれません）。</p>
+    <p>6つの C++ ノード（ツールボックスの<b>トラッキング</b>）が、ハイスピードのクリップ全体を GPU で一度だけ解析し（CUDA がなくても CPU 版が動作します）、結果を保持します。結果を開き直したり、表示方法だけを変えたりする場合は、解析し直さずにすぐ表示されます。どのノードもライセンスが必要です（無料のノードには含まれません）。</p>
     <table>
         <tr><th>ノード</th><th>対象</th><th>得られる結果</th></tr>
         <tr><td><b>Clip Motion Analysis</b><br><code>cv.motion_analysis</code></td><td>高速の衝突やキック：動く物体 1つ</td>
@@ -43,6 +44,10 @@
             <td>新しいき裂が発生した時刻、き裂の起点と進展方向、き裂先端の速度、き裂のネットワーク（長さ、分岐点、放射状き裂と横断き裂）、破片の飛散の様子（矢印、速度のヒートマップ、軌跡）を求めます。</td></tr>
         <tr><td><b>Blast Analysis</b><br><code>cv.blast_analysis</code></td><td>爆発試験：爆風、火球</td>
             <td>衝撃波の半径と速度の時間変化と方向ごとの値、明るさで分類した火球と噴煙の輪郭（炎、煙）、成長の矢印、噴煙の内部の動き、飛散する粒子、カメラの揺れを求めます。<b>除外ボックス</b>で試験台を噴煙の領域から除外できます。</td></tr>
+        <tr><td><b>Plume Analysis</b><br><code>cv.plume_analysis</code></td><td>ノズル、インジェクタ、噴出口から出るスプレー・噴流・プルーム（均一な背景で撮影したもの）</td>
+            <td><b>開き角（円錐角）</b>を、発生源の近くのプルームの輪郭だけから（既定では最初の面から 3～15 mm。それより先では粒子が広がり輪郭が曖昧になるため）フレームごとに求め、それまでの最大値も示します。さらに、数フレームを抜き出した<b>粒子サイズ</b>の分布と、発生源からの距離ごとの<b>粒子速度</b>（はっきり孤立した粒子のみ）を求めます。
+            明るい背景に暗い粒子、暗い背景に明るい粒子のどちらにも対応し（<b>極性</b>は自動のとき背景から判定）、スプレーの向きも問いません。<b>フレームレート</b>には撮影レートを、スケールには <b>mm per pixel</b>、または画面内の既知の長さ（<b>reference mm</b>：例えばノズルの首の高さ）とそのピクセル数（<b>reference px</b>）を指定します。
+            任意の<b>ボックス</b>でプルームを探す範囲を限定できます。ピクセルごとの処理は GPU がある場合は GPU で実行され（どの処理かは <code>results</code> に記録されます）、残りは CPU で実行されます。</td></tr>
         <tr><td><b>RAFT オプティカルフロー</b><br><code>cv.raft_optical_flow</code></td><td>あらゆる動画をフレームごとに</td>
             <td>前のフレームからのすべてのピクセルの動きを GPU 上の RAFT ニューラルネットワークで求め、カラーホイールまたは矢印で表示します。</td></tr>
     </table>
@@ -66,7 +71,7 @@
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_08_3d_view.jpg" alt="3D ビュー：計測した動きを立体上に表示し、フレームの再生に合わせて回転・移動します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">3D ビュー：計測した動きを立体上に表示し、フレームの再生に合わせて回転・移動します。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_09_save_video_menu.jpg" alt="動画を保存：画像のみ、または数値とグラフ付きで、選んだ速度で保存します。「保存」で動画ファイルを書き出します。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">動画を保存：画像のみ、または数値とグラフ付きで、選んだ速度で保存します。「保存」で動画ファイルを書き出します。</figcaption></figure>
 
-    <p>結果は 1つのブロック（<code>clip_analysis</code>、<code>clip_strain</code>、<code>clip_crack</code>、または <code>clip_blast</code>）にまとめられます。</p>
+    <p>結果は 1つのブロック（<code>clip_analysis</code>、<code>clip_strain</code>、<code>clip_crack</code>、<code>clip_blast</code>、または <code>clip_plume</code>）にまとめられます。</p>
     <ul>
         <li><b>ビュー</b>ごとのボタン（動きの場合：変形のヒートマップ、動きの履歴、方向の矢印、画像）と、レンダリングされた動画のすべてのフレームをたどる<b>時間スライダー</b></li>
         <li>そのフレームでの<b>読み取り値</b>とクリップ全体の<b>グラフ</b>。ひずみ、き裂、爆発ではそれぞれのマップも表示されます</li>
@@ -75,7 +80,38 @@
         <li><b>動画を保存</b>：画面上のビューを、画像だけ、または数値とグラフを横に並べて、2×、1×、½×、¼× の速度で保存します（マップは静止画として保存されます。3D ビューはリアルタイムに描画されるため保存できません）。</li>
     </ul>
 
-    <h2 id="report">4. レポート</h2>
+    <h3 id="takes">同じ実験の複数のテイク（プルーム）</h3>
+    <p>同じ実験のテイクである複数のクリップが指定されると、IW はクリップごとに同じ設定の Plume Analysis ノードを 1 つずつ作り、すべてをまとめた
+        <code>clip_plume</code> ブロックを 1 つ作ります。</p>
+    <ul>
+        <li>テイクごとの<b>ピル</b>と<b>Overall</b>（総合）。Overall には、テイクごとに開き角、最大角、粒子サイズと速度の中央値が並び、全体をまとめた合計行があります
+            （開き角はテイクの平均、最大角は最大値、サイズと速度はすべての粒子を合わせたもの）。各行の<b>チェック</b>を外すと、そのテイクを合計から除きます。</li>
+        <li>複数テイクのブロックの<b>レポート</b>は、総合ページに続いて各テイクのレポートを 1 つにまとめて開きます。スケール、フレームレート、極性がテイク間で違う場合は警告します。</li>
+    </ul>
+
+    <h3 id="compare">実験を比較</h3>
+    <p>テイクが 2 つ以上あると、ブロックには常にピルの右に<b>実験を比較</b>ボタンが表示されます。リクエストに書く必要はありません。複数の動画はタイルに収まらないため、専用のページが開きます
+        （<b>Esc</b> または &times; で閉じる、スペースで再生、矢印キーで 1 フレームずつ移動）。</p>
+    <ul>
+        <li><b>並べて表示</b>：すべてのテイクを 1 ページに、<b>1 本のタイムライン</b>で表示します。スライダーと再生ボタンは 1 つで、すべてが一緒に動き、各テイクにその時点の開き角が表示されます。
+            表示内容は<b>元の映像</b>、<b>開き角</b>、<b>粒子と速度</b>から選べます。長さの違うテイクは最後のフレームで止まります。</li>
+        <li><b>A/B 重ね合わせ</b>：<b>実験A</b>と<b>実験B</b>を選ぶと、2 色で 1 つの画像に重ねます。<b>赤</b>は A だけ、<b>緑</b>は B だけにあり、重なる部分は暗い色（暗い背景では黄色）になります。
+            最初は開き角の差が最も大きい 2 つのテイクが選ばれ、&#8646; で入れ替えられます。<b>実験を位置合わせ</b>（初期設定でオン）は、ノズルのような静止部分で B を A に合わせます。テイクの構図が完全に同じことは稀だからです。B が画面外に出た部分は灰色になります。
+            <b>実験Bをずらす（フレーム）</b>は、片方の開始が遅いときに時間を合わせます。位置合わせは、明るい背景の暗く動かないシルエットを使い、それがなければ何もしません。補正するのはずれだけで、拡大や回転は補正しません。</li>
+    </ul>
+    <p>リクエストで比べるもの（どの 2 つのテイクか、並べて表示か重ね合わせか）を指定することもできます。指定がなければ上の既定の比較になります。</p>
+
+    <h3 id="recorded">記録情報</h3>
+    <p>クリップにカメラのヘッダー（Photron の <code>.cih</code> / <code>.cihx</code>、または INFINICAM のテイク）がある場合、IW はクリップの取り込み時にそれを読み取り、カメラ、実際の<b>撮影レート</b>、シャッター、画像サイズ、ビット深度、日付、コメントを保持します。
+        変換した MP4 には再生レートしかないため、信頼できるのはこの撮影レートです。AI にもこのレートが伝えられ、フレームレートとして使われます。</p>
+    <ul>
+        <li>クリップ解析（記録のレンダリング再生）を元にしたダッシュボードでは、ツールバーに<b>メタデータ</b>ボタン（カメラのアイコン。開くパネルの題名は「記録情報」）が表示されます。カメラ、撮影レート、シャッター、画像サイズ、ビット深度、フレーム数、日付、コメント、ヘッダーファイルを一覧表示します。複数のテイクではテイクごとに 1 列で、すべて同じなら 1 列にまとめます。</li>
+        <li><b>Plume Analysis</b> ブロックには、タイトルの下に<b>記録に使用</b>の行も表示されます。</li>
+        <li>解析レポート、およびそのダッシュボードのドキュメントと PDF は、先頭に<b>記録情報</b>のセクションを持ちます。AI が書くものではなく、ヘッダーから読み取った内容です。</li>
+        <li>ヘッダーのないクリップ（通常の MP4）では、ボタンもセクションも表示されません。工場のカメラなどのライブ映像のダッシュボードには、説明する記録がないため、ボタンは表示されません。</li>
+    </ul>
+
+<h2 id="report">4. レポート</h2>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_10_report_top.jpg" alt="レポート：クリップの動きのレポートが IW 内で開き、検出した内容、主要な数値、時間変化のグラフが表示されます。「Save as PDF」（PDF として保存）でコピーを保存できます。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">レポート：クリップの動きのレポートが IW 内で開き、検出した内容、主要な数値、時間変化のグラフが表示されます。「Save as PDF」（PDF として保存）でコピーを保存できます。</figcaption></figure>
     <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/showcase_05_11_report_frames.jpg" alt="レポートの後半：基準フレームを各ビュー（Picture、Deformation、Motion history、Direction）と 3D の立体上に表示しています。" loading="lazy"><figcaption style="color:#8b95a5;font-size:13px">レポートの後半：基準フレームを各ビュー（Picture、Deformation、Motion history、Direction）と 3D の立体上に表示しています。</figcaption></figure>
 
