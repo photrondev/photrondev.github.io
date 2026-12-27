@@ -101,7 +101,7 @@
 <div class="wrap">
     <h1><i class="bi bi-building"></i> スマートビルディング エディション</h1>
     <p class="lede">複数のカメラに映る人を 1 枚のフロアマップ上で追跡し、転倒を知らせます。表示するのは番号だけで、名前は扱いません。</p>
-    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#watch">監視</a><a href="#setup">自分の建物で使う</a><a href="#ask">履歴と質問</a><a href="#dashboard">ライブダッシュボード</a><a href="#app">アプリにする</a><a href="#details">詳細</a></nav>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#watch">監視</a><a href="#setup">自分の建物で使う</a><a href="#twin">デジタルツイン</a><a href="#ask">履歴と質問</a><a href="#dashboard">ライブダッシュボード</a><a href="#app">アプリにする</a><a href="#details">詳細</a></nav>
 
     <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/building_01_home.jpg" alt="スマートビルディングのホーム：場所ごとのタイルと病院のデモ" loading="eager">
         <figcaption>スマートビルディングのホーム。場所の種類ごとにタイルがあります。どのタイルにもデモが付いています（カメラ 4 台のシミュレーション映像）。</figcaption></figure>
@@ -112,6 +112,7 @@
         <a class="yt" data-id="0G0o91DcwMQ" href="https://youtu.be/0G0o91DcwMQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/0G0o91DcwMQ/hqdefault.jpg')"><span>倉庫（英語）</span></a>
         <a class="yt" data-id="30tDLkOKEjk" href="https://youtu.be/30tDLkOKEjk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/30tDLkOKEjk/hqdefault.jpg')"><span>工場（英語）</span></a>
         <a class="yt" data-id="6tn8HogLaKo" href="https://youtu.be/6tn8HogLaKo" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/6tn8HogLaKo/hqdefault.jpg')"><span>空港（英語）</span></a>
+        <a class="yt" data-id="UEK2N3dFhAI" href="https://youtu.be/UEK2N3dFhAI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/UEK2N3dFhAI/hqdefault.jpg')"><span>もう一つの方法：デジタルツイン（英語）</span></a>
     </div>
 
     <h2 id="for">用途</h2>
@@ -147,6 +148,14 @@
             <p><b>新しいエリア</b> を押して角をクリックし、知らせる条件を選びます（誰かが入った、長くとどまっている、人が多すぎる、逆方向に進んだ）。ベッドを指定しておくと、そこで横になっていても転倒とは見なしません。最後のステップ「確認」で、走っている人と置き去りの荷物の通知をオンにできます。荷物は、秒数と持ち主までの距離を指定します。</p></section>
         <section class="step wide"><h3><b>5</b>確認</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_05_check.jpg" alt="カメラに映る床の範囲" loading="lazy">
             <p>緑は 2 台以上のカメラに映る範囲、赤はどのカメラにも映らない範囲です。確認したら開始します。</p></section>
+    </div>
+
+    <h2 id="twin">もう一つの方法：デジタルツイン</h2>
+    <p>これは追加の機能です。基本の方法は平面図のままで、ここまでの機能はすべてスキャンがなくても使えます。</p>
+    <div class="steps">
+        <section class="step wide"><h3>3D スキャンの中の人とアラート</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_10_twin.jpg" alt="倉庫の 3D スキャンの中に表示された転倒と、それが映ったカメラへの線" loading="lazy">
+            <p>建物の中を歩いて撮影します。1 回目は目の高さで、2 回目はカメラを高く持ち、見下ろすように撮ります。<b>Splat Studio</b> がその動画を 3D スキャンにします。建物を開いて <b>デジタルツイン</b> を押し、スキャンを選んで、スキャンと平面図で同じ場所をクリックします（3 か所以上、できれば 4 か所）。カメラ、エリア、人、アラートはサイトの設定がそのまま使われます。</p>
+            <p>アラートをクリックするとその場所が表示されます。カメラを選ぶとそのカメラからの視点になり、実際の映像へ徐々に切り替えられます。スキャンの表示には NVIDIA のグラフィックスカードが必要です。ない場合は平面図が表示されます。</p></section>
     </div>
 
     <h2 id="ask">履歴と質問</h2>
