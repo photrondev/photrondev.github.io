@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="iw-source-sha256" content="e99c9d79513584a532d0c75afcc0ec5197a66fd0e52d3992502108049cb2c1ea">
+<meta name="iw-source-sections" content="(top)=ee7e20177d,h:Smart Building Edition=5b7d9c5c41,for=05da0068c8,start=35c52ff5fc,watch=dad77d220c,h:Cameras and floor map=5d47e71442,h:Alerts=fce4351ef6,h:The video of an alert=5191c6ee75,setup=8133742d51,h:1Floor=1c4060c5ad,h:2Cameras=b207139a88,h:3Match the floor=7db977f263,h:4Zones=6a7e4e2a00,h:5Check=3ecdb7bf8a,ask=1239fe7f93,dashboard=0356bb2cc5,h:The screen for every day=3ecc1f2239,h:How alerts are told=cbd0838f62,app=73a8003c71,details=86d2396963">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマートシティ エディション - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root { --bg: #0b0d11; --panel: #111722; --line: #1e40af; --txt: #e6e9ef; --muted: #8b95a5; --acc: #f5c518; --acc2: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 i { color: var(--acc); }
+    h2 { font-size: 21px; margin: 40px 0 10px; color: var(--acc2); scroll-margin-top: 12px; }
+    h3 { font-size: 16px; margin: 0 0 4px; scroll-margin-top: 12px; }
+    .lede { color: var(--muted); max-width: 78ch; margin: 4px 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    nav a { color: var(--acc2); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; overflow-wrap: anywhere; }
+    kbd { background: #1a2230; border: 1px solid #2a3342; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px Consolas, monospace; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; margin: 12px 0; }
+    .tip { background: #0b1a2e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: #cfe2ff; margin: 12px 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 12px 0 18px; }
+    figure img, .step img, .card img, .pair img { border: 1px solid #2a2f3a; border-radius: 8px; background: #0b0f16; }
+    figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .hero img { width: auto; max-width: 100%; max-height: max(320px, calc(100vh - 300px)); margin: 0 auto; }
+    figure.mid img { max-width: min(820px, 100%); }
+    .hero figcaption { font-size: 14px; color: #c3cad6; }
+    /* steps: picture + 1-2 lines */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 10px 0; }
+    .step { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 12px; padding: 12px; min-width: 0; scroll-margin-top: 12px; }
+    .step h3 { display: flex; gap: 8px; align-items: center; }
+    .step h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #0b0f16; font-size: 13px; flex: none; }
+    .step img { margin: 8px 0 6px; max-height: 480px; object-fit: contain; width: 100%; }
+    .step p { margin: 0; font-size: 14px; color: #c9d1dc; }
+    .wide { grid-column: 1 / -1; }
+    /* reference cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+    .card { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px; min-width: 0; scroll-margin-top: 12px; }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: #b6c0cc; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .pair > * { min-width: 0; }
+    table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+    table.t th, table.t td { border-bottom: 1px solid #1f2a3a; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.t th { color: var(--muted); font-weight: 600; }
+    table.t td:first-child { white-space: nowrap; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    details { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+    details summary { cursor: pointer; color: var(--acc2); font-weight: 600; }
+    ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+    /* videos: lite embeds (a picture until clicked) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .vids.small { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+        .steps, .pair { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card p { font-size: 12.5px; }
+        h2 { font-size: 19px; }
+        table.t td:first-child { white-space: normal; }
+    }
+    .hero picture { display: block; }
+    .pair.fit { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+    @media (max-width: 900px) { .pair.fit { grid-template-columns: 1fr; } }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+    .fact { background: var(--panel); border: 1px solid #1f2a3a; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #c9d1dc; min-width: 0; }
+    .fact > b:first-child { display: block; color: var(--txt); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+    .old-anchors { position: absolute; }
+    .step img.narrow { width: auto; max-width: 100%; max-height: 520px; margin: 8px auto 6px; }
+    .step.wide img { width: auto; max-height: 600px; margin: 8px auto 6px; }
+    .step.side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+    .step.side h3 { grid-column: 1 / -1; }
+    .step.side img.narrow { margin: 4px 0 0; max-height: 560px; }
+    .step.side p { align-self: center; font-size: 14.5px; }
+    @media (max-width: 600px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    @media (max-width: 600px) { .vids.small { grid-template-columns: 1fr 1fr; gap: 8px; } .vids.small .yt span { font-size: 11px; padding-top: 12px; } }
+    a.openbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #f5b82e; color: #16181d; font-weight: 600; text-decoration: none; }
+    a.openbtn:hover { filter: brightness(1.08); }
+    .steps + .steps { margin-top: 16px; }
+    .steps.duo { grid-template-columns: minmax(0, 322px) minmax(0, 1fr); }
+    .steps.duo .step img.narrow { width: auto; max-width: 100%; max-height: none; margin: 8px auto 6px; }
+    @media (max-width: 900px) { .steps.duo { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .step.side { grid-template-columns: 1fr; } .step.side img.narrow { margin: 6px auto; } }
+    table.t td:first-child { white-space: normal; min-width: 8em; }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-signpost-split"></i> スマートシティ エディション</h1>
+    <p class="lede">公園と道路を 1 枚の地図で見守り、火災、速度超過、閉園時に残っている人を知らせます。表示するのは番号だけで、名前は扱いません。</p>
+    <nav><a href="#for">用途</a><a href="#start">起動</a><a href="#watch">監視</a><a href="#alerts">アラート</a><a href="#setup">自分の町で使う</a><a href="#dashboard">ライブダッシュボード</a><a href="#details">詳細</a></nav>
+
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/city_01_home.jpg" alt="スマートシティのホーム：村、公園、道路のタイル" loading="eager">
+        <figcaption>スマートシティのホーム。デモは実在の場所の写真に、シミュレーションの人、車、火、水を重ねた映像です。</figcaption></figure>
+
+    <h2 id="for">用途</h2>
+    <div class="vids one">
+        <a class="yt" data-id="43_RMsoMlJM" href="https://youtu.be/43_RMsoMlJM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/43_RMsoMlJM/hqdefault.jpg')"><span>8 分でわかる Smart City Edition：GIS データも（英語）</span></a>
+    </div>
+    <p>公園や道路に固定カメラを設置している市町村向けです。人と車両を、上から見た地図の上で追跡します。顔認識もナンバープレートの読み取りも行いません。</p>
+    <div class="facts"><div class="fact"><b>ライセンス</b>Smart City（専用ライセンス）</div><div class="fact"><b>エディション ID</b><code>city</code></div><div class="fact"><b>ライブカメラ</b>NVIDIA のグラフィックスカードが必要です</div></div>
+    <div class="note"><b>職員を助けるもので、職員の代わりにはなりません。</b> テストはシミュレーション映像だけで行っており、実際の町ではまだ試していません。見逃しも誤報もあり得ます。測った速度は目安であり、取り締まりの証拠にはなりません。緊急事態に気づく唯一の手段として使わないでください。</div>
+
+    <h2 id="start">起動</h2>
+    <p>デスクトップのショートカット <b>InfiniWorkflow Editions</b> で <b>Smart City Edition</b> のタイルを選ぶか、<code>app.py -edition city</code> を実行します。<b>公園</b>または<b>道路</b>のタイルで<b>デモ</b>を押します。初回はデモ映像とモデルをダウンロードします。</p>
+
+    <h2 id="watch">監視</h2>
+    <div class="vids">
+        <a class="yt" data-id="XgPi2A7Jtrk" href="https://youtu.be/XgPi2A7Jtrk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/XgPi2A7Jtrk/hqdefault.jpg')"><span>公園（英語）</span></a>
+        <a class="yt" data-id="ql9UL5xWDtk" href="https://youtu.be/ql9UL5xWDtk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ql9UL5xWDtk/hqdefault.jpg')"><span>通り（英語）</span></a>
+        <a class="yt" data-id="ClDKuS9UPLM" href="https://youtu.be/ClDKuS9UPLM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ClDKuS9UPLM/hqdefault.jpg')"><span>村とライブダッシュボード（英語）</span></a>
+    </div>
+    <div class="steps">
+        <section class="step wide"><h3>カメラと地図</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_02_street.jpg" alt="速度超過の車が映る道路、上から見た地図、アラート" loading="lazy">
+            <p>広く映すカメラと近くを映すカメラが、同じ場所を見ています。人と車両は地図上の点になります。破線の印は、カメラが一時的に見失った人や車両の、推定される位置です。アラートをクリックすると、その時点に移動します。</p></section>
+        <section class="step"><h3>閉園時の公園</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_03_park.jpg" alt="閉園時刻の公園と、まだ残っている人" loading="lazy">
+            <p>閉園時刻になると、退出を確認できなかった人の数と、最後に見えた場所を知らせます。</p></section>
+        <section class="step"><h3>夜間</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_04_night.jpg" alt="人に印が付いた公園のサーマル映像" loading="lazy">
+            <p>サーマルカメラは暗闇でも体温のある人を見つけます。セットアップでカメラのボタンをオンにします。</p></section>
+    </div>
+
+    <h2 id="alerts">アラート</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>アラート</th><th>条件</th></tr>
+        <tr><td>速度超過</td><td>その道路の制限速度を明らかに超えた状態が約 1 秒続いたとき</td></tr>
+        <tr><td>車道で停車</td><td>車両が車道に、設定した秒数（初期値 8 秒）より長く止まったとき</td></tr>
+        <tr><td>逆走</td><td>車両が車線の向きと逆に走ったとき</td></tr>
+        <tr><td>信号無視</td><td>赤信号のときに車両が停止線を越えたとき</td></tr>
+        <tr><td>ニアミス</td><td>車両が人に接触しそうになったとき</td></tr>
+        <tr><td>火災</td><td>何かが同じ場所で燃え続けたとき</td></tr>
+        <tr><td>道路の冠水</td><td>道路の一部が水に覆われたとき。初期設定はオフです。雲の影を水と見間違えることがあります</td></tr>
+        <tr><td>置き去り</td><td>持ち主がいなくなった荷物。公園と道路では初期設定はオフです</td></tr>
+        <tr><td>閉園時に退出未確認</td><td>設定した閉園時刻に、まだ人が残っているとき</td></tr>
+        <tr><td>閉園後に人がいます</td><td>閉園後に人が入ってきた、または残っているとき</td></tr>
+    </table></div>
+    <p>確認済み、クローズ、誤報、アラートの動画、履歴、質問、メッセージの使い方は、<a href="building_edition.html">スマートビルディング エディション</a>と同じです。</p>
+
+    <h2 id="setup">自分の町で使う</h2>
+    <div class="vids one">
+        <a class="yt" data-id="3bgYQgiWna0" href="https://youtu.be/3bgYQgiWna0" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/3bgYQgiWna0/hqdefault.jpg')"><span>自分の通りや公園を設定する（英語）</span></a>
+    </div>
+    <div class="steps">
+        <section class="step wide" id="gis"><h3>市の GIS データがあれば、描く必要はありません</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_gis.jpg" alt="市の地図データから見つけた通り。車線、向き、制限速度が入っている" loading="lazy">
+            <p><b>新しいサイト</b>を押し、<b>GISデータ</b>を選んで<b>地図ファイルを追加</b>します。通りを検索するか、黄色い枠を通りの上に動かします。車線、向き、制限速度、建物、公園、門はファイルから読み込まれます。続けて手順 2 に進みます。</p></section>
+        <section class="step"><h3><b>1</b>地図</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_map.jpg" alt="サイトの地面として使う、上から見た地図" loading="lazy">
+            <p>GIS データがない場合は、<b>新しいサイト</b>を押し、<b>上から見た地図</b>（航空写真など）を選んで、大きさをメートルで入力します。</p></section>
+        <section class="step"><h3><b>2</b>カメラ</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_cameras.jpg" alt="公園の 2 台のカメラ" loading="lazy">
+            <p>映像ファイルまたはストリームのアドレスを追加します。サーマルカメラの場合は温度計のボタンを押します。</p></section>
+        <section class="step"><h3><b>3</b>地図と合わせる</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_match.jpg" alt="カメラ映像と地図で同じ点をクリックしたところ" loading="lazy">
+            <p>縁石、小道、白線など、同じ場所を映像と地図の両方でクリックします。最低 4 か所、できれば 6 か所です。青い線は 5 m 間隔です。</p></section>
+        <section class="step"><h3><b>4</b>道路とエリア</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_roads.jpg" alt="制限速度を設定した車線" loading="lazy">
+            <p>GIS データの車線はすでに入っており、変更もできます。ない場合は、車線ごとにエリアを描きます。「<b>道路または車線です</b>」にチェックを入れ、<b>制限速度</b>と向きを設定します。「<b>信号機の停止線まで</b>」では信号機のランプをクリックします。公園では、すべての門を「<b>出口です</b>」にします。</p></section>
+        <section class="step wide"><h3><b>5</b>確認</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_check.jpg" alt="知らせる内容と閉園時刻" loading="lazy">
+            <p>知らせてほしい内容を選び、閉園時刻を設定して開始します。</p></section>
+    </div>
+
+    <h2 id="dashboard">ライブダッシュボード</h2>
+    <div class="steps">
+        <section class="step wide"><h3>Street Watch</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_06_street.jpg" alt="Street Watch ダッシュボード：地図、カメラ 2 台、アラート、検索" loading="lazy">
+            <p><b>demos &gt; Security</b> を開き、<b>Street Watch Dashboard</b> または <b>Park Watch Dashboard</b> を選んで再生を押します。その前に一度、対応するタイルで<b>デモ</b>を押しておきます。カメラをクリックすると大きく表示し、アラートをクリックするとその動画を再生します。</p></section>
+        <section class="step wide"><h3>Park Watch</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_07_park.jpg" alt="閉園時刻の Park Watch ダッシュボード" loading="lazy">
+            <p>公園用の同じ画面です。閉園時刻に対応しています。</p></section>
+    </div>
+    <div class="tip"><b>グラフィックスカード</b> 公園と道路のライブ監視には NVIDIA のグラフィックスカードが必要です。1 回の解析は、あり で約 0.15 秒、なし で約 2.7 秒かかります。ない場合は録画した映像を解析してください。</div>
+
+    <h2 id="details">詳細</h2>
+    <div class="scroll"><table class="t">
+        <tr><th>GIS データ</th><th></th></tr>
+        <tr><td>ファイル</td><td>Shapefile（.shp と .dbf、.prj、または .zip）、GeoPackage、GeoJSON、Esri JSON、KML / KMZ、OpenStreetMap（.osm）、GeoTIFF、ワールドファイル付きの画像</td></tr>
+        <tr><td>座標系</td><td>WGS 84、UTM、Web メルカトル、日本の平面直角座標系、英国 National Grid、Lambert-93、MGA。米国の State Plane などは .prj ファイルから読み取ります</td></tr>
+        <tr><td>道路から読み取る項目</td><td>名前、制限速度、一方通行、幅または車線数。制限速度の記載がない道路には、入力した値を使います。広い道路では車線を確認してください。1 方向が 1 つのエリアになります。</td></tr>
+        <tr><td>大きさ</td><td>1 つのサイトは最大 500 x 500 m です。ファイルは市全体のものでかまいません。</td></tr>
+        <tr><td>市の GIS に戻す</td><td><b>履歴 &gt; GeoJSON</b> で、アラートを経度と緯度付きの点として保存します。</td></tr>
+        <tr><td>ファイルが手元にない場合</td><td><b>架空の村で試す</b></td></tr>
+    </table></div>
+    <div class="scroll"><table class="t">
+        <tr><th>タイル</th><th>開くもの</th></tr>
+        <tr><td>村全体</td><td>デモの村の 1 日を 1 ページにまとめた画面</td></tr>
+        <tr><td>公園、道路</td><td>スタジオとデモ</td></tr>
+        <tr><td>ワークフローエディター</td><td>このエディションのノードのみ（<a href="flowgraph.html">ワークフローエディター</a>）</td></tr>
+    </table></div>
+    <p class="cap">デモの写真：Rodhullandemu、PopePompus（Wikimedia Commons）の写真を加工、CC BY-SA 4.0。人物：Microsoft Rocketbox（MIT）。車：SAAB 9-5 (blendffnike), Volvo 240 (Libau Media), Old car (Dan), Mitsubishi Pickup (David_Holiday), Nissan 200SX (Lexyc16), Ford Country Sedan (Dodocaedro), Sketchfab, CC BY。</p>
+
+    <p>関連: <a href="building_edition.html">スマートビルディング エディション</a> &middot; <a href="live_boards.html">シート、ダッシュボード、ドキュメント</a> &middot; <a href="editions_guide.html">すべてのエディション</a> &middot; <a href="index.html">ユーザーガイド</a></p>
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>
