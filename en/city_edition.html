@@ -106,20 +106,22 @@
 
     <h2 id="for">What it is for</h2>
     <div class="vids one">
-        <a class="yt" data-id="43_RMsoMlJM" href="https://youtu.be/43_RMsoMlJM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/43_RMsoMlJM/hqdefault.jpg')"><span>The Smart City Edition in eight minutes, with GIS</span></a>
+        <a class="yt" data-id="nJ-EpLBx5pI" href="https://youtu.be/nJ-EpLBx5pI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/nJ-EpLBx5pI/hqdefault.jpg')"><span>The Smart City Edition in eight minutes, with GIS</span></a>
     </div>
     <p>For towns and cities with fixed cameras over a park or a street. People and vehicles are followed on a map seen from above. There is no face recognition and no number plate reading.</p>
     <div class="facts"><div class="fact"><b>Licence</b>Smart City (its own licence)</div><div class="fact"><b>Edition id</b><code>city</code></div><div class="fact"><b>Live cameras</b>Need an NVIDIA graphics card</div></div>
     <div class="note"><b>It helps staff, it does not replace them.</b> It has been tested on simulated films only, not yet on a real town. It can miss something and it can raise a false alarm. A measured speed is a hint, not evidence for a fine. Do not use it as the only way to notice an emergency.</div>
 
     <h2 id="start">Starting</h2>
-    <p>Pick the <b>Smart City Edition</b> tile in <b>InfiniWorkflow Editions</b> (the desktop shortcut), or run <code>app.py -edition city</code>. Press <b>Demo</b> on <b>Park</b> or <b>Streets</b>. The first time, IW downloads the demo films and the models.</p>
+    <p>Pick the <b>Smart City Edition</b> tile in <b>InfiniWorkflow Editions</b> (the desktop shortcut), or run <code>app.py -edition city</code>. Press <b>Demo</b> on <b>Park</b> or <b>Streets</b>, or on a question under <b>What do you want to know?</b>. The first time, IW downloads the demo films and the models.</p>
 
     <h2 id="watch">Watch</h2>
     <div class="vids">
-        <a class="yt" data-id="XgPi2A7Jtrk" href="https://youtu.be/XgPi2A7Jtrk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/XgPi2A7Jtrk/hqdefault.jpg')"><span>The park</span></a>
-        <a class="yt" data-id="ql9UL5xWDtk" href="https://youtu.be/ql9UL5xWDtk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ql9UL5xWDtk/hqdefault.jpg')"><span>The street</span></a>
+        <a class="yt" data-id="qLiEgbv4XPg" href="https://youtu.be/qLiEgbv4XPg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/qLiEgbv4XPg/hqdefault.jpg')"><span>The park</span></a>
+        <a class="yt" data-id="TGod7vQkTIs" href="https://youtu.be/TGod7vQkTIs" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/TGod7vQkTIs/hqdefault.jpg')"><span>The street</span></a>
         <a class="yt" data-id="ClDKuS9UPLM" href="https://youtu.be/ClDKuS9UPLM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ClDKuS9UPLM/hqdefault.jpg')"><span>The village and the live dashboards</span></a>
+        <a class="yt" data-id="G7mrlDQwJBA" href="https://youtu.be/G7mrlDQwJBA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/G7mrlDQwJBA/hqdefault.jpg')"><span>Is everyone out?</span></a>
+        <a class="yt" data-id="EQeFWkLzRNM" href="https://youtu.be/EQeFWkLzRNM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/EQeFWkLzRNM/hqdefault.jpg')"><span>What if we moved it?</span></a>
     </div>
     <div class="steps">
         <section class="step wide"><h3>Cameras and map</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_02_street.jpg" alt="A street with a speeding car, the map from above and the alerts" loading="lazy">
@@ -129,6 +131,8 @@
         <section class="step"><h3>At night</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_04_night.jpg" alt="A thermal picture of the park with a person marked" loading="lazy">
             <p>A thermal camera finds warm people in the dark. Turn its button on in the setup.</p></section>
     </div>
+
+    <div class="tip"><b>Live or recorded</b> A label beside the time always says which one you see. <b>Live</b> follows the cameras, about 3 s behind them, and opens a serious alert by itself. A click on an alert or on the timeline goes back: the label turns to <b>Recorded</b>, and <b>Go to live</b> returns. Live pictures are kept for about a minute, and every alert keeps its video. The timeline shows the last <b>10 min</b>; choose <b>1 h</b> or <b>All</b> beside it to see more.</div>
 
     <h2 id="alerts">Alerts</h2>
     <div class="scroll"><table class="t">
@@ -144,7 +148,7 @@
         <tr><td>Not seen leaving at closing</td><td>Somebody is still inside at the closing time you set</td></tr>
         <tr><td>Somebody here after closing</td><td>Somebody comes in or is there after closing</td></tr>
     </table></div>
-    <p>Seen, Close, False alarm, videos of alerts, history, questions and messages work as in the <a href="building_edition.html">Smart Building Edition</a>.</p>
+    <p>Seen, Close, False alarm, videos of alerts, history, questions, messages, <b>What if we moved it?</b> and the warning about a camera that has moved work as in the <a href="building_edition.html">Smart Building Edition</a>.</p>
 
     <h2 id="setup">Your own town</h2>
     <div class="vids one">
@@ -162,7 +166,7 @@
         <section class="step"><h3><b>4</b>Roads and areas</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_roads.jpg" alt="One lane of a road with its speed limit" loading="lazy">
             <p>Lanes from GIS data are here already, and can be changed. Otherwise draw each lane as an area. Tick <b>is a road or one lane of it</b>, set the <b>speed limit</b> and the direction. With <b>ends at a traffic light</b>, click its lamps. In a park, mark every gate with <b>is a way out</b>.</p></section>
         <section class="step wide"><h3><b>5</b>Check</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_check.jpg" alt="What to be told about, and the closing time" loading="lazy">
-            <p>Choose what to be told about, set the closing time, then start.</p></section>
+            <p>Choose what to be told about, set the closing time, and whether speeds are shown in km/h or mph. Then start. A site made from US or British GIS data starts in mph.</p></section>
     </div>
 
     <h2 id="dashboard">Live dashboards</h2>

@@ -108,20 +108,22 @@
 
     <h2 id="for">用途</h2>
     <div class="vids one">
-        <a class="yt" data-id="43_RMsoMlJM" href="https://youtu.be/43_RMsoMlJM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/43_RMsoMlJM/hqdefault.jpg')"><span>8 分でわかる Smart City Edition：GIS データも（英語）</span></a>
+        <a class="yt" data-id="nJ-EpLBx5pI" href="https://youtu.be/nJ-EpLBx5pI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/nJ-EpLBx5pI/hqdefault.jpg')"><span>8 分でわかる Smart City Edition：GIS データも（英語）</span></a>
     </div>
     <p>公園や道路に固定カメラを設置している市町村向けです。人と車両を、上から見た地図の上で追跡します。顔認識もナンバープレートの読み取りも行いません。</p>
     <div class="facts"><div class="fact"><b>ライセンス</b>Smart City（専用ライセンス）</div><div class="fact"><b>エディション ID</b><code>city</code></div><div class="fact"><b>ライブカメラ</b>NVIDIA のグラフィックスカードが必要です</div></div>
     <div class="note"><b>職員を助けるもので、職員の代わりにはなりません。</b> テストはシミュレーション映像だけで行っており、実際の町ではまだ試していません。見逃しも誤報もあり得ます。測った速度は目安であり、取り締まりの証拠にはなりません。緊急事態に気づく唯一の手段として使わないでください。</div>
 
     <h2 id="start">起動</h2>
-    <p>デスクトップのショートカット <b>InfiniWorkflow Editions</b> で <b>Smart City Edition</b> のタイルを選ぶか、<code>app.py -edition city</code> を実行します。<b>公園</b>または<b>道路</b>のタイルで<b>デモ</b>を押します。初回はデモ映像とモデルをダウンロードします。</p>
+    <p>デスクトップのショートカット <b>InfiniWorkflow Editions</b> で <b>Smart City Edition</b> のタイルを選ぶか、<code>app.py -edition city</code> を実行します。<b>公園</b>または<b>道路</b>のタイル、または「<b>何を知りたいですか？</b>」の質問で<b>デモ</b>を押します。初回はデモ映像とモデルをダウンロードします。</p>
 
     <h2 id="watch">監視</h2>
     <div class="vids">
-        <a class="yt" data-id="XgPi2A7Jtrk" href="https://youtu.be/XgPi2A7Jtrk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/XgPi2A7Jtrk/hqdefault.jpg')"><span>公園（英語）</span></a>
-        <a class="yt" data-id="ql9UL5xWDtk" href="https://youtu.be/ql9UL5xWDtk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ql9UL5xWDtk/hqdefault.jpg')"><span>通り（英語）</span></a>
+        <a class="yt" data-id="qLiEgbv4XPg" href="https://youtu.be/qLiEgbv4XPg" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/qLiEgbv4XPg/hqdefault.jpg')"><span>公園（英語）</span></a>
+        <a class="yt" data-id="TGod7vQkTIs" href="https://youtu.be/TGod7vQkTIs" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/TGod7vQkTIs/hqdefault.jpg')"><span>通り（英語）</span></a>
         <a class="yt" data-id="ClDKuS9UPLM" href="https://youtu.be/ClDKuS9UPLM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/ClDKuS9UPLM/hqdefault.jpg')"><span>村とライブダッシュボード（英語）</span></a>
+        <a class="yt" data-id="G7mrlDQwJBA" href="https://youtu.be/G7mrlDQwJBA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/G7mrlDQwJBA/hqdefault.jpg')"><span>全員が出ましたか?（英語）</span></a>
+        <a class="yt" data-id="EQeFWkLzRNM" href="https://youtu.be/EQeFWkLzRNM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/EQeFWkLzRNM/hqdefault.jpg')"><span>移動したらどうなる？（英語）</span></a>
     </div>
     <div class="steps">
         <section class="step wide"><h3>カメラと地図</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_02_street.jpg" alt="速度超過の車が映る道路、上から見た地図、アラート" loading="lazy">
@@ -131,6 +133,8 @@
         <section class="step"><h3>夜間</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_04_night.jpg" alt="人に印が付いた公園のサーマル映像" loading="lazy">
             <p>サーマルカメラは暗闇でも体温のある人を見つけます。セットアップでカメラのボタンをオンにします。</p></section>
     </div>
+
+    <div class="tip"><b>ライブと録画</b> 今見ているのがどちらかは、時刻の横のラベルでいつでも分かります。<b>ライブ</b> はカメラの映像を約 3 秒遅れで追い、重大なアラートは自動で開きます。アラートやタイムラインをクリックすると過去に戻り、ラベルが <b>録画済み</b> に変わります。<b>ライブに戻る</b> で今の映像に戻ります。ライブ映像が残るのは約 1 分間で、アラートの動画はそれぞれ保存されます。タイムラインには直近の <b>10 分</b> が表示されます。さらに前を見るには、横の <b>1 時間</b> か <b>すべて</b> を選びます。</div>
 
     <h2 id="alerts">アラート</h2>
     <div class="scroll"><table class="t">
@@ -146,7 +150,7 @@
         <tr><td>閉園時に退出未確認</td><td>設定した閉園時刻に、まだ人が残っているとき</td></tr>
         <tr><td>閉園後に人がいます</td><td>閉園後に人が入ってきた、または残っているとき</td></tr>
     </table></div>
-    <p>確認済み、クローズ、誤報、アラートの動画、履歴、質問、メッセージの使い方は、<a href="building_edition.html">スマートビルディング エディション</a>と同じです。</p>
+    <p>確認済み、クローズ、誤報、アラートの動画、履歴、質問、メッセージ、「<b>移動したらどうなる？</b>」、カメラの向きが変わったときの警告の使い方は、<a href="building_edition.html">スマートビルディング エディション</a>と同じです。</p>
 
     <h2 id="setup">自分の町で使う</h2>
     <div class="vids one">
@@ -164,7 +168,7 @@
         <section class="step"><h3><b>4</b>道路とエリア</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_roads.jpg" alt="制限速度を設定した車線" loading="lazy">
             <p>GIS データの車線はすでに入っており、変更もできます。ない場合は、車線ごとにエリアを描きます。「<b>道路または車線です</b>」にチェックを入れ、<b>制限速度</b>と向きを設定します。「<b>信号機の停止線まで</b>」では信号機のランプをクリックします。公園では、すべての門を「<b>出口です</b>」にします。</p></section>
         <section class="step wide"><h3><b>5</b>確認</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/city_05_check.jpg" alt="知らせる内容と閉園時刻" loading="lazy">
-            <p>知らせてほしい内容を選び、閉園時刻を設定して開始します。</p></section>
+            <p>知らせてほしい内容を選び、閉園時刻と、速度の単位（km/h または mph）を設定して開始します。米国や英国の GIS データから作ったサイトは、最初から mph です。</p></section>
     </div>
 
     <h2 id="dashboard">ライブダッシュボード</h2>

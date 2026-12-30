@@ -101,16 +101,21 @@
     <p class="lede">Follow people from camera to camera on one floor map, and hear about falls. Numbers, never names.</p>
     <nav><a href="#for">What it is for</a><a href="#start">Starting</a><a href="#watch">Watch</a><a href="#setup">Your own building</a><a href="#twin">Digital twin</a><a href="#ask">History and questions</a><a href="#dashboard">Live dashboard</a><a href="#app">As an app</a><a href="#details">Details</a></nav>
 
-    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/building_01_home.jpg" alt="The Smart Building home: a tile for each kind of place, and the hospital demo" loading="eager">
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/building_01_home.jpg" alt="The Smart Building home: a tile for each kind of place, and the questions with their answers" loading="eager">
         <figcaption>The Smart Building home: one tile for each kind of place. Each comes with a demo: a simulated place with four cameras.</figcaption></figure>
 
     <div class="vids">
+        <a class="yt" data-id="VILnJGUuO6A" href="https://youtu.be/VILnJGUuO6A" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/VILnJGUuO6A/hqdefault.jpg')"><span>The hospital, all in one</span></a>
         <a class="yt" data-id="7XyGixROAYI" href="https://youtu.be/7XyGixROAYI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/7XyGixROAYI/hqdefault.jpg')"><span>Smart Building Edition: people across cameras</span></a>
         <a class="yt" data-id="hQLrkPFdYVU" href="https://youtu.be/hQLrkPFdYVU" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/hQLrkPFdYVU/hqdefault.jpg')"><span>Set up your own building</span></a>
         <a class="yt" data-id="0G0o91DcwMQ" href="https://youtu.be/0G0o91DcwMQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/0G0o91DcwMQ/hqdefault.jpg')"><span>The warehouse</span></a>
         <a class="yt" data-id="30tDLkOKEjk" href="https://youtu.be/30tDLkOKEjk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/30tDLkOKEjk/hqdefault.jpg')"><span>The factory</span></a>
         <a class="yt" data-id="6tn8HogLaKo" href="https://youtu.be/6tn8HogLaKo" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/6tn8HogLaKo/hqdefault.jpg')"><span>The airport</span></a>
         <a class="yt" data-id="UEK2N3dFhAI" href="https://youtu.be/UEK2N3dFhAI" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/UEK2N3dFhAI/hqdefault.jpg')"><span>Another way: a digital twin</span></a>
+        <a class="yt" data-id="Vj2rfBNJ4vk" href="https://youtu.be/Vj2rfBNJ4vk" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/Vj2rfBNJ4vk/hqdefault.jpg')"><span>Did help come?</span></a>
+        <a class="yt" data-id="G7mrlDQwJBA" href="https://youtu.be/G7mrlDQwJBA" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/G7mrlDQwJBA/hqdefault.jpg')"><span>Is everyone out?</span></a>
+        <a class="yt" data-id="EQeFWkLzRNM" href="https://youtu.be/EQeFWkLzRNM" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/EQeFWkLzRNM/hqdefault.jpg')"><span>What if we moved it?</span></a>
+        <a class="yt" data-id="-Linq_s2dd4" href="https://youtu.be/-Linq_s2dd4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/-Linq_s2dd4/hqdefault.jpg')"><span>A camera was bumped</span></a>
     </div>
 
     <h2 id="for">What it is for</h2>
@@ -119,20 +124,24 @@
     <div class="note"><b>It helps staff, it does not replace them.</b> A person can now and then get a new number. It can miss a fall, above all when somebody is hidden or far from every camera, and it can raise a false alarm. Luggage that already stood there at the start is not reported. Do not use it as the only way to notice an emergency.</div>
 
     <h2 id="start">Starting</h2>
-    <p>Pick the <b>Smart Building Edition</b> tile in <b>InfiniWorkflow Editions</b> (the desktop shortcut), or run <code>INFINIWORKFLOW_SMART_BUILDING_EDITION.bat</code> in the IW folder, or <code>app.py -edition building</code>. Press <b>Demo</b> on a tile to see a finished site. The first time, IW downloads the models and the demo (about 560 MB).</p>
+    <p>Pick the <b>Smart Building Edition</b> tile in <b>InfiniWorkflow Editions</b> (the desktop shortcut), or run <code>INFINIWORKFLOW_SMART_BUILDING_EDITION.bat</code> in the IW folder, or <code>app.py -edition building</code>. Press <b>Demo</b> on a tile to see a finished site. The row <b>What do you want to know?</b> opens the demo with the answer to a question on the screen. The first time, IW downloads the models and the demo (about 560 MB).</p>
 
     <h2 id="watch">Watch</h2>
     <div class="steps">
         <section class="step wide"><h3>Cameras and floor map</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_02_watch.jpg" alt="The Watch screen: a large camera, the small cameras, the floor map, the alerts and the timeline" loading="lazy">
             <p>Click a person on the map or in a picture, and the large picture changes to the camera that sees them best. A camera or the map can fill the screen.</p></section>
         <section class="step"><h3>Alerts</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_03_alerts.jpg" alt="The list of alerts with Seen, Close and False alarm" loading="lazy">
-            <p>A click goes to that moment. Mark it <b>Seen</b>, <b>Close</b> it, or say <b>False alarm</b>, with a note if you like.</p></section>
+            <p>A click goes to that moment. Mark it <b>Seen</b>, <b>Close</b> it, or say <b>False alarm</b>, with a note if you like. A <b>Fall</b> also has a clock: <b>Nobody there yet</b>, then who came and after how long. Somebody counts once they have stayed close for 3 seconds; who only walks past does not.</p></section>
         <section class="step"><h3>The video of an alert</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_04_video.jpg" alt="The video of a fall, with the person marked" loading="lazy">
             <p>Every alert has its video, with the seconds before it. <b>Keep</b> protects it from being deleted after the days you set, <b>Save</b> saves a copy.</p></section>
         <section class="step wide"><h3>The floor map in 3D</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_09_3d.jpg" alt="A fall in the 3D floor map, with lines to the three cameras that saw it" loading="lazy">
             <p>Press <b>3D</b> on the floor map. Click an alert to fly to its place: a line goes to every camera that saw it. Drag to turn, <b>Shift</b> and drag to move, wheel to zoom.</p></section>
     </div>
-    <p><b>Tools</b> answers more: <b>Is everyone out?</b>, <b>Who was with them?</b>, <b>Who came close?</b>, <b>Evacuation drill</b>, <b>Heat map</b> and <b>Save a clip</b>.</p>
+    <p><b>Tools</b> answers more: <b>Is everyone out?</b>, <b>What if we moved it?</b>, <b>Who was with them?</b>, <b>Who came close?</b>, <b>Evacuation drill</b>, <b>Heat map</b> and <b>Save a clip</b>.</p>
+    <p><b>What if we moved it?</b> Drag an area on the map, or one of its corners. IW counts who would have walked into it, on the people already recorded, beside today's number. <b>Use it here</b> saves the new place. It shows what people did with things as they are; after a change they may walk differently.</p>
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/building_11_what_if.jpg" alt="A lane dragged to a new place on the map, with the counts for today and if moved" loading="lazy"><figcaption>The forklift lane, dragged to a new place: 6 people would have been in it, against 8 today.</figcaption></figure>
+
+    <div class="tip"><b>Live or recorded</b> A label beside the time always says which one you see. <b>Live</b> follows the cameras, about 3 s behind them, and opens a fall by itself. A click on an alert or on the timeline goes back: the label turns to <b>Recorded</b>, and <b>Go to live</b> returns. Live pictures are kept for about a minute, and every alert keeps its video. The timeline shows the last <b>10 min</b>; choose <b>1 h</b> or <b>All</b> beside it to see more.</div>
 
     <h2 id="setup">Your own building</h2>
     <div class="steps">
@@ -141,12 +150,14 @@
         <section class="step"><h3><b>2</b>Cameras</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_05_cameras.jpg" alt="The cameras of a site, and the part of the floor each one sees" loading="lazy">
             <p>Add movie files or stream addresses. Once a camera is matched with the floor (step 3), the map shows the floor it sees, up to the walls. <b>Show good places</b> suggests where to mount cameras, each with what it would see.</p></section>
         <section class="step"><h3><b>3</b>Match the floor</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_05_match.jpg" alt="The same points clicked in the camera picture and on the floor map" loading="lazy">
-            <p>Click the same points in the picture and on the map, at least four. The blue lines are one metre apart; the error is shown in centimetres.</p></section>
+            <p>Click the same points in the picture and on the map, at least four. The blue lines are one metre apart; the error is shown in centimetres. If a camera is bumped later, IW says <b>Camera B has moved</b>: press <b>Match again</b> and drag the points back to their spots. The live cameras go on meanwhile.</p></section>
         <section class="step"><h3><b>4</b>Zones</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_05_zones.jpg" alt="An area with its rules" loading="lazy">
-            <p>Press <b>New area</b>, click its corners and choose when to be told: somebody enters, stays too long, too many people, the wrong way. Mark beds, so that lying there is fine. In the last step, <b>Check</b>, turn on <b>Tell me when somebody runs</b> and <b>Tell me when luggage is left behind</b>, with the seconds and how far the owner must be.</p></section>
+            <p>Press <b>New area</b>, click its corners and choose when to be told: somebody enters, stays too long, too many people, the wrong way. Below the rules you see what the area would have told on your last recording. Mark beds, so that lying there is fine. In the last step, <b>Check</b>, turn on <b>Tell me when somebody runs</b> and <b>Tell me when luggage is left behind</b>, with the seconds and how far the owner must be. With live cameras, <b>Tell me again when nobody has come</b> sends a second message about a fall (after 60 s at first).</p></section>
         <section class="step wide"><h3><b>5</b>Check</h3><img src="https://photrondev.github.io/iw_packages/assets/manual/building_05_check.jpg" alt="Which part of the floor the cameras see" loading="lazy">
             <p>Green is seen by two cameras or more, red by none. Then start.</p></section>
     </div>
+
+    <figure><img src="https://photrondev.github.io/iw_packages/assets/manual/building_12_moved.jpg" alt="The sign Camera B has moved, with the button Match again" loading="lazy"><figcaption>A camera was bumped: IW names it, and <b>Match again</b> puts it right.</figcaption></figure>
 
     <h2 id="twin">Another way: a digital twin</h2>
     <p>This is an extra. The floor plan stays the main way, and everything above works without it.</p>
