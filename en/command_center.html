@@ -53,8 +53,8 @@
     <h1><i class="bi bi-grid-1x2"></i> Command Center</h1>
     <p class="lede">One page for all your IWs: a hospital ward, a warehouse, a production line. Each keeps its own cameras and dashboard; here you see their pictures, numbers and alerts together.</p>
     <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_01_stations.jpg" alt="Three stations on one page with one alert list" loading="eager"><figcaption>Three stations with different dashboards, and the alerts of all of them. (The ward and the warehouse are simulated.)</figcaption></figure>
-    <nav><a href="#where">Where it runs</a><a href="#add">Add a station</a><a href="#network">Networks</a><a href="#stations">Dashboards</a><a href="#alerts">Alerts</a><a href="#phone">Phone app</a><a href="#render">Render jobs</a><a href="#silent">A station stops</a><a href="#limits">Good to know</a></nav>
-    <div class="vids one"><a class="yt" data-id="KB9MW0mVA_g" href="https://youtu.be/KB9MW0mVA_g" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/KB9MW0mVA_g/hqdefault.jpg')"><span>Command Center: all your IWs on one page (3:32)</span></a></div>
+    <nav><a href="#where">Where it runs</a><a href="#add">Add a station</a><a href="#network">Networks</a><a href="#stations">Dashboards</a><a href="#alerts">Alerts</a><a href="#summary">What happened</a><a href="#phone">Phone app</a><a href="#render">Render jobs</a><a href="#silent">A station stops</a><a href="#limits">Good to know</a></nav>
+    <div class="vids one"><a class="yt" data-id="jKV-MHfTUI8" href="https://youtu.be/jKV-MHfTUI8" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/jKV-MHfTUI8/hqdefault.jpg')"><span>Command Center: all your IWs on one page (3:32)</span></a></div>
 
     <h2 id="where">1. Where it runs</h2>
     <p>A computer that runs IW is a <b>station</b>: a Jetson, a Windows PC or a Linux PC, in any mix. The Command Center itself runs on one of these:</p>
@@ -87,7 +87,19 @@
     <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_05_alerts.jpg" alt="The alert list with a video" loading="lazy"><figcaption><b>Alerts</b>: one list for all stations, the last 24 hours. The same alert again and again is one row with how often; every single time can be clicked. The video plays from its station.</figcaption></figure>
     <p>A new serious alert shows a small note in the corner, at most once a minute for the same alert of the same camera.</p>
 
-    <h2 id="phone">6. With the phone app</h2>
+    <h2 id="summary">6. What happened</h2>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_08_summary.jpg" alt="The Summary page after a night" loading="lazy"><figcaption>Last night, from three stations: what needs a look is on top. (A made-up night.)</figcaption></figure>
+    <p><b>Summary</b> is for the morning, or for the change of a shift. Choose <b>Last night</b> (6 PM to 7 AM), the last 8 or 24 hours, or 7 days. Every station counts all of its alerts in that time, not only the newest ones.</p>
+    <table>
+        <tr><th>On the page</th><th>What it shows</th></tr>
+        <tr><td>Look at this first</td><td>Falls nobody came to, stations that did not answer, then other falls and serious alerts that are still open</td></tr>
+        <tr><td>Everything else</td><td>One row for each kind of alert and camera, with how often</td></tr>
+        <tr><td>A row that came many times</td><td>A small chart of when, and the hour with the most</td></tr>
+        <tr><td>Notes below the list</td><td>A station that does not answer now, an IW that was started during that time, or times when the Command Center was not running</td></tr>
+    </table>
+    <p>To notice stations that stop during the night, leave the Command Center open.</p>
+
+    <h2 id="phone">7. With the phone app</h2>
     <table>
         <tr><th></th><th>Phone app (Ask IW)</th><th>Command Center</th></tr>
         <tr><td>Shows</td><td>One IW at a time</td><td>All stations at once</td></tr>
@@ -96,15 +108,15 @@
     </table>
     <p>See <a href="phone.html">Ask IW: the phone app</a>.</p>
 
-    <h2 id="render">7. Render jobs</h2>
+    <h2 id="render">8. Render jobs</h2>
     <p>If a station renders a clip or shares its work with other computers (Distributed Rendering), its page lists those jobs: where they run, how far they are, and a red dot when a renderer does not answer.</p>
     <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_06_render.jpg" alt="Render jobs on a station&#39;s page" loading="lazy"><figcaption>The render jobs of a station.</figcaption></figure>
 
-    <h2 id="silent">8. When a station stops</h2>
+    <h2 id="silent">9. When a station stops</h2>
     <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_07_silent.jpg" alt="A station that does not answer" loading="lazy"><figcaption>After about 10 seconds without an answer the tile turns dark and says so. It comes back by itself.</figcaption></figure>
     <p>Check that the computer is on, that IW is running and that its network works.</p>
 
-    <h2 id="limits">9. Good to know</h2>
+    <h2 id="limits">10. Good to know</h2>
     <table>
         <tr><th>Topic</th><th>What to expect</th></tr>
         <tr><td>View only</td><td>The Command Center cannot change a station. Handle an alert at the station or with the phone app.</td></tr>

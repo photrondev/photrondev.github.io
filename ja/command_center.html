@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="iw-source-sha256" content="ab899f066f0171af7f97d66dbd2f44dcdc654fefdf5af808c3e7c9cc11c2b0df">
-<meta name="iw-source-sections" content="(top)=21ad37db9c,h:Command Center=6a246e6fbb,where=978a25f6ef,add=84c10ed3cc,network=4073ad3f33,stations=8ab6f0e88a,alerts=f4dba8fa6d,phone=146fa56d9f,render=04c9703a93,silent=4e7d983793,limits=c507558652">
+<meta name="iw-source-sha256" content="53c70c9827daefee0b67d60fd7fb9c40e83350162b54ba3ce20c78b7f2179d99">
+<meta name="iw-source-sections" content="(top)=21ad37db9c,h:Command Center=fccc981b37,where=978a25f6ef,add=84c10ed3cc,network=4073ad3f33,stations=8ab6f0e88a,alerts=f4dba8fa6d,summary=3e89879e28,phone=ceb21bcc60,render=64ef1f2605,silent=5e61b914a3,limits=38d5b3c223">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>コマンドセンター - ユーザーガイド</title>
 <link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
@@ -55,8 +55,8 @@
     <h1><i class="bi bi-grid-1x2"></i> コマンドセンター</h1>
     <p class="lede">すべての IW を 1 つの画面で。病棟、倉庫、生産ラインなど、それぞれのカメラとダッシュボードはそのままに、画像、数値、アラートをまとめて見られます。</p>
     <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_01_stations.jpg" alt="3 つのステーションと 1 つのアラート一覧" loading="eager"><figcaption>ダッシュボードの異なる 3 つのステーションと、すべてのアラート。（病棟と倉庫はシミュレーションです。）</figcaption></figure>
-    <nav><a href="#where">使う場所</a><a href="#add">ステーションを追加</a><a href="#network">ネットワーク</a><a href="#stations">ダッシュボード</a><a href="#alerts">アラート</a><a href="#phone">スマートフォンアプリ</a><a href="#render">レンダリングジョブ</a><a href="#silent">応答しないとき</a><a href="#limits">知っておくこと</a></nav>
-    <div class="vids one"><a class="yt" data-id="KB9MW0mVA_g" href="https://youtu.be/KB9MW0mVA_g" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/KB9MW0mVA_g/hqdefault.jpg')"><span>コマンドセンター：すべての IW を 1 つのページで（3:32、英語）</span></a></div>
+    <nav><a href="#where">使う場所</a><a href="#add">ステーションを追加</a><a href="#network">ネットワーク</a><a href="#stations">ダッシュボード</a><a href="#alerts">アラート</a><a href="#summary">起きたこと</a><a href="#phone">スマートフォンアプリ</a><a href="#render">レンダリングジョブ</a><a href="#silent">応答しないとき</a><a href="#limits">知っておくこと</a></nav>
+    <div class="vids one"><a class="yt" data-id="jKV-MHfTUI8" href="https://youtu.be/jKV-MHfTUI8" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/jKV-MHfTUI8/hqdefault.jpg')"><span>コマンドセンター：すべての IW を 1 つのページで（3:32、英語）</span></a></div>
 
     <h2 id="where">1. 使う場所</h2>
     <p>IW が動いているコンピューターを<b>ステーション</b>と呼びます。Jetson、Windows PC、Linux PC を自由に組み合わせられます。コマンドセンターは次のどちらかで動かします。</p>
@@ -89,7 +89,19 @@
     <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_05_alerts.jpg" alt="アラート一覧と動画" loading="lazy"><figcaption><b>アラート</b>：全ステーションの過去 24 時間のアラートを 1 つの一覧に表示します。同じアラートの繰り返しは回数付きの 1 行になり、1 回ごとにクリックできます。動画はそのステーションから再生されます。</figcaption></figure>
     <p>新しい重大なアラートは画面の隅に小さく表示されます。同じカメラの同じアラートは、多くても 1 分に 1 回です。</p>
 
-    <h2 id="phone">6. スマートフォンアプリと一緒に使う</h2>
+    <h2 id="summary">6. 起きたこと</h2>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_08_summary.jpg" alt="一晩のあとの「まとめ」画面" loading="lazy"><figcaption>3 つのステーションの昨夜のまとめ。確認が必要なものが上に表示されます。（架空の夜のデータです。）</figcaption></figure>
+    <p><b>まとめ</b>は、朝の確認やシフトの引き継ぎに使います。<b>昨夜</b>（18 時～7 時）、過去 8 時間、過去 24 時間、過去 7 日間から選べます。各ステーションが、最新のものだけでなく、その期間のすべてのアラートを数えます。</p>
+    <table>
+        <tr><th>画面の項目</th><th>内容</th></tr>
+        <tr><td>まず確認すること</td><td>誰も来なかった転倒、応答しなかったステーション、続いてその他の転倒と未対応の重大なアラート</td></tr>
+        <tr><td>その他</td><td>アラートの種類とカメラごとに 1 行、回数付き</td></tr>
+        <tr><td>何度も起きたもの</td><td>いつ起きたかの小さなグラフと、最も多かった時間帯</td></tr>
+        <tr><td>一覧の下の注記</td><td>現在応答しないステーション、その期間中に起動した IW、コマンドセンターが動作していなかった時間</td></tr>
+    </table>
+    <p>夜間に応答しなくなったステーションを記録するには、コマンドセンターを開いたままにしてください。</p>
+
+    <h2 id="phone">7. スマートフォンアプリと一緒に使う</h2>
     <table>
         <tr><th></th><th>スマートフォンアプリ（Ask IW）</th><th>コマンドセンター</th></tr>
         <tr><td>表示</td><td>一度に 1 台の IW</td><td>すべてのステーション</td></tr>
@@ -98,15 +110,15 @@
     </table>
     <p><a href="phone.html">Ask IW：スマートフォンアプリ</a>もご覧ください。</p>
 
-    <h2 id="render">7. レンダリングジョブ</h2>
+    <h2 id="render">8. レンダリングジョブ</h2>
     <p>ステーションがクリップをレンダリングしているときや、ほかのコンピューターと処理を分担しているとき（分散レンダリング）は、そのページにジョブの一覧が表示されます。実行場所と進み具合が分かり、レンダラーが応答しないときは赤い点が付きます。</p>
     <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_06_render.jpg" alt="ステーションのページのレンダリングジョブ" loading="lazy"><figcaption>ステーションのレンダリングジョブ。</figcaption></figure>
 
-    <h2 id="silent">8. ステーションが応答しないとき</h2>
+    <h2 id="silent">9. ステーションが応答しないとき</h2>
     <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_07_silent.jpg" alt="応答しないステーション" loading="lazy"><figcaption>約 10 秒間応答がないと、タイルが暗くなり、その旨が表示されます。復旧すると自動で元に戻ります。</figcaption></figure>
     <p>コンピューターの電源、IW の起動、ネットワークを確認してください。</p>
 
-    <h2 id="limits">9. 知っておくこと</h2>
+    <h2 id="limits">10. 知っておくこと</h2>
     <table>
         <tr><th>項目</th><th>内容</th></tr>
         <tr><td>閲覧専用</td><td>コマンドセンターからステーションは変更できません。アラートの対応は、ステーションまたはスマートフォンアプリで行います。</td></tr>
