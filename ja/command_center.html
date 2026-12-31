@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="iw-source-sha256" content="ccadab1f43d3d74b3a3dfc4bee4982a0d1a6680d24ca567ec74c35068e605008">
+<meta name="iw-source-sections" content="(top)=21ad37db9c,h:Command Center=6a246e6fbb,where=5042259bf9,add=84c10ed3cc,network=4073ad3f33,stations=8ab6f0e88a,alerts=f4dba8fa6d,phone=146fa56d9f,render=04c9703a93,silent=4e7d983793,limits=c507558652">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コマンドセンター - ユーザーガイド</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+    figure { margin: 14px 0 22px; } figure img { max-width: 100%; border: 1px solid #2a2f3a; border-radius: 8px; }
+    figcaption { color: #8b95a5; font-size: 13px; line-height: 1.45; }
+    .hero img { width: 100%; display: block; }
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .vids iframe { width: 100%; aspect-ratio: 16/9; height: auto; border: 0; border-radius: 8px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; align-items: start; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; display: block; margin: 0 0 6px; }
+    .wide img { width: 100%; display: block; }
+    .cols { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 260px); gap: 20px; align-items: start; }
+    .cols figure { margin: 0; }
+    .cols img { width: 100%; display: block; margin: 0 0 6px; }
+    @media (max-width: 767px) {
+        .shots { grid-template-columns: minmax(0, 300px); justify-content: center; }
+        .cols { grid-template-columns: 1fr; }
+        .cols > figure:last-child { max-width: 300px; margin: 0 auto !important; }
+    }
+    @media (min-width: 768px) and (max-width: 960px) {
+        .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-grid-1x2"></i> コマンドセンター</h1>
+    <p class="lede">すべての IW を 1 つの画面で。病棟、倉庫、生産ラインなど、それぞれのカメラとダッシュボードはそのままに、画像、数値、アラートをまとめて見られます。</p>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_01_stations.jpg" alt="3 つのステーションと 1 つのアラート一覧" loading="eager"><figcaption>ダッシュボードの異なる 3 つのステーションと、すべてのアラート。（病棟と倉庫はシミュレーションです。）</figcaption></figure>
+    <nav><a href="#where">使う場所</a><a href="#add">ステーションを追加</a><a href="#network">ネットワーク</a><a href="#stations">ダッシュボード</a><a href="#alerts">アラート</a><a href="#phone">スマートフォンアプリ</a><a href="#render">レンダリングジョブ</a><a href="#silent">応答しないとき</a><a href="#limits">知っておくこと</a></nav>
+    <div class="vids one"><a class="yt" data-id="KB9MW0mVA_g" href="https://youtu.be/KB9MW0mVA_g" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/KB9MW0mVA_g/hqdefault.jpg')"><span>コマンドセンター：すべての IW を 1 つのページで（3:32、英語）</span></a></div>
+
+    <h2 id="where">1. 使う場所</h2>
+    <p>IW が動いているコンピューターを<b>ステーション</b>と呼びます。Jetson、Windows PC、Linux PC を自由に組み合わせられます。コマンドセンターは次のどちらかで動かします。</p>
+    <table>
+        <tr><th>コンピューター</th><th>すること</th></tr>
+        <tr><td>IW のある PC</td><td><b>設定 &gt; コマンドセンター</b>。インストールは不要です。</td></tr>
+        <tr><td>IW のない普通の Windows PC</td><td><code>IW_Command_Center_Setup.exe</code>（8 MB、管理者権限が必要）を実行し、デスクトップの <b>IW Command Center</b> を開きます。グラフィックスカードは不要です。</td></tr>
+    </table>
+
+    <h2 id="add">2. ステーションを追加</h2>
+    <p><b>ステーションを追加</b>をクリックします。手順は 4 つです。</p>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_02_find.jpg" alt="手順 1：ネットワークで見つかった IW" loading="lazy"><figcaption><b>検索</b>：一覧から IW を選ぶか、アドレスを入力します。</figcaption></figure>
+    <ol><li><b>検索</b>：そのコンピューターで IW を起動し、<b>ネットワークに表示</b>（設定 &gt; Ask IW）をオンにしておきます。</li><li><b>コード</b>：そこの<b>設定 &gt; Ask IW</b> に表示される 6 桁のコードを入力します。必要なのは一度だけです。</li><li><b>名前</b>：名前、場所、タイルに表示するカメラを決めます。</li><li><b>確認</b>：接続、IW のバージョン、画像、アラート、時計を確認します。</li></ol>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_03_check.jpg" alt="手順 4：確認" loading="lazy"><figcaption><b>確認</b>：すべての行が緑なら、<b>追加する</b>をクリックします。</figcaption></figure>
+
+    <h2 id="network">3. 同じネットワーク、別のネットワーク、VPN</h2>
+    <table>
+        <tr><th>ステーションの場所</th><th>追加の方法</th></tr>
+        <tr><td>同じサブネット</td><td>自動で一覧に表示されます。</td></tr>
+        <tr><td>別のサブネット、別の建物、VPN</td><td>アドレスを入力します（例：<code>10.8.0.15</code>）。その後の使い方は同じです。</td></tr>
+    </table>
+    <p>ネットワーク管理者の方へ：コマンドセンターは各ステーションの TCP <code>5443</code> に接続します。UDP <code>5454</code> はステーションを自動で見つけるためだけに使います。これらのポートをインターネットに公開せず、VPN を使ってください。</p>
+
+    <h2 id="stations">4. いろいろなダッシュボード</h2>
+    <p>セキュリティ、ビル、生産ライン、自作のものなど、IW のどのダッシュボードも使えます。タイルにはそのステーションのダッシュボードの最初の数値が表示され、重大なアラートが出るとそのカメラに切り替わります。</p>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_04_dashboard.jpg" alt="コマンドセンターで開いた基板ラインのダッシュボード" loading="lazy"><figcaption>タイルをクリックし、ダッシュボードのボタンを押すと、ステーションのダッシュボードが閲覧専用で開きます。</figcaption></figure>
+    <p><b>ウォール表示</b>では、タイルだけを大きく表示します。</p>
+
+    <h2 id="alerts">5. まとめたアラート</h2>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_05_alerts.jpg" alt="アラート一覧と動画" loading="lazy"><figcaption><b>アラート</b>：全ステーションの過去 24 時間のアラートを 1 つの一覧に表示します。同じアラートの繰り返しは回数付きの 1 行になり、1 回ごとにクリックできます。動画はそのステーションから再生されます。</figcaption></figure>
+    <p>新しい重大なアラートは画面の隅に小さく表示されます。同じカメラの同じアラートは、多くても 1 分に 1 回です。</p>
+
+    <h2 id="phone">6. スマートフォンアプリと一緒に使う</h2>
+    <table>
+        <tr><th></th><th>スマートフォンアプリ（Ask IW）</th><th>コマンドセンター</th></tr>
+        <tr><td>表示</td><td>一度に 1 台の IW</td><td>すべてのステーション</td></tr>
+        <tr><td>できること</td><td>見る、頼む、始める</td><td>見るだけ</td></tr>
+        <tr><td>ペアリング</td><td>IW ごとに 1 台</td><td>スマートフォンのペアリングはそのまま残ります</td></tr>
+    </table>
+    <p><a href="phone.html">Ask IW：スマートフォンアプリ</a>もご覧ください。</p>
+
+    <h2 id="render">7. レンダリングジョブ</h2>
+    <p>ステーションがクリップをレンダリングしているときや、ほかのコンピューターと処理を分担しているとき（分散レンダリング）は、そのページにジョブの一覧が表示されます。実行場所と進み具合が分かり、レンダラーが応答しないときは赤い点が付きます。</p>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_06_render.jpg" alt="ステーションのページのレンダリングジョブ" loading="lazy"><figcaption>ステーションのレンダリングジョブ。</figcaption></figure>
+
+    <h2 id="silent">8. ステーションが応答しないとき</h2>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_07_silent.jpg" alt="応答しないステーション" loading="lazy"><figcaption>約 10 秒間応答がないと、タイルが暗くなり、その旨が表示されます。復旧すると自動で元に戻ります。</figcaption></figure>
+    <p>コンピューターの電源、IW の起動、ネットワークを確認してください。</p>
+
+    <h2 id="limits">9. 知っておくこと</h2>
+    <table>
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>閲覧専用</td><td>コマンドセンターからステーションは変更できません。アラートの対応は、ステーションまたはスマートフォンアプリで行います。</td></tr>
+        <tr><td>動画</td><td>ステーションに保存されたままで、コピーはされません。</td></tr>
+        <tr><td>このコンピューターのみ</td><td>画面は、コマンドセンターが動いているコンピューターでだけ開きます。</td></tr>
+        <tr><td>削除</td><td><b>ステーション &gt; 削除</b>、またはステーション側の<b>設定 &gt; Ask IW &gt; コマンドセンター</b>。</td></tr>
+    </table>
+
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>

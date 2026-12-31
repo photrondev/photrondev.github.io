@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Center - User Guide</title>
+<link href="/bootstrap/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body { margin: 0; background: #0b0d11; color: #e6e9ef; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 8px; color: #6da7ec; } h3 { font-size: 16px; margin: 22px 0 6px; }
+    .lede { color: #8b95a5; max-width: 75ch; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    nav a { color: #93c5fd; text-decoration: none; border: 1px solid #1e40af; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+    a { color: #93c5fd; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #222a36; margin: 8px 0; }
+    code { background: #161c26; border-radius: 5px; padding: 1px 6px; color: #cbd5e1; }
+    ol li, ul li { margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; } th, td { border: 1px solid #222a36; padding: 6px 10px; text-align: left; vertical-align: top; } th { background: #111722; }
+    .note { background: #1a1206; border: 1px solid #854d0e; border-radius: 10px; padding: 10px 14px; color: #fde68a; }
+    figure { margin: 14px 0 22px; } figure img { max-width: 100%; border: 1px solid #2a2f3a; border-radius: 8px; }
+    figcaption { color: #8b95a5; font-size: 13px; line-height: 1.45; }
+    .hero img { width: 100%; display: block; }
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .vids iframe { width: 100%; aspect-ratio: 16/9; height: auto; border: 0; border-radius: 8px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; align-items: start; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; display: block; margin: 0 0 6px; }
+    .wide img { width: 100%; display: block; }
+    .cols { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 260px); gap: 20px; align-items: start; }
+    .cols figure { margin: 0; }
+    .cols img { width: 100%; display: block; margin: 0 0 6px; }
+    @media (max-width: 767px) {
+        .shots { grid-template-columns: minmax(0, 300px); justify-content: center; }
+        .cols { grid-template-columns: 1fr; }
+        .cols > figure:last-child { max-width: 300px; margin: 0 auto !important; }
+    }
+    @media (min-width: 768px) and (max-width: 960px) {
+        .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+    .yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000 center / cover no-repeat; border: 1px solid #2a2f3a; cursor: pointer; color: #fff; text-decoration: none; }
+    .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; margin: -19px 0 0 -27px; border-radius: 10px; background: rgba(220, 38, 38, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .yt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vids.one { grid-template-columns: minmax(0, 720px); }
+</style>
+<script src="/iw_external.js"></script>
+    <link rel="stylesheet" href="../doc_mobile.css">
+</head>
+<body>
+<div class="wrap">
+    <h1><i class="bi bi-grid-1x2"></i> Command Center</h1>
+    <p class="lede">One page for all your IWs: a hospital ward, a warehouse, a production line. Each keeps its own cameras and dashboard; here you see their pictures, numbers and alerts together.</p>
+    <figure class="hero"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_01_stations.jpg" alt="Three stations on one page with one alert list" loading="eager"><figcaption>Three stations with different dashboards, and the alerts of all of them. (The ward and the warehouse are simulated.)</figcaption></figure>
+    <nav><a href="#where">Where it runs</a><a href="#add">Add a station</a><a href="#network">Networks</a><a href="#stations">Dashboards</a><a href="#alerts">Alerts</a><a href="#phone">Phone app</a><a href="#render">Render jobs</a><a href="#silent">A station stops</a><a href="#limits">Good to know</a></nav>
+    <div class="vids one"><a class="yt" data-id="KB9MW0mVA_g" href="https://youtu.be/KB9MW0mVA_g" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/KB9MW0mVA_g/hqdefault.jpg')"><span>Command Center: all your IWs on one page (3:32)</span></a></div>
+
+    <h2 id="where">1. Where it runs</h2>
+    <p>A computer that runs IW is a <b>station</b>: a Jetson, a Windows PC or a Linux PC, in any mix. The Command Center itself runs on one of these:</p>
+    <table>
+        <tr><th>Computer</th><th>What to do</th></tr>
+        <tr><td>A PC with IW</td><td><b>Settings &gt; Command Center</b>. Nothing to install.</td></tr>
+        <tr><td>A regular Windows PC without IW</td><td>Run <code>IW_Command_Center_Setup.exe</code> (8 MB, needs administrator rights), then open <b>IW Command Center</b> on the desktop. No graphics card needed.</td></tr>
+    </table>
+
+    <h2 id="add">2. Add a station</h2>
+    <p>Click <b>Add a station</b>. Four steps:</p>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_02_find.jpg" alt="Step 1: the IWs found on the network" loading="lazy"><figcaption><b>Find it</b>: choose the IW in the list, or type its address.</figcaption></figure>
+    <ol><li><b>Find it</b>: on that computer IW must be running, with <b>Visible on the network</b> on (Settings &gt; Ask IW).</li><li><b>Code</b>: type the 6-digit code shown there in <b>Settings &gt; Ask IW</b>. It is needed once.</li><li><b>Name</b>: a name, where it is, and the camera for its tile.</li><li><b>Check</b>: connection, IW version, pictures, alerts and clock.</li></ol>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_03_check.jpg" alt="Step 4: the checks" loading="lazy"><figcaption><b>Check</b>: every line should be green. Then <b>Add station</b>.</figcaption></figure>
+
+    <h2 id="network">3. Same network, another network, VPN</h2>
+    <table>
+        <tr><th>Where the station is</th><th>How to add it</th></tr>
+        <tr><td>Same subnet</td><td>It appears in the list by itself.</td></tr>
+        <tr><td>Another subnet, another building, a VPN</td><td>Type its address, for example <code>10.8.0.15</code>. After that it works the same.</td></tr>
+    </table>
+    <p>For the network administrator: the Command Center connects to TCP <code>5443</code> on each station. UDP <code>5454</code> is only used to find stations by themselves. Do not open these ports to the internet; use a VPN.</p>
+
+    <h2 id="stations">4. Different dashboards</h2>
+    <p>Every IW dashboard works: security, buildings, lines, your own. A tile shows the first numbers of its station&#39;s dashboard; when there is a serious alert, it shows that camera.</p>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_04_dashboard.jpg" alt="The dashboard of the board line inside the Command Center" loading="lazy"><figcaption>Click a tile, then the dashboard&#39;s button: the station&#39;s own dashboard, view only.</figcaption></figure>
+    <p><b>Wall screen</b> shows only the tiles, large.</p>
+
+    <h2 id="alerts">5. Consolidated alerts</h2>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_05_alerts.jpg" alt="The alert list with a video" loading="lazy"><figcaption><b>Alerts</b>: one list for all stations, the last 24 hours. The same alert again and again is one row with how often; every single time can be clicked. The video plays from its station.</figcaption></figure>
+    <p>A new serious alert shows a small note in the corner, at most once a minute for the same alert of the same camera.</p>
+
+    <h2 id="phone">6. With the phone app</h2>
+    <table>
+        <tr><th></th><th>Phone app (Ask IW)</th><th>Command Center</th></tr>
+        <tr><td>Shows</td><td>One IW at a time</td><td>All stations at once</td></tr>
+        <tr><td>Can do</td><td>Look, ask, start things</td><td>Only look</td></tr>
+        <tr><td>Pairing</td><td>One phone for each IW</td><td>Beside the phone: the phone stays paired</td></tr>
+    </table>
+    <p>See <a href="phone.html">Ask IW: the phone app</a>.</p>
+
+    <h2 id="render">7. Render jobs</h2>
+    <p>If a station renders a clip or shares its work with other computers (Distributed Rendering), its page lists those jobs: where they run, how far they are, and a red dot when a renderer does not answer.</p>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_06_render.jpg" alt="Render jobs on a station&#39;s page" loading="lazy"><figcaption>The render jobs of a station.</figcaption></figure>
+
+    <h2 id="silent">8. When a station stops</h2>
+    <figure class="wide"><img src="https://photrondev.github.io/iw_packages/assets/manual/center_07_silent.jpg" alt="A station that does not answer" loading="lazy"><figcaption>After about 10 seconds without an answer the tile turns dark and says so. It comes back by itself.</figcaption></figure>
+    <p>Check that the computer is on, that IW is running and that its network works.</p>
+
+    <h2 id="limits">9. Good to know</h2>
+    <table>
+        <tr><th>Topic</th><th>What to expect</th></tr>
+        <tr><td>View only</td><td>The Command Center cannot change a station. Handle an alert at the station or with the phone app.</td></tr>
+        <tr><td>Videos</td><td>They stay on the stations. Nothing is copied.</td></tr>
+        <tr><td>This computer only</td><td>The page opens on the computer where the Command Center runs, not from other computers.</td></tr>
+        <tr><td>Remove</td><td><b>Stations &gt; Remove</b>, or on the station: <b>Settings &gt; Ask IW &gt; Command centers</b>.</td></tr>
+    </table>
+
+</div>
+<script>
+// lite YouTube: a picture until clicked, then the player (nothing loads from YouTube before)
+document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.yt[data-id]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe"); f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = a.textContent;
+    a.innerHTML = ""; a.appendChild(f); a.removeAttribute("href");
+});
+</script>
+<script src="../doc_lang.js"></script>
+</body>
+</html>
